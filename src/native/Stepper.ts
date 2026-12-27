@@ -25,6 +25,8 @@ export interface StepperOptions<M, S extends Step> {
 	readonly completed?: ReadonlyArray<string> | undefined
 	/** `horizontal` for a flow's header, `vertical` for a checklist; `horizontal` by default. */
 	readonly orientation?: "horizontal" | "vertical" | undefined
+	/** Horizontal only: the form already shows the current step's heading. Markers keep their full spoken labels. */
+	readonly markersOnly?: boolean | undefined
 	/** Go back to a step already reached (complete, or with an error). Without it the steps are plain text. */
 	readonly onCurrentChange?: ((id: string) => M) | undefined
 	/** Vertical only: what the current step shows under its title. */
@@ -73,13 +75,14 @@ export const Stepper = <M, S extends Step>(h: Native.H<M>, options: StepperOptio
 
 	const marker = (step: S, index: number) => {
 		const status = statuses[index]!
-		const reachable = options.onCurrentChange !== undefined && (status === "complete" || status === "error")
+		const active = step.id === options.current
+		const reachable = !active && options.onCurrentChange !== undefined && (status === "complete" || status === "error")
 		return Pressable(h, reachable ? { onPress: options.onCurrentChange!(step.id), props: { ...pressFeedback(s.pressed) } } : {})
 			.style({ ...s.mark, ...s[status] })
 			.prop("role", reachable ? "button" : undefined)
 			.prop("accessible", true)
 			.prop("accessibilityLabel", stepWords(step, index, total, status))
-			.prop("accessibilityState", status === "current" ? { selected: true } : undefined)
+			.prop("accessibilityState", active ? { selected: true } : undefined)
 			.children(
 				status === "complete" ? Icon(h, "check", { size: 14, color: ink(status) })
 					: status === "error" ? h.text.style({ ...s.number, color: ink(status) }).children("!")
@@ -98,17 +101,18 @@ export const Stepper = <M, S extends Step>(h: Native.H<M>, options: StepperOptio
 		return h.view.style(s.column).prop("role", "list").prop("accessibilityLabel", options.label ?? t(h, "stepper.progress")).children(
 			...options.steps.map((step, index) => {
 				const status = statuses[index]!
+				const active = step.id === options.current
 				return h.view.key(step.id).style(s.item).children(
 					h.view.style(s.rail).children(marker(step, index), index < total - 1 && h.view.style({ ...s.lineV, ...(status === "complete" ? s.done : {}) })),
-					h.view.style(s.body).prop("importantForAccessibility", status === "current" ? "auto" : "no-hide-descendants").prop("accessibilityElementsHidden", status !== "current").children(
+					h.view.style(s.body).prop("importantForAccessibility", active ? "auto" : "no-hide-descendants").prop("accessibilityElementsHidden", !active).children(
 						...words(step, status),
-						status === "current" && options.content !== undefined && h.view.key("content").style(s.content).children(options.content(step)),
+						active && options.content !== undefined && h.view.key("content").style(s.content).children(options.content(step)),
 					),
 				)
 			}),
 		)
 	}
-	const at = Math.max(0, statuses.indexOf("current"))
+	const at = Math.max(0, options.steps.findIndex((step) => step.id === options.current))
 	const current = options.steps[at]
 	return h.view.children(
 		h.view.style(s.row).prop("role", "list").prop("accessibilityLabel", options.label ?? t(h, "stepper.progress")).children(
@@ -117,7 +121,7 @@ export const Stepper = <M, S extends Step>(h: Native.H<M>, options: StepperOptio
 				index < total - 1 && h.view.key(`${step.id}:line`).style({ ...s.line, ...(statuses[index] === "complete" ? s.done : {}) }),
 			]),
 		),
-		current !== undefined &&
+		!options.markersOnly && current !== undefined &&
 			h.view.style(s.caption).prop("importantForAccessibility", "no-hide-descendants").prop("accessibilityElementsHidden", true).children(
 				h.text.style(s.captionStep).children(t(h, "stepper.stepNOfTotal", { n: at + 1, total })),
 				...words(current, statuses[at]!),

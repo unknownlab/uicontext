@@ -102,6 +102,7 @@ it("preserves a custom slug and the last unfinished invite going back and forwar
 	const p = yield* Play.make(WorkspaceSetup, { brand, host: "app.example/", roles: [{ label: "Member", value: "member" }],
 		useCases: [{ label: "Design", value: "design", description: "Design projects" }] })
 	const next = () => p.fire(button("Continue"), "press", press)
+	yield* p.expect(Locator.text("Name your workspace")).toHaveCount(1)
 	yield* p.fire(field("workspace-name"), "input", { value: "My team" })
 	yield* p.fire(field("workspace-slug"), "input", { value: "my-group" })
 	yield* p.fire(field("workspace-name"), "input", { value: "Other name" })
@@ -111,6 +112,9 @@ it("preserves a custom slug and the last unfinished invite going back and forwar
 	yield* p.fire(field("workspace-draft"), "input", { value: "a@example.org; b@example.org" })
 	yield* p.fire(button("Back"), "press", press)
 	yield* next()
+	yield* p.expect(Locator.text("Invite your team")).toHaveCount(1)
+	yield* p.expect(role("heading", { name: "Invite your team" })).toExist()
+	yield* p.expect(role("button", { name: "Step 1 of 3: Name your workspace, completed" })).toExist()
 	expect(p.root.model()?.draft).toBe("b@example.org")
 	yield* p.fire(button("Create workspace"), "press", press)
 	expect(p.root.emitted).toEqual([{ _tag: "RequestedCreate", name: "Other name", slug: "my-group", role: "member", useCase: "design", invites: ["a@example.org", "b@example.org"] }])

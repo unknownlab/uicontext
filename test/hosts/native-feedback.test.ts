@@ -190,6 +190,10 @@ const draws = {
 	failed: (h: Native.H<Message>) => Stream(h, { status: "failed", text: "Checking", failure: "the logs timed out", onRetry: Message.Toggled() }),
 	bars: (h: Native.H<Message>) =>
 		BarList(h, { label: "Top pages", share: true, locale: "en-US", onSelect: () => Message.Toggled(), items: [{ id: "b", label: "/pricing", value: 25 }, { id: "a", label: "/", value: 75 }] }),
+	stepError: (h: Native.H<Message>) => {
+		const options = { steps: [{ id: "a", title: "Account" }, { id: "b", title: "Import" }], current: "b", errors: ["b"], onCurrentChange: () => Message.Removed() }
+		return h.view.children(Stepper(h, options), Stepper(h, { ...options, orientation: "vertical", content: (step) => h.text.children(`Fix ${step.title}`) }))
+	},
 	steps: (h: Native.H<Message>) =>
 		Stepper(h, { steps: [{ id: "a", title: "Account" }, { id: "b", title: "Import", description: "3 rows have no email." }, { id: "c", title: "Invite", optional: true }], current: "c", errors: ["b"], onCurrentChange: () => Message.Removed() }),
 	dots: (h: Native.H<Message>) => h.view.children(ColorDot(h, { color: "#2563eb", label: "Work calendar" }), ColorDot(h, { color: "#16a34a", shape: "ring" })),
@@ -636,6 +640,13 @@ describe("bar list, stepper and color dot", () => {
 		s.expect(role("button", { name: "Step 2 of 3: Import, 3 rows have no email., needs attention" })).toExist()
 		s.expect(role("button", { name: /Step 3 of 3/ })).toBeAbsent()
 		s.expect(Locator.text("Step 3 of 3")).toExist()
+	})
+
+	it("Stepper: the active step keeps its caption and fields when validation fails", () => {
+		const s = start("stepError")
+		s.expect(Locator.text("Step 2 of 2")).toExist()
+		s.expect(Locator.text("Fix Import")).toExist()
+		s.expect(role("button", { name: /Step 2 of 2/ })).toBeAbsent()
 	})
 
 	it("ColorDot: named when it has a label, hidden otherwise", () => {
