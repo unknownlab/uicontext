@@ -1,5 +1,6 @@
 import * as Animation from "@effect/ui-native/kit/Animation"
 import type * as Native from "@effect/ui-native/Native"
+import { percentOf } from "../domain/Progress.ts"
 import { formatPercent } from "../domain/Format.ts"
 import { localeRead } from "../locale/labels.ts"
 import { PathIcon } from "./Icon.ts"
@@ -53,9 +54,7 @@ const styles = themed((t) => ({
 	fill: { height: "100%", borderRadius: t.corner.pill },
 } as const))
 
-/** Where a value sits between `min` and `max`, 0 to 100, or null when it's unknown. */
-export const percentOf = (value: number | null, min = 0, max = 100): number | null =>
-	value === null ? null : max <= min ? 0 : Math.max(0, Math.min(100, ((value - min) / (max - min)) * 100))
+export { percentOf }
 
 /** The tone's color. */
 export const toneColor = (t: Theme, tone: ProgressTone = "accent") => t.color[tone]

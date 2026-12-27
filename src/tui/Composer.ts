@@ -89,7 +89,8 @@ export const Composer = OpenTui.component(ComposerLogic).make({
 									.filter((part) => part !== undefined && part !== null)
 									.join("   "),
 							)
-		return h.box.style({ flexDirection: "column" }).children(
+		// Let the history shrink instead: a shorter field draws the draft on its bottom border.
+		return h.box.style({ flexDirection: "column", flexShrink: 0 }).children(
 			ahead !== null &&
 				h.box.key("suggestions").style({ flexDirection: "column", paddingX: 1 }).children(
 					h.text.style({ fg: tone.muted }).children(HEADINGS[ahead.kind]),
@@ -106,7 +107,7 @@ export const Composer = OpenTui.component(ComposerLogic).make({
 					),
 				),
 			h.box.key("field")
-				.style({ border: true, borderStyle: "rounded", borderColor: focused ? tone.accent : tone.line, paddingX: 1 })
+				.style({ height: 3, flexShrink: 0, border: true, borderStyle: "rounded", borderColor: focused ? tone.accent : tone.line, paddingX: 1 })
 				.title(props.label)
 				.children(
 					h.input

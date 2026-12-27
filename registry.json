@@ -54558,6 +54558,11 @@
           "target": "~/src/ui/uicontext/components/domain/Plan.ts"
         },
         {
+          "path": "src/domain/Progress.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Progress.ts"
+        },
+        {
           "path": "src/domain/Proposal.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/Proposal.ts"
@@ -58130,6 +58135,11 @@
           "target": "~/src/ui/uicontext/components/domain/Plan.ts"
         },
         {
+          "path": "src/domain/Progress.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Progress.ts"
+        },
+        {
           "path": "src/domain/Proposal.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/Proposal.ts"
@@ -58533,6 +58543,11 @@
           "path": "src/joined.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/joined.ts"
+        },
+        {
+          "path": "src/layout/Focus.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/layout/Focus.ts"
         },
         {
           "path": "src/layout/key.ts",
@@ -73694,6 +73709,84 @@
       ]
     },
     {
+      "name": "multi-select-tui",
+      "type": "registry:item",
+      "title": "Multi-Select in the terminal",
+      "description": "The multi-select in the terminal: its core and a terminal view.",
+      "dependencies": [
+        "@effect/ui-opentui@4.2.2",
+        "@opentui/core@0.9.12",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/MultiSelect.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/MultiSelect.core.ts"
+        },
+        {
+          "path": "src/domain/Glyph.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Glyph.ts"
+        },
+        {
+          "path": "src/layout/Focus.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/layout/Focus.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
+        },
+        {
+          "path": "src/tui/Actions.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Actions.ts"
+        },
+        {
+          "path": "src/tui/Checkbox.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Checkbox.ts"
+        },
+        {
+          "path": "src/tui/MultiSelect.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/MultiSelect.ts"
+        },
+        {
+          "path": "src/tui/TextField.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/TextField.ts"
+        },
+        {
+          "path": "src/tui/tone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/tone.ts"
+        }
+      ]
+    },
+    {
       "name": "time-zone-picker-core",
       "type": "registry:item",
       "title": "Time Zone Picker core",
@@ -74576,6 +74669,48 @@
       ]
     },
     {
+      "name": "date-divider-tui",
+      "type": "registry:item",
+      "title": "Date Divider in the terminal",
+      "description": "The date divider in the terminal: the terminal view, in the browser's options and tokens.",
+      "dependencies": [
+        "@effect/ui-opentui@4.2.2",
+        "@opentui/core@0.9.12"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/domain/DayGroups.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/DayGroups.ts"
+        },
+        {
+          "path": "src/tui/DateDivider.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/DateDivider.ts"
+        },
+        {
+          "path": "src/tui/Separator.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Separator.ts"
+        },
+        {
+          "path": "src/tui/tone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/tone.ts"
+        }
+      ]
+    },
+    {
       "name": "empty-note-native",
       "type": "registry:item",
       "title": "Empty Note for Effect UI Native",
@@ -74978,6 +75113,59 @@
       ]
     },
     {
+      "name": "prompt-suggestions-tui",
+      "type": "registry:item",
+      "title": "Prompt Suggestions in the terminal",
+      "description": "The prompt suggestions in the terminal: the terminal view, in the browser's options and tokens.",
+      "dependencies": [
+        "@effect/ui-opentui@4.2.2",
+        "@opentui/core@0.9.12",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/chat/Prompt.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/chat/Prompt.ts"
+        },
+        {
+          "path": "src/domain/Chat.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Chat.ts"
+        },
+        {
+          "path": "src/layout/Focus.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/layout/Focus.ts"
+        },
+        {
+          "path": "src/tui/Actions.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Actions.ts"
+        },
+        {
+          "path": "src/tui/PromptSuggestions.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/PromptSuggestions.ts"
+        },
+        {
+          "path": "src/tui/tone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/tone.ts"
+        }
+      ]
+    },
+    {
       "name": "spark-bars-native",
       "type": "registry:item",
       "title": "Spark Bars for Effect UI Native",
@@ -75070,6 +75258,54 @@
       ]
     },
     {
+      "name": "spark-bars-tui",
+      "type": "registry:item",
+      "title": "Spark Bars in the terminal",
+      "description": "The spark bars in the terminal: the terminal view, in the browser's options and tokens.",
+      "dependencies": [
+        "@effect/ui-opentui@4.2.2",
+        "@opentui/core@0.9.12",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/charts/Bars.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/charts/Bars.ts"
+        },
+        {
+          "path": "src/charts/Data.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/charts/Data.ts"
+        },
+        {
+          "path": "src/charts/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/charts/Format.ts"
+        },
+        {
+          "path": "src/tui/SparkBars.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/SparkBars.ts"
+        },
+        {
+          "path": "src/tui/tone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/tone.ts"
+        }
+      ]
+    },
+    {
       "name": "show-more-native",
       "type": "registry:item",
       "title": "Show More for Effect UI Native",
@@ -75158,6 +75394,79 @@
           "path": "src/variants.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/variants.ts"
+        }
+      ]
+    },
+    {
+      "name": "show-more-tui",
+      "type": "registry:item",
+      "title": "Show More in the terminal",
+      "description": "The show more in the terminal: the terminal view, in the browser's options and tokens.",
+      "dependencies": [
+        "@effect/ui-opentui@4.2.2",
+        "@opentui/core@0.9.12",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/domain/More.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/More.ts"
+        },
+        {
+          "path": "src/layout/Focus.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/layout/Focus.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/showMore.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/showMore.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/tui/Actions.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Actions.ts"
+        },
+        {
+          "path": "src/tui/ShowMore.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/ShowMore.ts"
+        },
+        {
+          "path": "src/tui/tone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/tone.ts"
         }
       ]
     },
@@ -75367,6 +75676,49 @@
       ]
     },
     {
+      "name": "rating-tui",
+      "type": "registry:item",
+      "title": "Rating in the terminal",
+      "description": "The rating in the terminal: the terminal view, in the browser's options and tokens.",
+      "dependencies": [
+        "@effect/ui-opentui@4.2.2",
+        "@opentui/core@0.9.12",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/layout/Focus.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/layout/Focus.ts"
+        },
+        {
+          "path": "src/tui/Actions.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Actions.ts"
+        },
+        {
+          "path": "src/tui/Rating.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Rating.ts"
+        },
+        {
+          "path": "src/tui/tone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/tone.ts"
+        }
+      ]
+    },
+    {
       "name": "autocomplete-core",
       "type": "registry:item",
       "title": "Autocomplete core",
@@ -75510,6 +75862,74 @@
       ]
     },
     {
+      "name": "autocomplete-tui",
+      "type": "registry:item",
+      "title": "Autocomplete in the terminal",
+      "description": "The autocomplete in the terminal: its core and a terminal view.",
+      "dependencies": [
+        "@effect/ui-opentui@4.2.2",
+        "@opentui/core@0.9.12",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/Autocomplete.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/Autocomplete.core.ts"
+        },
+        {
+          "path": "src/layout/Focus.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/layout/Focus.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
+        },
+        {
+          "path": "src/tui/Actions.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Actions.ts"
+        },
+        {
+          "path": "src/tui/Autocomplete.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Autocomplete.ts"
+        },
+        {
+          "path": "src/tui/TextField.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/TextField.ts"
+        },
+        {
+          "path": "src/tui/tone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/tone.ts"
+        }
+      ]
+    },
+    {
       "name": "action-toolbar-native",
       "type": "registry:item",
       "title": "Action Toolbar for Effect UI Native",
@@ -75568,6 +75988,49 @@
           "path": "src/variants.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/variants.ts"
+        }
+      ]
+    },
+    {
+      "name": "action-toolbar-tui",
+      "type": "registry:item",
+      "title": "Action Toolbar in the terminal",
+      "description": "The action toolbar in the terminal: the terminal view, in the browser's options and tokens.",
+      "dependencies": [
+        "@effect/ui-opentui@4.2.2",
+        "@opentui/core@0.9.12",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/layout/Focus.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/layout/Focus.ts"
+        },
+        {
+          "path": "src/tui/ActionToolbar.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/ActionToolbar.ts"
+        },
+        {
+          "path": "src/tui/Actions.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Actions.ts"
+        },
+        {
+          "path": "src/tui/tone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/tone.ts"
         }
       ]
     },
@@ -76117,6 +76580,89 @@
       ]
     },
     {
+      "name": "gauge-tui",
+      "type": "registry:item",
+      "title": "Gauge in the terminal",
+      "description": "The gauge in the terminal: the terminal view, in the browser's options and tokens.",
+      "dependencies": [
+        "@effect/ui-opentui@4.2.2",
+        "@opentui/core@0.9.12",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/charts/Data.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/charts/Data.ts"
+        },
+        {
+          "path": "src/charts/Dials.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/charts/Dials.ts"
+        },
+        {
+          "path": "src/charts/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/charts/Format.ts"
+        },
+        {
+          "path": "src/charts/Scale.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/charts/Scale.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/domain/Progress.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Progress.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/tui/Gauge.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Gauge.ts"
+        },
+        {
+          "path": "src/tui/Progress.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Progress.ts"
+        },
+        {
+          "path": "src/tui/tone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/tone.ts"
+        }
+      ]
+    },
+    {
       "name": "progress-ring-native",
       "type": "registry:item",
       "title": "Progress Ring for Effect UI Native",
@@ -76404,6 +76950,49 @@
       ]
     },
     {
+      "name": "button-tui",
+      "type": "registry:item",
+      "title": "Button in the terminal",
+      "description": "The button in the terminal: the terminal view, in the browser's options and tokens.",
+      "dependencies": [
+        "@effect/ui-opentui@4.2.2",
+        "@opentui/core@0.9.12",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/layout/Focus.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/layout/Focus.ts"
+        },
+        {
+          "path": "src/tui/Actions.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Actions.ts"
+        },
+        {
+          "path": "src/tui/Button.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Button.ts"
+        },
+        {
+          "path": "src/tui/tone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/tone.ts"
+        }
+      ]
+    },
+    {
       "name": "button-desktop",
       "type": "registry:item",
       "title": "Button for Effect UI Native on desktop",
@@ -76543,6 +77132,49 @@
       ]
     },
     {
+      "name": "input-tui",
+      "type": "registry:item",
+      "title": "Text Field in the terminal",
+      "description": "The text field in the terminal: the terminal view, in the browser's options and tokens.",
+      "dependencies": [
+        "@effect/ui-opentui@4.2.2",
+        "@opentui/core@0.9.12",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/layout/Focus.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/layout/Focus.ts"
+        },
+        {
+          "path": "src/tui/Actions.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Actions.ts"
+        },
+        {
+          "path": "src/tui/TextField.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/TextField.ts"
+        },
+        {
+          "path": "src/tui/tone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/tone.ts"
+        }
+      ]
+    },
+    {
       "name": "input-desktop",
       "type": "registry:item",
       "title": "Text Field for Effect UI Native on desktop",
@@ -76633,6 +77265,49 @@
           "path": "src/theme/key.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/theme/key.ts"
+        }
+      ]
+    },
+    {
+      "name": "switch-tui",
+      "type": "registry:item",
+      "title": "Switch in the terminal",
+      "description": "The switch in the terminal: the terminal view, in the browser's options and tokens.",
+      "dependencies": [
+        "@effect/ui-opentui@4.2.2",
+        "@opentui/core@0.9.12",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/layout/Focus.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/layout/Focus.ts"
+        },
+        {
+          "path": "src/tui/Actions.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Actions.ts"
+        },
+        {
+          "path": "src/tui/Switch.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Switch.ts"
+        },
+        {
+          "path": "src/tui/tone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/tone.ts"
         }
       ]
     },
@@ -76828,6 +77503,38 @@
       ]
     },
     {
+      "name": "badge-tui",
+      "type": "registry:item",
+      "title": "Badge in the terminal",
+      "description": "The badge in the terminal: the terminal view, in the browser's options and tokens.",
+      "dependencies": [
+        "@effect/ui-opentui@4.2.2",
+        "@opentui/core@0.9.12"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/tui/Badge.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Badge.ts"
+        },
+        {
+          "path": "src/tui/tone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/tone.ts"
+        }
+      ]
+    },
+    {
       "name": "status-native",
       "type": "registry:item",
       "title": "Status for Effect UI Native",
@@ -76928,6 +77635,38 @@
           "path": "src/theme/key.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/theme/key.ts"
+        }
+      ]
+    },
+    {
+      "name": "separator-tui",
+      "type": "registry:item",
+      "title": "Separator in the terminal",
+      "description": "The separator in the terminal: the terminal view, in the browser's options and tokens.",
+      "dependencies": [
+        "@effect/ui-opentui@4.2.2",
+        "@opentui/core@0.9.12"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/tui/Separator.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Separator.ts"
+        },
+        {
+          "path": "src/tui/tone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/tone.ts"
         }
       ]
     },
@@ -78887,6 +79626,11 @@
           "target": "~/src/ui/uicontext/components/domain/OptionTone.ts"
         },
         {
+          "path": "src/domain/Progress.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Progress.ts"
+        },
+        {
           "path": "src/domain/Record.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/Record.ts"
@@ -80322,6 +81066,49 @@
       ]
     },
     {
+      "name": "radio-group-tui",
+      "type": "registry:item",
+      "title": "Radio Group in the terminal",
+      "description": "The radio group in the terminal: the terminal view, in the browser's options and tokens.",
+      "dependencies": [
+        "@effect/ui-opentui@4.2.2",
+        "@opentui/core@0.9.12",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/layout/Focus.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/layout/Focus.ts"
+        },
+        {
+          "path": "src/tui/Actions.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Actions.ts"
+        },
+        {
+          "path": "src/tui/RadioGroup.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/RadioGroup.ts"
+        },
+        {
+          "path": "src/tui/tone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/tone.ts"
+        }
+      ]
+    },
+    {
       "name": "checkbox-native",
       "type": "registry:item",
       "title": "Checkbox for Effect UI Native",
@@ -80411,6 +81198,49 @@
           "path": "src/theme/key.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/theme/key.ts"
+        }
+      ]
+    },
+    {
+      "name": "checkbox-tui",
+      "type": "registry:item",
+      "title": "Checkbox in the terminal",
+      "description": "The checkbox in the terminal: the terminal view, in the browser's options and tokens.",
+      "dependencies": [
+        "@effect/ui-opentui@4.2.2",
+        "@opentui/core@0.9.12",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/layout/Focus.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/layout/Focus.ts"
+        },
+        {
+          "path": "src/tui/Actions.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Actions.ts"
+        },
+        {
+          "path": "src/tui/Checkbox.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Checkbox.ts"
+        },
+        {
+          "path": "src/tui/tone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/tone.ts"
         }
       ]
     },
@@ -85358,6 +86188,11 @@
           "target": "~/src/ui/uicontext/components/domain/OptionTone.ts"
         },
         {
+          "path": "src/domain/Progress.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Progress.ts"
+        },
+        {
           "path": "src/domain/Record.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/Record.ts"
@@ -86101,6 +86936,11 @@
           "target": "~/src/ui/uicontext/components/domain/OptionTone.ts"
         },
         {
+          "path": "src/domain/Progress.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Progress.ts"
+        },
+        {
           "path": "src/domain/Record.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/Record.ts"
@@ -86178,6 +87018,64 @@
       ]
     },
     {
+      "name": "progress-tui",
+      "type": "registry:item",
+      "title": "Progress in the terminal",
+      "description": "The progress in the terminal: the terminal view, in the browser's options and tokens.",
+      "dependencies": [
+        "@effect/ui-opentui@4.2.2",
+        "@opentui/core@0.9.12",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/domain/Progress.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Progress.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/tui/Progress.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Progress.ts"
+        },
+        {
+          "path": "src/tui/tone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/tone.ts"
+        }
+      ]
+    },
+    {
       "name": "meter-native",
       "type": "registry:item",
       "title": "Meter for Effect UI Native",
@@ -86251,6 +87149,74 @@
           "path": "src/theme/key.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/theme/key.ts"
+        }
+      ]
+    },
+    {
+      "name": "meter-tui",
+      "type": "registry:item",
+      "title": "Meter in the terminal",
+      "description": "The meter in the terminal: the terminal view, in the browser's options and tokens.",
+      "dependencies": [
+        "@effect/ui-opentui@4.2.2",
+        "@opentui/core@0.9.12",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/Meter.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/Meter.core.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/domain/Progress.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Progress.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/tui/Meter.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Meter.ts"
+        },
+        {
+          "path": "src/tui/Progress.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Progress.ts"
+        },
+        {
+          "path": "src/tui/tone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/tone.ts"
         }
       ]
     },
@@ -87300,6 +88266,43 @@
           "path": "src/variants.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/variants.ts"
+        }
+      ]
+    },
+    {
+      "name": "inline-notice-tui",
+      "type": "registry:item",
+      "title": "Inline Notice in the terminal",
+      "description": "The inline notice in the terminal: the terminal view, in the browser's options and tokens.",
+      "dependencies": [
+        "@effect/ui-opentui@4.2.2",
+        "@opentui/core@0.9.12"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/tui/Badge.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Badge.ts"
+        },
+        {
+          "path": "src/tui/InlineNotice.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/InlineNotice.ts"
+        },
+        {
+          "path": "src/tui/tone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/tone.ts"
         }
       ]
     },
@@ -107450,6 +108453,49 @@
       ]
     },
     {
+      "name": "tabs-tui",
+      "type": "registry:item",
+      "title": "Tabs in the terminal",
+      "description": "The tabs in the terminal: the terminal view, in the browser's options and tokens.",
+      "dependencies": [
+        "@effect/ui-opentui@4.2.2",
+        "@opentui/core@0.9.12",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/layout/Focus.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/layout/Focus.ts"
+        },
+        {
+          "path": "src/tui/Actions.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Actions.ts"
+        },
+        {
+          "path": "src/tui/Tabs.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Tabs.ts"
+        },
+        {
+          "path": "src/tui/tone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/tone.ts"
+        }
+      ]
+    },
+    {
       "name": "page-header-native",
       "type": "registry:item",
       "title": "Page Header for Effect UI Native",
@@ -125705,6 +126751,11 @@
           "target": "~/src/ui/uicontext/components/domain/Permission.ts"
         },
         {
+          "path": "src/domain/Progress.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Progress.ts"
+        },
+        {
           "path": "src/domain/Proposal.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/Proposal.ts"
@@ -133102,6 +134153,11 @@
           "path": "src/domain/Plan.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/Plan.ts"
+        },
+        {
+          "path": "src/domain/Progress.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Progress.ts"
         },
         {
           "path": "src/domain/Record.ts",

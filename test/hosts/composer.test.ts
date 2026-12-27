@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process"
 import * as Native from "@effect/ui-native/Native"
 import { OpenTui } from "@effect/ui-opentui"
 import { OpenTuiPlay } from "@effect/ui-opentui/testing"
@@ -85,6 +86,11 @@ describe("composer core", () => {
 })
 
 describe("composer in the terminal", () => {
+	it("keeps the input between its borders when the history and the draft compete for space", () => {
+		// Layout needs OpenTUI's renderer, whose native bindings run in Bun rather than Vitest's Node.
+		execFileSync("bun", ["test/hosts/composer-frame.ts"], { timeout: 15_000 })
+	})
+
 	it("types, picks a mention with Enter, and sends with Enter", () =>
 		run(
 			Effect.gen(function* () {
