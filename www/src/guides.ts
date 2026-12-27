@@ -505,6 +505,16 @@ export const installation: Guide = {
 					{ words: "It adds `RCTSetDispatchW3CPointerEvents(true)` to the AppDelegate and `ReactFeatureFlags.dispatchPointerEvents = true` to MainApplication each time Expo makes the native projects." },
 				] },
 			] },
+			{ words: "A block installs the same way. Render `SignIn` inside the screen that answers its requests. Its `navigation` slot takes the screen’s links: `SignInLinks(h, props, (href) => Msg.Open({ href }))`. The screen decides where a link goes." },
+		] },
+		{ id: "terminal", title: "In a terminal", blocks: [
+			{ words: "A terminal view installs as the piece's name plus `-tui`. It draws with OpenTUI. A piece with a Model shares it with the browser and the phone. To write another view, install just the Model, messages and update with `-core`." },
+			{ command: "npx shadcn@latest add https://uicontext.com/r/command-menu-tui.json", label: "Copy the terminal command menu install command" },
+		] },
+		{ id: "desktop", title: "On a desktop", blocks: [
+			{ words: "In an Effect UI Native app with a pointer and a keyboard, Button, Text Field, Split View, Command Menu and Composer have `-desktop` views. Keep the larger `-native` controls on touch screens. The desktop Composer is `QuickReply`, a single line of text without attachments." },
+			{ command: "npx shadcn@latest add https://uicontext.com/r/command-menu-desktop.json", label: "Copy the desktop command menu install command" },
+			{ words: "The install brings the source, not a desktop host. `DesktopMenu` opens from its trigger. On GPUI, only set `shortcut: true` if this menu owns the window's shortcuts: registering them replaces the whole list. Use `applicationMenu` once, at the root of the app." },
 		] },
 	],
 }

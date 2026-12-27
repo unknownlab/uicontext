@@ -69,6 +69,15 @@ describe("Markdown twins", () => {
 		expect(checked).toBeGreaterThan(400)
 	})
 
+	it("names each view's own install on the page it shares", () => {
+		for (const name of ["command-menu", "command-menu-native", "command-menu-tui", "command-menu-desktop"]) {
+			expect(files.get("/docs/components/command-menu.md")).toContain(`npx shadcn@latest add https://uicontext.com/r/${name}.json`)
+		}
+		for (const name of ["shop", "sign-in", "verify-email"]) {
+			expect(files.get(`/blocks/${name}.md`)).toContain(`npx shadcn@latest add https://uicontext.com/r/${name}-native.json`)
+		}
+	})
+
 	it("shows every example of a component", () => {
 		const button = files.get("/docs/components/button.md") ?? ""
 		for (const name of ["demo", "sizes"]) expect(button).toContain(`title="src/${name}.ts" source="www/src/examples/button/${name}.ts"`)
@@ -76,7 +85,7 @@ describe("Markdown twins", () => {
 		expect(files.get("/docs/components/form.md")).toContain("npx shadcn@latest add https://uicontext.com/r/radio-group.json")
 		expect(button).toContain("## API reference")
 		expect(button).toContain("npx shadcn@latest add https://uicontext.com/r/button.json")
-		// one install line, no menu of package managers or section of siblings
+		// one install line per host, no menu of package managers or section of siblings
 		expect(button).not.toContain("pnpm dlx")
 		expect(button).not.toContain("## Related")
 	})

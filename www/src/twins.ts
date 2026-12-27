@@ -9,6 +9,7 @@ import tableSource from "../../verification/registry-consumer/cases/contracts/sr
 import type { ApiEntry, ApiRow } from "../../scripts/api-reference.ts"
 import { blockCategories, blocks } from "../../scripts/blocks.ts"
 import { whenInstead } from "../../scripts/catalog.ts"
+import { blockNative, multiHost } from "../../scripts/hosts.ts"
 import { starters, templateSource } from "../../scripts/starters.ts"
 import { keysOf } from "../../src/Kbd.ts"
 import { type ThemeName, themeNames, themeValues } from "../../src/themeValues.ts"
@@ -230,10 +231,13 @@ const componentTwin = async (item: CatalogItem) => {
 		header(item.title, item.description, path),
 		insteadLine(item),
 		"## Installation",
-		install(item.slug),
+		install(item.nativeOnly === undefined ? item.slug : `${item.slug}-native`),
 		files.length === 0 ? null : [`It writes these files:`, files.map((file) => `- ${code(file)}`).join("\n")],
 		dependencies.length === 0 ? null : `And installs the npm packages ${dependencies.map((dependency) => code(dependency)).join(", ")}.`,
 		`Source: ${item.sources.map((file) => `[${file}](${sourceHref(file)})`).join(", ")}.`,
+		multiHost[item.slug]?.views.native === undefined ? null : ["For Effect UI Native:", install(`${item.slug}-native`)],
+		multiHost[item.slug]?.views.tui === undefined ? null : ["For the terminal:", install(`${item.slug}-tui`)],
+		multiHost[item.slug]?.views.desktop === undefined ? null : ["For Effect UI Native on desktop:", install(`${item.slug}-desktop`)],
 		usage === undefined ? null : ["## Usage", fence([usage.imports, usage.snippet].filter((part) => part !== "").join("\n\n"))],
 		examples.length === 0 ? null : ["## Examples", "Each example is a complete file. Its imports point where the CLI installs the source.", ...examples],
 		data.length === 0 ? null : ["### Sample data", "The examples above import these files.", ...data],
@@ -286,6 +290,7 @@ const blockTwin = async (slug: keyof typeof blocks) => {
 		`A screen in ${blockCategories[block.category].title}. Preview it at ${absolute(`${path}/preview`)}.`,
 		"## Installation",
 		install(slug),
+		blockNative[slug] === undefined ? null : ["For Effect UI Native:", install(`${slug}-native`)],
 		["## Components used", (block.uses as ReadonlyArray<string>).map(itemLine).join("\n")],
 		usage !== undefined && ["## Usage", "The preview's own code: the block with sample data, answering what it asks the way an app does.", fence(usage)],
 		["## Source", files.length === 1 ? "As written in the repository:" : `As written in the repository. ${code(block.source)} is the screen; the other files are pieces it imports.`, ...sources],
@@ -313,6 +318,7 @@ const templateTwin = (slug: string) => {
 		"## Installation",
 		install(slug),
 		"It installs the whole app, with its pages, sample data and agent tools. Every file is yours to edit.",
+		templateFiles(dir).includes("native/main.ts") ? ["For Effect UI Native, start from `native/main.ts` instead:", install(`${slug}-native`)] : null,
 		["## Run it",
 			`Import ${code("main.ts")} in ${code("src/entry.ts")}, in place of your own app: ${code(`import "./ui/uicontext/components/templates/${dir}/main.ts"`)}. It starts the app with ${code("createApp")}. Inside an app that already routes, render ${code(entry)} instead. It brings its own router.`,
 		].join("\n\n"),
