@@ -134,7 +134,9 @@ const fromGitHub = (): Source => ({
 })
 const fromCheckout = (dir: string): Source => {
 	const show = (...args: ReadonlyArray<string>) => {
-		const run = spawnSync("git", ["-C", dir, "show", ...args], { encoding: "utf8" })
+		// registry.json alone exceeds the default 1 MiB pipe limit in both Node and Bun.
+		const run = spawnSync("git", ["-C", dir, "show", ...args], { encoding: "utf8", maxBuffer: 32 * 1024 * 1024 })
+		if (run.error) fail(`Couldn't read ${args.at(-1)} from ${dir}: ${run.error.message}`)
 		if (run.status !== 0) fail(`Couldn't read ${args.at(-1)} from ${dir}:\n${run.stderr.trim()}`)
 		return run.stdout
 	}
@@ -144,7 +146,7 @@ const fromCheckout = (dir: string): Source => {
 	}
 }
 
-const dependencyClosure = (items: ReadonlyArray<RegistryItem>, names: ReadonlyArray<string>): ReadonlyArray<RegistryItem> => {
+const dependencyClosure = (items: ReadonlyArray<RegistryItem>, names: ReadonlyArray<string>, lock: Lock): ReadonlyArray<RegistryItem> => {
 	const byName = new Map(items.map((item) => [item.name, item]))
 	const brought: Array<RegistryItem> = []
 	const visit = (name: string) => {
@@ -154,6 +156,20 @@ const dependencyClosure = (items: ReadonlyArray<RegistryItem>, names: ReadonlyAr
 		for (const dependency of item.registryDependencies ?? []) visit(dependency.slice(dependency.lastIndexOf("/") + 1).replace(/\.json$/u, ""))
 	}
 	names.forEach(visit)
+	// Identical shared sources are expected. Different sources for the same
+	// destination cannot both be installed or recorded as the active base.
+	const owners = new Map<string, string>()
+	// Also check a previously recorded owner if it still declares this path in
+	// the supplied manifest. Do not fetch or silently upgrade that entire item.
+	const installed = Object.entries(lock.items).flatMap(([name, entry]) =>
+		byName.get(name)?.files.filter((file) => Object.hasOwn(entry.files, local(file.target))) ?? [],
+	)
+	for (const file of [...installed, ...brought.flatMap((item) => item.files)]) {
+		const key = local(file.target).toLowerCase()
+		const owner = owners.get(key)
+		if (owner !== undefined && owner !== file.path) fail(`Conflicting target ${file.target}: ${owner} and ${file.path}.`)
+		owners.set(key, file.path)
+	}
 	return brought
 }
 
@@ -184,8 +200,8 @@ const itemsAt = async (ref: string, registry: string | undefined, source: string
 		: await loadRegistry(registry)
 
 const record = async (cwd: string, ref: string, names: ReadonlyArray<string>, registry: string | undefined, source: string | undefined) => {
-	const items = dependencyClosure(await itemsAt(ref, registry, source), names)
 	const lock = readLock(cwd)
+	const items = dependencyClosure(await itemsAt(ref, registry, source), names, lock)
 	for (const item of items) {
 		for (const file of item.files) {
 			if (!existsSync(join(cwd, local(file.target)))) fail(`${local(file.target)} from ${item.name} isn't installed. Run the add command first.`)
@@ -254,8 +270,8 @@ const update = async (
 	dryRun: boolean,
 ) => {
 	const read = source === undefined ? fromGitHub() : fromCheckout(resolve(source))
-	const items = dependencyClosure(await itemsAt(ref, registry, source), names)
 	const lock = readLock(cwd)
+	const items = dependencyClosure(await itemsAt(ref, registry, source), names, lock)
 	const registries = new Map<string, ReadonlyArray<RegistryItem>>()
 	const registryAt = async (oldRef: string) => {
 		const found = registries.get(oldRef)
@@ -277,14 +293,22 @@ const update = async (
 		for (const item of Object.values(lock.items)) if (Object.hasOwn(item.files, target)) refs.add(item.ref)
 		const bases: Array<{ ref: string; text: string }> = []
 		for (const oldRef of refs) {
-			const path = (await registryAt(oldRef)).flatMap((one) => one.files).find((one) => one.target === asInstalled)?.path
-			if (path !== undefined) bases.push({ ref: oldRef, text: await read.file(oldRef, path) })
+			const recorded = (await registryAt(oldRef)).filter(({ name }) =>
+				lock.items[name]?.ref === oldRef && Object.hasOwn(lock.items[name]!.files, target))
+			const candidates = recorded.length ? recorded : await registryAt(oldRef)
+			const paths = new Set(candidates.flatMap((one) => one.files.filter((file) => file.target === asInstalled).map((file) => file.path)))
+			if (paths.size > 1) fail(`Ambiguous base for ${asInstalled} at ${oldRef}. No files written.`)
+			for (const path of paths) bases.push({ ref: oldRef, text: await read.file(oldRef, path) })
 		}
 		return bases
 	}
 
 	const lines: Array<string> = []
 	const touched: Array<string> = []
+	// Plan before writing: an unknown merge base must not leave a partial upgrade.
+	const pending = new Map<string, string>()
+	const visited = new Set<string>()
+	let untracked = 0
 	let conflicts = 0
 	for (const item of items) {
 		const oldTargets = new Set(Object.keys(lock.items[item.name]?.files ?? {}))
@@ -293,11 +317,13 @@ const update = async (
 			const oursPath = join(cwd, target)
 			if (!inside(cwd, resolve(oursPath))) fail(`${file.target} is outside this app. ${ref}'s registry.json doesn't name files to install here.`)
 			oldTargets.delete(target)
+			if (visited.has(target)) continue
+			visited.add(target)
 			const theirs = await read.file(ref, file.path)
 			const ours = existsSync(oursPath) ? readFileSync(oursPath, "utf8") : undefined
 			if (ours !== undefined && same(ours, theirs)) continue
 			if (ours === undefined) {
-				if (!dryRun) write(oursPath, theirs)
+				pending.set(oursPath, theirs)
 				touched.push(target)
 				lines.push(`installed   ${target}`)
 				continue
@@ -307,7 +333,7 @@ const update = async (
 			const bases = await basesOf(target, file.target)
 			// not edited since it was installed from one of them: that is where it came from
 			if (bases.some((one) => same(one.text, ours))) {
-				if (!dryRun) write(oursPath, theirs)
+				pending.set(oursPath, theirs)
 				touched.push(target)
 				lines.push(`updated     ${target}`)
 				continue
@@ -318,6 +344,7 @@ const update = async (
 				continue
 			}
 			if (bases.length === 0) {
+				untracked += 1
 				const copied = lock.adopted?.[target]?.ref
 				lines.push(`untracked   ${target}  (${copied === undefined ? "no commit is recorded for it" : `recorded as copied from ${copied}, which has no such file`}: left as it is. ` +
 					`If it came from ${REPOSITORY}, run: node scripts/uicontext-lock.ts adopt <its commit> ${target})`)
@@ -333,7 +360,7 @@ const update = async (
 			} else {
 				lines.push(`merged      ${target}`)
 			}
-			if (!dryRun) write(oursPath, merged.text)
+			pending.set(oursPath, merged.text)
 		}
 		for (const gone of oldTargets) lines.push(`gone        ${gone}  (not in ${item.name} at ${ref}: left as it is)`)
 	}
@@ -345,9 +372,11 @@ const update = async (
 	if (dryRun) {
 		// a dry run ends as the update would: a conflict is said, and failed, before anything is written
 		console.log("Dry run: nothing written.")
-		if (conflicts > 0) process.exit(1)
+		if (conflicts > 0 || untracked > 0) process.exit(1)
 		return
 	}
+	if (untracked > 0) fail(`Untracked targets: ${untracked}. Nothing written. Review the paths above before retrying.`)
+	for (const [path, text] of pending) write(path, text)
 	if (conflicts > 0) {
 		const again = `node scripts/uicontext-lock.ts record ${ref} ${names.join(" ")}${registry === undefined ? "" : ` --registry ${registry}`}${source === undefined ? "" : ` --source ${source}`}`
 		console.error(`\n${conflicts} ${conflicts === 1 ? "file came" : "files came"} out with conflict markers. Fix them, then record:\n  ${again}`)

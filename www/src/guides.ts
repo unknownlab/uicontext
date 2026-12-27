@@ -558,6 +558,7 @@ export const updating: Guide = {
 			{ words: "Start from a clean working tree. `update` brings the item's files, and the files it installs with, to a newer commit. A file you have not edited is replaced. Where you edited and upstream changed other lines, both edits stay. Where both changed the same lines, the file is written with conflict markers, and nothing is recorded until you fix them." },
 			{ command: "node scripts/uicontext-lock.ts update <sha> app-shell", label: "Copy the update command" },
 			{ code: updateExample, label: "the update output", lang: "text" },
+			{ words: "An `untracked` file differs from the one coming in, and the lock has no copy to merge from. The update writes nothing. If you copied the file from the kit, adopt it at the commit you copied it from, then run the update again." },
 			{ words: "It needs git on your path, and reads the files from GitHub. `--dry-run` says what would change and writes nothing. `--source <dir>` reads them from a checkout of the repository instead." },
 			{ command: "node scripts/uicontext-lock.ts record <sha> app-shell", label: "Copy the record command" },
 			{ words: "When every file merged, the lock already names the new commit. After a conflict, record it once the markers are gone. Commit the files with the lock: the lock's diff then shows which items moved, and from which commit." },

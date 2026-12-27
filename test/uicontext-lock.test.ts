@@ -100,6 +100,44 @@ const installedAtFirst = () => {
 }
 
 describe("the lock script's update", () => {
+	it("reads a registry larger than the default git output buffer", () => {
+		const unused = installs("rest", ...Array.from({ length: 10_000 }, (_, i) => `src/Piece${i}.ts`))
+		const source = kitOf([[[...first[0], unused], first[1]]])
+		const commit = source.commits[0]!
+		const installed = app(commit)
+		const out = lock(installed, source, "record", commit.sha, "alpha")
+		expect(out.status, out.stderr).toBe(0)
+		expect(itemAt(installed, "alpha")?.ref).toBe(commit.sha)
+	})
+
+	it("leaves the whole app alone when a new file would replace an unrecorded edit", () => {
+		const { installed, source } = installedAtFirst()
+		const path = `${components}/domain/New.ts`
+		write(installed, path, "my own file\n")
+		const before = read(installed, LOCK)
+		for (const flags of [["--dry-run"], []]) {
+			const out = lock(installed, source, "update", source.commits[2]!.sha, "alpha", ...flags)
+			expect(out.status).toBe(1)
+			expect(out.stdout).toContain(`untracked   ${path}`)
+			expect(read(installed, path)).toBe("my own file\n")
+			expect(read(installed, `${components}/Plain.ts`)).toBe(PLAIN)
+			expect(read(installed, LOCK)).toBe(before)
+		}
+	})
+
+	it("refuses two different sources for the same target, even on separate installs", () => {
+		const other = { name: "other", files: [{ path: "src/Other.ts", target: target("src/Plain.ts") }] }
+		const source = kitOf([[[...first[0], other], first[1]]])
+		const commit = source.commits[0]!
+		const installed = app(commit)
+		const record = (...names: string[]) => lock(installed, source, "record", commit.sha, ...names)
+		expect(record("alpha", "other").stderr).toContain("Conflicting target")
+		expect(existsSync(join(installed, LOCK))).toBe(false)
+		expect(record("alpha").status).toBe(0)
+		expect(record("other").stderr).toContain("Conflicting target")
+		expect(itemAt(installed, "other")).toBeUndefined()
+	})
+
 	it("brings a new file into a folder the app doesn't have, and records it", () => {
 		const { installed, source } = installedAtFirst()
 		const out = lock(installed, source, "update", source.commits[2]!.sha, "alpha")
