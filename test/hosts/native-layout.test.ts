@@ -259,6 +259,7 @@ describe("a sheet at each size", () => {
 				yield* play.expect(panel).toExist()
 				expect(play.root.all(handle)).toHaveLength(1)
 				expect(play.root.all(dialog)).toHaveLength(0)
+				expect(styleOf(play.root.get(styled("sheet", (s) => s["maxHeight"] === "90%"))).height).toBeUndefined()
 			}), { sheet: true }))
 
 	it("takes Android's corners and handle on Android", () =>
@@ -302,6 +303,7 @@ describe("a sheet at each size", () => {
 			Effect.gen(function* () {
 				yield* play.expect(panel).toExist()
 				expect(play.root.all(dialog)).toHaveLength(1)
+				expect(styleOf(play.root.get(dialog)).height).toBeUndefined()
 				expect(play.root.all(handle)).toHaveLength(0)
 			}), { sheet: true }))
 

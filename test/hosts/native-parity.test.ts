@@ -196,7 +196,15 @@ describe("native parity", () => {
 				// an empty field's prompt words its button through the core
 				prompts: /\bpickerWords\(props\b/u,
 			}
-			const reads = (key: string) => used(key) || (helpers[key]?.test(source) ?? false)
+			// These views pass a whole object to a projection. Require both the call on native and a
+			// field read in the corresponding core, not a blanket exemption for future props.
+			const projection = _name === "locale" && source.includes("localeValue(props)") ? ["locale", "direction", "currency", "timeZone", "labels"]
+				: _name === "phone-input" && source.includes("shownOf(props, model)") && source.includes("offered(props)") ? ["country", "countries", "value"]
+				: _name === "date-time-picker" && source.includes("dateTimeFields(h, props, model)") ? ["value", "timeZone", "now", "localZone", "locale", "step", "hour12", "min", "max", "unavailable", "error", "id", "disabled", "readOnly"] : []
+			const projected = projection.length === 0 ? "" : readFileSync(join(root, piece.core!), "utf8")
+			const reads = (key: string) => used(key) || (helpers[key]?.test(source) ?? false) || (projection.includes(key) && (
+				new RegExp(`\\b(?:p|props)\\.${key}\\b`, "u").test(projected) || (key === "localZone" && projected.includes("localZoneOf(p)"))
+			))
 			expect(keys.filter((key) => !reads(key) && !(key in skips)), "props the native view ignores without a reason").toEqual([])
 			expect(Object.keys(skips).filter((key) => !keys.includes(key)), "skips for props the core no longer has").toEqual([])
 			expect(Object.keys(skips).filter((key) => used(key)), "skips for props the view now uses").toEqual([])

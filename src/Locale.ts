@@ -1,5 +1,6 @@
 import { Html } from "effect/ui/html"
 import { directionOf } from "./direction/key.ts"
+import { LocaleProviderProps, localeValue as valueOf } from "./Locale.core.ts"
 import { ReadingDirectionProvider } from "./Direction.ts"
 import type { View } from "effect/ui"
 import { Schema } from "effect"
@@ -19,25 +20,7 @@ export { LocaleKey, labels, localeRead, localeSource, LocaleValue }
 
 export { directionOf }
 
-export const LocaleProviderProps = /* @__PURE__ */ Schema.Struct({
-	/** the BCP 47 tag: "de-DE", "ar-EG" */
-	locale: Schema.String,
-	/** the reading direction; the language's own by default */
-	direction: Schema.optional(Schema.Literals(["ltr", "rtl"])),
-	currency: Schema.optional(Schema.String),
-	timeZone: Schema.optional(Schema.String),
-	/** a translation such as `de`; English where it has no key */
-	labels: Schema.optional(Schema.Record(Schema.String, Schema.String)),
-})
-export type LocaleProviderProps = typeof LocaleProviderProps.Type
-
-const valueOf = (props: LocaleProviderProps): LocaleValue => ({
-	locale: props.locale,
-	direction: props.direction ?? directionOf(props.locale),
-	...(props.currency === undefined ? {} : { currency: props.currency }),
-	...(props.timeZone === undefined ? {} : { timeZone: props.timeZone }),
-	labels: props.labels ?? {},
-})
+export { LocaleProviderProps }
 
 const LocaleOwner = /* @__PURE__ */ Html.component({
 	name: "Locale",
@@ -98,28 +81,7 @@ export const timeZoneOf = ((from: LabelOwner, own: string | undefined) => own ??
 /** The currency amounts show in: the piece's own, else the provider's. */
 export const currencyOf = ((from: LabelOwner, own: string | undefined) => own ?? localeRead(from)?.currency) as Fallback
 
-const filled = new WeakMap<object, { readonly key: string; readonly props: object }>()
-
-/**
- * A piece's props with `locale`, `timeZone` and `currency` taken from the provider where the piece
- * sets none, for helpers that read props without `h`. The same props give the same object back.
- */
-export const withLocale = <P extends { readonly locale?: string | undefined; readonly timeZone?: string | undefined; readonly currency?: string | undefined }>(from: LabelOwner, props: P): P => {
-	const shared = localeRead(from)
-	if (shared === undefined) return props
-	const fill = {
-		...(props.locale === undefined ? { locale: shared.locale } : {}),
-		...(props.timeZone === undefined && shared.timeZone !== undefined ? { timeZone: shared.timeZone } : {}),
-		...(props.currency === undefined && shared.currency !== undefined ? { currency: shared.currency } : {}),
-	}
-	const key = JSON.stringify(fill)
-	if (key === "{}") return props
-	const cached = filled.get(props)
-	if (cached?.key === key) return cached.props as P
-	const out = { ...props, ...fill }
-	filled.set(props, { key, props: out })
-	return out
-}
+export { withLocale } from "./locale/defaults.ts"
 
 /** `{ [key]: value }`, or nothing when there's no value: `...given("locale", localeOf(h, props.locale))`. */
 export const given = <K extends string, V>(key: K, value: V | undefined): { readonly [P in K]?: V } =>

@@ -7,11 +7,14 @@ import * as Agent from "./agent/Agent.ts"
 import { keyedChange, motionStyles } from "./Motion.ts"
 import { sx, visuallyHidden } from "./Sx.ts"
 import { color, corner, density, elevation, font, motion, space, stroke, weight } from "./tokens.stylex.ts"
-import { describeZone, describeZones, instantMillis, isTimeZone, searchZones, TimeZoneId, type ZoneOption } from "./dates/DateMath.ts"
+import { describeZone, isTimeZone, type ZoneOption } from "./dates/DateMath.ts"
 import { iconStroke } from "./IconStroke.ts"
 import { only } from "./Emit.ts"
 import { labels, localeSource, withLocale } from "./Locale.ts"
 import { timeZonePickerLabels } from "./locale/en/timeZonePicker.ts"
+import { localZoneOf, momentOf, optionsOf, matchingZones, TimeZonePickerEvents, TimeZonePickerProps } from "./TimeZonePicker.core.ts"
+
+export { localZoneOf, TimeZonePickerEvents, TimeZonePickerProps } from "./TimeZonePicker.core.ts"
 
 const { t } = labels(timeZonePickerLabels)
 
@@ -113,23 +116,6 @@ const styles = stylex.create({
 	description: { margin: 0, color: color.muted, fontSize: font.sm },
 })
 
-export const TimeZonePickerProps = /* @__PURE__ */ Schema.Struct({
-	/** the zone, as an IANA name such as Europe/Berlin */
-	value: TimeZoneId,
-	/** the app's current instant (ISO), for each zone's offset and name: they change with daylight saving */
-	now: Schema.String,
-	/** the reader's own zone, listed first; the browser's when left out (pass it when rendering on a server) */
-	localZone: Schema.optional(TimeZoneId),
-	locale: Schema.optional(Schema.String),
-	label: Schema.String,
-	hideLabel: Schema.optional(Schema.Boolean),
-	description: Schema.optional(Schema.String),
-	id: Schema.optional(Schema.String),
-	name: Schema.optional(Schema.String),
-	disabled: Schema.optional(Schema.Boolean),
-})
-export type TimeZonePickerProps = typeof TimeZonePickerProps.Type
-
 const TimeZonePickerModel = /* @__PURE__ */ Schema.Struct({ open: Schema.Boolean, query: Schema.String, instant: Schema.Boolean })
 
 const TimeZonePickerMessage = /* @__PURE__ */ UiSchema.TaggedEnum({
@@ -140,31 +126,7 @@ const TimeZonePickerMessage = /* @__PURE__ */ UiSchema.TaggedEnum({
 })
 type TimeZonePickerMessage = typeof TimeZonePickerMessage.Type
 
-export const TimeZonePickerEvents = /* @__PURE__ */ UiSchema.TaggedEnum({
-	/** a zone was picked: store it and pass it back as `value` */
-	RequestedChange: { value: TimeZoneId },
-})
-
 const idOf = (props: TimeZonePickerProps) => props.id ?? `zone-${props.label.toLowerCase().replaceAll(/[^a-z0-9]+/gu, "-")}`
-
-/** The reader's zone, from the browser when the app doesn't say. */
-export const localZoneOf = (props: { readonly localZone?: string | undefined }) => {
-	if (props.localZone !== undefined) return props.localZone
-	const zone = new Intl.DateTimeFormat().resolvedOptions().timeZone
-	return isTimeZone(zone) ? zone : "UTC"
-}
-
-const momentOf = (now: string) => instantMillis(now) ?? 0
-
-/** Every zone, the reader's first, as the list's items. */
-const optionsOf = (props: TimeZonePickerProps): ReadonlyArray<ZoneOption> => {
-	const at = momentOf(props.now)
-	const all = describeZones(at, props.locale)
-	const local = localZoneOf(props)
-	const own = all.find((z) => z.zone === local) ?? describeZone(local, at, props.locale)
-	const picked = props.value === local || all.some((z) => z.zone === props.value) ? [] : [describeZone(props.value, at, props.locale)]
-	return [own, ...picked, ...all.filter((z) => z.zone !== local)]
-}
 
 const TimeZonePickerAgent = Agent.contract({
 	component: "TimeZonePicker",
@@ -204,7 +166,7 @@ export const TimeZonePicker = /* @__PURE__ */ Html.component({
 			case "RequestedCloseList":
 				return $.evolve({ open: false, query: "", instant: keyedChange(message.reason) })
 			case "PickedZone":
-				return message.value === null || message.value === $.props.value || !isTimeZone(message.value)
+				return $.props.disabled === true || message.value === null || message.value === $.props.value || !isTimeZone(message.value)
 					? $.evolve({ open: false, query: "" })
 					: $.evolve({ open: false, query: "" }).emit(TimeZonePickerEvents.RequestedChange({ value: message.value }))
 			case "RequestedQuery":
@@ -219,8 +181,7 @@ export const TimeZonePicker = /* @__PURE__ */ Html.component({
 		const current = options.find((o) => o.zone === p.value) ?? describeZone(p.value, momentOf(p.now), p.locale)
 		const item = (o: ZoneOption) => ({ value: o.zone, label: o.city, group: o.zone === local ? "local" : "all" })
 		// only what matches, the reader's zone first; without a query, every zone
-		const matches = model.query.trim() === "" ? options : searchZones(options, model.query)
-		const ordered = [...matches.filter((o) => o.zone === local), ...matches.filter((o) => o.zone !== local)]
+		const ordered = matchingZones(options, local, model.query)
 		const byZone = new Map(options.map((o) => [o.zone, o]))
 		const svg = (d: string) =>
 			h.svg.attrs({ width: "16", height: "16", viewBox: "0 0 16 16", fill: "none", stroke: "currentColor", "stroke-width": "1.4", "stroke-linecap": "round", "aria-hidden": "true", ...sx(iconStroke.w140) }).children(h.path.attrs({ d }))

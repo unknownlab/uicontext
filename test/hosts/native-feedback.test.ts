@@ -20,6 +20,7 @@ import type { SkeletonGroupOptions as WebSkeletonGroupOptions, SkeletonListOptio
 import type { ProgressCircleOptions as WebProgressCircleOptions, ProgressOptions as WebProgressOptions } from "../../src/Progress.ts"
 import type { MeterBreakdownOptions as WebMeterBreakdownOptions, MeterOptions as WebMeterOptions } from "../../src/Meter.ts"
 import type { CalloutOptions as WebCalloutOptions } from "../../src/Callout.ts"
+import type { InlineNoticeOptions as WebInlineNoticeOptions } from "../../src/InlineNotice.ts"
 import type { EmptyStateOptions as WebEmptyStateOptions } from "../../src/States.ts"
 import type { AvatarOptions as WebAvatarOptions } from "../../src/Avatar.ts"
 import type { ChipListOptions as WebChipListOptions, ChipOptions as WebChipOptions } from "../../src/Chip.ts"
@@ -56,6 +57,7 @@ import type { ProseOptions as WebProseOptions } from "../../src/Prose.ts"
 import { Chip, ChipList, type ChipListOptions, type ChipOptions } from "../../src/native/Chip.ts"
 import { Button } from "../../src/native/Button.ts"
 import { Callout, type CalloutOptions } from "../../src/native/Callout.ts"
+import { InlineNotice, type InlineNoticeOptions } from "../../src/native/InlineNotice.ts"
 import { EmptyState, type EmptyStateOptions } from "../../src/native/EmptyState.ts"
 import { Meter, MeterBreakdown, type MeterBreakdownOptions, type MeterOptions } from "../../src/native/Meter.ts"
 import { Progress, ProgressCircle, type ProgressCircleOptions, type ProgressOptions } from "../../src/native/Progress.ts"
@@ -108,6 +110,8 @@ parity<Accepts<DeliverableCardOptions<never>, Omit<WebDeliverableCardOptions<nev
 parity<Accepts<ChipListOptions, Omit<WebChipListOptions, "style">>>(true)
 parity<Accepts<AvatarOptions, Omit<WebAvatarOptions, "style">>>(true)
 parity<Accepts<CalloutOptions, Omit<WebCalloutOptions, "style">>>(true)
+// id links a browser field to its notice, style is StyleX's, and each host draws its own action
+parity<Accepts<InlineNoticeOptions<never>, Omit<WebInlineNoticeOptions<never>, "id" | "style" | "action">>>(true)
 parity<Accepts<EmptyStateOptions<never>, Omit<WebEmptyStateOptions<never>, "style">>>(true)
 // each state draws content of its own host: a phone's holds no bare text
 parity<Accepts<Omit<QueryViewOptions<ReadonlyArray<string>, unknown, never>, "loading" | "empty" | "failure" | "ready">, Omit<WebQueryViewOptions<ReadonlyArray<string>, unknown, never>, "loading" | "empty" | "failure" | "ready">>>(true)
@@ -162,6 +166,9 @@ const draws = {
 		MeterBreakdown(h, { label: "Storage", max: 50, unit: "GB", parts: [{ label: "Videos", value: 22 }, { label: "Photos", value: 8.5 }], testID: "meter" }),
 	callout: (h: Native.H<Message>) => Callout(h, { tone: "danger", title: "Payment failed", href: "/billing", linkLabel: "Update payment", testID: "callout" }, "The card was declined."),
 	note: (h: Native.H<Message>) => Callout(h, {}, "Only admins can change this."),
+	quiet: (h: Native.H<Message>) => InlineNotice(h, { text: "", action: Button(h, { label: "Retry", onPress: Message.Toggled() }) }),
+	saved: (h: Native.H<Message>) => InlineNotice(h, { text: "Saved", tone: "success", size: "sm" }),
+	refused: (h: Native.H<Message>) => InlineNotice(h, { text: "Not saved", tone: "danger", action: Button(h, { label: "Retry", onPress: Message.Toggled() }) }),
 	drawn: (h: Native.H<Message>) => EmptyState(h, { art: "tray", title: "You're all caught up" }),
 	empty: (h: Native.H<Message>) =>
 		EmptyState(h, { title: "No connectors yet", hint: "Connected apps show here.", icon: "∅", headingLevel: 2, actions: Button(h, { label: "Connect an app" }) }),
@@ -318,6 +325,24 @@ describe("native feedback pieces", () => {
 		s.expect(role("link", { name: "Update payment" })).toExist()
 		const note = start("note")
 		note.expect(role("status")).toExist().expect(role("alert")).toBeAbsent()
+	})
+
+	it("InlineNotice: keeps an empty status, announces a change and leaves Retry out of the alert", () => {
+		const s = start("quiet")
+		expect(styleOf(s.get(role("status"))).accessibilityLiveRegion).toBe("polite")
+		const retry = role("button", { name: "Retry" })
+		s.expect(retry).toBeAbsent()
+		s.props({ draw: "refused" })
+		const alert = role("alert", { name: "Not saved" })
+		expect(styleOf(s.get(alert)).accessibilityLiveRegion).toBe("assertive")
+		s.fire(retry, "press", { x: 0, y: 0 })
+		s.expect(Locator.text("Removed 0, toggled 1")).toExist()
+		s.props({ draw: "saved" })
+		s.expect(retry).toBeAbsent().expect(role("alert")).toBeAbsent()
+		const saved = role("status", { name: "Saved" })
+		expect(styleOf(s.get(saved)).fontSize).toBe(light.type.meta.fontSize)
+		goDark(s)
+		expect(styleOf(s.get(saved)).color).toBe(dark.color.fg)
 	})
 
 	it("EmptyState: a heading, why, and the one thing to do; the icon is not read", () => {

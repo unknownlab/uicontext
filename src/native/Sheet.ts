@@ -31,6 +31,8 @@ export interface SheetOptions<M, R = never> {
 	readonly open: boolean
 	/** the edge it comes in from; the bottom by default, the way phones show sheets */
 	readonly side?: SheetSide | undefined
+	/** Stable height in points for changing content in a bottom sheet or its tablet dialog, capped by the available space. */
+	readonly preferredHeight?: number | undefined
 	/** the width of a side sheet, as a share of the screen */
 	readonly size?: "sm" | "md" | "lg" | undefined
 	/** the sheet's heading and accessible name; empty for content that names itself */
@@ -41,6 +43,8 @@ export interface SheetOptions<M, R = never> {
 	readonly description?: string | undefined
 	/** a request to close (Back, a press outside, the close button): the Model decides */
 	readonly onOpenChange: (open: boolean) => M | undefined
+	/** Fixed above the scroll viewport: filters should remain reachable in long lists. */
+	readonly toolbar?: Native.NoTextInput<M, R> | undefined
 	/** the sheet's body */
 	readonly children: Native.NoTextInput<M, R>
 	/** actions at the bottom, the primary one last */
@@ -120,6 +124,7 @@ const panelFor = <M, R>(h: Native.H<M>, options: SheetOptions<M, R>, layout: Lay
 	// the bottom one, and a dialog in the middle needs none; iOS pads only what a view overlaps.
 	const android = themeOf(h).os === "android"
 	const sheet = side === "bottom" && !center
+	const height = side === "bottom" ? options.preferredHeight : undefined
 	const contents = [
 		side === "bottom" && !center && h.view.style(s.handle).prop("importantForAccessibility", "no"),
 		h.view.style(s.header).children(
@@ -133,12 +138,14 @@ const panelFor = <M, R>(h: Native.H<M>, options: SheetOptions<M, R>, layout: Lay
 				.prop("accessibilityLabel", t(h, "sheet.close"))
 				.children(h.text.style(s.x).prop("importantForAccessibility", "no").children("✕")),
 		),
+		options.toolbar !== undefined && h.view.style(s.body).children(options.toolbar),
 		h.scroll.style(side === "bottom" ? s.scrollBottom : s.scrollSide).keyboardShouldPersistTaps("handled").contentContainerStyle(s.body).children(options.children),
 		options.footer !== undefined && h.view.style(s.footer).children(options.footer),
 	]
 	const panel = h.view
 		.style({
 			...s.panel,
+			...(height !== undefined && height > 0 && Number.isFinite(height) ? { height } : {}),
 			// its shadow would fall on the color under the navigation bar
 			...(android && sheet ? s.flat : {}),
 			...(center ? s.panelCenter : side === "bottom" ? s.panelBottom : { ...s.panelSide, width: (wide ? wideWidths : widths)[options.size ?? "md"] }),

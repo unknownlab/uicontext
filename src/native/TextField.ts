@@ -26,6 +26,12 @@ export interface TextFieldOptions<M> {
 	readonly onChange: (value: string) => M
 	/** what the return key sends */
 	readonly onSubmit?: M | undefined
+	/** Reports focus without dismissing or replacing the underlying editor. */
+	readonly onFocus?: M | undefined
+	/** Reports the end of editing, e.g. for formatting or deferred validation. */
+	readonly onBlur?: M | undefined
+	/** Disable suggestions for identifiers and other literal input. Always off for secrets. */
+	readonly autoCorrect?: boolean | undefined
 	/** What the empty field shows. */
 	readonly placeholder?: string | undefined
 	/** A hint under the input, read out with it. */
@@ -120,6 +126,9 @@ export const TextField = <M>(h: Native.H<M>, options: TextFieldOptions<M>) => {
 		.prop("testID", options.testID)
 		.on("input", ({ value }) => options.onChange(value))
 	if (options.onSubmit !== undefined) input = input.on("submit", options.onSubmit)
+	if (options.onFocus !== undefined) input = input.on("focus", options.onFocus)
+	if (options.onBlur !== undefined) input = input.on("blur", options.onBlur)
+	if (options.secure || options.autoCorrect !== undefined) input = input.prop("autoCorrect", options.secure ? false : options.autoCorrect)
 	const field = h.view.style({ ...s.field, ...(options.disabled === true ? s.disabled : {}) }).children(
 		options.hideLabel !== true && h.view.style(s.labelRow).children(
 			h.text.style(s.label).prop("importantForAccessibility", "no").children(
