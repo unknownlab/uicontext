@@ -1,14 +1,11 @@
 import type { View } from "effect/ui"
 import type { Html } from "effect/ui/html"
 import * as stylex from "@stylexjs/stylex"
-import { formatCount, formatNumber } from "./domain/Format.ts"
+import { formatNumber } from "./domain/Format.ts"
+import { moreState } from "./domain/More.ts"
 import { spinning } from "./Loop.ts"
 import { type Style, sx } from "./Sx.ts"
 import { color, corner, density, font, motion, space, stroke, weight } from "./tokens.stylex.ts"
-import { labels, localeOf } from "./Locale.ts"
-import { showMoreLabels } from "./locale/en/showMore.ts"
-
-const { t } = labels(showMoreLabels)
 
 // ShowMore: the footer of a list that shows part of it: "Showing 20 of 134 orders" and a button for
 // the next page. While the next page loads, the button says so and stays put, so a second press
@@ -93,18 +90,9 @@ export const moreLabel = (shown: ReadonlyArray<string>, total: number, locale?: 
 
 /** A list's footer: how many show, and a button for the next page that waits while it loads. */
 export const ShowMore = <M>(h: Html.H<M>, options: ShowMoreOptions<M>): View.Content<M> => {
-	const { shown, total } = options
-	const all = total !== undefined && shown >= total
-	const count =
-		total === undefined
-			? `Showing ${formatCount(shown, options.noun, options.nouns, localeOf(h, options.locale))}`
-			: all
-			? `All ${formatCount(total, options.noun, options.nouns, localeOf(h, options.locale))} shown`
-			: `Showing ${formatNumber(shown, localeOf(h, options.locale))} of ${formatCount(total, options.noun, options.nouns, localeOf(h, options.locale))}`
-	const step = options.step === undefined ? undefined : total === undefined ? options.step : Math.min(options.step, total - shown)
-	const loading = options.loading === true
+	const { all, loading, label, busyLabel, status } = moreState(h, options)
 	return h.div.attrs(sx(styles.root, options.align === "center" && styles.center, options.style)).children(
-		h.span.attrs({ role: "status" }).children(loading ? t(h, "showMore.countLoadingMore", { count }) : count),
+		h.span.attrs({ role: "status" }).children(status),
 		all
 			? null
 			: h.button
@@ -112,7 +100,7 @@ export const ShowMore = <M>(h: Html.H<M>, options: ShowMoreOptions<M>): View.Con
 				.on("click", (): M | undefined => (loading ? undefined : options.onMore))
 				.children(
 					loading ? h.span.attrs({ "aria-hidden": "true", ...sx(styles.spinner, spinning) }) : null,
-					loading ? t(h, "showMore.loading") : (step === undefined ? t(h, "showMore.showMore") : t(h, "showMore.showFormatnumberMore", { formatNumber: formatNumber(step, localeOf(h, options.locale)) })),
+					loading ? busyLabel : label,
 				),
 	)
 }

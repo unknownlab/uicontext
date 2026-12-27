@@ -12,55 +12,7 @@ import { color, corner, font, space, stroke, weight } from "./tokens.stylex.ts"
 //   groupByDay(messages, (m) => m.sentAt, { now, timeZone }).map(({ label, items }) => [
 //     DateDivider(h, { label }), ...items.map(row) ])
 
-const DAY = 86_400_000
-const dayKeys = new Map<string, Intl.DateTimeFormat>()
-
-/** The calendar day of an instant in a time zone, as "2026-12-04". */
-export const dayKey = (iso: string, timeZone?: string): string => {
-	const key = timeZone ?? ""
-	let format = dayKeys.get(key)
-	if (format === undefined) {
-		format = new Intl.DateTimeFormat("en-CA", { timeZone, year: "numeric", month: "2-digit", day: "2-digit" })
-		dayKeys.set(key, format)
-	}
-	return format.format(new Date(iso))
-}
-
-export interface DayOptions {
-	/** The instant it is now, ISO: days are counted back from its day. */
-	readonly now: string
-	/** The reader's IANA time zone, such as "Europe/London": it decides which day an instant falls on. */
-	readonly timeZone?: string | undefined
-	/** Writes weekdays and dates in this language. */
-	readonly locale?: string | undefined
-}
-
-/** "Today", "Yesterday", a weekday within the week, then a date, with the year once it isn't this one. */
-export const dayLabel = (iso: string, options: DayOptions): string => {
-	const today = dayKey(options.now, options.timeZone)
-	const day = dayKey(iso, options.timeZone)
-	const days = Math.round((Date.parse(today) - Date.parse(day)) / DAY)
-	if (days === 0) return "Today"
-	if (days === 1) return "Yesterday"
-	if (days === -1) return "Tomorrow"
-	const zone = options.timeZone === undefined ? {} : { timeZone: options.timeZone }
-	if (days > 1 && days < 7) return new Intl.DateTimeFormat(options.locale, { ...zone, weekday: "long" }).format(new Date(iso))
-	const sameYear = day.slice(0, 4) === today.slice(0, 4)
-	return new Intl.DateTimeFormat(options.locale, { ...zone, day: "numeric", month: "long", ...(sameYear ? {} : { year: "numeric" }) }).format(new Date(iso))
-}
-
-/** Items in order, cut into days: each day once, with its label, in the order they came. */
-export const groupByDay = <A>(items: ReadonlyArray<A>, dateOf: (item: A) => string, options: DayOptions): ReadonlyArray<{ readonly key: string; readonly label: string; readonly items: ReadonlyArray<A> }> => {
-	const groups: Array<{ key: string; label: string; items: Array<A> }> = []
-	for (const item of items) {
-		const iso = dateOf(item)
-		const key = dayKey(iso, options.timeZone)
-		const same = groups.find((group) => group.key === key)
-		if (same !== undefined) same.items.push(item)
-		else groups.push({ key, label: dayLabel(iso, options), items: [item] })
-	}
-	return groups
-}
+export { dayKey, dayLabel, groupByDay, type DayOptions } from "./domain/DayGroups.ts"
 
 const styles = stylex.create({
 	root: {

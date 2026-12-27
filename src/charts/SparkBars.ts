@@ -6,7 +6,8 @@ import { color, corner } from "../tokens.stylex.ts"
 import { series } from "./chart.stylex.ts"
 import type { ChartColor, ChartFormat } from "./Data.ts"
 import { slotOf } from "./Frame.ts"
-import { formatValue } from "./Format.ts"
+import { sparkBars } from "./Bars.ts"
+export { barHeights } from "./Bars.ts"
 import { localeOf } from "../Locale.ts"
 
 // SparkBars: counts per day or per week as columns the size of a word: builds a day, signups a
@@ -64,27 +65,12 @@ export interface SparkBarsOptions {
 	readonly style?: Style | undefined
 }
 
-/** Each column's height from 0 to 1 against the largest; a period with data never quite vanishes. */
-export const barHeights = (values: ReadonlyArray<number | null>): ReadonlyArray<number | null> => {
-	const max = Math.max(0, ...values.map((v) => (v === null || !Number.isFinite(v) ? 0 : Math.abs(v))))
-	return values.map((v) => (v === null || !Number.isFinite(v) ? null : max === 0 ? 0 : Math.abs(v) / max))
-}
-
 /** Counts per period as word-sized columns, the latest in full color. */
 export const SparkBars = <M>(h: Html.H<M>, options: SparkBarsOptions) => {
 	const values = options.values
-	const present = values.filter((v): v is number => v !== null && Number.isFinite(v))
 	const width = options.width ?? 96
 	const height = options.height ?? 24
-	const format = options.format
-	const locale = localeOf(h, options.locale)
-	const lastIndex = values.findLastIndex((v) => v !== null && Number.isFinite(v))
-	const at = options.highlight ?? lastIndex
-	const total = present.reduce((sum, v) => sum + v, 0)
-	const text = present.length === 0
-		? `${options.label}: no data`
-		: `${options.label}: ${formatValue(total, format, locale)} in all, most ${formatValue(Math.max(...present), format, locale)}, latest ${formatValue(values[lastIndex] ?? null, format, locale)}.`
-	const heights = barHeights(values)
+	const { at, text, heights } = sparkBars(options, localeOf(h, options.locale))
 	// thin columns need thin gaps
 	const gap = values.length > 40 ? 1 : 2
 	return h.span

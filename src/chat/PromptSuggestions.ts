@@ -109,9 +109,8 @@ const styles = stylex.create({
 	detail: { color: color.muted, fontSize: font.sm, lineHeight: leading.body, overflowWrap: "anywhere" },
 })
 
-/** The prompt a suggestion sends: its own, or its title and detail as one sentence. */
-export const promptOf = (suggestion: PromptSuggestion) =>
-	suggestion.prompt ?? (suggestion.detail === undefined ? suggestion.title : `${suggestion.title} ${suggestion.detail}`)
+import { promptOf } from "./Prompt.ts"
+export { promptOf }
 
 export const PromptSuggestions = <M>(
 	h: Html.H<M>,
