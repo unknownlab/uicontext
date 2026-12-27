@@ -10,7 +10,7 @@ import type { ApiEntry, ApiRow } from "../../scripts/api-reference.ts"
 import { blockCategories, blocks } from "../../scripts/blocks.ts"
 import { whenInstead } from "../../scripts/catalog.ts"
 import { blockNative, multiHost } from "../../scripts/hosts.ts"
-import { starters, templateSource } from "../../scripts/starters.ts"
+import { starters, templateSource, webTemplateFile } from "../../scripts/starters.ts"
 import { keysOf } from "../../src/Kbd.ts"
 import { type ThemeName, themeNames, themeValues } from "../../src/themeValues.ts"
 import { templateThemes } from "../../tokens/source.ts"
@@ -299,7 +299,7 @@ const blockTwin = async (slug: keyof typeof blocks) => {
 
 /** A template's files as a tree, its own first, then the shared ones it installs. */
 const fileTree = (dir: string) => {
-	const own = templateFiles(dir).sort()
+	const own = templateFiles(dir).filter(webTemplateFile).sort()
 	const shared = templateFiles("shared").sort()
 	return [`${dir}/`, ...own.map((file) => `  ${file}`), "shared/", ...shared.map((file) => `  ${file}`)].join("\n")
 }
@@ -319,6 +319,8 @@ const templateTwin = (slug: string) => {
 		install(slug),
 		"It installs the whole app, with its pages, sample data and agent tools. Every file is yours to edit.",
 		templateFiles(dir).includes("native/main.ts") ? ["For Effect UI Native, start from `native/main.ts` instead:", install(`${slug}-native`)] : null,
+		template.keyboard?.desktop === undefined ? null : [`Desktop, from \`desktop/main.ts\`: ${template.keyboard.desktop}`, install(`${slug}-desktop`)],
+		template.keyboard?.tui === undefined ? null : [`Terminal, from \`tui/main.ts\`: ${template.keyboard.tui}`, install(`${slug}-tui`)],
 		["## Run it",
 			`Import ${code("main.ts")} in ${code("src/entry.ts")}, in place of your own app: ${code(`import "./ui/uicontext/components/templates/${dir}/main.ts"`)}. It starts the app with ${code("createApp")}. Inside an app that already routes, render ${code(entry)} instead. It brings its own router.`,
 		].join("\n\n"),

@@ -50,6 +50,20 @@ describe("registry dependencies", () => {
 		expect(carrying).toEqual([])
 	})
 
+	it("ships each database entry with its own renderer and the same base and writes", () => {
+		for (const host of ["", "native", "desktop", "tui"]) {
+			const name = host ? `tables-${host}` : "tables"
+			const files = installed(items, name).flatMap((item) => item.files.map((file) => file.path))
+			const entries = files.filter((path) => /^src\/templates\/tables\/(?:[^/]+\/)?main\.ts$/u.test(path))
+			expect(entries).toEqual([`src/templates/tables/${host ? `${host}/` : ""}main.ts`])
+			expect(files).toContain("src/templates/tables/services/Base.ts")
+			expect(files).toContain("src/templates/tables/writes.ts")
+			if (host !== "tui") expect(files.some((f) => f.startsWith("src/tui/"))).toBe(false)
+			if (!host || host === "tui") expect(files.some((f) => f.startsWith("src/native/"))).toBe(false)
+			expect(files.includes("src/templates/tables/keyboard/Workbench.ts")).toBe(host === "tui" || host === "desktop")
+		}
+	})
+
 	it("installs the same command menu core on every host", () => {
 		for (const suffix of ["", "-core", "-native", "-desktop", "-tui"]) {
 			const files = installed(items, `command-menu${suffix}`).flatMap((item) => item.files)

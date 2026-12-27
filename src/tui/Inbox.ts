@@ -1,6 +1,5 @@
 import { OpenTui, OpenTuiSubscription } from "@effect/ui-opentui"
-import type { BoxRenderable } from "@opentui/core"
-import { Effect, Queue, Schema, Stream } from "effect"
+import { Schema } from "effect"
 import { Mount, UiSchema } from "effect/ui"
 import { relativeTime } from "../domain/Time.ts"
 import {
@@ -15,6 +14,7 @@ import {
 	shownRows,
 	snoozed,
 } from "../Inbox.core.ts"
+import { Measure } from "./Measure.ts"
 import { hints, tone, windowAround } from "./tone.ts"
 
 // The inbox in a terminal, as an issue list: the same rows, views and keys as the browser's. j and k
@@ -37,23 +37,6 @@ export const InboxTuiMessage = /* @__PURE__ */ UiSchema.TaggedEnum({
 	/** the list's width in cells, so titles can be cut to fit with "…" */
 	MeasuredList: { width: Schema.Number },
 })
-
-/** Reports the list's width now and each time its layout changes size. */
-const MeasureList = /* @__PURE__ */ Mount.makeStream("Inbox.MeasureList", {}, (node: BoxRenderable) =>
-	Stream.callback<number>((queue) =>
-		Effect.acquireRelease(
-			Effect.sync(() => {
-				const report = () => Queue.offerUnsafe(queue, node.width)
-				report()
-				node.onSizeChange = report
-				return report
-			}),
-			() => Effect.sync(() => {
-				node.onSizeChange = undefined
-			}),
-		),
-	),
-)
 
 /** Cuts `text` to `width` cells, ending in "…" when it doesn't fit. */
 const fit = (text: string, width: number) =>
@@ -184,7 +167,7 @@ export const Inbox = OpenTui.component(InboxLogic, {
 			),
 			h.box
 				.style({ flexDirection: "column", marginTop: 1 })
-				.onMount(MeasureList({}).pipe(Mount.map((width) => InboxTuiMessage.MeasuredList({ width }))))
+				.onMount(Measure({}).pipe(Mount.map(({ width }) => InboxTuiMessage.MeasuredList({ width }))))
 				.children(
 				props.loading === true
 					? h.text.style({ fg: tone.muted }).children("Loading…")

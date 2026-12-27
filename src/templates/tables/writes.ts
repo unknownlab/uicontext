@@ -10,13 +10,13 @@ import { Base } from "./services/Base.ts"
 
 /** One field of one record: the record screen's edits. */
 export class EditRecord extends Command.Service<EditRecord>()("tables/EditRecord", {
-	args: { table: TableName, id: Schema.String, key: Schema.String, value: Value },
+	args: { table: TableName, id: Schema.String, key: Schema.String, value: Value, before: Schema.optionalKey(Value) },
 	success: Item,
 	error: Schema.Union([RecordRefused, RecordNotFound]),
 	mode: "queue",
 	invalidates: () => [RecordsTag],
 }) {
-	static readonly layer = this.toLayer(Base.useSync((base) => ({ table, id, key, value }) => base.update(table, { id, key, value })))
+	static readonly layer = this.toLayer(Base.useSync((base) => ({ table, ...edit }) => base.update(table, edit)))
 }
 
 /** A new record in a table, with its title and any values it starts with. */

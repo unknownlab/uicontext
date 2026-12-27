@@ -1,0 +1,41 @@
+import { execFileSync } from "node:child_process"
+import { Effect } from "effect"
+import { Component } from "effect/ui"
+import { Locator, Play, TestHost } from "effect/ui/testing"
+import { expect, it } from "vitest"
+import { SampleLatency } from "../../src/templates/shared/sample.ts"
+import { DesktopRecords } from "../../src/templates/tables/desktop/App.ts"
+import { workbenchServices } from "../../src/templates/tables/keyboard/Workbench.ts"
+import { role, run } from "./native.ts"
+
+const Records = DesktopRecords.pipe(Component.provide(workbenchServices))
+const search = Locator.testId("records-search")
+const field = Locator.testId("records-value")
+const button = (name: string | RegExp) => role("button", { name })
+const press = { x: 0, y: 0 }
+
+it("validates a cell locally, keeps a refused stage change and retries through the base", () => run(Effect.gen(function* () {
+	const p = yield* Play.make(Records, {})
+	yield* TestHost.settle
+	yield* p.fire(search, "input", { value: "Northline" })
+	yield* p.fire(button("Northline"), "press", press)
+	yield* p.fire(button(/^Edit Stage:/u), "press", press)
+	yield* p.fire(field, "input", { value: "Unknown" })
+	yield* p.fire(button("Save"), "press", press)
+	expect(p.root.model()?.error).toMatch(/isn't a choice/u)
+	yield* p.fire(field, "input", { value: "Won" })
+	yield* p.fire(button("Save"), "press", press)
+	yield* TestHost.settle
+	expect(p.root.model()?.error).toMatch(/signed contract/u)
+	expect(p.root.model()?.editor?.text).toBe("Won")
+	yield* p.fire(field, "input", { value: "Proposal" })
+	yield* p.fire(field, "submit", { value: "Proposal" })
+	yield* TestHost.settle
+	yield* p.expect(button("Edit Stage: Proposal")).toExist()
+	expect(p.root.model()?.search).toBe("Northline")
+}).pipe(Effect.provideService(SampleLatency, 0))))
+
+it("navigates, resizes, creates and confirms deletes on OpenTUI", () => {
+	const report = execFileSync("bun", ["--no-install", "test/hosts/tables-terminal.ts"], { encoding: "utf8", timeout: 15_000 })
+	expect(report).toContain("PASS terminal records")
+})

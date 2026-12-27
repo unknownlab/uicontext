@@ -82,6 +82,10 @@ describe("the MCP index", () => {
 		const components = index.pieces.filter((p) => p.kind === "component" && p.renamedTo === undefined && !/-(native|core|tui|desktop)$/u.test(p.name) && p.name !== "native-setup").map((p) => p.name)
 		expect(components.sort()).toEqual(slugs.map(([slug]) => slug).sort())
 		expect(index.pieces.filter((p) => p.kind === "bundle").map((p) => p.name).sort()).toEqual(["all", "domain"])
+		for (const host of ["native", "desktop", "tui"]) {
+			expect(index.pieces.find((p) => p.name === `tables-${host}`)?.files).toContain(`src/ui/uicontext/components/templates/tables/${host}/main.ts`)
+		}
+		expect(index.pieces.find((p) => p.name === "sign-up-native")?.files).toContain("src/ui/uicontext/components/native/SignUp.ts")
 		const menu = index.pieces.find((p) => p.name === "command-menu-desktop")
 		expect(menu?.url).toBe(`https://uicontext.com${componentHref("command-menu")}`)
 		expect(menu?.files).toContain("src/ui/uicontext/components/native/desktop/CommandMenu.ts")

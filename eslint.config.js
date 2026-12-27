@@ -608,7 +608,7 @@ const noHex = {
 	meta: { type: "problem", schema: [] },
 	create(context) {
 		const source = context.sourceCode
-		const native = /\/native\//u.test(context.filename)
+		const native = /\/native\/|\/templates\/[^/]+\/desktop\//u.test(context.filename)
 		const allowed = (c) => /content color: \S/u.test(c.value)
 		const comments = source.getAllComments().filter(allowed)
 		const keyOf = (n) => (n.type === "Property" ? (n.key.name ?? String(n.key.value)) : "")
@@ -1021,12 +1021,12 @@ export default [
 	{
 		// templates that speak the shared language: spacing on the scale, Native corners and spacing from the theme
 		files: CONFORMED.map((t) => `src/templates/${t}/**/*.ts`),
-		ignores: CONFORMED.map((t) => `src/templates/${t}/native/**`),
+		ignores: CONFORMED.map((t) => `src/templates/${t}/{native,desktop,tui}/**`),
 		plugins: { space: { rules: { scale: spaceScale } }, type: { rules: { scale: typeScale } } },
 		rules: { "space/scale": "error", "type/scale": "error" },
 	},
 	{
-		files: CONFORMED.map((t) => `src/templates/${t}/native/**/*.ts`),
+		files: CONFORMED.map((t) => `src/templates/${t}/{native,desktop}/**/*.ts`),
 		plugins: { native: { rules: { shape: nativeShape } }, type: { rules: { scale: typeScale } } },
 		rules: { "native/shape": "error", "type/scale": ["error", { native: true }] },
 	},
@@ -1044,17 +1044,17 @@ export default [
 	},
 	{
 		// terminal and native renderers style through their own `.style()`
-		files: ["src/tui/**/*.ts", "src/native/**/*.ts", "src/templates/*/native/**/*.ts"],
+		files: ["src/tui/**/*.ts", "src/native/**/*.ts", "src/templates/*/{native,desktop,tui}/**/*.ts"],
 		rules: { "styles/no-style-call": "off" },
 	},
 	// no Tab stops on a phone: a radio row is one swipe stop for a screen reader, so RADIO stays web-only
 	{
-		files: ["src/native/**/*.ts", "src/templates/*/native/**/*.ts"],
+		files: ["src/native/**/*.ts", "src/templates/*/{native,desktop}/**/*.ts"],
 		rules: { "no-restricted-syntax": ["error", gridPlacement, EASE_IN, ...MOTION, ...mobile, ...READING_SIDES, ...IO, NATIVE_SIDES] },
 	},
 	// an inline accessibilityState object is resent on every render
 	{
-		files: ["src/native/**/*.ts", "src/templates/*/native/**/*.ts"],
+		files: ["src/native/**/*.ts", "src/templates/*/{native,desktop}/**/*.ts"],
 		// the generated tokens write the type roles' line heights
 		ignores: ["src/native/tokens.ts"],
 		rules: { "no-restricted-syntax": ["error", gridPlacement, EASE_IN, ...MOTION, ...mobile, ...READING_SIDES, ...IO, NATIVE_SIDES, NATIVE_WEIGHT, INLINE_STATE, NATIVE_TRACKING, NATIVE_PRESSED, DRAGGED], "leading/role": ["error", { native: true }] },

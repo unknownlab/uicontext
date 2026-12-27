@@ -16,6 +16,8 @@ export interface TemplateEntry {
 	readonly dir: string
 	/** the export of the folder's App.ts: the root component that brings its own in-memory Router */
 	readonly entry: string
+	/** The tasks a dedicated keyboard entry supports, not a promise of all the browser screens. */
+	readonly keyboard?: { readonly desktop?: string; readonly tui?: string }
 	readonly screens: ReadonlyArray<TemplateScreen>
 	/** the service interface every query and Command goes through, relative to the template's folder */
 	readonly backend: { readonly file: string; readonly service: string; readonly sample: string }
@@ -62,6 +64,9 @@ export const manifests: ReadonlyArray<{ readonly dir: string; readonly template:
 	.sort((a, b) => a.template.order - b.template.order || a.template.slug.localeCompare(b.template.slug))
 
 export const starters: Readonly<Record<string, TemplateManifest>> = Object.fromEntries(manifests.map(({ template }) => [template.slug, template]))
+
+/** Keep renderer-specific entries out of the web install and its source listings. */
+export const webTemplateFile = (file: string) => file !== "template.ts" && !/^(?:native|desktop|tui|keyboard)\//u.test(file)
 
 /** A file of a template, from its folder: `templateSource("issue-tracker", "App.ts")`. */
 export const templateSource = (dir: string, file: string) => `src/templates/${dir}/${file}`

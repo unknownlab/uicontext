@@ -7,6 +7,10 @@ export const template = {
 	description: "Linked tables in a typed grid. Save views as a board, calendar or form, and open any record as its own page.",
 	dir: "tables",
 	entry: "Tables",
+	keyboard: {
+		desktop: "Search and sort companies and contacts, inspect fields in a resizable pane, create records, edit values and confirm deletions.",
+		tui: "Search companies and contacts, sort by a field and edit, create or delete records from the keyboard.",
+	},
 	screens: [
 		{ path: "/", title: "Home", description: "The first table on its first saved view." },
 		{ path: "/tables/:table", title: "Table", description: "A typed grid over one table, with the field editor and the docked assistant." },

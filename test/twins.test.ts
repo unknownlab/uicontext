@@ -70,6 +70,9 @@ describe("Markdown twins", () => {
 	})
 
 	it("names each view's own install on the page it shares", () => {
+		for (const name of ["tables-native", "tables-desktop", "tables-tui"]) {
+			expect(files.get("/blocks/tables.md")).toContain(`npx shadcn@latest add https://uicontext.com/r/${name}.json`)
+		}
 		for (const name of ["command-menu", "command-menu-native", "command-menu-tui", "command-menu-desktop"]) {
 			expect(files.get("/docs/components/command-menu.md")).toContain(`npx shadcn@latest add https://uicontext.com/r/${name}.json`)
 		}

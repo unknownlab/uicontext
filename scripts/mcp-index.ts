@@ -14,8 +14,8 @@ import { buildApi, type ApiRow } from "./api-reference.ts"
 import { blockCategories, blocks } from "./blocks.ts"
 import { catalog, itemUrl, renamed, whenInstead } from "./catalog.ts"
 import { componentHref } from "../www/src/components.ts"
-import { multiHost, nativeOnly } from "./hosts.ts"
-import { starters } from "./starters.ts"
+import { blockNative, multiHost, nativeOnly } from "./hosts.ts"
+import { starters, webTemplateFile } from "./starters.ts"
 import { buildItems } from "./registry-items.ts"
 
 const site = "https://uicontext.com"
@@ -150,13 +150,16 @@ export const buildIndex = (): McpIndex => {
 				uses: block.uses, apps: [], api: [], example: blockExample(item.name), examples: [], source: block.source,
 			}
 		}
-		// a template's or block's phone install: listed with the template or block it belongs to
+		// A host entry shares the parent page, but its files are the ones to import on that host.
 		const parent = /^(.+)-(?:native|core|tui|desktop)$/u.exec(item.name)?.[1]
 		if (parent !== undefined && starters[parent] !== undefined) {
-			return { ...base, kind: "app", category: "App templates", url: `${site}/blocks/${parent}`, uses: [], apps: [], api: [], example: null, examples: [] }
+			const entry = `src/templates/${starters[parent].dir}/${item.name.slice(parent.length + 1)}/main.ts`
+			const files = targets.filter((file) => file.path === entry).map((file) => file.target.replace(/^~\//u, ""))
+			return { ...base, files, kind: "app", category: "App templates", url: `${site}/blocks/${parent}`, uses: [], apps: [], api: [], example: null, examples: [] }
 		}
 		if (parent !== undefined && Object.hasOwn(blockEntries, parent)) {
-			return { ...base, kind: "block", category: `Blocks: ${blockCategories[blockEntries[parent]!.category].title}`, url: `${site}/blocks/${parent}`, uses: [], apps: [], api: [], example: null, examples: [] }
+			const files = targets.filter((file) => blockNative[parent]?.views.includes(file.path)).map((file) => file.target.replace(/^~\//u, ""))
+			return { ...base, files, kind: "block", category: `Blocks: ${blockCategories[blockEntries[parent]!.category].title}`, url: `${site}/blocks/${parent}`, uses: [], apps: [], api: [], example: null, examples: [] }
 		}
 		// a piece's native view or host-free core: the same docs page as the piece, which installs both
 		if (parent !== undefined && (groupOf.has(parent) || Object.hasOwn(nativeOnly, parent))) {
@@ -213,8 +216,7 @@ export const buildIndex = (): McpIndex => {
 		const files = readdirSync(folder, { recursive: true, withFileTypes: true })
 			.filter((file) => file.isFile() && file.name.endsWith(".ts") && !(file.parentPath === folder && file.name === "template.ts"))
 			.map((file) => posix.relative(folder, posix.join(file.parentPath, file.name)))
-			// the phone's screens install with `<slug>-native`
-			.filter((file) => !file.startsWith("native/"))
+			.filter(webTemplateFile)
 			.sort()
 		return {
 			slug: template.slug,

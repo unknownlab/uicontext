@@ -1,7 +1,7 @@
 import { Mount, UiSchema, type View } from "effect/ui"
 import { Html } from "effect/ui/html"
 import { Effect, Schema } from "effect"
-import { starters, templateSource } from "../../scripts/starters.ts"
+import { starters, templateSource, webTemplateFile } from "../../scripts/starters.ts"
 import { BlockSource, templateFiles } from "./BlockSource.ts"
 import { Fixture, PreviewData, StarterSlug, blockHref, blocksHref } from "./BlockCatalog.ts"
 import { BlockBack, BlockMode, BlockTabs, FullBlockPreview, HeaderInstall, PreviewBack } from "./BlockTabs.ts"
@@ -124,17 +124,17 @@ export const StarterDetail = Html.component({
 	view: (h, { mode, file, compact, data }) => {
 		const { slug } = h.props
 		const theme = templateTheme(slug)
-		const { title, description, dir, entry, screens, backend, remove, preview } = starterOf(slug)
+		const { title, description, dir, entry, screens, backend, remove, preview, keyboard } = starterOf(slug)
 		const own = ownBackend[slug]
 		const fixtures = preview?.fixtures ?? []
 		const fixture = data === "sample" || !fixtures.includes(data) ? undefined : data
 		const tool = (name: string, icon: "desktop" | "mobile", message: typeof Message.Type, pressed: boolean) =>
 			h.button.attrs({ type: "button", "aria-label": name, title: name, "aria-pressed": `${pressed}`, ...sx(detail.button, detail.device, detail.desktopOnly, pressed && detail.pressed) })
 				.on("click", message).children(Icon(h, icon, 16))
-		// its phone screens are their own item, `<slug>-native`, so the tree shows what this one installs
+		// The source tree follows the web install, not the separate host entries.
 		const all = treeOf(dir)
 		const phone = all.some((path) => path.startsWith("native/"))
-		const files = all.filter((path) => !path.startsWith("native/"))
+		const files = all.filter(webTemplateFile)
 		const open = (path: string) => Message.SelectedFile({ file: path })
 		const fileLink = (path: string) => h.button.attrs({ type: "button", ...sx(t.fileLink) }).on("click", open(path)).children(h.code.attrs(sx(t.code)).children(path))
 		return h.div.attrs(sx(catalog.shell, detail.root, detail.template)).children(
@@ -171,6 +171,11 @@ export const StarterDetail = Html.component({
 				h.h2.attrs({ id: "template-run", ...sx(t.title) }).children("Run it"),
 				h.p.attrs(sx(t.text)).children("Import ", fileLink("main.ts"), " in ", h.code.attrs(sx(t.code)).children("src/entry.ts"), ", in place of your own app: ", h.code.attrs(sx(t.code)).children(`import "./ui/uicontext/components/templates/${dir}/main.ts"`), ". It starts the app with ", h.code.attrs(sx(t.code)).children("createApp"), ". Inside an app that already routes, render ", h.code.attrs(sx(t.code)).children(entry), " instead. It brings its own router."),
 			),
+			(["desktop", "tui"] as const).map((host) => keyboard?.[host] !== undefined && h.section.key(host).attrs({ ...sx(t.section), "aria-labelledby": `template-${host}` }).children(
+				h.h2.attrs({ id: `template-${host}`, ...sx(t.title) }).children(host === "desktop" ? "On desktop" : "In a terminal"),
+				h.p.attrs(sx(t.text)).children(keyboard[host], host === "desktop" ? " Point your Effect UI Native entry at " : " Run with Bun: ", h.code.attrs(sx(t.code)).children(`src/ui/uicontext/components/templates/${dir}/${host}/main.ts`), "."),
+				CommandBlock(h, installCommand(`${slug}-${host}`), `Copy ${host} install command for ${title}`),
+			)),
 			h.section.attrs({ ...sx(t.section), "aria-labelledby": "template-screens" }).children(
 				h.h2.attrs({ id: "template-screens", ...sx(t.title) }).children("Screens"),
 				h.ul.attrs({ role: "list", ...sx(t.screens) }).children(screens.map((screen) => h.li.key(screen.path).attrs(sx(t.screen)).children(

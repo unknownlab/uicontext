@@ -5,7 +5,7 @@ import { posix } from "node:path"
 import { blocks } from "./blocks.ts"
 import { catalog, renamed } from "./catalog.ts"
 import { blockNative, hostFolders, hostTitles, multiHost, nativeOnly } from "./hosts.ts"
-import { starters } from "./starters.ts"
+import { starters, webTemplateFile } from "./starters.ts"
 import { exampleMetaOf } from "../www/examples.plugin.ts"
 import packageJson from "../package.json" with { type: "json" }
 
@@ -300,13 +300,17 @@ export const buildItems = (): ReadonlyArray<RegistryItem> => {
 	))
 	// A template installs every file in its folder (pages, services, the browser entry), and what they
 	// import, but not template.ts, which registers it with this site.
-	// Its phone screens, in `native/`, are their own item, `<name>-native`: the screens and what they
-	// import (the same domain, queries, services and routes), with no browser pages.
-	const templateFiles = (dir: string) => sourceFilesIn(`src/templates/${dir}`).filter((path) => path !== `src/templates/${dir}/template.ts` && !path.startsWith(`src/templates/${dir}/native/`))
+	// Each other host installs only its own entry and the files it reaches.
+	const templateFiles = (dir: string) => sourceFilesIn(`src/templates/${dir}`).filter((path) => webTemplateFile(path.slice(`src/templates/${dir}/`.length)))
 	items.push(...Object.entries(starters).map(([name, { title, description, dir }]) =>
 		makeItem(name, title, description, templateFiles(dir)),
 	))
-	for (const [name, { title, dir }] of Object.entries(starters)) {
+	for (const [name, { title, dir, keyboard }] of Object.entries(starters)) {
+		for (const host of ["desktop", "tui"] as const) {
+			const description = keyboard?.[host]
+			if (description !== undefined) items.push(makeItem(`${name}-${host}`, `${title} ${host === "desktop" ? "on desktop" : "in the terminal"}`, description,
+				[`src/templates/${dir}/${host}/main.ts`], { standalone: true }))
+		}
 		if (!existsSync(`src/templates/${dir}/native`)) continue
 		items.push(makeItem(`${name}-native`, `${title} for Effect UI Native`, `The ${title.toLowerCase()} template for Effect UI Native: its screens on a native stack, over the same domain, queries and services.`, sourceFilesIn(`src/templates/${dir}/native`), { standalone: true }))
 	}
