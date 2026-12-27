@@ -1,77 +1,29 @@
-import { Component, UiSchema } from "effect/ui"
+import { Component } from "effect/ui"
 import { Html, HtmlCommand } from "effect/ui/html"
 import * as stylex from "@stylexjs/stylex"
-import { Redacted, Schema } from "effect"
+import { Redacted } from "effect"
 import { Button } from "../../Button.ts"
 import { Checkbox } from "../../Checkbox.ts"
-import { Outcome } from "../../domain/Outcome.ts"
 import { FormField, Input } from "../../FormControls.ts"
 import { sx, liveRegion } from "../../Sx.ts"
 import { color, font, space, weight, leading } from "../../tokens.stylex.ts"
-import { AuthFrame, AuthHeader, authStyles, Brand, FormAlert, LegalLinks, OrDivider, Testimonial, TextLink } from "./AuthFrame.ts"
-import { AuthProvider, providerIcons, emailProblem, errorOf, FocusById, isPending, refusal, requiredProblem } from "./form.ts"
+import { AuthFrame, AuthHeader, authStyles, FormAlert, OrDivider, TextLink } from "./AuthFrame.ts"
+import { providerIcons, errorOf, FocusById, isPending, refusal } from "./form.ts"
 import { PathIcon } from "./Icons.ts"
 import { MIN_PASSWORD, PasswordInput, StrengthMeter } from "./Password.ts"
-import { localeSource } from "../../Locale.ts"
+import { SignUpLogic, SignUpMessage, signUpProblems } from "./SignUp.core.ts"
+
+export { SignUpProps, SignUpModel, SignUpMessage, SignUpEvents, signUpProblems } from "./SignUp.core.ts"
 
 // Make an account: name, work email and a new password with a strength meter, and the terms to
 // agree to. The meter advises; the rule is MIN_PASSWORD characters. The app makes the account
 // (`RequestedSignUp`) and passes back its answer: a refusal ("That email already has an account")
 // shows above the form, and an accepted one is the app's cue to show "Verify your email".
 
-export const SignUpProps = /* @__PURE__ */ Schema.Struct({
-	brand: Brand,
-	providers: Schema.optional(Schema.Array(AuthProvider)),
-	links: Schema.Struct({ signIn: Schema.String }),
-	/** the terms and privacy policy the checkbox agrees to */
-	legal: LegalLinks,
-	testimonial: Schema.optional(Testimonial),
-	/** the app's answer: request `sign-up` or `provider:<id>` */
-	outcome: Schema.optional(Schema.NullOr(Outcome)),
-})
-export type SignUpProps = typeof SignUpProps.Type
-
-export const SignUpModel = /* @__PURE__ */ Schema.Struct({
-	name: Schema.String,
-	email: Schema.String,
-	password: Schema.String,
-	shown: Schema.Boolean,
-	terms: Schema.Boolean,
-	tried: Schema.Boolean,
-	edited: Schema.Boolean,
-})
-export type SignUpModel = typeof SignUpModel.Type
-
-export const SignUpMessage = /* @__PURE__ */ UiSchema.TaggedEnum({
-	UpdatedName: { name: Schema.String },
-	UpdatedEmail: { email: Schema.String },
-	UpdatedPassword: { password: Schema.Redacted(Schema.String) },
-	ToggledShown: {},
-	ToggledTerms: { checked: Schema.Boolean },
-	ClickedProvider: { provider: Schema.String },
-	SubmittedForm: {},
-})
-
-export const SignUpEvents = /* @__PURE__ */ UiSchema.TaggedEnum({
-	RequestedSignUp: { name: Schema.String, email: Schema.String, password: Schema.Redacted(Schema.String) },
-	RequestedProvider: { provider: Schema.String },
-})
-
 const NameInput = /* @__PURE__ */ Html.ref("SignUp.name", "input")
 const EmailInput = /* @__PURE__ */ Html.ref("SignUp.email", "input")
 const PasswordField = /* @__PURE__ */ Html.ref("SignUp.password", "input")
 const silent = () => Component.noop
-
-/** What's wrong with each field, in the order they're filled. */
-export const signUpProblems = (model: Pick<SignUpModel, "name" | "email" | "password" | "terms">) => ({
-	name: requiredProblem(model.name, "Enter your name."),
-	email: emailProblem(model.email),
-	password:
-		model.password === "" ? "Choose a password."
-			: Array.from(model.password).length < MIN_PASSWORD ? `Use at least ${MIN_PASSWORD} characters.`
-				: undefined,
-	terms: model.terms ? undefined : "Agree to the terms to make an account.",
-})
 
 const styles = stylex.create({
 	providers: { display: "grid", gap: space.md },
@@ -83,34 +35,15 @@ const styles = stylex.create({
 	termsText: { fontSize: font.sm, lineHeight: leading.body, color: color.muted, cursor: "pointer" },
 })
 
-export const SignUp = /* @__PURE__ */ Html.component({
-	name: "SignUp",
-	props: SignUpProps,
-	model: SignUpModel,
-	message: SignUpMessage,
-	events: SignUpEvents,
-	reads: { locale: localeSource },
-	restore: (model) => ({ ...model, password: "", shown: false, tried: false }),
-}).make({
-	init: () => ({ name: "", email: "", password: "", shown: false, terms: false, tried: false, edited: false }),
+export const SignUp = /* @__PURE__ */ Html.component(SignUpLogic).make({
 	update: {
-		UpdatedName: ($, { name }) => $.evolve({ name, edited: true }),
-		UpdatedEmail: ($, { email }) => $.evolve({ email, edited: true }),
-		UpdatedPassword: ($, { password }) => $.evolve({ password: Redacted.value(password), edited: true }),
-		ToggledShown: ($) => $.evolve({ shown: (s) => !s }),
-		ToggledTerms: ($, { checked }) => $.evolve({ terms: checked, edited: true }),
-		ClickedProvider: ($, { provider }) => (isPending($.props.outcome) ? $.model : $.emit(SignUpEvents.RequestedProvider({ provider }))),
 		SubmittedForm: ($) => {
 			if (isPending($.props.outcome)) return $.model
 			const found = signUpProblems($.model)
-			const tried = $.evolve({ tried: true })
-			if (found.name !== undefined) return tried.run(HtmlCommand.focus(NameInput, silent))
-			if (found.email !== undefined) return tried.run(HtmlCommand.focus(EmailInput, silent))
-			if (found.password !== undefined) return tried.run(HtmlCommand.focus(PasswordField, silent))
-			if (found.terms !== undefined) return tried.run(FocusById.make({ id: "sign-up-terms" }))
-			return $.evolve({ tried: true, edited: false }).emit(
-				SignUpEvents.RequestedSignUp({ name: $.model.name.trim(), email: $.model.email.trim(), password: Redacted.make($.model.password) }),
-			)
+			if (found.name !== undefined) return $.run(HtmlCommand.focus(NameInput, silent))
+			if (found.email !== undefined) return $.run(HtmlCommand.focus(EmailInput, silent))
+			if (found.password !== undefined) return $.run(HtmlCommand.focus(PasswordField, silent))
+			return found.terms !== undefined ? $.run(FocusById.make({ id: "sign-up-terms" })) : $.model
 		},
 	},
 	view: (h, model) => {

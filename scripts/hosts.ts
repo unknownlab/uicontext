@@ -816,6 +816,9 @@ export const multiHost: Readonly<Record<string, MultiHostPiece>> = {
 		props: "PropertyPickersProps",
 		skips: { native: { shortcuts: "a phone has no keys to open a field with" } },
 	},
+	form: { title: "Form", core: "src/forms/Form.core.ts", views: { native: ["src/native/Form.ts"], desktop: ["src/native/desktop/Form.ts"] } },
+	"form-layout": { title: "Form Layout", views: { native: ["src/native/FormLayout.ts"] } },
+	"form-wizard": { title: "Form Wizard", core: "src/forms/Wizard.core.ts", views: { native: ["src/native/Wizard.ts"] } },
 	"date-field": {
 		title: "Date Field", core: "src/DateField.core.ts", props: "DateFieldProps",
 		views: { native: ["src/native/DateField.ts"], desktop: ["src/native/desktop/DateField.ts"], tui: ["src/tui/DateField.ts"] },
@@ -911,6 +914,11 @@ export const nativeOnly: Readonly<Record<string, { readonly title: string; reado
 /** Blocks with a phone counterpart, keyed by the block's name: each installs as `<block>-native`. */
 export const blockNative: Readonly<Record<string, { readonly views: readonly string[] }>> = {
 	"sign-in": { views: ["src/native/SignIn.ts"] },
+	"sign-up": { views: ["src/native/SignUp.ts"] },
+	"reset-password": { views: ["src/native/ResetPassword.ts"] },
+	"two-factor-setup": { views: ["src/native/TwoFactorSetup.ts"] },
+	"accept-invite": { views: ["src/native/AcceptInvite.ts"] },
+	"workspace-setup": { views: ["src/native/WorkspaceSetup.ts"] },
 	"forgot-password": { views: ["src/native/ForgotPassword.ts"] },
 	"verify-email": { views: ["src/native/VerifyEmail.ts"] },
 	"two-factor-challenge": { views: ["src/native/TwoFactorChallenge.ts"] },

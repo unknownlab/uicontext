@@ -39,7 +39,7 @@ export const DesktopNavigationMenu = Native.component({
 			panel && MenuPanel(h, { key: panel.value, props: { label: panel.label, submenu: null,
 				entries: panel.links.map(({ href, label, description }) => ({ _tag: "Item", label, value: href, description })) },
 				onEmit: { Close: () => show(null), Change: () => undefined, Submenu: () => undefined,
-					Pick: ({ value }) => Msg.Go({ href: value }), Traverse: ({ by }) => show(groups[(groups.indexOf(panel) + groups.length + by) % groups.length]!.value) } }),
+					Pick: ({ value }) => Msg.Go({ href: value }), Traverse: ({ by }) => show(groups[(groups.indexOf(panel) + groups.length + by) % groups.length]?.value ?? null) } }),
 		)
 	},
 })

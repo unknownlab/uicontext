@@ -10,6 +10,7 @@ import { localeSource } from "../../locale/key.ts"
 import { labels } from "../../locale/labels.ts"
 import { withLocale } from "../../locale/defaults.ts"
 import { datePickerLabels } from "../../locale/en/datePicker.ts"
+import { a11yState } from "../AccessibilityState.ts"
 import { themeOf, themeSource } from "../Theme.ts"
 import { DesktopButton } from "./Button.ts"
 import { DesktopField } from "./TextField.ts"
@@ -105,7 +106,7 @@ export const DesktopDatePicker = Native.component({
 					const selected = day === p.value
 					const weekend = p.weekends && [0, 6].includes(weekdayOf(day))
 					return Pressable(h, disabled ? {} : { onPress: pick(day) }).key(day).prop("role", "button").prop("testID", `${id}-${day}`)
-						.prop("accessibilityLabel", formatDate(day, p.locale)).prop("accessibilityState", { selected, disabled })
+						.prop("accessibilityLabel", formatDate(day, p.locale)).prop("accessibilityState", a11yState({ selected, disabled }))
 						.style({ ...cell, cursor: disabled ? "auto" : "pointer", backgroundColor: selected ? theme.color.selected : weekend ? theme.color.hover : theme.color.panel,
 							borderWidth: 1, borderColor: model.day === day ? theme.color.accent : "transparent", borderRadius: theme.corner.control })
 						.children(h.text.style({ ...theme.type.control, color: disabled ? theme.color.faint : day === p.today ? theme.color.accent : theme.color.fg }).children(String(Number(day.slice(-2)))))

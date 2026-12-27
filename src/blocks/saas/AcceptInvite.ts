@@ -1,50 +1,21 @@
-import { UiSchema } from "effect/ui"
 import { Html } from "effect/ui/html"
 import * as stylex from "@stylexjs/stylex"
-import { Schema } from "effect"
 import { Button, buttonStyle } from "../../Button.ts"
 import { firstLetter, formatCount } from "../../domain/Format.ts"
-import { Outcome } from "../../domain/Outcome.ts"
 import { Avatar, Mark } from "../../Glyph.ts"
 import { sx } from "../../Sx.ts"
 import { color, corner, font, space, stroke, weight } from "../../tokens.stylex.ts"
-import { AuthFrame, AuthHeader, authStyles, Brand, FormAlert, TextLink } from "./AuthFrame.ts"
+import { AuthFrame, AuthHeader, authStyles, FormAlert, TextLink } from "./AuthFrame.ts"
 import { isPending, outcomeOf } from "./form.ts"
 import { PathIcon, alertIcon, checkIcon, logOutIcon } from "./Icons.ts"
-import { localeSource } from "../../Locale.ts"
+import { AcceptInviteLogic, AcceptInviteMessage } from "./AcceptInvite.core.ts"
+
+export { AcceptInviteProps, AcceptInviteMessage, AcceptInviteEvents } from "./AcceptInvite.core.ts"
 
 // An invitation, opened from its email: who invited you, to which workspace, with which role, and
 // Accept or Decline. Signed in as someone else, it says so and offers to switch, since accepting
 // would add the wrong account. Signed out, it sends you to sign in or make an account first.
 // An expired or used invitation names who can send a new one.
-
-const Person = /* @__PURE__ */ Schema.Struct({ name: Schema.String, email: Schema.String, id: Schema.String })
-
-export const AcceptInviteProps = /* @__PURE__ */ Schema.Struct({
-	brand: Brand,
-	workspace: Schema.Struct({ name: Schema.String, letter: Schema.optional(Schema.String), members: Schema.Number }),
-	inviter: Person,
-	/** the role's name: "Editor" */
-	role: Schema.String,
-	/** the address the invitation went to */
-	invitedEmail: Schema.String,
-	/** who is signed in on this device, or null */
-	signedInAs: Schema.NullOr(Person),
-	status: Schema.Literals(["open", "expired"]),
-	links: Schema.Struct({ signIn: Schema.String, signUp: Schema.String, workspace: Schema.String }),
-	/** the app's answer: request `accept` or `decline` */
-	outcome: Schema.optional(Schema.NullOr(Outcome)),
-})
-export type AcceptInviteProps = typeof AcceptInviteProps.Type
-
-export const AcceptInviteMessage = /* @__PURE__ */ UiSchema.TaggedEnum({ ClickedAccept: {}, ClickedDecline: {}, ClickedSwitchAccount: {} })
-
-export const AcceptInviteEvents = /* @__PURE__ */ UiSchema.TaggedEnum({
-	RequestedAccept: {},
-	RequestedDecline: {},
-	/** sign out and sign back in as the invited address */
-	RequestedSwitchAccount: {},
-})
 
 const styles = stylex.create({
 	faces: { position: "relative", display: "flex", justifyContent: "center", paddingBottom: space.xs },
@@ -69,20 +40,7 @@ const styles = stylex.create({
 	as: { margin: 0, textAlign: "center", fontSize: font.sm, color: color.muted, overflowWrap: "anywhere" },
 })
 
-export const AcceptInvite = /* @__PURE__ */ Html.component({
-	name: "AcceptInvite",
-	props: AcceptInviteProps,
-	model: Schema.Null,
-	message: AcceptInviteMessage,
-	events: AcceptInviteEvents,
-	reads: { locale: localeSource },
-}).make({
-	init: () => null,
-	update: {
-		ClickedAccept: ($) => (isPending($.props.outcome) ? $.model : $.emit(AcceptInviteEvents.RequestedAccept())),
-		ClickedDecline: ($) => (isPending($.props.outcome) ? $.model : $.emit(AcceptInviteEvents.RequestedDecline())),
-		ClickedSwitchAccount: ($) => $.emit(AcceptInviteEvents.RequestedSwitchAccount()),
-	},
+export const AcceptInvite = /* @__PURE__ */ Html.component(AcceptInviteLogic).make({
 	view: (h) => {
 		const props = h.props
 		const { workspace, inviter } = props

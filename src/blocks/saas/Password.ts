@@ -1,3 +1,4 @@
+import { MIN_PASSWORD } from "./auth.ts"
 import type { Html } from "effect/ui/html"
 import * as stylex from "@stylexjs/stylex"
 import { sx } from "../../Sx.ts"
@@ -9,7 +10,7 @@ export { PasswordInput, type PasswordInputOptions } from "../../PasswordInput.ts
 // is advice, not a gate: the app's own rule (8 characters here) decides what's accepted. The score
 // rewards length over symbol soup and marks the passwords everyone tries first.
 
-export const MIN_PASSWORD = 8
+export { MIN_PASSWORD } from "./auth.ts"
 
 const common = new Set([
 	"password", "password1", "12345678", "123456789", "1234567890", "qwerty123", "qwertyuiop", "iloveyou",

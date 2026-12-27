@@ -1,18 +1,19 @@
-import { Component, UiSchema } from "effect/ui"
+import { Component } from "effect/ui"
 import { Html, HtmlCommand } from "effect/ui/html"
 import * as stylex from "@stylexjs/stylex"
-import { Redacted, Schema } from "effect"
+import { Redacted } from "effect"
 import { Button, buttonStyle } from "../../Button.ts"
-import { Outcome } from "../../domain/Outcome.ts"
 import { FormField, Input } from "../../FormControls.ts"
 import { sx, liveRegion } from "../../Sx.ts"
 import { color, font, space, weight } from "../../tokens.stylex.ts"
-import { AuthFrame, AuthHeader, authStyles, Brand, FormAlert, TextButton, TextLink } from "./AuthFrame.ts"
+import { AuthFrame, AuthHeader, authStyles, FormAlert, TextButton, TextLink } from "./AuthFrame.ts"
 import { clock, emailProblem, errorOf, isPending, outcomeOf, refusal } from "./form.ts"
 import { ForgotPasswordLogic, ForgotPasswordMessage } from "./ForgotPassword.core.ts"
 import { PathIcon, alertIcon, arrowLeftIcon, checkIcon, keyIcon, lockIcon, mailIcon } from "./Icons.ts"
-import { MIN_PASSWORD, PasswordInput, StrengthMeter } from "./Password.ts"
-import { localeSource } from "../../Locale.ts"
+import { PasswordInput, StrengthMeter } from "./Password.ts"
+import { ResetPasswordLogic, ResetPasswordMessage, newPasswordProblem } from "./ResetPassword.core.ts"
+
+export { ResetPasswordProps, ResetPasswordModel, ResetPasswordMessage, ResetPasswordEvents } from "./ResetPassword.core.ts"
 
 // Forgot and reset password, the two ends of one email:
 //
@@ -111,59 +112,12 @@ export const ForgotPassword = /* @__PURE__ */ Html.component(ForgotPasswordLogic
 // ResetPassword
 // ---------------------------------------------------------------------------
 
-export const ResetPasswordProps = /* @__PURE__ */ Schema.Struct({
-	brand: Brand,
-	/** the account the link was sent for */
-	email: Schema.String,
-	/** the link is good, or expired or already used */
-	link: Schema.Literals(["valid", "expired"]),
-	links: Schema.Struct({ signIn: Schema.String, forgotPassword: Schema.String }),
-	/** the app's answer to request `reset` */
-	outcome: Schema.optional(Schema.NullOr(Outcome)),
-})
-export type ResetPasswordProps = typeof ResetPasswordProps.Type
-
-export const ResetPasswordModel = /* @__PURE__ */ Schema.Struct({
-	password: Schema.String,
-	shown: Schema.Boolean,
-	tried: Schema.Boolean,
-	edited: Schema.Boolean,
-})
-export type ResetPasswordModel = typeof ResetPasswordModel.Type
-
-export const ResetPasswordMessage = /* @__PURE__ */ UiSchema.TaggedEnum({
-	UpdatedPassword: { password: Schema.Redacted(Schema.String) },
-	ToggledShown: {},
-	SubmittedForm: {},
-})
-
-export const ResetPasswordEvents = /* @__PURE__ */ UiSchema.TaggedEnum({
-	RequestedReset: { password: Schema.Redacted(Schema.String) },
-})
-
 const NewPassword = /* @__PURE__ */ Html.ref("ResetPassword.password", "input")
 
-const newPasswordProblem = (password: string) =>
-	password === "" ? "Choose a new password." : Array.from(password).length < MIN_PASSWORD ? `Use at least ${MIN_PASSWORD} characters.` : undefined
-
-export const ResetPassword = /* @__PURE__ */ Html.component({
-	name: "ResetPassword",
-	props: ResetPasswordProps,
-	model: ResetPasswordModel,
-	message: ResetPasswordMessage,
-	events: ResetPasswordEvents,
-	reads: { locale: localeSource },
-	restore: (model) => ({ ...model, password: "", shown: false, tried: false }),
-}).make({
-	init: () => ({ password: "", shown: false, tried: false, edited: false }),
+export const ResetPassword = /* @__PURE__ */ Html.component(ResetPasswordLogic).make({
 	update: {
-		UpdatedPassword: ($, { password }) => $.evolve({ password: Redacted.value(password), edited: true }),
-		ToggledShown: ($) => $.evolve({ shown: (s) => !s }),
-		SubmittedForm: ($) => {
-			if (isPending($.props.outcome) || $.props.link !== "valid") return $.model
-			if (newPasswordProblem($.model.password) !== undefined) return $.evolve({ tried: true }).run(HtmlCommand.focus(NewPassword, silent))
-			return $.evolve({ tried: true, edited: false }).emit(ResetPasswordEvents.RequestedReset({ password: Redacted.make($.model.password) }))
-		},
+		SubmittedForm: ($) => $.props.link === "valid" && !isPending($.props.outcome) && newPasswordProblem($.model.password) !== undefined
+			? $.run(HtmlCommand.focus(NewPassword, silent)) : $.model,
 	},
 	view: (h, model) => {
 		const props = h.props

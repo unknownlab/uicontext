@@ -1,7 +1,7 @@
 import type { View } from "effect/ui"
 import type { Html } from "effect/ui/html"
 import * as stylex from "@stylexjs/stylex"
-import { Schema } from "effect"
+import { indexIn, stepHeadingId, type WizardState } from "./Wizard.core.ts"
 import { Button } from "../Button.ts"
 import { type Step, Stepper } from "../Stepper.ts"
 import { type Style, sx, liveRegion } from "../Sx.ts"
@@ -27,48 +27,7 @@ const { t } = labels(wizardLabels)
 // form's values live in one Form across every step; a step's Next touches that step's fields
 // (`Form.touch`) and moves on only when `validated.passes(fields)`.
 
-export const WizardState = /* @__PURE__ */ Schema.Struct({
-	step: Schema.String,
-	/** steps finished, by Next or Skip; each one can be gone back to */
-	done: Schema.Array(Schema.String),
-	skipped: Schema.Array(Schema.String),
-})
-export type WizardState = typeof WizardState.Type
-
-export const startWizard = (steps: ReadonlyArray<Step>): WizardState => ({ step: steps[0]?.id ?? "", done: [], skipped: [] })
-
-const indexIn = (steps: ReadonlyArray<Step>, id: string) => steps.findIndex((s) => s.id === id)
-
-/** Finishes the current step and moves to the next. */
-export const nextStep = (steps: ReadonlyArray<Step>, state: WizardState): WizardState => {
-	const next = steps[indexIn(steps, state.step) + 1]
-	return {
-		step: next?.id ?? state.step,
-		done: state.done.includes(state.step) ? state.done : [...state.done, state.step],
-		skipped: state.skipped.filter((id) => id !== state.step),
-	}
-}
-
-/** Skips an optional step: it counts as done, and the review says it was skipped. */
-export const skipStep = (steps: ReadonlyArray<Step>, state: WizardState): WizardState => {
-	const next = nextStep(steps, state)
-	return { ...next, skipped: [...next.skipped, state.step] }
-}
-
-export const previousStep = (steps: ReadonlyArray<Step>, state: WizardState): WizardState => ({
-	...state,
-	step: steps[Math.max(0, indexIn(steps, state.step) - 1)]?.id ?? state.step,
-})
-
-/** Goes to a step already done, or the next one not done yet; never ahead of that. */
-export const goToStep = (steps: ReadonlyArray<Step>, state: WizardState, id: string): WizardState => {
-	const firstOpen = steps.findIndex((s) => !state.done.includes(s.id))
-	const target = indexIn(steps, id)
-	return target >= 0 && (state.done.includes(id) || target <= firstOpen) ? { ...state, step: id } : state
-}
-
-/** The id of a step's heading, which takes focus when the step changes. */
-export const stepHeadingId = (wizard: string) => `${wizard}-step-title`
+export { WizardState, startWizard, nextStep, skipStep, previousStep, goToStep, stepHeadingId } from "./Wizard.core.ts"
 
 const styles = stylex.create({
 	root: { display: "grid", gap: space.xxl, minInlineSize: 0, containerType: "inline-size", inlineSize: "100%" },

@@ -17,6 +17,7 @@ export interface PasswordInputOptions<M> {
 	readonly description?: string | undefined
 	readonly error?: string | undefined
 	readonly testID?: string | undefined
+	readonly inputRef?: ReturnType<typeof Native.ref> | undefined
 }
 
 /** Use a single input. Reveal never copies the password into a label, a second text node or state. */
@@ -26,7 +27,7 @@ export const PasswordInput = <M>(h: Native.H<M>, options: PasswordInputOptions<M
 	return h.view.style({ gap: theme.space.xs }).children(
 		TextField(h, { key: "secret", label: options.label, value: options.value, secure: !options.shown, disabled: options.disabled,
 			autoCorrect: false, autoCapitalize: "none", onChange: options.onInput, onSubmit: options.onSubmit, description: options.description,
-			error: options.error, testID: options.testID }),
+			error: options.error, testID: options.testID, inputRef: options.inputRef }),
 		h.view.style({ alignItems: "flex-end" }).children(Button(h, {
 			label: reveal, size: "sm", emphasis: "ghost", disabled: options.disabled, onPress: options.onToggleShown,
 		}, { selected: options.shown })),

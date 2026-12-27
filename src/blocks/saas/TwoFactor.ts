@@ -1,20 +1,21 @@
-import { Command, Component, UiSchema } from "effect/ui"
+import { Command, Component } from "effect/ui"
 import { Html, HtmlCommand, HtmlFiles } from "effect/ui/html"
 import * as stylex from "@stylexjs/stylex"
 import { Effect, Schema } from "effect"
 import { Button } from "../../Button.ts"
 import { Checkbox } from "../../Checkbox.ts"
 import { CopyButton } from "../../CopyButton.ts"
-import { Outcome } from "../../domain/Outcome.ts"
 import { FormField, Input } from "../../FormControls.ts"
 import { sx, liveRegion } from "../../Sx.ts"
 import { color, corner, font, leading, space, stroke, tracking, weight, family } from "../../tokens.stylex.ts"
-import { AuthFrame, AuthHeader, authStyles, Brand, FormAlert, TextButton, TextLink } from "./AuthFrame.ts"
+import { AuthFrame, AuthHeader, authStyles, FormAlert, TextButton, TextLink } from "./AuthFrame.ts"
 import { CodeField } from "./CodeField.ts"
 import { challengeProblem, TwoFactorChallengeLogic, TwoFactorChallengeMessage } from "./TwoFactorChallenge.core.ts"
 import { errorOf, FocusById, isPending, outcomeOf } from "./form.ts"
 import { PathIcon, checkIcon, downloadIcon, keyIcon, shieldIcon } from "./Icons.ts"
-import { localeSource } from "../../Locale.ts"
+import { TwoFactorSetupLogic, TwoFactorSetupMessage, groupKey } from "./TwoFactorSetup.core.ts"
+
+export { groupKey, TwoFactorSetupProps, TwoFactorSetupModel, TwoFactorSetupMessage, TwoFactorSetupEvents } from "./TwoFactorSetup.core.ts"
 
 // Two-step verification with an authenticator app, both ends:
 //
@@ -118,44 +119,10 @@ const Steps = <M>(h: Html.H<M>, current: 1 | 2) =>
 	)
 
 /** "JBSW Y3DP EHPK 3PXP": a setup key in groups of four, easier to type. */
-export const groupKey = (key: string) => key.replaceAll(/\s/gu, "").replaceAll(/(.{4})(?=.)/gu, "$1 ")
 
 // ---------------------------------------------------------------------------
 // TwoFactorSetup
 // ---------------------------------------------------------------------------
-
-export const TwoFactorSetupProps = /* @__PURE__ */ Schema.Struct({
-	brand: Brand,
-	/** the QR code's picture, as an image URL the server made */
-	qrCode: Schema.String,
-	/** the setup key in the QR code, to type into an app by hand */
-	secret: Schema.String,
-	/** the codes the app made once the first code checked out; their arrival moves to step 2 */
-	recoveryCodes: Schema.optional(Schema.Array(Schema.String)),
-	/** the app's answer: request `verify` or `finish` */
-	outcome: Schema.optional(Schema.NullOr(Outcome)),
-	links: Schema.Struct({ cancel: Schema.String }),
-})
-export type TwoFactorSetupProps = typeof TwoFactorSetupProps.Type
-
-export const TwoFactorSetupModel = /* @__PURE__ */ Schema.Struct({ code: Schema.String, tried: Schema.Boolean, saved: Schema.Boolean, savedTried: Schema.Boolean })
-export type TwoFactorSetupModel = typeof TwoFactorSetupModel.Type
-
-export const TwoFactorSetupMessage = /* @__PURE__ */ UiSchema.TaggedEnum({
-	ChangedCode: { code: Schema.String },
-	FilledCode: { code: Schema.String },
-	SubmittedCode: {},
-	ClickedDownload: {},
-	ToggledSaved: { checked: Schema.Boolean },
-	ClickedFinish: {},
-})
-
-export const TwoFactorSetupEvents = /* @__PURE__ */ UiSchema.TaggedEnum({
-	/** check the first code from the app; accepted, the app passes `recoveryCodes` */
-	RequestedVerify: { code: Schema.String },
-	/** the person saved their codes: turn two-step verification on */
-	RequestedFinish: {},
-})
 
 /** Hands the recovery codes to the browser as a text file. */
 export const DownloadRecoveryCodes = /* @__PURE__ */ Command.make(
@@ -169,31 +136,11 @@ export const DownloadRecoveryCodes = /* @__PURE__ */ Command.make(
 
 const silent = () => Component.noop
 
-export const TwoFactorSetup = /* @__PURE__ */ Html.component({
-	name: "TwoFactorSetup",
-	props: TwoFactorSetupProps,
-	model: TwoFactorSetupModel,
-	message: TwoFactorSetupMessage,
-	events: TwoFactorSetupEvents,
-	reads: { locale: localeSource },
-	restore: (model) => ({ ...model, code: "", tried: false }),
-}).make({
-	init: () => ({ code: "", tried: false, saved: false, savedTried: false }),
+export const TwoFactorSetup = /* @__PURE__ */ Html.component(TwoFactorSetupLogic).make({
 	update: {
-		ChangedCode: ($, { code }) => $.evolve({ code, tried: false }),
-		FilledCode: ($, { code }) => (isPending($.props.outcome) ? $.model : $.evolve({ code, tried: true }).emit(TwoFactorSetupEvents.RequestedVerify({ code }))),
-		SubmittedCode: ($) => {
-			if (isPending($.props.outcome)) return $.model
-			if ($.model.code.length < 6) return $.evolve({ tried: true }).run(FocusById.make({ id: "two-factor-setup-code" }))
-			return $.evolve({ tried: true }).emit(TwoFactorSetupEvents.RequestedVerify({ code: $.model.code }))
-		},
+		SubmittedCode: ($) => !isPending($.props.outcome) && $.model.code.length < 6 ? $.run(FocusById.make({ id: "two-factor-setup-code" })) : $.model,
 		ClickedDownload: ($) => $.run(DownloadRecoveryCodes.make({ product: $.props.brand.name, codes: $.props.recoveryCodes ?? [] })),
-		ToggledSaved: ($, { checked }) => $.evolve({ saved: checked }),
-		ClickedFinish: ($) => {
-			if (isPending($.props.outcome)) return $.model
-			if (!$.model.saved) return $.evolve({ savedTried: true }).run(FocusById.make({ id: "two-factor-saved" }))
-			return $.emit(TwoFactorSetupEvents.RequestedFinish())
-		},
+		ClickedFinish: ($) => !isPending($.props.outcome) && !$.model.saved ? $.run(FocusById.make({ id: "two-factor-saved" })) : $.model,
 	},
 	view: (h, model) => {
 		const props = h.props

@@ -3,6 +3,8 @@ import { Command } from "effect/ui"
 import type { Outcome } from "../../domain/Outcome.ts"
 
 // Contracts shared by the authentication screens. Keep DOM focus, provider icons and links in the views.
+export const MIN_PASSWORD = 8
+
 export const AuthProvider = /* @__PURE__ */ Schema.Struct({
 	id: Schema.String,
 	/** the button's words: "Continue with a passkey" */

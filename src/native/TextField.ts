@@ -64,6 +64,8 @@ export interface TextFieldOptions<M> {
 	readonly autoFocus?: boolean | undefined
 	/** names it for tests: `Locator.testId(...)` */
 	readonly testID?: string | undefined
+	/** The form can focus this control after validation, without a window-wide lookup. */
+	readonly inputRef?: ReturnType<typeof Native.ref> | undefined
 }
 
 const styles = themed((t) => ({
@@ -125,6 +127,7 @@ export const TextField = <M>(h: Native.H<M>, options: TextFieldOptions<M>) => {
 		.prop("accessibilityState", a11yState({ disabled: options.disabled === true }))
 		.prop("testID", options.testID)
 		.on("input", ({ value }) => options.onChange(value))
+	if (options.inputRef) input = input.ref(options.inputRef)
 	if (options.onSubmit !== undefined) input = input.on("submit", options.onSubmit)
 	if (options.onFocus !== undefined) input = input.on("focus", options.onFocus)
 	if (options.onBlur !== undefined) input = input.on("blur", options.onBlur)

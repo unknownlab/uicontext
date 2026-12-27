@@ -48,7 +48,8 @@ export const DesktopTabStrip = Native.component({
 				if (key === "Delete" || key === "Backspace") return Msg.Close({ id })
 				if (key === "PageUp" || key === "PageDown") return Msg.Move({ id, index: index + (key === "PageUp" ? -1 : 1) })
 				const next = key === "Home" ? 0 : key === "End" ? p.tabs.length - 1 : key === "ArrowLeft" ? index - 1 : key === "ArrowRight" ? index + 1 : undefined
-				if (next !== undefined) return Msg.Pick({ id: p.tabs[(next + p.tabs.length) % p.tabs.length]!.id })
+				const tab = next === undefined ? undefined : p.tabs[(next + p.tabs.length) % p.tabs.length]
+				return tab && Msg.Pick({ id: tab.id })
 			}, (inside) => Msg.Focus({ inside })),
 			p.tabs.map(({ id, label, title, dirty, closable }) => {
 				const selected = id === p.current

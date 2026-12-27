@@ -45,8 +45,9 @@ export const DateFieldLogic = definition.logic({
 		let text = message._tag === "Clear" ? "" : $.model.draft ?? props.value ?? ""
 		if (message._tag === "Step") {
 			const day = parseDate(text, props)
-			if (day === null && !props.today) return $.model
-			text = day === null ? props.today! : addDays(day, message.days)
+			if (day !== null) text = addDays(day, message.days)
+			else if (props.today && !text.trim()) text = props.today
+			else return $.model
 		}
 		const { value, problem } = dateEntry(text, props)
 		if (problem !== null) return $.evolve({ problem })

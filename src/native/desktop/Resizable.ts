@@ -38,7 +38,7 @@ const Handle = Native.component({
 		End: ($) => {
 			const { from, to } = $.model
 			if (!from || from.every((v, i) => v === to[i])) return $.evolve({ from: null })
-			return $.evolve({ from: null, last: from.map((v, i) => v || $.model.last[i]!) }).emit(Events.Committed({ sizes: to }))
+			return $.evolve({ from: null, last: from.map((v, i) => v || $.model.last[i] || 0) }).emit(Events.Committed({ sizes: to }))
 		},
 		Move: ($, { at }) => {
 			const p = $.props
@@ -48,7 +48,7 @@ const Handle = Native.component({
 		Fold: ($) => {
 			const p = $.props
 			const next = toggle(p.panels, p.sizes, $.model.last, p.index)
-			return !next || $.model.from ? $.model : $.evolve({ last: p.sizes.map((v, i) => v || $.model.last[i]!) })
+			return !next || $.model.from ? $.model : $.evolve({ last: p.sizes.map((v, i) => v || $.model.last[i] || 0) })
 				.emit(Events.Moved({ sizes: next })).emit(Events.Committed({ sizes: next }))
 		},
 	},
@@ -61,7 +61,7 @@ const Handle = Native.component({
 		const line = model.focused || model.from ? theme.color.accent : theme.color.lineStrong
 		return Pan(h, { props: { threshold: 0 }, onStart: Msg.Start(), onMove: ({ dx, dy }) => Msg.Drag({ delta: vertical ? dy : dx }), onEnd: Msg.End(), onCancel: Msg.Cancel() })
 			.prop("testID", id).prop("role", "slider").prop("accessibilityValue", { now: at, min: 0, max: 100 })
-			.prop("accessibilityLabel", t(h, "resizable.resizeValue", { value: p.panels[p.index]!.label }))
+			.prop("accessibilityLabel", t(h, "resizable.resizeValue", { value: p.panels[p.index]?.label ?? "" }))
 			.prop("accessibilityActions", [{ name: "increment" }, { name: "decrement" }]).on("accessibilityAction", ({ actionName }) =>
 				actionName === "increment" ? Msg.Move({ at: at + 2 }) : actionName === "decrement" ? Msg.Move({ at: at - 2 }) : undefined)
 			.style({ justifyContent: "center", alignItems: "center", cursor: "pointer", ...(vertical ? { height: theme.space.md } : { width: theme.space.md }) }).children(

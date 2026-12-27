@@ -9,6 +9,7 @@ import { directionSource, inlineKey, readingDirection } from "../../direction/ke
 import { localeSource } from "../../locale/key.ts"
 import { treeViewLabels } from "../../locale/en/treeView.ts"
 import { labels } from "../../locale/labels.ts"
+import { a11yState } from "../AccessibilityState.ts"
 import { GlyphView } from "../Glyph.ts"
 import { desktop } from "../tokens.ts"
 import { themeOf, themeSource } from "../Theme.ts"
@@ -55,7 +56,7 @@ export const DesktopTreeView = Native.component({
 			const focused = model.inside && active === row
 			return Pressable(h, node.disabled ? {} : { onPress: Msg.Press({ id: node.id }), onHoverIn: Msg.Hover({ id: node.id }), onHoverOut: Msg.Hover({ id: null }) })
 				.key(node.id).prop("testID", `tree-${node.id}`).prop("accessibilityLabel", node.label).prop("role", "button")
-				.prop("accessibilityState", { selected, disabled: !!node.disabled, busy: row.loading, ...(open === null ? {} : { expanded: open }) })
+				.prop("accessibilityState", a11yState({ selected, disabled: !!node.disabled, busy: row.loading, ...(open === null ? {} : { expanded: open }) }))
 				.style({ flexDirection: "row", height: desktop.row, alignItems: "center", gap: theme.space.sm, paddingStart: row.level * theme.space.md,
 					borderWidth: 1, borderColor: focused ? theme.color.accent : "transparent", cursor: node.disabled ? "auto" : "pointer",
 					backgroundColor: selected ? theme.color.selected : model.hovered === node.id ? theme.color.hover : theme.color.panel }).children(
@@ -71,7 +72,10 @@ export const DesktopTreeView = Native.component({
 			VirtualList(h, { props: { keys: rows.map((r) => r.node.id), itemSize: desktop.row, measure: false,
 				...(active && model.inside ? { scrollTo: { target: { _tag: "Index", index: rows.indexOf(active) }, align: "center" } } : {}) },
 				view: (window) => window.list(h.scroll.prop("accessibilityLabel", p.label).style({ flex: 1 })).children(
-					window.items.map((index) => window.item({ element: item(rows[index]!), index }))),
+					window.items.map((index) => {
+						const row = rows[index]
+						return row && window.item({ element: item(row), index })
+					})),
 			}),
 		)
 	},
