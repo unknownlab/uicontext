@@ -126,6 +126,8 @@ export const CommandMenu = Native.component(CommandMenuLogic).make({
 
 		const sheet = Sheet(h, {
 			key: "command-menu",
+			// Keep the query in place as filtering shrinks the list, even to no matches.
+			preferredHeight: 12 * theme.density.row,
 			open: model.open,
 			title: name,
 			onOpenChange: (open) => (open ? undefined : CommandMenuMessage.CancelledDialog()),

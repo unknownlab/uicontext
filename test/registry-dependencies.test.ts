@@ -32,12 +32,30 @@ describe("registry dependencies", () => {
 		for (const item of items) expect(installed(items, item.name)[0]).toBe(item)
 	})
 
-	it("give a phone item no browser styles, even through what it depends on", () => {
+	it("install cores without any rendering host, even through a shared file's owner", () => {
+		const hosts = /^(?:@stylexjs\/|@opentui\/|@effect\/ui-(?:native|opentui)@|react-native(?:@|$))/u
+		const carrying = items.filter((item) => item.name.endsWith("-core")).flatMap((item) =>
+			installed(items, item.name).flatMap((one) =>
+				[...one.dependencies ?? [], ...one.devDependencies ?? []].filter((pkg) => hosts.test(pkg)).map((pkg) => `${item.name}: ${one.name} needs ${pkg}`),
+			),
+		)
+		expect(carrying).toEqual([])
+	})
+
+	it("give native and terminal items no browser styles, even through what they depend on", () => {
 		const web = (path: string) => /(^|\/)Sx\.ts$/u.test(path) || (path.endsWith(".stylex.ts") && !path.startsWith("src/native/"))
 		const carrying = items
-			.filter((item) => item.name.endsWith("-native"))
+			.filter((item) => /-(native|desktop|tui)$/u.test(item.name))
 			.flatMap((item) => installed(items, item.name).flatMap((one) => one.files.filter((file) => web(file.path)).map((file) => `${item.name}: ${file.path}`)))
 		expect(carrying).toEqual([])
+	})
+
+	it("installs the same command menu core on every host", () => {
+		for (const suffix of ["", "-core", "-native", "-desktop", "-tui"]) {
+			const files = installed(items, `command-menu${suffix}`).flatMap((item) => item.files)
+			const targets = files.filter((file) => file.path === "src/CommandMenu.core.ts").map((file) => file.target)
+			expect([...new Set(targets)]).toEqual(["~/src/ui/uicontext/components/CommandMenu.core.ts"])
+		}
 	})
 
 	it("keep the whole kit in one install", () => {

@@ -57,6 +57,9 @@ export interface NativeLanguage {
 	readonly motion: Of<"fast" | "hover" | "base" | "slow" | "enter" | "exit" | "menu" | "modal" | "peek" | "toast" | "toastLife" | "drawer" | "move" | "spin" | "pulse" | "blink" | "sweep" | "press" | "pop" | "shift", number> & Of<"ease" | "easeOut" | "easeInOut" | "easeDrawer", readonly [number, number, number, number]> & Of<"spring" | "springSoft", Spring>
 }
 
+/** Sizes for desktop controls operated with a pointer. */
+export const desktop = { control: 34, field: 38, row: 38, body: 14, inset: 9 } as const
+
 /** What reduced motion keeps: fades keep their timing; travel and growth drop out. */
 export const reducedMotion = { move: 0, press: 1, pop: 1, shift: 0 } as const
 

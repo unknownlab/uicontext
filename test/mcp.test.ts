@@ -79,9 +79,12 @@ describe("the MCP index", () => {
 			expect(piece!.url, slug).toBe(`https://uicontext.com${componentHref(slug)}`)
 		}
 		// a piece's native view and core list as components too, on the piece's page
-		const components = index.pieces.filter((p) => p.kind === "component" && p.renamedTo === undefined && !/-(native|core|tui)$/u.test(p.name) && p.name !== "native-setup").map((p) => p.name)
+		const components = index.pieces.filter((p) => p.kind === "component" && p.renamedTo === undefined && !/-(native|core|tui|desktop)$/u.test(p.name) && p.name !== "native-setup").map((p) => p.name)
 		expect(components.sort()).toEqual(slugs.map(([slug]) => slug).sort())
 		expect(index.pieces.filter((p) => p.kind === "bundle").map((p) => p.name).sort()).toEqual(["all", "domain"])
+		const menu = index.pieces.find((p) => p.name === "command-menu-desktop")
+		expect(menu?.url).toBe(`https://uicontext.com${componentHref("command-menu")}`)
+		expect(menu?.files).toContain("src/ui/uicontext/components/native/desktop/CommandMenu.ts")
 		const members = index.pieces.find((p) => p.name === "members-native")
 		expect([members?.kind, members?.category, members?.url]).toEqual(["component", "Settings", `https://uicontext.com${componentHref("members")}`])
 		expect(members?.files).toContain("src/ui/uicontext/components/native/Members.ts")

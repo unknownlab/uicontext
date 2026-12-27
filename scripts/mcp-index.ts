@@ -151,7 +151,7 @@ export const buildIndex = (): McpIndex => {
 			}
 		}
 		// a template's or block's phone install: listed with the template or block it belongs to
-		const parent = /^(.+)-(?:native|core|tui)$/u.exec(item.name)?.[1]
+		const parent = /^(.+)-(?:native|core|tui|desktop)$/u.exec(item.name)?.[1]
 		if (parent !== undefined && starters[parent] !== undefined) {
 			return { ...base, kind: "app", category: "App templates", url: `${site}/blocks/${parent}`, uses: [], apps: [], api: [], example: null, examples: [] }
 		}
@@ -162,7 +162,7 @@ export const buildIndex = (): McpIndex => {
 		if (parent !== undefined && (groupOf.has(parent) || Object.hasOwn(nativeOnly, parent))) {
 			const page = groupOf.has(parent) || nativeOnly[parent]?.page !== undefined
 			const host = multiHost[parent]
-			const view = item.name.endsWith("-tui") ? host?.views.tui : host?.views.native
+			const view = item.name.endsWith("-desktop") ? host?.views.desktop : item.name.endsWith("-tui") ? host?.views.tui : host?.views.native
 			const own = new Set(item.name.endsWith("-core") ? [host?.core] : [host?.core, ...view ?? [], ...nativeOnly[parent]?.views ?? []])
 			return {
 				...base,

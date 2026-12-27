@@ -89,6 +89,45 @@ const Themed = Native.component({ name: "Themed", props: InboxProps, model: Sche
 })
 
 describe("inbox on native", () => {
+	it("shows a busy placeholder instead of stale rows or an empty message while loading", () =>
+		run(
+			Effect.gen(function* () {
+				const play = yield* Play.make(Host, { ...props, loading: true, items: [], empty: "Clear" })
+				const busy = Locator.make("busy inbox", (root) => Locator.elements(root).filter((node) =>
+					node.props?.accessibilityLabel === props.label && (node.props?.accessibilityState as { busy?: boolean } | undefined)?.busy === true,
+				))
+				yield* play.expect(busy).toHaveCount(1)
+				yield* play.expect(Locator.text("Clear")).toBeAbsent()
+				play.root.setProps({ ...props, loading: true })
+				yield* play.expect(Locator.testId("inbox-row-n1")).toBeAbsent()
+				yield* play.expect(Locator.testId("inbox-tools")).toExist()
+				play.root.setProps(props)
+				yield* play.expect(Locator.testId("inbox-row-n1")).toExist()
+				yield* play.expect(busy).toBeAbsent()
+			}),
+		))
+
+	it("snoozes the chosen row until the chosen time and wakes a snoozed row without needing any choices", () =>
+		Effect.gen(function* () {
+			const tap = { x: 0, y: 0 }
+			const until = "2026-12-01T09:00:00Z"
+			const play = yield* Play.make(Host, { ...props, locale: "en-US", timeZone: "UTC" })
+			const snooze = role("button", { name: /Snooze/u }).pipe(Locator.inside(Locator.testId("inbox-item-n2")))
+			yield* play.fire(snooze, "press", tap)
+			yield* play.fire(role("button", { name: "Close" }), "press", tap)
+			expect(play.root.model()?.heard).toEqual([])
+			yield* play.fire(snooze, "press", tap)
+			yield* play.fire(role("menuitem", { name: /Tomorrow, .*9:00/u }), "press", tap)
+			expect(play.root.model()?.heard).toEqual([InboxEvents.RequestedSnooze({ item: "n2", until })])
+			play.root.setProps({ ...props, items: [row(1), row(2, { snoozedUntil: until })], snoozeChoices: [] })
+			yield* play.expect(Locator.testId("inbox-row-n2")).toBeAbsent()
+			yield* play.expect(role("button", { name: /Snooze/u }).pipe(Locator.inside(Locator.testId("inbox-item-n1")))).toBeAbsent()
+			yield* play.fire(Locator.text("Snoozed"), "press", tap)
+			yield* play.expect(Locator.text(/Until /u)).toExist()
+			yield* play.fire(role("button", { name: /Wake/u }), "press", tap)
+			expect(play.root.model()?.heard).toEqual([InboxEvents.RequestedSnooze({ item: "n2", until }), InboxEvents.RequestedSnooze({ item: "n2", until: null })])
+		}).pipe(Effect.scoped, Effect.provide(Layer.mergeAll(TestHost.layer(), TestDevice.layer("ios"))), Effect.runPromise))
+
 	// at the largest text sizes a time beside the title left it a word or two
 	it("puts the time under the summary at the largest text sizes, so the title keeps the width", async () => {
 		const layout = (fontScale: number) =>

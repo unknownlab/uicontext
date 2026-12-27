@@ -1,13 +1,13 @@
-import { UiSchema } from "effect/ui"
+import { AutocompleteLogic, AutocompleteMessage as Message, splitMatch } from "./Autocomplete.core.ts"
 import { Html } from "effect/ui/html"
 import { Autocomplete as KitAutocomplete } from "effect/ui/kit"
 import * as stylex from "@stylexjs/stylex"
-import { Schema } from "effect"
+export { AutocompleteSuggestion, AutocompleteProps, AutocompleteEvents, splitMatch } from "./Autocomplete.core.ts"
 import { motionStyles } from "./Motion.ts"
 import { sx, visuallyHidden } from "./Sx.ts"
 import { color, corner, density, elevation, font, motion, space, stroke, weight } from "./tokens.stylex.ts"
 import { only } from "./Emit.ts"
-import { countLabel, labels, localeSource } from "./Locale.ts"
+import { countLabel, labels } from "./Locale.ts"
 import { autocompleteLabels } from "./locale/en/autocomplete.ts"
 
 const { t } = labels(autocompleteLabels)
@@ -22,43 +22,6 @@ const { t } = labels(autocompleteLabels)
 //
 // The kit's Autocomplete: the input is a combobox, Down opens the list and moves through it, Enter
 // takes the highlighted suggestion, Escape closes the list and a second Escape clears the text.
-
-export const AutocompleteSuggestion = /* @__PURE__ */ Schema.Struct({
-	value: Schema.String,
-	/** what goes in the field when picked */
-	label: Schema.String,
-	/** a quieter line: "Portugal", "3 open roles" */
-	description: Schema.optional(Schema.String),
-})
-export type AutocompleteSuggestion = typeof AutocompleteSuggestion.Type
-
-export const AutocompleteProps = /* @__PURE__ */ Schema.Struct({
-	/** names the field; shown above it unless `hideLabel` */
-	label: Schema.String,
-	hideLabel: Schema.optional(Schema.Boolean),
-	value: Schema.String,
-	suggestions: Schema.Array(AutocompleteSuggestion),
-	/** the app filters: the list shows `suggestions` as given, for a lookup as the text changes */
-	remote: Schema.optional(Schema.Boolean),
-	/** the app is still looking: "Looking…" shows in the list */
-	loading: Schema.optional(Schema.Boolean),
-	placeholder: Schema.optional(Schema.String),
-	/** submits the text under this name */
-	name: Schema.optional(Schema.String),
-	/** the browser's own autofill hint: "address-level2" for a city */
-	autocomplete: Schema.optional(Schema.String),
-	/** what the list says when nothing matches; "No suggestions" by default */
-	empty: Schema.optional(Schema.String),
-	disabled: Schema.optional(Schema.Boolean),
-})
-export type AutocompleteProps = typeof AutocompleteProps.Type
-
-export const AutocompleteEvents = /* @__PURE__ */ UiSchema.TaggedEnum({
-	/** the text, typed or filled in by a suggestion */
-	RequestedChange: { value: Schema.String },
-})
-
-const Message = /* @__PURE__ */ UiSchema.TaggedEnum({ Opened: {}, Closed: {}, Updated: { value: Schema.String } })
 
 const styles = stylex.create({
 	field: { display: "grid", gap: space.sm, minInlineSize: 0 },
@@ -144,27 +107,7 @@ const styles = stylex.create({
 	note: { paddingBlock: space.sm, paddingInline: space.md, fontSize: font.sm, color: color.muted },
 })
 
-/** The label split around the first place the text appears, case ignored, for drawing the match bold. */
-export const splitMatch = (label: string, text: string): readonly [string, string, string] => {
-	const query = text.trim()
-	const at = query === "" ? -1 : label.toLocaleLowerCase().indexOf(query.toLocaleLowerCase())
-	return at === -1 ? [label, "", ""] : [label.slice(0, at), label.slice(at, at + query.length), label.slice(at + query.length)]
-}
-
-export const Autocomplete = /* @__PURE__ */ Html.component({
-	name: "Autocomplete",
-	props: AutocompleteProps,
-	model: Schema.Struct({ open: Schema.Boolean }),
-	message: Message,
-	events: AutocompleteEvents,
-	reads: { locale: localeSource },
-}).make({
-	init: () => ({ open: false }),
-	update: {
-		Opened: ($) => $.evolve({ open: true }),
-		Closed: ($) => $.evolve({ open: false }),
-		Updated: ($, { value }) => $.evolve({ open: $.model.open }).emit(AutocompleteEvents.RequestedChange({ value })),
-	},
+export const Autocomplete = /* @__PURE__ */ Html.component(AutocompleteLogic).make({
 	view: (h, model) => {
 		const props = h.props
 		const items = props.suggestions.map((s) => ({ value: s.value, label: s.label }))

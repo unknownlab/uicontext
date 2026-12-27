@@ -4,8 +4,9 @@ import { Effect } from "effect"
 import { describe, expect, it } from "vitest"
 import { type CommandItem, CommandMenuEvents, CommandMenuLogic, CommandMenuMessage } from "../../src/CommandMenu.core.ts"
 import { CommandMenu as NativeCommandMenu } from "../../src/native/CommandMenu.ts"
+import { DesktopMenu } from "../../src/native/desktop/CommandMenu.ts"
 import { CommandMenu } from "../../src/tui/CommandMenu.ts"
-import { role, run } from "./native.ts"
+import { role, run, styleOf } from "./native.ts"
 
 const commands: ReadonlyArray<CommandItem> = [
 	{ id: "new", label: "New issue", group: "Issue", shortcut: ["C"] },
@@ -37,6 +38,18 @@ describe("command menu core", () => {
 })
 
 describe("command menu in the terminal", () => {
+	it("opens from the trigger and goes back from the page even with the shortcut off", () =>
+		run(
+			Effect.gen(function* () {
+				const play = yield* OpenTuiPlay.make(CommandMenu, { commands, trigger: "Search", shortcut: false })
+				yield* play.click("Search")
+				yield* play.click("Change status…")
+				yield* play.expect(Locator.text("Todo")).toExist()
+				yield* play.click("← Change status")
+				yield* play.expect(Locator.text("New issue")).toExist()
+			}),
+		))
+
 	it("opens on Ctrl+K, filters as you type, opens a page, goes back on Esc, and closes", () =>
 		run(
 			Effect.gen(function* () {
@@ -75,6 +88,26 @@ describe("command menu in the terminal", () => {
 		))
 })
 
+describe("command menu on desktop", () => {
+	it("opens a page, goes back with Escape and finds a command by typing", () =>
+		run(
+			Effect.gen(function* () {
+				const play = yield* Play.make(DesktopMenu, { commands, trigger: "Search" })
+				const press = { x: 0, y: 0 }
+				const query = Locator.testId("command-query")
+				yield* play.fire(Locator.testId("open"), "press", press)
+				yield* play.fire(Locator.testId("command-status"), "press", press)
+				yield* play.expect(Locator.testId("command-status:todo")).toExist()
+				yield* play.fire(query, "keyPress", { key: "Escape" })
+				yield* play.expect(Locator.testId("command-new")).toExist()
+				yield* play.fire(query, "input", { value: "done" })
+				yield* play.expect(Locator.testId("command-status:done")).toExist()
+				yield* play.fire(query, "submit", {})
+				yield* play.expect(Locator.testId("palette")).toBeAbsent()
+			}),
+		))
+})
+
 describe("command menu on native", () => {
 	const press = { x: 0, y: 0 }
 
@@ -95,6 +128,26 @@ describe("command menu on native", () => {
 				yield* play.expect(Locator.text("New issue")).toBeAbsent()
 				expect(play.root.emitted).toContainEqual(CommandMenuEvents.RequestedClose())
 				expect(play.root.emitted).toContainEqual(CommandMenuEvents.RequestedCommand({ id: "go-inbox" }))
+			}),
+		))
+
+	it("reserves the same panel height for a long list, a single result and no matches", () =>
+		run(
+			Effect.gen(function* () {
+				const many = Array.from({ length: 30 }, (_, i) => ({ id: String(i), label: `Issue ${i}` }))
+				const play = yield* Play.make(NativeCommandMenu, { commands: many, trigger: "Search" })
+				yield* play.fire(role("button", { name: "Search" }), "press", press)
+				const panel = Locator.make("command sheet", (root) => Locator.elements(root).filter((node) => styleOf(node).accessibilityViewIsModal === true))
+				const height = () => styleOf(play.root.get(panel)).height
+				const initial = height()
+				expect(initial).toBeGreaterThan(0)
+				expect(styleOf(play.root.get(panel)).maxHeight).toBe("90%")
+				yield* play.fire(Locator.testId("command-query"), "input", { value: "29" })
+				yield* play.expect(Locator.testId("command-29")).toExist()
+				expect(height()).toBe(initial)
+				yield* play.fire(Locator.testId("command-query"), "input", { value: "zzz" })
+				yield* play.expect(Locator.testId("command-29")).toBeAbsent()
+				expect(height()).toBe(initial)
 			}),
 		))
 

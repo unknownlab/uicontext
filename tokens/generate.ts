@@ -3,7 +3,7 @@
 import { mkdirSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
 import {
-	type Pair, primitive, reducedMotion, type RoleGroups, roles, roleValues, semantic, themeAliases, tints, themeMeta, themeNames, themes,
+	desktop, type Pair, primitive, reducedMotion, type RoleGroups, roles, roleValues, semantic, themeAliases, tints, themeMeta, themeNames, themes,
 	touchRoles, touchTarget, type TypeRole, typeRoles, type Typography,
 } from "./source.ts"
 
@@ -703,6 +703,9 @@ export interface NativeLanguage {
 	readonly state: Of<${Object.keys(roles.state).map(lit).join(" | ")}, number>
 	readonly motion: Of<${Object.keys(roles.motion).filter((k) => !k.startsWith("ease") && !k.startsWith("spring")).map(lit).join(" | ")}, number> & Of<${Object.keys(roles.motion).filter((k) => k.startsWith("ease")).map(lit).join(" | ")}, readonly [number, number, number, number]> & Of<${Object.keys(roles.motion).filter((k) => k.startsWith("spring")).map(lit).join(" | ")}, Spring>
 }
+
+/** Sizes for desktop controls operated with a pointer. */
+export const desktop = ${data(desktop, 0)} as const
 
 /** What reduced motion keeps: fades keep their timing; travel and growth drop out. */
 export const reducedMotion = { move: 0, press: 1, pop: 1, shift: 0 } as const

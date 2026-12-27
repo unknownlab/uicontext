@@ -8,6 +8,7 @@ import type { ChartColor, ChartFormat } from "./Data.ts"
 import { formatShort, formatValue } from "./Format.ts"
 import { frameStyles, slotOf } from "./Frame.ts"
 import { round } from "./Scale.ts"
+import { meterText, ringPath, share, type RingDatum } from "./Dials.ts"
 import { localeOf } from "../Locale.ts"
 import { EnterNew } from "../EnterNew.ts"
 
@@ -15,13 +16,7 @@ import { EnterNew } from "../EnterNew.ts"
 // `RadialChart` nests several, each named beside the rings with its value, so nothing hides behind a
 // hover. Both are meters to assistive tech: a value of a maximum, read in words.
 
-export interface RingDatum {
-	readonly id: string
-	readonly label: string
-	readonly value: number
-	readonly max: number
-	readonly color?: ChartColor | undefined
-}
+export type { RingDatum } from "./Dials.ts"
 
 const grow = stylex.keyframes({ from: { strokeDasharray: "0 400" } })
 
@@ -62,10 +57,6 @@ const styles = stylex.create({
 	strong: { color: color.fg, fontWeight: weight.semibold },
 })
 
-const share = (value: number, max: number) => (max <= 0 ? 0 : value / max)
-
-const ringPath = (r: number) => `M 50 ${50 - r} A ${r} ${r} 0 1 1 49.999 ${50 - r}`
-
 const Ring = <M>(h: Html.H<M>, key: string, r: number, width: number, datum: RingDatum, index: number) => {
 	const length = 2 * Math.PI * r
 	const fraction = Math.max(0, Math.min(1, share(datum.value, datum.max)))
@@ -80,10 +71,6 @@ const Ring = <M>(h: Html.H<M>, key: string, r: number, width: number, datum: Rin
 		}),
 	)
 }
-
-/** How a meter reads in words: "72 of 100 seats, 72%". */
-const meterText = (datum: RingDatum, format: ChartFormat | undefined, locale: string | undefined) =>
-	`${formatValue(datum.value, format, locale)} of ${formatValue(datum.max, format, locale)}, ${formatValue(share(datum.value, datum.max), { style: "percent", digits: 0 }, locale)}`
 
 /** One ring toward a goal, its share in the middle. Over the goal, the ring fills and turns the warning color. */
 export const ProgressRing = <M>(h: Html.H<M>, options: {

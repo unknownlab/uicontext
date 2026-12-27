@@ -240,6 +240,10 @@ export const lift = {
  * button, field and list row a theme sizes is big enough to tap; a theme's taller ones stay as they are.
  */
 export const touchTarget = "44px"
+
+/** Sizes in points for a desktop with a pointer. A touch screen keeps the larger targets. */
+export const desktop = { control: 34, field: 38, row: 38, body: 14, inset: 9 } as const
+
 export const touchRoles = { density: ["control", "field", "menuRow", "navRow", "row"] } as const
 
 export const roles = {

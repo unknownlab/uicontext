@@ -77,7 +77,9 @@ export const CommandMenu = OpenTui.component(CommandMenuLogic).make({
 		if (!model.open) {
 			return h.box.children(
 				props.trigger !== undefined &&
-					h.text.key("trigger").style({ fg: tone.muted }).children(props.trigger, props.shortcut === false ? "" : "  ctrl+k"),
+					h.text.key("trigger").style({ fg: tone.muted, selectable: false })
+						.on("mousedown", ({ button }) => button === 0 ? CommandMenuMessage.PressedOpenShortcut() : undefined)
+						.children(props.trigger, props.shortcut === false ? "" : "  ctrl+k"),
 			)
 		}
 		const shown = shownCommands(props.commands, model.page, model.query, props.recent, props.focusGroup)
@@ -94,7 +96,9 @@ export const CommandMenu = OpenTui.component(CommandMenuLogic).make({
 			.style({ flexDirection: "column", border: true, borderStyle: "rounded", borderColor: tone.line, paddingX: 1 })
 			.title(props.label ?? "Commands")
 			.children(
-				crumbs.length > 0 && h.text.key("crumbs").style({ fg: tone.muted }).children(crumbs.join("   ")),
+				crumbs.length > 0 && h.text.key("crumbs").style({ fg: tone.muted })
+					.on("mousedown", ({ button }) => button === 0 && pages.length > 0 ? CommandMenuMessage.ClickedBack() : undefined)
+					.children(crumbs.join("   ")),
 				h.input
 					.key("query")
 					.style({ width: "100%" })

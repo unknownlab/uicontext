@@ -7,10 +7,11 @@
 //   <name>-core     the core alone, to write a view for another host
 //   <name>-tui      the core and the terminal view
 //   <name>-native   the core and the native view
+//   <name>-desktop  the native view for a pointer and a hardware keyboard
 //
 // while <name> stays the core and the browser view, as it always installed.
 
-type Host = "tui" | "native"
+type Host = "tui" | "native" | "desktop"
 
 export interface MultiHostPiece {
 	readonly title: string
@@ -23,13 +24,17 @@ export interface MultiHostPiece {
 	readonly skips?: Readonly<Partial<Record<Host, Readonly<Record<string, string>>>>>
 }
 
-export const hostTitles: Readonly<Record<Host, string>> = { tui: "terminal", native: "native" }
+export const hostTitles: Readonly<Record<Host, string>> = { tui: "terminal", native: "native", desktop: "desktop" }
 
 export const multiHost: Readonly<Record<string, MultiHostPiece>> = {
 	"command-menu": {
 		title: "Command Menu",
 		core: "src/CommandMenu.core.ts",
-		views: { tui: ["src/tui/CommandMenu.ts"], native: ["src/native/CommandMenu.ts"] },
+		views: {
+			tui: ["src/tui/CommandMenu.ts"],
+			native: ["src/native/CommandMenu.ts"],
+			desktop: ["src/native/desktop/CommandMenu.ts", "src/native/desktop/AppMenu.ts"],
+		},
 		props: "CommandMenuProps",
 		skips: {
 			native: {
@@ -46,8 +51,6 @@ export const multiHost: Readonly<Record<string, MultiHostPiece>> = {
 		skips: {
 			native: {
 				agentId: "agents reach the browser's inbox; a phone has no WebMCP, and a relay over NativeHttpClient needs a server the kit doesn't ship",
-				snoozeChoices: "snoozing waits for a native menu",
-				loading: "placeholder rows wait for a native skeleton",
 				density: "rows are touch-sized on a phone",
 				pageKeys: "a phone has no page keys; the inbox's own keys work where it has focus",
 			},
@@ -56,7 +59,11 @@ export const multiHost: Readonly<Record<string, MultiHostPiece>> = {
 	composer: {
 		title: "Composer",
 		core: "src/Composer.core.ts",
-		views: { tui: ["src/tui/Composer.ts", "src/tui/Conversation.ts"], native: ["src/native/Composer.ts"] },
+		views: {
+			tui: ["src/tui/Composer.ts", "src/tui/Conversation.ts"],
+			native: ["src/native/Composer.ts"],
+			desktop: ["src/native/desktop/Composer.ts"],
+		},
 		props: "ComposerProps",
 		skips: {
 			native: {
@@ -205,8 +212,19 @@ export const multiHost: Readonly<Record<string, MultiHostPiece>> = {
 	"show-more": { title: "Show More", views: { native: ["src/native/ShowMore.ts"] } },
 	banner: { title: "Banner", views: { native: ["src/native/Banner.ts"] } },
 	rating: { title: "Rating", views: { native: ["src/native/Rating.ts"] } },
-	button: { title: "Button", views: { native: ["src/native/Button.ts"] } },
-	input: { title: "Text Field", views: { native: ["src/native/TextField.ts"] } },
+	autocomplete: {
+		title: "Autocomplete", core: "src/Autocomplete.core.ts", props: "AutocompleteProps",
+		views: { native: ["src/native/Autocomplete.ts"] },
+		skips: { native: { name: "only a browser submits named form fields", autocomplete: "HTML autofill tokens don't map to Native TextField's keyboard types" } },
+	},
+	"action-toolbar": { title: "Action Toolbar", views: { native: ["src/native/ActionToolbar.ts"] } },
+	"button-group": { title: "Button Group", views: { native: ["src/native/ButtonGroup.ts"] } },
+	"split-view": { title: "Split View", views: { native: ["src/native/SplitView.ts"], desktop: ["src/native/desktop/SplitView.ts"] } },
+	gauge: { title: "Gauge", views: { native: ["src/native/Gauge.ts"] } },
+	"progress-ring": { title: "Progress Ring", views: { native: ["src/native/Radial.ts"] } },
+	funnel: { title: "Funnel", views: { native: ["src/native/Funnel.ts"] } },
+	button: { title: "Button", views: { native: ["src/native/Button.ts"], desktop: ["src/native/desktop/Button.ts"] } },
+	input: { title: "Text Field", views: { native: ["src/native/TextField.ts"], desktop: ["src/native/desktop/TextField.ts"] } },
 	switch: { title: "Switch", views: { native: ["src/native/Switch.ts"] } },
 	themes: { title: "Themes", views: { native: ["src/native/Theme.ts"] } },
 	sheet: { title: "Sheet", views: { native: ["src/native/Sheet.ts"] } },
@@ -323,7 +341,6 @@ export const multiHost: Readonly<Record<string, MultiHostPiece>> = {
 				align: "the menu opens as a sheet from the bottom, not beside its button",
 				side: "the menu opens as a sheet from the bottom, not beside its button",
 				tabbable: "a phone has no Tab order",
-				split: "a phone has no split button; its alternatives are rows in a sheet",
 			},
 		},
 	},
@@ -883,7 +900,7 @@ export const blockNative: Readonly<Record<string, { readonly views: readonly str
 }
 
 /** Files native pieces draw with, installed with each that imports them: the theme, its generated values, the icons, the layout and reading direction, and the Intl polyfills an app entry loads first. */
-export const nativeShared = ["src/native/Theme.ts", "src/native/tokens.ts", "src/native/Icon.ts", "src/native/Layout.ts", "src/native/Direction.ts", "src/native/TileRow.ts", "src/native/AccessibilityState.ts", "src/native/polyfills.ts", "src/native/TextLink.ts", "src/native/LargeTitle.ts", "src/native/BarActions.ts", "src/native/EdgeFade.ts", "src/native/Clipboard.ts", "src/native/canvas/Pdf.ts", "src/native/Video.ts", "src/native/Camera.ts"]
+export const nativeShared = ["src/native/desktop/CommandKeys.ts", "src/native/StablePanes.ts", "src/native/Theme.ts", "src/native/tokens.ts", "src/native/Icon.ts", "src/native/Layout.ts", "src/native/Direction.ts", "src/native/TileRow.ts", "src/native/AccessibilityState.ts", "src/native/polyfills.ts", "src/native/TextLink.ts", "src/native/LargeTitle.ts", "src/native/BarActions.ts", "src/native/EdgeFade.ts", "src/native/Clipboard.ts", "src/native/canvas/Pdf.ts", "src/native/Video.ts", "src/native/Camera.ts"]
 
 /**
  * Pieces that only mean something in a browser, with why. Every other catalog piece gets a native

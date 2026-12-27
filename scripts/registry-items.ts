@@ -270,9 +270,11 @@ export const buildItems = (): ReadonlyArray<RegistryItem> => {
 		}
 		for (const [host, files] of Object.entries(views)) {
 			const where = hostTitles[host as keyof typeof hostTitles]
-			const what = core === undefined ? `the ${where} view, in the browser's options and tokens` : `its core and a ${where} view`
-			const on = host === "native" ? "for Effect UI Native" : "in the terminal"
-			items.push(makeItem(`${name}-${host}`, `${title} ${on}`, `The ${title.toLowerCase()} ${on}: ${what}.`, [...(core === undefined ? [] : [core]), ...files], { native: host === "native" }))
+			const what = host === "desktop" && name === "composer" ? "a single-line reply without attachments"
+				: core === undefined ? `the ${where} view, in the browser's options and tokens` : `its core and a ${where} view`
+			const on = host === "desktop" ? "for Effect UI Native on desktop" : host === "native" ? "for Effect UI Native" : "in the terminal"
+			// A core or a terminal view needs the file it imports, not the browser item that owns it.
+			items.push(makeItem(`${name}-${host}`, `${title} ${on}`, `The ${title.toLowerCase()} ${on}: ${what}.`, [...(core === undefined ? [] : [core]), ...files], { native: host !== "tui", standalone: host === "tui" }))
 		}
 	}
 	for (const [name, { title, description, views }] of Object.entries(nativeOnly)) items.push(makeItem(`${name}-native`, title, description, views, { native: true }))

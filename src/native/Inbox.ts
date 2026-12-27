@@ -1,7 +1,7 @@
 import { Pressable } from "@effect/ui-native/kit/Pressable"
 import { VirtualList } from "@effect/ui-native/kit/VirtualList"
 import * as Native from "@effect/ui-native/Native"
-import { relativeTime } from "../domain/Time.ts"
+import { formatTime, relativeTime } from "../domain/Time.ts"
 import {
 	actionOf,
 	canDone,
@@ -12,6 +12,7 @@ import {
 	type InboxView,
 	inboxRows,
 	shownRows,
+	snoozed,
 	displayEntries,
 } from "../Inbox.core.ts"
 import { only } from "../Emit.ts"
@@ -20,6 +21,7 @@ import { labels, localeRead } from "../locale/labels.ts"
 import { inboxLabels } from "../locale/en/inbox.ts"
 import { Button } from "./Button.ts"
 import { Icon } from "./Icon.ts"
+import { SkeletonList } from "./Skeleton.ts"
 import { LARGE_TEXT, themed, themeOf, pressFeedback } from "./Theme.ts"
 import { a11yState, tabRole } from "./AccessibilityState.ts"
 
@@ -27,7 +29,7 @@ const { t } = labels(inboxLabels)
 
 // The inbox on a phone: the same rows, views and rules as the browser's (../Inbox.core.ts), as
 // pressable rows. A tap opens a row; Read and Done sit at its end, and a row waiting on the person
-// shows its answers under it. The views are a row of tabs.
+// shows its answers under it. A clock opens the app's snooze choices; a bell wakes a snoozed row.
 
 const VIEWS: ReadonlyArray<readonly [InboxView, "inbox.all" | "inbox.unread" | "inbox.snoozed"]> = [
 	["all", "inbox.all"],
@@ -64,6 +66,7 @@ const styles = themed((t) => ({
 	needs: { color: t.color.warning },
 	time: { ...t.type.meta, color: t.color.muted, fontVariant: ["tabular-nums"] },
 	actions: { flexDirection: "row", flexWrap: "wrap", gap: t.space.sm, paddingStart: t.space.xxl + t.space.md + t.space.xs, paddingEnd: t.space.xl, paddingBottom: t.space.md },
+	loading: { flex: 1, overflow: "hidden", padding: t.space.lg },
 	empty: { padding: t.space.xxl * 2, alignItems: "center" },
 	emptyText: { ...t.type.body, fontSize: t.font.lg, color: t.color.muted, textAlign: "center" },
 	undo: { flexDirection: "row", alignItems: "center", gap: t.space.lg, paddingStart: t.space.xl, paddingEnd: t.space.sm, paddingVertical: t.space.sm, borderTopWidth: t.stroke.hairline, borderColor: t.color.line },
@@ -76,8 +79,13 @@ export const Inbox = Native.component(InboxLogic).make({
 		const s = styles(themeOf(h))
 		const rows = shownRows(props, model)
 		const unread = inboxRows(props.items, "all", props.now).filter((i) => !i.read).length
-		const locale = props.locale ?? localeRead(h)?.locale
-		const timeZone = props.timeZone ?? localeRead(h)?.timeZone
+		const format = { locale: props.locale ?? localeRead(h)?.locale, timeZone: props.timeZone ?? localeRead(h)?.timeZone }
+		const choices = (props.snoozeChoices ?? []).map(({ label, until }) => ({
+			_tag: "Item" as const,
+			label,
+			value: until,
+			description: formatTime(until, format, { weekday: "short", hour: "numeric", minute: "2-digit" }),
+		}))
 
 		// at the largest text sizes the time goes under the summary, so the title keeps the row's width
 		const stacked = themeOf(h).textScale >= LARGE_TEXT
@@ -85,7 +93,11 @@ export const Inbox = Native.component(InboxLogic).make({
 			const closed = item.closed !== undefined
 			const needs = item.needsYou === true && !closed
 			const record = `${item.prefix === undefined ? "" : `${item.prefix} `}${item.title}`
-			const when = relativeTime(item.at, props.now, { ...(locale === undefined ? {} : { locale }), ...(timeZone === undefined ? {} : { timeZone }) }, "narrow")
+			const asleep = snoozed(item, props.now)
+			const when = asleep && item.snoozedUntil !== undefined
+				? t(h, "inbox.untilTimetext", { timeText: formatTime(item.snoozedUntil, format) })
+				: relativeTime(item.at, props.now, format, "narrow")
+			const timeBelow = stacked || asleep
 			// the row's words in the order it shows them
 			const said = t(h, "inbox.recordWhy", { record: `${record}, ${when}${needs ? `, ${t(h, "inbox.needsYou2")}` : ""}`, why: item.closed ?? item.summary })
 			const answers = (item.actions ?? []).filter((a) => actionOf(props, item.id, a.id) !== undefined)
@@ -114,14 +126,32 @@ export const Inbox = Native.component(InboxLogic).make({
 										.style({ ...s.title, ...(item.read ? {} : s.titleUnread), ...(closed ? s.titleClosed : {}) })
 										.prop("numberOfLines", stacked ? 2 : 1)
 										.children(item.prefix === undefined ? item.title : `${item.prefix}  ${item.title}`),
-									!stacked && h.text.style(s.time).prop("testID", `inbox-time-${item.id}`).children(when),
+									!timeBelow && h.text.style(s.time).prop("testID", `inbox-time-${item.id}`).children(when),
 								),
 								h.text
 									.style({ ...s.summary, ...(needs ? s.needs : {}) })
 									.prop("numberOfLines", props.preview === "two-lines" ? 2 : 1)
 									.children(needs ? `${t(h, "inbox.needsYou2")} · ${item.summary}` : (item.closed ?? item.summary)),
-								stacked && h.text.style(s.time).prop("testID", `inbox-time-${item.id}`).children(when),
+								timeBelow && h.text.style(s.time).prop("testID", `inbox-time-${item.id}`).children(when),
 							),
+						asleep
+							? Button(h, {
+									label: `${t(h, "inbox.wake")}: ${record}`,
+									iconOnly: true,
+									size: "sm",
+									emphasis: "ghost",
+									icon: Icon(h, "bell", { size: 18, color: themeOf(h).color.muted }),
+									onPress: InboxCoreMessage.ClickedUnsnooze({ item: item.id }),
+								})
+							: choices.length > 0 && Menu(h, {
+									key: `snooze:${item.id}`,
+									props: {
+										label: `${t(h, "inbox.snooze")}: ${record}`,
+										title: t(h, "inbox.snoozeUntil"),
+										icon: "clock", iconOnly: true, size: "sm", emphasis: "ghost", entries: choices,
+									},
+									onEmit: only({ RequestedPick: ({ value }) => InboxCoreMessage.ClickedSnooze({ item: item.id, until: value }) }),
+								}),
 						canDone(props) &&
 							// a check, not the word: on a phone the title needs the width
 							Button(h, {
@@ -189,7 +219,9 @@ export const Inbox = Native.component(InboxLogic).make({
 						h.slots.trailing,
 					),
 				),
-			rows.length === 0
+			props.loading === true
+				? h.view.style(s.loading).children(SkeletonList(h, { label: props.label, shape: "rows", count: 4 }))
+				: rows.length === 0
 				? h.view.style(s.empty).children(
 						h.text
 							.style(s.emptyText)

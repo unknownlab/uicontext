@@ -16,7 +16,9 @@ import { blockNative, multiHost, nativeOnly, nativeShared, webOnly } from "../..
 const root = join(import.meta.dirname, "../..")
 const catalogNames = new Set(Object.values(catalog).flatMap((group) => Object.keys(group)))
 const nativeFiles = readdirSync(join(root, "src/native"), { recursive: true, encoding: "utf8" }).filter((file) => file.endsWith(".ts")).map((file) => `src/native/${file}`).sort()
-const nativeViews = Object.entries(multiHost).flatMap(([name, piece]) => (piece.views.native ?? []).map((file) => [name, file] as const))
+const nativeViews = Object.entries(multiHost).flatMap(([name, { views }]) =>
+	[...views.native ?? [], ...views.desktop ?? []].map((file) => [name, file] as const),
+)
 
 const BROWSER = [/^effect\/ui\/html/u, /^effect\/ui\/kit/u, /^@stylexjs\//u, /^@opentui\//u, /^@effect\/ui-opentui/u]
 const importsOf = (source: string) => [...source.matchAll(/(?:from|import)\s*\(?\s*"([^"]+)"/gu)].map((m) => m[1]!)

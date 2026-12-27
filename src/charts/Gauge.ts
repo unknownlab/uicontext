@@ -6,7 +6,8 @@ import { color, font, motion, space, tracking, weight, family } from "../tokens.
 import { chart } from "./chart.stylex.ts"
 import type { ChartFormat } from "./Data.ts"
 import { formatShort, formatValue } from "./Format.ts"
-import { round } from "./Scale.ts"
+import { R, arc, bandOf, gaugeShare, pointAt, type GaugeBand } from "./Dials.ts"
+export { bandOf, gaugeShare, type GaugeBand, type GaugeTone } from "./Dials.ts"
 import { localeOf } from "../Locale.ts"
 import { EnterNew } from "../EnterNew.ts"
 
@@ -17,16 +18,6 @@ import { EnterNew } from "../EnterNew.ts"
 //
 //   Gauge(h, { label: "p95 latency", value: 182, min: 0, max: 400, format: ms,
 //     bands: [{ upTo: 200, tone: "good", label: "OK" }, { upTo: 300, tone: "warning", label: "Slow" }, { upTo: 400, tone: "danger", label: "Too slow" }] })
-
-export type GaugeTone = "good" | "warning" | "danger" | "neutral"
-
-export interface GaugeBand {
-	/** where the band ends; it starts where the one before ended, or at `min` */
-	readonly upTo: number
-	readonly tone: GaugeTone
-	/** what being in it means: "OK", "Slow" */
-	readonly label: string
-}
 
 const sweep = stylex.keyframes({ from: { strokeDashoffset: 100 } })
 
@@ -61,24 +52,6 @@ const styles = stylex.create({
 
 const toneStroke = { good: styles.good, warning: styles.warning, danger: styles.danger, neutral: styles.neutral } as const
 const toneText = { good: styles.goodText, warning: styles.warningText, danger: styles.dangerText, neutral: styles.neutralText } as const
-
-// the dial: a half circle from the left end (0) to the right end (1), centered at (50, 50), radius 40
-const R = 40
-const pointAt = (t: number, r = R) => {
-	const angle = Math.PI * (1 - t)
-	return [round(50 + r * Math.cos(angle)), round(50 - r * Math.sin(angle))] as const
-}
-const arc = (from: number, to: number) => {
-	const [x0, y0] = pointAt(from)
-	const [x1, y1] = pointAt(to)
-	return `M ${x0} ${y0} A ${R} ${R} 0 0 1 ${x1} ${y1}`
-}
-
-/** Where `value` sits between `min` and `max`, from 0 to 1. */
-export const gaugeShare = (value: number, min: number, max: number) => (max <= min ? 0 : Math.max(0, Math.min(1, (value - min) / (max - min))))
-
-/** The band `value` falls in, or undefined without bands. Past the last band, the last one. */
-export const bandOf = (bands: ReadonlyArray<GaugeBand>, value: number): GaugeBand | undefined => bands.find((b) => value <= b.upTo) ?? bands.at(-1)
 
 export interface GaugeOptions {
 	/** what's measured: "p95 latency" */

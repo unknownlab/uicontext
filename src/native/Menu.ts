@@ -140,8 +140,9 @@ export const Menu = Native.component(MenuLogic).make({
 		// what the search finds, from every level; nothing typed shows the menu as it is
 		const found = props.search !== undefined && model.query.trim() !== "" ? searchFound(props.entries, model.query.trim()) : undefined
 		const iconOnly = props.iconOnly === true
+		const split = props.split
 		const icon = props.icon === "chevron"
-			? PathIcon(h, "M3 4.75l3 3 3-3", { viewBox: 12, size: 14 })
+			? PathIcon(h, "M3 4.75l3 3 3-3", { viewBox: 12, size: 14, color: split?.emphasis === "solid" ? (split.tone === "neutral" ? t.color.panel : t.color.accentFg) : t.color.fg })
 			: props.icon !== undefined && Object.hasOwn(iconPaths, props.icon)
 				? Icon(h, props.icon as IconName, { size: 18, color: t.color.fg })
 				: h.text.style({ ...t.type.control, fontSize: t.font.lg, color: t.color.fg }).prop("importantForAccessibility", "no").children(props.icon ?? "⋯")
@@ -150,10 +151,11 @@ export const Menu = Native.component(MenuLogic).make({
 				label: props.label,
 				onPress: MenuMessage.RequestedOpenMenu(),
 				size: props.size === "xs" ? "sm" : (props.size ?? "md"),
-				emphasis: props.emphasis ?? "outline",
+				tone: split?.tone,
+				emphasis: split?.emphasis ?? props.emphasis ?? "outline",
 				...(iconOnly ? { iconOnly: true, icon } : {}),
 				...(props.disabled === true ? { disabled: true } : {}),
-			}),
+			}, { expanded: model.open }).style(split ? { borderTopStartRadius: 0, borderBottomStartRadius: 0, borderStartWidth: t.stroke.hairline, borderStartColor: t.color.lineStrong } : {}),
 			Sheet(h, {
 				key: "menu",
 				open: model.open,
