@@ -335,7 +335,9 @@ export const multiHost: Readonly<Record<string, MultiHostPiece>> = {
 	"inline-notice": { title: "Inline Notice", views: { native: ["src/native/InlineNotice.ts"], tui: ["src/tui/InlineNotice.ts"] } },
 	"empty-state": { title: "Empty State", views: { native: ["src/native/EmptyState.ts"] } },
 	"query-view": { title: "Query View", views: { native: ["src/native/QueryView.ts"] } },
-	dialog: { title: "Dialog", views: { native: ["src/native/Dialog.ts"] } },
+	tooltip: { title: "Tooltip", views: { desktop: ["src/native/desktop/Tip.ts"] } },
+	"hover-card": { title: "Hover Card", views: { desktop: ["src/native/desktop/HoverCard.ts"] } },
+	dialog: { title: "Dialog", views: { native: ["src/native/Dialog.ts"], desktop: ["src/native/desktop/Dialog.ts"] } },
 	menu: {
 		title: "Menu",
 		core: "src/Menu.core.ts",
@@ -352,7 +354,7 @@ export const multiHost: Readonly<Record<string, MultiHostPiece>> = {
 	"context-menu": { title: "Context Menu", views: { native: ["src/native/ContextMenu.ts"], desktop: ["src/native/desktop/ContextMenu.ts"] } },
 	menubar: { title: "Menubar", core: "src/Menubar.core.ts", views: { desktop: ["src/native/desktop/Menubar.ts"] } },
 	toast: { title: "Toast", views: { native: ["src/native/Toast.ts"] } },
-	popover: { title: "Popover", views: { native: ["src/native/Popover.ts"] } },
+	popover: { title: "Popover", views: { native: ["src/native/Popover.ts"], desktop: ["src/native/desktop/Popover.ts"] } },
 	glyphs: { title: "Glyphs", views: { native: ["src/native/Glyph.ts"] } },
 	combobox: {
 		title: "Combobox",
@@ -913,7 +915,7 @@ export const blockNative: Readonly<Record<string, { readonly views: readonly str
 }
 
 /** Files native pieces draw with, installed with each that imports them: the theme, its generated values, the icons, the layout and reading direction, and the Intl polyfills an app entry loads first. */
-export const nativeShared = ["src/native/AuthFrame.ts", "src/native/desktop/CommandKeys.ts", "src/native/desktop/Choices.ts", "src/native/desktop/MenuPanel.ts", "src/native/desktop/Reveal.ts", "src/native/desktop/Pointer.ts", "src/native/StablePanes.ts", "src/native/Theme.ts", "src/native/tokens.ts", "src/native/Icon.ts", "src/native/Layout.ts", "src/native/Direction.ts", "src/native/TileRow.ts", "src/native/AccessibilityState.ts", "src/native/polyfills.ts", "src/native/TextLink.ts", "src/native/LargeTitle.ts", "src/native/BarActions.ts", "src/native/EdgeFade.ts", "src/native/Clipboard.ts", "src/native/canvas/Pdf.ts", "src/native/Video.ts", "src/native/Camera.ts"]
+export const nativeShared = ["src/native/AuthFrame.ts", "src/native/desktop/Keys.ts", "src/native/desktop/Overlay.ts", "src/native/desktop/CommandKeys.ts", "src/native/desktop/Choices.ts", "src/native/desktop/MenuPanel.ts", "src/native/desktop/Reveal.ts", "src/native/desktop/Pointer.ts", "src/native/StablePanes.ts", "src/native/Theme.ts", "src/native/tokens.ts", "src/native/Icon.ts", "src/native/Layout.ts", "src/native/Direction.ts", "src/native/TileRow.ts", "src/native/AccessibilityState.ts", "src/native/polyfills.ts", "src/native/TextLink.ts", "src/native/LargeTitle.ts", "src/native/BarActions.ts", "src/native/EdgeFade.ts", "src/native/Clipboard.ts", "src/native/canvas/Pdf.ts", "src/native/Video.ts", "src/native/Camera.ts"]
 
 /**
  * Pieces that only mean something in a browser, with why. Every other catalog piece gets a native
@@ -926,8 +928,6 @@ export const webOnly: Readonly<Record<string, string>> = {
 	"key-hints": "a phone has no hardware keyboard to show keys for",
 	"page-keys": "a phone has no hardware keyboard to map",
 	"shortcut-editor": "a phone has no hardware keyboard to map",
-	"hover-card": "a phone has no hover",
-	tooltip: "a phone has no hover; the hint belongs in the control's label",
 }
 
 /** Folders whose files load only on their host: the browser's "all" item leaves them out. */
