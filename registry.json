@@ -24296,6 +24296,11 @@
           "target": "~/src/ui/uicontext/components/domain/Upload.ts"
         },
         {
+          "path": "src/domain/Utf8.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Utf8.ts"
+        },
+        {
           "path": "src/icons/agent.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/icons/agent.ts"
@@ -39874,6 +39879,11 @@
           "target": "~/src/ui/uicontext/components/domain/Upload.ts"
         },
         {
+          "path": "src/domain/Utf8.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Utf8.ts"
+        },
+        {
           "path": "src/icons/agent.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/icons/agent.ts"
@@ -51034,6 +51044,11 @@
           "target": "~/src/ui/uicontext/components/domain/Upload.ts"
         },
         {
+          "path": "src/domain/Utf8.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Utf8.ts"
+        },
+        {
           "path": "src/domain/Viewers.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/Viewers.ts"
@@ -54526,6 +54541,11 @@
           "target": "~/src/ui/uicontext/components/domain/Upload.ts"
         },
         {
+          "path": "src/domain/Utf8.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Utf8.ts"
+        },
+        {
           "path": "src/domain/Viewers.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/Viewers.ts"
@@ -57365,6 +57385,11 @@
           "path": "src/domain/Upload.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/Upload.ts"
+        },
+        {
+          "path": "src/domain/Utf8.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Utf8.ts"
         },
         {
           "path": "src/icons/agent.ts",
@@ -60866,6 +60891,11 @@
           "path": "src/domain/Upload.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/Upload.ts"
+        },
+        {
+          "path": "src/domain/Utf8.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Utf8.ts"
         },
         {
           "path": "src/editor/InlineMarkdown.ts",
@@ -83523,6 +83553,11 @@
           "target": "~/src/ui/uicontext/components/domain/Upload.ts"
         },
         {
+          "path": "src/domain/Utf8.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Utf8.ts"
+        },
+        {
           "path": "src/locale/en/upload.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/locale/en/upload.ts"
@@ -83634,6 +83669,11 @@
           "path": "src/domain/Upload.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/Upload.ts"
+        },
+        {
+          "path": "src/domain/Utf8.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Utf8.ts"
         },
         {
           "path": "src/icons/agent.ts",
@@ -84954,6 +84994,11 @@
           "target": "~/src/ui/uicontext/components/domain/Upload.ts"
         },
         {
+          "path": "src/domain/Utf8.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Utf8.ts"
+        },
+        {
           "path": "src/locale/en/upload.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/locale/en/upload.ts"
@@ -85065,6 +85110,11 @@
           "path": "src/domain/Upload.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/Upload.ts"
+        },
+        {
+          "path": "src/domain/Utf8.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Utf8.ts"
         },
         {
           "path": "src/icons/agent.ts",
@@ -91618,6 +91668,11 @@
           "target": "~/src/ui/uicontext/components/domain/Upload.ts"
         },
         {
+          "path": "src/domain/Utf8.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Utf8.ts"
+        },
+        {
           "path": "src/editor/InlineMarkdown.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/editor/InlineMarkdown.ts"
@@ -93585,6 +93640,11 @@
           "target": "~/src/ui/uicontext/components/domain/Upload.ts"
         },
         {
+          "path": "src/domain/Utf8.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Utf8.ts"
+        },
+        {
           "path": "src/icons/agent.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/icons/agent.ts"
@@ -94069,6 +94129,11 @@
           "path": "src/domain/Upload.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/Upload.ts"
+        },
+        {
+          "path": "src/domain/Utf8.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Utf8.ts"
         },
         {
           "path": "src/editor/InlineMarkdown.ts",
@@ -100880,6 +100945,11 @@
           "target": "~/src/ui/uicontext/components/domain/Upload.ts"
         },
         {
+          "path": "src/domain/Utf8.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Utf8.ts"
+        },
+        {
           "path": "src/domain/Viewers.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/Viewers.ts"
@@ -101430,6 +101500,11 @@
           "target": "~/src/ui/uicontext/components/templates/shared/leave.ts"
         },
         {
+          "path": "src/templates/shared/leaveState.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/templates/shared/leaveState.ts"
+        },
+        {
           "path": "src/templates/shared/links.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/templates/shared/links.ts"
@@ -101975,6 +102050,11 @@
           "target": "~/src/ui/uicontext/components/domain/Upload.ts"
         },
         {
+          "path": "src/domain/Utf8.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Utf8.ts"
+        },
+        {
           "path": "src/domain/WorkspaceAdmin.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/WorkspaceAdmin.ts"
@@ -102443,6 +102523,11 @@
           "path": "src/templates/shared/leave.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/templates/shared/leave.ts"
+        },
+        {
+          "path": "src/templates/shared/leaveState.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/templates/shared/leaveState.ts"
         },
         {
           "path": "src/templates/shared/links.ts",
@@ -104406,6 +104491,11 @@
           "path": "src/templates/shared/leave.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/templates/shared/leave.ts"
+        },
+        {
+          "path": "src/templates/shared/leaveState.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/templates/shared/leaveState.ts"
         },
         {
           "path": "src/templates/shared/links.ts",
@@ -109168,6 +109258,11 @@
           "target": "~/src/ui/uicontext/components/domain/Upload.ts"
         },
         {
+          "path": "src/domain/Utf8.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Utf8.ts"
+        },
+        {
           "path": "src/editor/InlineMarkdown.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/editor/InlineMarkdown.ts"
@@ -110085,6 +110180,11 @@
           "path": "src/domain/Upload.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/Upload.ts"
+        },
+        {
+          "path": "src/domain/Utf8.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Utf8.ts"
         },
         {
           "path": "src/domain/Viewers.ts",
@@ -111172,9 +111272,9 @@
           "target": "~/src/ui/uicontext/components/templates/shared/clock.ts"
         },
         {
-          "path": "src/templates/shared/leave.ts",
+          "path": "src/templates/shared/leaveState.ts",
           "type": "registry:file",
-          "target": "~/src/ui/uicontext/components/templates/shared/leave.ts"
+          "target": "~/src/ui/uicontext/components/templates/shared/leaveState.ts"
         },
         {
           "path": "src/templates/shared/native/leave.ts",
@@ -111834,6 +111934,11 @@
           "path": "src/domain/Upload.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/Upload.ts"
+        },
+        {
+          "path": "src/domain/Utf8.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Utf8.ts"
         },
         {
           "path": "src/domain/WorkspaceAdmin.ts",
@@ -113345,6 +113450,11 @@
           "target": "~/src/ui/uicontext/components/domain/Upload.ts"
         },
         {
+          "path": "src/domain/Utf8.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Utf8.ts"
+        },
+        {
           "path": "src/domain/WorkspaceAdmin.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/WorkspaceAdmin.ts"
@@ -114596,6 +114706,11 @@
           "path": "src/domain/Upload.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/Upload.ts"
+        },
+        {
+          "path": "src/domain/Utf8.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Utf8.ts"
         },
         {
           "path": "src/editor/InlineMarkdown.ts",
@@ -117451,6 +117566,11 @@
           "target": "~/src/ui/uicontext/components/domain/Upload.ts"
         },
         {
+          "path": "src/domain/Utf8.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Utf8.ts"
+        },
+        {
           "path": "src/domain/Workspace.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/Workspace.ts"
@@ -118594,6 +118714,11 @@
           "target": "~/src/ui/uicontext/components/domain/Upload.ts"
         },
         {
+          "path": "src/domain/Utf8.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Utf8.ts"
+        },
+        {
           "path": "src/frame.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/frame.ts"
@@ -119463,6 +119588,11 @@
           "path": "src/domain/Upload.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/Upload.ts"
+        },
+        {
+          "path": "src/domain/Utf8.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Utf8.ts"
         },
         {
           "path": "src/domain/Viewers.ts",
@@ -120909,6 +121039,11 @@
           "target": "~/src/ui/uicontext/components/domain/Upload.ts"
         },
         {
+          "path": "src/domain/Utf8.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Utf8.ts"
+        },
+        {
           "path": "src/domain/WorkspaceAdmin.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/WorkspaceAdmin.ts"
@@ -122274,6 +122409,11 @@
           "target": "~/src/ui/uicontext/components/domain/Upload.ts"
         },
         {
+          "path": "src/domain/Utf8.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Utf8.ts"
+        },
+        {
           "path": "src/domain/WorkspaceAdmin.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/WorkspaceAdmin.ts"
@@ -123335,6 +123475,11 @@
           "path": "src/domain/Upload.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/Upload.ts"
+        },
+        {
+          "path": "src/domain/Utf8.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Utf8.ts"
         },
         {
           "path": "src/editor/InlineMarkdown.ts",

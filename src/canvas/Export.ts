@@ -1,3 +1,4 @@
+import * as Base64 from "effect/encoding/Base64"
 import { defaultInk, defaultSticky, inkOn, parseHex, toCss, toHex } from "./Color.ts"
 import { type Box, mainCluster, union } from "./Geometry.ts"
 import { angularWedges, gradientLine, sortedStops } from "./Paint.ts"
@@ -285,15 +286,5 @@ export const sceneToSvg = (shapes: ReadonlyArray<Shape>, options: SvgOptions, id
 /** An SVG document as an address an <img> can show. */
 export const svgDataUrl = (svg: string) => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`
 
-const BASE64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
-
 /** `svg` as a base64 data URL: a file a phone's share sheet can send, to save or open elsewhere. */
-export const svgFileUrl = (svg: string) => {
-	const bytes = new TextEncoder().encode(svg)
-	let out = ""
-	for (let i = 0; i < bytes.length; i += 3) {
-		const n = (bytes[i]! << 16) | ((bytes[i + 1] ?? 0) << 8) | (bytes[i + 2] ?? 0)
-		out += BASE64[n >> 18]! + BASE64[(n >> 12) & 63]! + (i + 1 < bytes.length ? BASE64[(n >> 6) & 63]! : "=") + (i + 2 < bytes.length ? BASE64[n & 63]! : "=")
-	}
-	return `data:image/svg+xml;base64,${out}`
-}
+export const svgFileUrl = (svg: string) => `data:image/svg+xml;base64,${Base64.encode(svg)}`

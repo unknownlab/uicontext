@@ -10,6 +10,8 @@ import { entryOf, makeNativeApp, run } from "./native-app.ts"
 const work = await realpath(await mkdtemp(join(tmpdir(), "uicontext-native-")))
 try {
 	const { app, templates } = await makeNativeApp(work)
+	// The repo also builds web views: its DOM declarations can mask errors in the installed app.
+	run(app, "npx", ["tsc", "--noEmit", "-p", "tsconfig.uicontext.json"])
 	const setup = await readFile(join(app, "index.js"), "utf8")
 	await writeFile(join(app, "index.js"), [setup, ...templates.map((name) => `import "./${entryOf(name)}"`), ""].join("\n"))
 	for (const platform of ["ios", "android"]) {

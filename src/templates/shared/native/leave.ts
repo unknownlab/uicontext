@@ -1,6 +1,6 @@
 import { Component, Mount } from "effect/ui"
 import { Effect, type Schema, Stream } from "effect"
-import { leaveState } from "../leave.ts"
+import { leaveState } from "../leaveState.ts"
 
 // The phone's save on leave: an autosave waits for a pause in the typing, so going Back inside that
 // wait would drop what was typed last. Put the mount on a view around the fields and pass the screen's

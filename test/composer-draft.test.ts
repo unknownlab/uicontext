@@ -130,18 +130,9 @@ describe("a draft kept under its key", () => {
 		}))))
 })
 
-/** A web `Storage`, as a browser has one: entries behind `getItem`, `setItem` and `removeItem`. */
-class MemoryStorage implements Storage {
+/** Only the three operations a draft needs, even on a host without the DOM's Storage. */
+class MemoryStorage {
 	readonly entries = new Map<string, string>()
-	get length() {
-		return this.entries.size
-	}
-	clear() {
-		this.entries.clear()
-	}
-	key(index: number) {
-		return [...this.entries.keys()][index] ?? null
-	}
 	getItem(name: string) {
 		return this.entries.get(name) ?? null
 	}

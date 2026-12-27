@@ -26,8 +26,9 @@ describe("zip", () => {
 		expect(safeFileName("  ..  ")).toBe("Untitled")
 	})
 
-	it("reads deflated files without the platform's decompressor, as on a phone", async () => {
-		vi.stubGlobal("DecompressionStream", undefined)
+	it.each(["browser", "no decompressor", "no blob streams"])("reads deflated files: %s", async (host) => {
+		if (host === "no decompressor") vi.stubGlobal("DecompressionStream", undefined)
+		if (host === "no blob streams") vi.stubGlobal("Blob", class {})
 		// a stored zip, with its one file deflated in place: method 8, the compressed size
 		const text = "# Holidays\n\nTwelve a year. ".repeat(40)
 		const packed = deflateRawSync(text)

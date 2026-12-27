@@ -1,5 +1,8 @@
 import { Component, Mount } from "effect/ui"
-import { Effect, Schema, Stream } from "effect"
+import { Effect, type Schema, Stream } from "effect"
+import { leaveState } from "./leaveState.ts"
+
+export { leaveState }
 
 // An autosave waits for a pause in the typing, so leaving inside that wait (Back, a link, closing
 // the tab) would drop what was typed last, and on a busy machine the last keys may not have reached
@@ -8,20 +11,6 @@ import { Effect, Schema, Stream } from "effect"
 // `save`. `save` mustn't wait for an answer the page won't live to hear: a real service sends it with
 // `fetch(url, { keepalive: true })` or `navigator.sendBeacon`; the samples write at once, without
 // their round trip.
-
-const sameFields = (a: unknown, b: unknown) => {
-	const x = a as Record<string, unknown>
-	const y = b as Record<string, unknown>
-	const keys = Object.keys(x)
-	return keys.length === Object.keys(y).length && keys.every((key) => x[key] === y[key])
-}
-
-/**
- * The state a leave mount holds, compared field by field by reference on each render: it is only read
- * on leaving, and comparing a long page's body through the schema costs more than a frame a keystroke.
- */
-export const leaveState = <S extends Schema.Struct<Schema.Struct.Fields>>(state: S): S =>
-	state.annotate({ toEquivalence: () => sameFields }) as unknown as S
 
 /**
  * A mount that saves what's unsaved when the person leaves. Put it on an element around the fields,

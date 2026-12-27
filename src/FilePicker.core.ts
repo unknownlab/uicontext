@@ -1,6 +1,8 @@
 import { Command, Component, UiSchema } from "effect/ui"
-import { Effect, Layer, Schema } from "effect"
+import { Effect, Layer, Result, Schema } from "effect"
+import * as Base64 from "effect/encoding/Base64"
 import { matchesType } from "./domain/Upload.ts"
+import { decodeUtf8, encodeUtf8 } from "./domain/Utf8.ts"
 import { localeSource } from "./locale/key.ts"
 import { themeSource } from "./theme/key.ts"
 
@@ -132,14 +134,15 @@ export const typeOfName = (name: string): string => MIME[name.split(".").at(-1)?
 export const isImage = (file: Pick<PickedFile, "type" | "name">) => (file.type || typeOfName(file.name)).startsWith("image/")
 
 /** Bytes as base64. */
-export const toBase64 = (bytes: Uint8Array): string => {
-	let out = ""
-	for (let i = 0; i < bytes.length; i += 0x8000) out += String.fromCharCode(...bytes.subarray(i, i + 0x8000))
-	return btoa(out)
-}
+export const toBase64 = (bytes: Uint8Array): string => Base64.encode(bytes)
 
-/** Base64 as bytes. */
-export const fromBase64 = (base64: string): Uint8Array<ArrayBuffer> => Uint8Array.from(atob(base64), (c) => c.charCodeAt(0))
+/** Standard base64 as bytes, accepting missing padding and ASCII whitespace as a browser does. */
+export const fromBase64 = (base64: string): Uint8Array<ArrayBuffer> => {
+	const text = base64.replace(/[\t\n\f\r ]/gu, "")
+	if (/[-_]/u.test(text)) throw new Error("Invalid base64")
+	const bytes = Result.getOrThrow(Base64.decodeLenient(text))
+	return bytes.buffer instanceof ArrayBuffer ? new Uint8Array(bytes.buffer, bytes.byteOffset, bytes.byteLength) : bytes.slice()
+}
 
 /** A picked file's bytes, from a pick with `read: "bytes"`: empty when it wasn't read. */
 export const bytesOf = (file: Pick<PickedFile, "base64">): Uint8Array<ArrayBuffer> => fromBase64(file.base64 ?? "")
@@ -148,10 +151,10 @@ export const bytesOf = (file: Pick<PickedFile, "base64">): Uint8Array<ArrayBuffe
 const dataUriBytes = (uri: string): Uint8Array<ArrayBuffer> => {
 	const comma = uri.indexOf(",")
 	const body = uri.slice(comma + 1)
-	return uri.slice(0, comma).endsWith(";base64") ? fromBase64(body) : new TextEncoder().encode(decodeURIComponent(body))
+	return uri.slice(0, comma).endsWith(";base64") ? fromBase64(body) : encodeUtf8(decodeURIComponent(body))
 }
 
-const readDataUri = (uri: string): string => new TextDecoder().decode(dataUriBytes(uri))
+const readDataUri = (uri: string): string => decodeUtf8(dataUriBytes(uri))
 
 /**
  * `PickFiles` over the app's pickers. A source without `files` or `photos` fails the pick as
@@ -218,7 +221,7 @@ export interface SampleFile {
 export const sampleBytesFile = (name: string, type: string, bytes: Uint8Array): SampleFile => ({ name, type, size: bytes.length, uri: `data:${type};base64,${toBase64(bytes)}` })
 
 /** A sample file holding `text`, for `sampleFilePicker`. */
-export const sampleTextFile = (name: string, type: string, text: string): SampleFile => ({ name, type, size: new TextEncoder().encode(text).length, uri: `data:${type};charset=utf-8,${encodeURIComponent(text)}` })
+export const sampleTextFile = (name: string, type: string, text: string): SampleFile => ({ name, type, size: encodeUtf8(text).length, uri: `data:${type};charset=utf-8,${encodeURIComponent(text)}` })
 
 // a photo: a soft sky, a table and one object on it, in the given colors
 const photo = (name: string, sky: string, table: string, thing: string, shape: string): SampleFile => ({

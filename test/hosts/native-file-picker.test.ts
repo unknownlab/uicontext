@@ -2,8 +2,8 @@ import * as Native from "@effect/ui-native/Native"
 import { Component, UiSchema } from "effect/ui"
 import { Locator, Play, Story } from "effect/ui/testing"
 import { Effect, type Layer, type Result, Schema } from "effect"
-import { describe, expect, it } from "vitest"
-import { bytesOf, FilePickerMessage, filePickerLayer, PickedFile, PickFailed, PickFiles, sampleBytesFile, sampleFilePicker, sampleFiles } from "../../src/FilePicker.core.ts"
+import { describe, expect, it, vi } from "vitest"
+import { bytesOf, FilePickerMessage, filePickerLayer, PickedFile, PickFailed, PickFiles, sampleBytesFile, sampleFilePicker, sampleFiles, sampleTextFile, toBase64, fromBase64 } from "../../src/FilePicker.core.ts"
 import { FilePicker, PickedFiles } from "../../src/native/FilePicker.ts"
 import { themeSource } from "../../src/native/Theme.ts"
 import { role, run } from "./native.ts"
@@ -46,6 +46,23 @@ describe("PickFiles", () => {
 		expect(sample._tag === "Success" && bytesOf(sample.success[0]!)).toEqual(zip)
 		const missing = await pick(filePickerLayer({ files: () => Promise.resolve([{ uri: "file:///a.zip" }]) }), { from: "files", read: "bytes" })
 		expect(missing._tag === "Failure" && missing.failure).toMatchObject({ reason: "unreadable", file: "a.zip" })
+	})
+
+	it("round trips binary and UTF-8 data without the browser's base64 globals", async () => {
+		vi.stubGlobal("atob", undefined).stubGlobal("btoa", undefined)
+		try {
+			const bytes = new Uint8Array([0, 255, 254, 1])
+			expect(toBase64(bytes)).toBe("AP/+AQ==")
+			expect(fromBase64("AP/\n+ AQ")).toEqual(bytes)
+			expect(() => fromBase64("AA=")).toThrow()
+			expect(() => fromBase64("??")).toThrow()
+			const note = sampleTextFile("note.md", "text/markdown", "☕ café")
+			expect(note.size).toBe(9)
+			const result = await pick(sampleFilePicker([note]), { from: "files", read: "text" })
+			expect(result._tag === "Success" && result.success[0]?.text).toBe("☕ café")
+		} finally {
+			vi.unstubAllGlobals()
+		}
 	})
 
 	it("leaves out files of other types, and refuses a pick with none of the right type", async () => {

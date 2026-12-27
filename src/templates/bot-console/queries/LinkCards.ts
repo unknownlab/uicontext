@@ -11,7 +11,7 @@ export class LinkCards extends Command.Service<LinkCards>()("bot-console/LinkCar
 	success: Schema.NullOr(Schema.Array(LinkPreview)),
 }) {
 	static readonly layer = this.toLayer(Bots.useSync((bots) => ({ urls }) =>
-		bots.linkCards === undefined || (typeof document !== "undefined" && document.hidden)
+		bots.linkCards === undefined || (globalThis as { document?: { hidden: boolean } }).document?.hidden === true
 			? Effect.succeed(null)
 			: bots.linkCards(urls).pipe(Effect.orElseSucceed(() => null))))
 }

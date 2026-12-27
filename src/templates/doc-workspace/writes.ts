@@ -24,6 +24,7 @@ import { GetPage } from "./queries/GetPage.ts"
 import { rowTemplateBlocks } from "./domain/Templates.ts"
 import { ListTrash } from "./queries/ListTrash.ts"
 import { filesIn, ZipUnreadable } from "../../domain/Zip.ts"
+import { decodeUtf8 } from "../../domain/Utf8.ts"
 import { fromBase64 } from "../../FilePicker.core.ts"
 
 // The writes both hosts make, over the `Docs` service. One that answers does so with the service's
@@ -601,15 +602,14 @@ const isZip = (name: string) => /\.zip$/iu.test(name)
  * files, lands under a page of their own with its folders as pages. Answers the page.
  */
 export const importPicked = (docs: Docs["Service"], files: ReadonlyArray<PickedBytes>): Effect.Effect<string, ImportFailed> => {
-	const utf8 = new TextDecoder()
 	const [only] = files
 	if (only === undefined) return Effect.fail(new ImportFailed({ reason: "Choose a file to import." }))
-	if (files.length === 1 && !isZip(only.name)) return Effect.map(docs.importFile(only.name, utf8.decode(only.data)), (page) => page.id)
+	if (files.length === 1 && !isZip(only.name)) return Effect.map(docs.importFile(only.name, decodeUtf8(only.data)), (page) => page.id)
 	return Effect.tryPromise({
 		try: () => filesIn(files),
 		catch: (e) => new ImportFailed({ reason: e instanceof ZipUnreadable ? e.message : "Those files couldn’t be read." }),
 	}).pipe(
-		Effect.flatMap((read) => docs.importFiles(files.length === 1 ? only.name : "Imported files", read.map((file) => ({ path: file.path, text: utf8.decode(file.data) })))),
+		Effect.flatMap((read) => docs.importFiles(files.length === 1 ? only.name : "Imported files", read.map((file) => ({ path: file.path, text: decodeUtf8(file.data) })))),
 		Effect.map((page) => page.id),
 	)
 }

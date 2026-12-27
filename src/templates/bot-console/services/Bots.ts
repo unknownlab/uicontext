@@ -315,6 +315,15 @@ export class Bots extends Context.Service<Bots, {
 		const runs = new Map<string, Fiber.Fiber<void, unknown>>()
 		/** each routine's current signing secret; a real server keeps only a hash */
 		const appSecrets = new Map<string, string>()
+		// A native host may not have Web Crypto. Refuse rather than making a predictable key.
+		const newSecret = Effect.try({
+			try: () => {
+				const crypto = (globalThis as { crypto?: { randomUUID?(): string } }).crypto
+				if (crypto?.randomUUID === undefined) throw new Error("No secure UUID source")
+				return crypto.randomUUID().replaceAll("-", "")
+			},
+			catch: () => new BotRefused({ reason: "This device can't generate a secure key." }),
+		})
 		const busyGroups = new Set<string>()
 		/** bots whose screen a person has taken since it asked */
 		const tookOver = new Set<string>()
@@ -1151,14 +1160,15 @@ export class Bots extends Context.Service<Bots, {
 				yield* guard(yield* routineBot(routine))
 				const r = yield* findRoutine(routine)
 				if (r === undefined) return yield* new BotRefused({ reason: "This routine is gone." })
-				yield* recordChange("routine", r.bot, change === "Create" ? "Added a webhook" : change === "Rotate" ? "Made a new webhook key" : "Removed a webhook", r.name)
 				if (change === "Remove") {
+					yield* recordChange("routine", r.bot, "Removed a webhook", r.name)
 					yield* patchRoutine(routine, (x) => ({ ...x, webhook: undefined }))
 					return null
 				}
 				if (change === "Rotate" && r.webhook === undefined) return yield* new BotRefused({ reason: "This routine has no webhook." })
 				// a real backend keeps only a hash of the key, so it can check a call but never show the key again
-				const key = Redacted.make(`whk_${crypto.randomUUID().replaceAll("-", "")}`)
+				const key = Redacted.make(`whk_${yield* newSecret}`)
+				yield* recordChange("routine", r.bot, change === "Create" ? "Added a webhook" : "Made a new webhook key", r.name)
 				const url = r.webhook?.url ?? `https://hooks.northfield.example/r/${nextId("h")}${routine.replace(/[^a-z0-9]/giu, "").slice(0, 6)}`
 				const madeAt = yield* now
 				yield* patchRoutine(routine, (x) => ({ ...x, webhook: { url, madeAt } }))
@@ -1169,17 +1179,16 @@ export class Bots extends Context.Service<Bots, {
 				yield* guard(yield* routineBot(routine))
 				const r = yield* findRoutine(routine)
 				if (r === undefined) return yield* new BotRefused({ reason: "This routine is gone." })
-				if (change._tag !== "Rotate" || r.appEvent !== undefined) {
-					yield* recordChange("routine", r.bot, change._tag === "Listen" ? `Ran it on ${eventAppName(change.app)} events` : change._tag === "Rotate" ? "Made a new signing secret" : "Stopped app events", r.name)
-				}
 				if (change._tag === "Stop") {
+					yield* recordChange("routine", r.bot, "Stopped app events", r.name)
 					appSecrets.delete(routine)
 					yield* patchRoutine(routine, (x) => ({ ...x, appEvent: undefined }))
 					return null
 				}
 				if (change._tag === "Rotate" && r.appEvent === undefined) return yield* new BotRefused({ reason: "No app runs this routine yet." })
 				const app = change._tag === "Listen" ? change.app : r.appEvent!.app
-				const secret = `whsec_${crypto.randomUUID().replaceAll("-", "")}`
+				const secret = `whsec_${yield* newSecret}`
+				yield* recordChange("routine", r.bot, change._tag === "Listen" ? `Ran it on ${eventAppName(change.app)} events` : "Made a new signing secret", r.name)
 				appSecrets.set(routine, secret)
 				const url = r.appEvent?.url ?? `https://hooks.northfield.example/e/${nextId("e")}${routine.replace(/[^a-z0-9]/giu, "").slice(0, 6)}`
 				const madeAt = yield* now

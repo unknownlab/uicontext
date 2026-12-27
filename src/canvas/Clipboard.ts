@@ -1,4 +1,5 @@
-import { Schema } from "effect"
+import { Result, Schema } from "effect"
+import * as Base64 from "effect/encoding/Base64"
 import { boardShapes } from "./BoardPaste.ts"
 import { Shape } from "./Scene.ts"
 import { htmlToShapes, isHtmlLayout } from "./Html.ts"
@@ -76,12 +77,9 @@ export const readPaste = (data: { readonly html: string; readonly text: string; 
 export const designArchive = (html: string): Uint8Array | null => {
 	if (!html.includes("<!--(")) return null
 	for (const [, , data] of html.replaceAll(/\s+/gu, "").matchAll(/<!--\((\w+)\)([\w+/=-]+)\(\/\1\)-->/gu)) {
-		try {
-			const binary = atob(data!.replaceAll("-", "+").replaceAll("_", "/"))
-			if (binary.length > 12 && /^[a-z]{3}-[a-z.]{4}$/u.test(binary.slice(0, 8))) return Uint8Array.from(binary, (c) => c.charCodeAt(0))
-		} catch {
-			continue
-		}
+		if (data === undefined) continue
+		const bytes = Result.getOrNull(Base64.decodeLenient(data.replaceAll("-", "+").replaceAll("_", "/")))
+		if (bytes !== null && bytes.length > 12 && /^[a-z]{3}-[a-z.]{4}$/u.test(String.fromCharCode(...bytes.subarray(0, 8)))) return bytes
 	}
 	return null
 }

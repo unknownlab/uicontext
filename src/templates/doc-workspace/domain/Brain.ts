@@ -2,6 +2,7 @@ import { Schema } from "effect"
 import type { MenuEntry } from "../../../Menu.core.ts"
 import { type Block, fromMarkdown, plainText } from "../../../Blocks.ts"
 import { fromBase64 } from "../../../FilePicker.core.ts"
+import { decodeUtf8 } from "../../../domain/Utf8.ts"
 import { ancestorsOf, type TreePage } from "../../../domain/PageTree.ts"
 import { nameOf, type Page, type PageInfo, type Teamspace } from "./Doc.ts"
 import { formatTime } from "../../../domain/Time.ts"
@@ -152,7 +153,7 @@ const fileAsPage = (file: AskFile): Page | null => {
 	if (!readableFile.test(file.name) && !file.mime.startsWith("text/")) return null
 	let text: string
 	try {
-		text = new TextDecoder().decode(fromBase64(file.data))
+		text = decodeUtf8(fromBase64(file.data))
 	} catch {
 		return null
 	}

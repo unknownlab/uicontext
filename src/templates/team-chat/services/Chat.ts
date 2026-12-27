@@ -385,6 +385,10 @@ const hugeState = (): State => {
 // --- what the reader keeps between visits ------------------------------------------------------------
 
 const STORAGE_KEY = "uicontext:team-chat:v4"
+const host = globalThis as {
+	readonly localStorage?: { getItem(key: string): string | null; setItem(key: string, value: string): void }
+	readonly navigator?: { onLine?: boolean }
+}
 
 const pushOf = (state: State, id: string) => {
 	const level = state.push?.[id]
@@ -395,7 +399,7 @@ type Kept = Pick<State, "lastRead" | "threadRead" | "followed" | "drafts" | "sec
 
 const load = (state: State): State => {
 	try {
-		const raw = globalThis.localStorage?.getItem(STORAGE_KEY)
+		const raw = host.localStorage?.getItem(STORAGE_KEY)
 		if (raw === null || raw === undefined) return state
 		const kept = JSON.parse(raw) as Partial<Kept>
 		// a section the sample doesn't have any more is dropped; rows keep the reader's order
@@ -413,7 +417,7 @@ const keep = (state: State) => {
 			notify: state.notify, push: state.push ?? {}, muted: state.muted, saved: state.saved, status: state.status, away: state.away, pausedUntil: state.pausedUntil, prefs: state.prefs,
 			activityRead: state.activityRead, reminders: state.reminders, done: state.done, conversations: state.conversations, admin: state.admin,
 		}
-		globalThis.localStorage?.setItem(STORAGE_KEY, JSON.stringify(kept))
+		host.localStorage?.setItem(STORAGE_KEY, JSON.stringify(kept))
 	} catch {
 		// storage can be full or blocked: the reader keeps this session's state
 	}
@@ -1245,7 +1249,7 @@ const make = (initial: State, persist: boolean, hub: PubSub.PubSub<ChatEvent>) =
 			return { parent: view(found, conversation), replies: replies.map((r) => view(r, conversation)), following: followsThread({ starter: found.actor.id, repliers: replies.map((r) => r.actor.id) }, me.id, state.followed[parent]) }
 		})),
 		post: (post) => roundTrip(Effect.gen(function* () {
-			if (typeof navigator !== "undefined" && navigator.onLine === false) return yield* new ChatRefused({ reason: "You’re offline. Your message wasn’t sent." })
+			if (host.navigator?.onLine === false) return yield* new ChatRefused({ reason: "You’re offline. Your message wasn’t sent." })
 			const conversation = yield* Effect.mapError(info(post.conversation), () => new ChatRefused({ reason: "That conversation is gone." }))
 			if (conversation.archived === true) return yield* new ChatRefused({ reason: `#${conversation.name} is archived.` })
 			if (conversation.readOnly === true) return yield* new ChatRefused({ reason: "Only admins can post here." })

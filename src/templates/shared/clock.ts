@@ -55,4 +55,7 @@ export const clock = <M>(ticked: (now: string) => M) =>
  * cursors stay where they are.
  */
 export const presenceTicks = (every: Parameters<typeof Stream.tick>[0]): Stream.Stream<void> =>
-	Stream.suspend(() => (globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true ? Stream.empty : Stream.tick(every)))
+	Stream.suspend(() => {
+		const host = globalThis as { matchMedia?(query: string): { matches: boolean } }
+		return host.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true ? Stream.empty : Stream.tick(every)
+	})

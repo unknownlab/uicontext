@@ -16,7 +16,20 @@ export { attentionCount, type Notice, noticesBetween, titleWithCount, type Watch
 export const NotificationPermission = /* @__PURE__ */ Schema.Literals(["default", "granted", "denied", "unsupported"])
 export type NotificationPermission = typeof NotificationPermission.Type
 
-const api = () => (typeof globalThis.Notification === "function" ? globalThis.Notification : undefined)
+// Templates share these commands with phones, where browser permissions don't exist.
+interface Browser {
+	readonly Notification?: {
+		new (title: string, options: { body: string; tag: string }): { onclick: (() => void) | null; close(): void }
+		readonly permission: NotificationPermission
+		requestPermission(): Promise<NotificationPermission>
+	}
+	readonly localStorage?: { getItem(key: string): string | null; setItem(key: string, value: string): void; removeItem(key: string): void }
+	readonly document?: { readonly visibilityState: string }
+	focus?(): void
+}
+
+const browser = globalThis as Browser
+const api = () => (typeof browser.Notification === "function" ? browser.Notification : undefined)
 
 /** Whether the browser may show notifications now: "default" until the person answers. */
 export const notificationPermission = (): NotificationPermission => api()?.permission ?? "unsupported"
@@ -26,7 +39,7 @@ const OFF_KEY = "uicontext.notifications.off"
 /** Whether the person wants notifications in this browser: yes unless they turned them off here. */
 export const notificationsWanted = (): boolean => {
 	try {
-		return globalThis.localStorage?.getItem(OFF_KEY) !== "1"
+		return browser.localStorage?.getItem(OFF_KEY) !== "1"
 	} catch {
 		return true
 	}
@@ -34,8 +47,8 @@ export const notificationsWanted = (): boolean => {
 
 const keepWanted = (on: boolean) => {
 	try {
-		if (on) globalThis.localStorage?.removeItem(OFF_KEY)
-		else globalThis.localStorage?.setItem(OFF_KEY, "1")
+		if (on) browser.localStorage?.removeItem(OFF_KEY)
+		else browser.localStorage?.setItem(OFF_KEY, "1")
 	} catch {
 		// private windows may refuse storage
 	}
@@ -71,12 +84,12 @@ export const ShowNotice = /* @__PURE__ */ Command.make("Notifications.Show", {
 	Effect.sync(() => {
 		const n = api()
 		if (n === undefined || n.permission !== "granted" || !notificationsWanted()) return Component.noop
-		if (onlyHidden === true && typeof document !== "undefined" && document.visibilityState === "visible") return Component.noop
+		if (onlyHidden === true && browser.document?.visibilityState === "visible") return Component.noop
 		try {
 			const shown = new n(notice.title, { body: notice.body, tag: notice.id })
 			// a press brings the tab forward; the app routes there from its own state
 			shown.onclick = () => {
-				globalThis.focus()
+				browser.focus?.()
 				shown.close()
 			}
 		} catch {

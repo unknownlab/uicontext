@@ -12,8 +12,11 @@ import { sampleClock, sampleNow } from "./clock.ts"
 // leaves `import.meta` unset, so the check for a location comes first. There an app launched to show
 // a fixture says which with `launchWithFixture` before the services start.
 let launched: string | null = null
-const fixtureParam = (): string | null =>
-	(typeof location !== "undefined" && import.meta.env?.DEV === true ? new URLSearchParams(location.search).get("fixture") : null) ?? launched
+type DevModule = { readonly env?: { readonly DEV?: boolean } }
+const fixtureParam = (): string | null => {
+	const location = (globalThis as { location?: { search: string } }).location
+	return (typeof location !== "undefined" && (import.meta as DevModule).env?.DEV === true ? new URLSearchParams(location.search).get("fixture") : null) ?? launched
+}
 
 /**
  * On a device, where no URL can ask: the fixture the sample services start from (`worst`, `empty`,

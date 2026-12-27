@@ -57,13 +57,20 @@ const KeptWords = /* @__PURE__ */ Schema.Struct({ text: Schema.String })
 const decodeKept = /* @__PURE__ */ Schema.decodeUnknownOption(Schema.fromJsonString(KeptWords))
 const encodeKept = /* @__PURE__ */ Schema.encodeSync(Schema.fromJsonString(KeptWords))
 
+/** Just the operations drafts use, so importing a core doesn't require the DOM's Storage type. */
+interface DraftStorage {
+	getItem(key: string): string | null
+	setItem(key: string, value: string): void
+	removeItem(key: string): void
+}
+
 /**
  * Keeps drafts in a web `Storage`: a tab's session storage, so a reload brings a draft back and a
  * closed tab lets it go; or the browser's local storage, to keep it longer. A browser that refuses
  * its storage (private mode, a full quota) keeps nothing, and nothing fails.
  */
-export const storageKeptDrafts = (storage: () => Storage | null | undefined): KeptDraftStore => {
-	const safely = <A>(run: (storage: Storage) => A): A | undefined => {
+export const storageKeptDrafts = (storage: () => DraftStorage | null | undefined): KeptDraftStore => {
+	const safely = <A>(run: (storage: DraftStorage) => A): A | undefined => {
 		try {
 			const found = storage()
 			return found === null || found === undefined ? undefined : run(found)

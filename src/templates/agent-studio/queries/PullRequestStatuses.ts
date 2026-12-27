@@ -12,7 +12,7 @@ export class PullRequestStatuses extends Command.Service<PullRequestStatuses>()(
 	success: Schema.NullOr(Schema.Array(PullRequestLink)),
 }) {
 	static readonly layer = this.toLayer(Workspaces.useSync((workspaces) => ({ urls }) =>
-		workspaces.pullRequestStatuses === undefined || (typeof document !== "undefined" && document.hidden)
+		workspaces.pullRequestStatuses === undefined || (globalThis as { document?: { hidden: boolean } }).document?.hidden === true
 			? Effect.succeed(null)
 			: workspaces.pullRequestStatuses(urls).pipe(Effect.orElseSucceed(() => null))))
 }

@@ -1,4 +1,5 @@
 import { inflate } from "./Inflate.ts"
+import { decodeUtf8, encodeUtf8 } from "./Utf8.ts"
 
 // A zip of files, stored as they are (no compression): what an export of Markdown and CSV needs, and
 // any unzip tool opens. Names are UTF-8; a folder is a path with "/" in it.
@@ -28,14 +29,13 @@ export const crc32 = (bytes: Uint8Array): number => {
 
 /** The files as one zip. `at` is when they were written, as the zip's dates show it. */
 export const zipFiles = (entries: ReadonlyArray<ZipEntry>, at: Date = new Date(0)): Uint8Array<ArrayBuffer> => {
-	const utf8 = new TextEncoder()
 	// DOS time and date, which start in 1980
 	const year = Math.max(1980, at.getUTCFullYear())
 	const time = (at.getUTCHours() << 11) | (at.getUTCMinutes() << 5) | (at.getUTCSeconds() >> 1)
 	const date = ((year - 1980) << 9) | ((at.getUTCMonth() + 1) << 5) | at.getUTCDate()
 	const files = entries.map((e) => {
-		const data = typeof e.data === "string" ? utf8.encode(e.data) : e.data
-		return { name: utf8.encode(e.path), data, crc: crc32(data) }
+		const data = typeof e.data === "string" ? encodeUtf8(e.data) : e.data
+		return { name: encodeUtf8(e.path), data, crc: crc32(data) }
 	})
 	const local = files.reduce((n, f) => n + 30 + f.name.length + f.data.length, 0)
 	const central = files.reduce((n, f) => n + 46 + f.name.length, 0)
@@ -67,9 +67,16 @@ export const zipFiles = (entries: ReadonlyArray<ZipEntry>, at: Date = new Date(0
 /** Why a zip couldn't be read, in a sentence. */
 export class ZipUnreadable extends Error {}
 
-// the platform's decompressor where there is one (browsers); plain code on a phone
+// A phone may have Blob without streams. Use the plain inflater unless the whole pipeline exists.
+declare const DecompressionStream: new (format: "deflate-raw") => unknown
+declare const Blob: {
+	new (parts: Array<Uint8Array>): { stream(): { pipeThrough(transform: unknown): unknown } }
+	readonly prototype: { stream?: unknown }
+}
+declare const Response: new (body: unknown) => { arrayBuffer(): Promise<ArrayBuffer> }
+
 const deflated = async (raw: Uint8Array, name: string): Promise<Uint8Array> => {
-	if (typeof DecompressionStream === "undefined") {
+	if (typeof DecompressionStream !== "function" || typeof Blob !== "function" || typeof Blob.prototype.stream !== "function" || typeof Response !== "function") {
 		try {
 			return inflate(raw)
 		} catch {
@@ -95,7 +102,6 @@ export const unzipFiles = async (zip: Uint8Array): Promise<ReadonlyArray<{ reado
 	if (end < 0) throw new ZipUnreadable("That isn't a zip file.")
 	const count = view.getUint16(end + 10, true)
 	let pos = view.getUint32(end + 16, true)
-	const utf8 = new TextDecoder()
 	const out: Array<{ readonly path: string; readonly data: Uint8Array }> = []
 	for (let n = 0; n < count; n++) {
 		if (view.getUint32(pos, true) !== 0x02014b50) throw new ZipUnreadable("The zip's list of files is damaged.")
@@ -105,7 +111,7 @@ export const unzipFiles = async (zip: Uint8Array): Promise<ReadonlyArray<{ reado
 		const extra = view.getUint16(pos + 30, true)
 		const comment = view.getUint16(pos + 32, true)
 		const local = view.getUint32(pos + 42, true)
-		const path = utf8.decode(zip.subarray(pos + 46, pos + 46 + nameLength))
+		const path = decodeUtf8(zip.subarray(pos + 46, pos + 46 + nameLength))
 		pos += 46 + nameLength + extra + comment
 		const name = path.split("/").at(-1) ?? ""
 		if (path.endsWith("/") || path.startsWith("__MACOSX/") || name.startsWith(".")) continue

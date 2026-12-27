@@ -31,11 +31,19 @@ const files = (dir: string): ReadonlyArray<string> =>
 	)
 
 describe("native apps on a phone's engine", () => {
-	// Metro leaves import.meta itself unset: read it only in a browser, behind a check for a location
+	// Metro leaves import.meta itself unset. Strip only the local type assertion used by
+	// the non-Vite consumer, then require a location guard for every single access.
+	const guarded = (line: string) => !line.replaceAll("(import.meta as DevModule)", "import.meta")
+		.replaceAll('typeof location !== "undefined" && import.meta.env?.', "").includes("import.meta")
+	it("requires the browser guard even with a module type and multiple reads", () => {
+		expect(guarded("(import.meta as DevModule).env?.DEV")).toBe(false)
+		expect(guarded('typeof location !== "undefined" && import.meta.env?.DEV; import.meta.env?.DEV')).toBe(false)
+		expect(guarded('typeof location !== "undefined" && (import.meta as DevModule).env?.DEV')).toBe(true)
+	})
 	it("no source reads import.meta outside a browser", () => {
 		const unguarded = files("src").flatMap((file) =>
 			readFileSync(file, "utf8").split("\n").flatMap((line, i) =>
-				/^\s*(\/\/|\*)/u.test(line) || !line.includes("import.meta") || /typeof location !== "undefined" && import\.meta\.env\?\./u.test(line) ? [] : [`${file}:${i + 1}`],
+				/^\s*(\/\/|\*)/u.test(line) || guarded(line) ? [] : [`${file}:${i + 1}`],
 			),
 		)
 		expect(unguarded).toEqual([])

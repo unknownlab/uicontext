@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs"
 import { dirname, relative, resolve } from "node:path"
 import { Effect, Layer, Redacted, Stream } from "effect"
 import { changePolicySetting, lockedReason, mayChange } from "../../src/domain/ChangePolicy.ts"
-import { describe, expect, it } from "vitest"
+import { describe, expect, it, vi } from "vitest"
 import { formatStamp } from "../../src/domain/Time.ts"
 import { scheduleSentence } from "../../src/ScheduledTasks.ts"
 import { appMentions, askedBefore, cardFields, draftFrom, type Entry, expiresWords, modelOf, planSteps, turnState, type GroupSession, sectionOf, mentionedIn, skillCommands, parseSchedule, possessive, routineName } from "../../src/templates/bot-console/domain/Bot.ts"
@@ -195,6 +195,23 @@ describe("bots: sample service", () => {
 		expect(snippet.endsWith("…")).toBe(true)
 		expect(snippet).toContain("Guji lot")
 		expect(snippetOf("Short one", "guji")).toBe("Short one")
+	})
+
+	it("refuses new secrets without secure randomness and records no change", async () => {
+		vi.stubGlobal("crypto", undefined)
+		try {
+			await run(Effect.gen(function* () {
+				const bots = yield* Bots
+				const before = yield* bots.activity
+				expect((yield* Effect.flip(bots.changeWebhook("briefing", "Create"))).reason).toContain("secure key")
+				if (bots.changeAppEvent === undefined) throw new Error("Expected the sample's app events")
+				expect((yield* Effect.flip(bots.changeAppEvent("post", { _tag: "Listen", app: "issues" }))).reason).toContain("secure key")
+				expect(yield* bots.activity).toEqual(before)
+				expect((yield* first(bots.routines))?.find((r) => r.id === "briefing")?.webhook).toBeUndefined()
+			}))
+		} finally {
+			vi.unstubAllGlobals()
+		}
 	})
 
 	it("gives a routine a webhook whose key shows once, a new key on request, and removes it", () =>
