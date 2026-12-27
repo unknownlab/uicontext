@@ -122838,6 +122838,11 @@
           "target": "~/src/ui/uicontext/components/templates/shop/components/shopStyles.ts"
         },
         {
+          "path": "src/templates/shop/domain/Art.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/templates/shop/domain/Art.ts"
+        },
+        {
           "path": "src/templates/shop/domain/Basket.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/templates/shop/domain/Basket.ts"
@@ -135053,6 +135058,374 @@
           "path": "src/templates/shared/sample.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/templates/shared/sample.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
+        },
+        {
+          "path": "src/variants.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/variants.ts"
+        }
+      ]
+    },
+    {
+      "name": "shop-native",
+      "type": "registry:item",
+      "title": "Shop for Effect UI Native",
+      "description": "The shop template for Effect UI Native: its screens on a native stack, over the same domain, queries and services.",
+      "dependencies": [
+        "@effect/ui-native@4.2.2",
+        "@formatjs/intl-getcanonicallocales@4.0.0",
+        "@formatjs/intl-listformat@9.1.3",
+        "@formatjs/intl-locale@5.5.3",
+        "@formatjs/intl-pluralrules@7.2.1",
+        "@formatjs/intl-relativetimeformat@13.0.6",
+        "effect@4.2.2",
+        "react-native-svg"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/Locale.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/Locale.core.ts"
+        },
+        {
+          "path": "src/Picker.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/Picker.core.ts"
+        },
+        {
+          "path": "src/dates/DateMath.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/dates/DateMath.ts"
+        },
+        {
+          "path": "src/direction/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/direction/key.ts"
+        },
+        {
+          "path": "src/domain/AiFill.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/AiFill.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/domain/Glyph.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Glyph.ts"
+        },
+        {
+          "path": "src/domain/More.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/More.ts"
+        },
+        {
+          "path": "src/domain/OptionTone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/OptionTone.ts"
+        },
+        {
+          "path": "src/domain/Record.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Record.ts"
+        },
+        {
+          "path": "src/domain/RecordChartConfig.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/RecordChartConfig.ts"
+        },
+        {
+          "path": "src/domain/Swatch.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Swatch.ts"
+        },
+        {
+          "path": "src/domain/Time.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Time.ts"
+        },
+        {
+          "path": "src/icons/agent.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/icons/agent.ts"
+        },
+        {
+          "path": "src/icons/paths.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/icons/paths.ts"
+        },
+        {
+          "path": "src/layout/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/layout/key.ts"
+        },
+        {
+          "path": "src/layout/stack.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/layout/stack.ts"
+        },
+        {
+          "path": "src/locale/defaults.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/defaults.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/formControls.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/formControls.ts"
+        },
+        {
+          "path": "src/locale/en/picker.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/picker.ts"
+        },
+        {
+          "path": "src/locale/en/sheet.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/sheet.ts"
+        },
+        {
+          "path": "src/locale/en/showMore.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/showMore.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/native/AccessibilityState.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/AccessibilityState.ts"
+        },
+        {
+          "path": "src/native/Badge.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Badge.ts"
+        },
+        {
+          "path": "src/native/BarActions.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/BarActions.ts"
+        },
+        {
+          "path": "src/native/Button.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Button.ts"
+        },
+        {
+          "path": "src/native/Direction.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Direction.ts"
+        },
+        {
+          "path": "src/native/Glyph.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Glyph.ts"
+        },
+        {
+          "path": "src/native/Icon.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Icon.ts"
+        },
+        {
+          "path": "src/native/InlineNotice.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/InlineNotice.ts"
+        },
+        {
+          "path": "src/native/Layout.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Layout.ts"
+        },
+        {
+          "path": "src/native/Locale.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Locale.ts"
+        },
+        {
+          "path": "src/native/Picker.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Picker.ts"
+        },
+        {
+          "path": "src/native/RadioGroup.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/RadioGroup.ts"
+        },
+        {
+          "path": "src/native/Sheet.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Sheet.ts"
+        },
+        {
+          "path": "src/native/ShowMore.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/ShowMore.ts"
+        },
+        {
+          "path": "src/native/SwatchPicker.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/SwatchPicker.ts"
+        },
+        {
+          "path": "src/native/TextField.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/TextField.ts"
+        },
+        {
+          "path": "src/native/Theme.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Theme.ts"
+        },
+        {
+          "path": "src/native/polyfills.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/polyfills.ts"
+        },
+        {
+          "path": "src/native/tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/tokens.ts"
+        },
+        {
+          "path": "src/templates/shared/Reload.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/templates/shared/Reload.ts"
+        },
+        {
+          "path": "src/templates/shared/clock.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/templates/shared/clock.ts"
+        },
+        {
+          "path": "src/templates/shared/sample.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/templates/shared/sample.ts"
+        },
+        {
+          "path": "src/templates/shop/domain/Art.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/templates/shop/domain/Art.ts"
+        },
+        {
+          "path": "src/templates/shop/domain/Basket.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/templates/shop/domain/Basket.ts"
+        },
+        {
+          "path": "src/templates/shop/domain/Catalog.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/templates/shop/domain/Catalog.ts"
+        },
+        {
+          "path": "src/templates/shop/domain/Money.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/templates/shop/domain/Money.ts"
+        },
+        {
+          "path": "src/templates/shop/domain/Order.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/templates/shop/domain/Order.ts"
+        },
+        {
+          "path": "src/templates/shop/domain/Product.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/templates/shop/domain/Product.ts"
+        },
+        {
+          "path": "src/templates/shop/native/App.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/templates/shop/native/App.ts"
+        },
+        {
+          "path": "src/templates/shop/native/Checkout.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/templates/shop/native/Checkout.ts"
+        },
+        {
+          "path": "src/templates/shop/native/ProductArt.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/templates/shop/native/ProductArt.ts"
+        },
+        {
+          "path": "src/templates/shop/native/main.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/templates/shop/native/main.ts"
+        },
+        {
+          "path": "src/templates/shop/queries/GetBasket.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/templates/shop/queries/GetBasket.ts"
+        },
+        {
+          "path": "src/templates/shop/queries/GetOrder.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/templates/shop/queries/GetOrder.ts"
+        },
+        {
+          "path": "src/templates/shop/queries/GetProduct.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/templates/shop/queries/GetProduct.ts"
+        },
+        {
+          "path": "src/templates/shop/queries/ListProducts.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/templates/shop/queries/ListProducts.ts"
+        },
+        {
+          "path": "src/templates/shop/routes.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/templates/shop/routes.ts"
+        },
+        {
+          "path": "src/templates/shop/services/Shop.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/templates/shop/services/Shop.ts"
+        },
+        {
+          "path": "src/templates/shop/services/seed.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/templates/shop/services/seed.ts"
+        },
+        {
+          "path": "src/templates/shop/writes.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/templates/shop/writes.ts"
         },
         {
           "path": "src/theme/custom.ts",
