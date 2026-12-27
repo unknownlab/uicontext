@@ -20074,6 +20074,11 @@
           "target": "~/src/ui/uicontext/components/Sx.ts"
         },
         {
+          "path": "src/TabStrip.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/TabStrip.core.ts"
+        },
+        {
           "path": "src/TabStrip.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/TabStrip.ts"
@@ -21685,6 +21690,11 @@
           "target": "~/src/ui/uicontext/components/Motion.ts"
         },
         {
+          "path": "src/NavigationMenu.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/NavigationMenu.core.ts"
+        },
+        {
           "path": "src/NavigationMenu.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/NavigationMenu.ts"
@@ -21882,6 +21892,11 @@
           "path": "src/Locale.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/Locale.ts"
+        },
+        {
+          "path": "src/Resizable.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/Resizable.core.ts"
         },
         {
           "path": "src/Resizable.ts",
@@ -56180,6 +56195,11 @@
           "target": "~/src/ui/uicontext/components/Nav.ts"
         },
         {
+          "path": "src/NavigationMenu.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/NavigationMenu.core.ts"
+        },
+        {
           "path": "src/NavigationMenu.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/NavigationMenu.ts"
@@ -56503,6 +56523,11 @@
           "path": "src/RequestNonce.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/RequestNonce.ts"
+        },
+        {
+          "path": "src/Resizable.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/Resizable.core.ts"
         },
         {
           "path": "src/Resizable.ts",
@@ -56918,6 +56943,11 @@
           "path": "src/TabStop.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/TabStop.ts"
+        },
+        {
+          "path": "src/TabStrip.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/TabStrip.core.ts"
         },
         {
           "path": "src/TabStrip.ts",
@@ -78102,6 +78132,461 @@
       ]
     },
     {
+      "name": "tab-strip-core",
+      "type": "registry:item",
+      "title": "Tab Strip core",
+      "description": "The tab strip's Model, messages and update, with no host: write a view for any host.",
+      "dependencies": [
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/TabStrip.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/TabStrip.core.ts"
+        }
+      ]
+    },
+    {
+      "name": "tab-strip-desktop",
+      "type": "registry:item",
+      "title": "Tab Strip for Effect UI Native on desktop",
+      "description": "The tab strip for Effect UI Native on desktop: its core and a desktop view.",
+      "dependencies": [
+        "@effect/ui-native@4.2.2",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/TabStrip.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/TabStrip.core.ts"
+        },
+        {
+          "path": "src/direction/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/direction/key.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/tabStrip.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/tabStrip.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/native/AccessibilityState.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/AccessibilityState.ts"
+        },
+        {
+          "path": "src/native/Button.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Button.ts"
+        },
+        {
+          "path": "src/native/Theme.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Theme.ts"
+        },
+        {
+          "path": "src/native/desktop/Button.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/Button.ts"
+        },
+        {
+          "path": "src/native/desktop/Keys.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/Keys.ts"
+        },
+        {
+          "path": "src/native/desktop/Reveal.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/Reveal.ts"
+        },
+        {
+          "path": "src/native/desktop/TabStrip.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/TabStrip.ts"
+        },
+        {
+          "path": "src/native/tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/tokens.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
+        },
+        {
+          "path": "src/variants.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/variants.ts"
+        }
+      ]
+    },
+    {
+      "name": "navigation-menu-core",
+      "type": "registry:item",
+      "title": "Navigation Menu core",
+      "description": "The navigation menu's Model, messages and update, with no host: write a view for any host.",
+      "dependencies": [
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/NavigationMenu.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/NavigationMenu.core.ts"
+        }
+      ]
+    },
+    {
+      "name": "navigation-menu-desktop",
+      "type": "registry:item",
+      "title": "Navigation Menu for Effect UI Native on desktop",
+      "description": "The navigation menu for Effect UI Native on desktop: its core and a desktop view.",
+      "dependencies": [
+        "@effect/ui-native@4.2.2",
+        "effect@4.2.2",
+        "react-native-svg"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/Menu.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/Menu.core.ts"
+        },
+        {
+          "path": "src/MenuRows.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/MenuRows.ts"
+        },
+        {
+          "path": "src/NavigationMenu.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/NavigationMenu.core.ts"
+        },
+        {
+          "path": "src/direction/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/direction/key.ts"
+        },
+        {
+          "path": "src/domain/AiFill.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/AiFill.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/domain/Glyph.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Glyph.ts"
+        },
+        {
+          "path": "src/domain/OptionTone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/OptionTone.ts"
+        },
+        {
+          "path": "src/domain/Record.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Record.ts"
+        },
+        {
+          "path": "src/domain/RecordChartConfig.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/RecordChartConfig.ts"
+        },
+        {
+          "path": "src/icons/agent.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/icons/agent.ts"
+        },
+        {
+          "path": "src/icons/paths.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/icons/paths.ts"
+        },
+        {
+          "path": "src/locale/en/commandMenu.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/commandMenu.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/native/AccessibilityState.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/AccessibilityState.ts"
+        },
+        {
+          "path": "src/native/Button.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Button.ts"
+        },
+        {
+          "path": "src/native/Glyph.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Glyph.ts"
+        },
+        {
+          "path": "src/native/Icon.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Icon.ts"
+        },
+        {
+          "path": "src/native/Theme.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Theme.ts"
+        },
+        {
+          "path": "src/native/desktop/Button.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/Button.ts"
+        },
+        {
+          "path": "src/native/desktop/MenuPanel.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/MenuPanel.ts"
+        },
+        {
+          "path": "src/native/desktop/NavigationMenu.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/NavigationMenu.ts"
+        },
+        {
+          "path": "src/native/desktop/Reveal.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/Reveal.ts"
+        },
+        {
+          "path": "src/native/desktop/TextField.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/TextField.ts"
+        },
+        {
+          "path": "src/native/tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/tokens.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
+        },
+        {
+          "path": "src/variants.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/variants.ts"
+        }
+      ]
+    },
+    {
+      "name": "resizable-panels-core",
+      "type": "registry:item",
+      "title": "Resizable Panels core",
+      "description": "The resizable panels's Model, messages and update, with no host: write a view for any host.",
+      "dependencies": [
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/Resizable.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/Resizable.core.ts"
+        }
+      ]
+    },
+    {
+      "name": "resizable-panels-desktop",
+      "type": "registry:item",
+      "title": "Resizable Panels for Effect UI Native on desktop",
+      "description": "The resizable panels for Effect UI Native on desktop: its core and a desktop view.",
+      "dependencies": [
+        "@effect/ui-native@4.2.2",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/Resizable.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/Resizable.core.ts"
+        },
+        {
+          "path": "src/direction/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/direction/key.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/resizable.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/resizable.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/native/Theme.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Theme.ts"
+        },
+        {
+          "path": "src/native/desktop/Keys.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/Keys.ts"
+        },
+        {
+          "path": "src/native/desktop/Resizable.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/Resizable.ts"
+        },
+        {
+          "path": "src/native/desktop/Reveal.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/Reveal.ts"
+        },
+        {
+          "path": "src/native/tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/tokens.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
+        }
+      ]
+    },
+    {
       "name": "split-view-native",
       "type": "registry:item",
       "title": "Split View for Effect UI Native",
@@ -84159,6 +84644,139 @@
           "path": "src/native/Theme.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Theme.ts"
+        },
+        {
+          "path": "src/native/tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/tokens.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
+        }
+      ]
+    },
+    {
+      "name": "slider-desktop",
+      "type": "registry:item",
+      "title": "Slider for Effect UI Native on desktop",
+      "description": "The slider for Effect UI Native on desktop: the desktop view, in the browser's options and tokens.",
+      "dependencies": [
+        "@effect/ui-native@4.2.2",
+        "effect@4.2.2",
+        "react-native-svg"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/domain/AiFill.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/AiFill.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/domain/Glyph.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Glyph.ts"
+        },
+        {
+          "path": "src/domain/OptionTone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/OptionTone.ts"
+        },
+        {
+          "path": "src/domain/Record.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Record.ts"
+        },
+        {
+          "path": "src/domain/RecordChartConfig.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/RecordChartConfig.ts"
+        },
+        {
+          "path": "src/icons/agent.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/icons/agent.ts"
+        },
+        {
+          "path": "src/icons/paths.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/icons/paths.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/numberInput.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/numberInput.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/native/AccessibilityState.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/AccessibilityState.ts"
+        },
+        {
+          "path": "src/native/Icon.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Icon.ts"
+        },
+        {
+          "path": "src/native/NumberInput.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/NumberInput.ts"
+        },
+        {
+          "path": "src/native/Slider.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Slider.ts"
+        },
+        {
+          "path": "src/native/Theme.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Theme.ts"
+        },
+        {
+          "path": "src/native/desktop/NumberInput.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/NumberInput.ts"
+        },
+        {
+          "path": "src/native/desktop/Slider.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/Slider.ts"
         },
         {
           "path": "src/native/tokens.ts",
@@ -106367,6 +106985,149 @@
       ]
     },
     {
+      "name": "tree-view-desktop",
+      "type": "registry:item",
+      "title": "Tree View for Effect UI Native on desktop",
+      "description": "The tree view for Effect UI Native on desktop: its core and a desktop view.",
+      "dependencies": [
+        "@effect/ui-native@4.2.2",
+        "effect@4.2.2",
+        "react-native-svg"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/TreeView.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/TreeView.core.ts"
+        },
+        {
+          "path": "src/Typeahead.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/Typeahead.core.ts"
+        },
+        {
+          "path": "src/direction/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/direction/key.ts"
+        },
+        {
+          "path": "src/domain/AiFill.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/AiFill.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/domain/Glyph.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Glyph.ts"
+        },
+        {
+          "path": "src/domain/OptionTone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/OptionTone.ts"
+        },
+        {
+          "path": "src/domain/Record.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Record.ts"
+        },
+        {
+          "path": "src/domain/RecordChartConfig.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/RecordChartConfig.ts"
+        },
+        {
+          "path": "src/icons/agent.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/icons/agent.ts"
+        },
+        {
+          "path": "src/icons/paths.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/icons/paths.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/treeView.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/treeView.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/native/Glyph.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Glyph.ts"
+        },
+        {
+          "path": "src/native/Icon.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Icon.ts"
+        },
+        {
+          "path": "src/native/Theme.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Theme.ts"
+        },
+        {
+          "path": "src/native/desktop/Keys.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/Keys.ts"
+        },
+        {
+          "path": "src/native/desktop/Reveal.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/Reveal.ts"
+        },
+        {
+          "path": "src/native/desktop/TreeView.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/TreeView.ts"
+        },
+        {
+          "path": "src/native/tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/tokens.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
+        }
+      ]
+    },
+    {
       "name": "search-list-core",
       "type": "registry:item",
       "title": "Search List core",
@@ -107465,6 +108226,184 @@
           "path": "src/theme/key.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/theme/key.ts"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-desktop",
+      "type": "registry:item",
+      "title": "Sidebar for Effect UI Native on desktop",
+      "description": "The sidebar for Effect UI Native on desktop: its core and a desktop view.",
+      "dependencies": [
+        "@effect/ui-native@4.2.2",
+        "effect@4.2.2",
+        "react-native-svg"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/Menu.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/Menu.core.ts"
+        },
+        {
+          "path": "src/MenuRows.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/MenuRows.ts"
+        },
+        {
+          "path": "src/Nav.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/Nav.core.ts"
+        },
+        {
+          "path": "src/direction/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/direction/key.ts"
+        },
+        {
+          "path": "src/domain/AiFill.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/AiFill.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/domain/Glyph.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Glyph.ts"
+        },
+        {
+          "path": "src/domain/OptionTone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/OptionTone.ts"
+        },
+        {
+          "path": "src/domain/Record.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Record.ts"
+        },
+        {
+          "path": "src/domain/RecordChartConfig.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/RecordChartConfig.ts"
+        },
+        {
+          "path": "src/icons/agent.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/icons/agent.ts"
+        },
+        {
+          "path": "src/icons/paths.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/icons/paths.ts"
+        },
+        {
+          "path": "src/locale/en/commandMenu.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/commandMenu.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/nav.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/nav.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/native/AccessibilityState.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/AccessibilityState.ts"
+        },
+        {
+          "path": "src/native/Button.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Button.ts"
+        },
+        {
+          "path": "src/native/Glyph.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Glyph.ts"
+        },
+        {
+          "path": "src/native/Icon.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Icon.ts"
+        },
+        {
+          "path": "src/native/Theme.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Theme.ts"
+        },
+        {
+          "path": "src/native/desktop/Button.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/Button.ts"
+        },
+        {
+          "path": "src/native/desktop/MenuPanel.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/MenuPanel.ts"
+        },
+        {
+          "path": "src/native/desktop/Nav.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/Nav.ts"
+        },
+        {
+          "path": "src/native/desktop/Reveal.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/Reveal.ts"
+        },
+        {
+          "path": "src/native/desktop/TextField.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/TextField.ts"
+        },
+        {
+          "path": "src/native/tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/tokens.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
+        },
+        {
+          "path": "src/variants.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/variants.ts"
         }
       ]
     },
@@ -112797,6 +113736,63 @@
           "path": "src/native/Theme.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Theme.ts"
+        },
+        {
+          "path": "src/native/tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/tokens.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
+        }
+      ]
+    },
+    {
+      "name": "scroll-area-desktop",
+      "type": "registry:item",
+      "title": "Scroll Area for Effect UI Native on desktop",
+      "description": "The scroll area for Effect UI Native on desktop: the desktop view, in the browser's options and tokens.",
+      "dependencies": [
+        "@effect/ui-native@4.2.2",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/native/Theme.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Theme.ts"
+        },
+        {
+          "path": "src/native/desktop/Keys.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/Keys.ts"
+        },
+        {
+          "path": "src/native/desktop/Reveal.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/Reveal.ts"
+        },
+        {
+          "path": "src/native/desktop/ScrollArea.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/ScrollArea.ts"
         },
         {
           "path": "src/native/tokens.ts",

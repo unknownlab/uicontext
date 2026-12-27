@@ -14,9 +14,9 @@ export const focusEditor = Command.make("Gpui.FocusQuery", { args: {} }, () => E
 	return Component.noop
 }))
 
-export const reveal = Command.make("Gpui.Reveal", { args: { y: Schema.Finite } }, ({ y }) => Effect.gen(function* () {
+export const reveal = Command.make("Gpui.Reveal", { args: { y: Schema.Finite, x: Schema.optional(Schema.Finite) } }, ({ x, y }) => Effect.gen(function* () {
 	const node = yield* Renderer.Refs.use((refs) => refs.lookup(list))
 	const host = yield* Effect.serviceOption(Native.Host)
-	if (Option.isSome(node) && Option.isSome(host)) host.value.scrollTo(node.value, 0, Math.max(0, y), false)
+	if (Option.isSome(node) && Option.isSome(host)) host.value.scrollTo(node.value, Math.max(0, x ?? 0), Math.max(0, y), false)
 	return Component.noop
 }))
