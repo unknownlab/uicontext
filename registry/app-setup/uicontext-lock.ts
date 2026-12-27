@@ -366,6 +366,8 @@ const update = async (
 	}
 	if (lines.length === 0) {
 		console.log(`Every file of ${names.join(", ")} is as it is at ${ref}.`)
+		// Another item may have installed the shared files without advancing this item's base.
+		if (!dryRun) writeRecord(cwd, lock, ref, items, touched)
 		return
 	}
 	for (const line of lines.sort((a, b) => a.localeCompare(b))) console.log(line)

@@ -147,6 +147,18 @@ describe("the lock script's update", () => {
 		expect(Object.keys(itemAt(installed, "alpha")!.files).toSorted()).toEqual([`${components}/Plain.ts`, `${components}/Shared.ts`, `${components}/domain/New.ts`].toSorted())
 	})
 
+	it("records an update even when another item already installed all its files", () => {
+		const { installed, source } = installedAtFirst()
+		const ref = source.commits[1]!.sha
+		expect(lock(installed, source, "update", ref, "alpha").status).toBe(0)
+		const before = read(installed, LOCK)
+		expect(lock(installed, source, "update", ref, "zeta", "--dry-run").status).toBe(0)
+		expect(read(installed, LOCK)).toBe(before)
+		expect(lock(installed, source, "update", ref, "zeta").status).toBe(0)
+		expect(itemAt(installed, "zeta")?.ref).toBe(ref)
+		expect(run(installed, "status").stdout).toContain("Every installed file is as it was installed.")
+	})
+
 	it("updates a file several items bring from whichever of them was updated last, with no conflict", () => {
 		const { installed, source } = installedAtFirst()
 		// zeta goes to the second commit: the shared file is the second commit's now
