@@ -21,6 +21,9 @@ if (changed.size === 0) {
 }
 
 const roots = ["src", "test", "www/src", "scripts", "registry", "packages", "examples"]
+// Ambient declarations have no import edges. Keep them in the reduced project
+// too, e.g. the docs' virtual example index and the test Babel declaration.
+const declarations = ["www/example-metas.d.ts", "test/babel-core.d.ts"].filter((file) => existsSync(file))
 const all = roots.flatMap((root) =>
 	existsSync(root)
 		? readdirSync(root, { recursive: true, encoding: "utf8" })
@@ -44,7 +47,7 @@ writeFileSync(
 	JSON.stringify({
 		extends: relative(dir, "tsconfig.json"),
 		compilerOptions: { incremental: false },
-		include: include.map((file) => relative(resolve(dir), file)),
+		include: [...include, ...declarations].map((file) => relative(resolve(dir), file)),
 	}),
 )
 console.log(`Typechecking ${changed.size} changed and ${include.length - changed.size} importing files.`)
