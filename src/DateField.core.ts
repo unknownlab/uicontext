@@ -23,9 +23,9 @@ export const dateEntry = (text: string, props: DateFieldProps) => {
 	return { value, problem }
 }
 
-export const DateFieldMessage = UiSchema.TaggedEnum({ Typed: { text: Schema.String }, Cancel: {}, Commit: {}, Clear: {}, Step: { days: Schema.Int }, Open: {} })
+export const DateFieldMessage = /* @__PURE__ */ UiSchema.TaggedEnum({ Typed: { text: Schema.String }, Cancel: {}, Commit: {}, Clear: {}, Step: { days: Schema.Int }, Open: {} })
 const clean = { draft: null, problem: null }
-const definition = Component.define({
+const definition = /* @__PURE__ */ Component.define({
 	name: "DateField", props: DateFieldProps, message: DateFieldMessage, events: SegmentFieldEvents,
 	model: Schema.Struct({ draft: Schema.NullOr(Schema.String), problem: Schema.NullOr(Schema.String) }),
 	reads: { locale: localeSource, theme: themeSource },

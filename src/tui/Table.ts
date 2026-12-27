@@ -18,7 +18,7 @@ export interface TableOptions<Row, M = never> {
 	readonly offset?: number | undefined
 	readonly visible: number
 	readonly active?: string | undefined
-	readonly onPick?: ((row: Row) => M) | undefined
+	readonly onSelect?: ((row: Row) => M) | undefined
 }
 
 /** Leave truncation and the width of wide glyphs to OpenTUI. Only build cells in the viewport. */
@@ -33,7 +33,7 @@ export const Table = <M, Row>(h: OpenTui.H<M>, options: TableOptions<Row, M>) =>
 				h.text.style({ fg: active ? tone.selectedFg : row ? tone.fg : tone.accent, wrapMode: "none", truncate: true, maxWidth: col.width }).children(row ? col.cell(row.value) : col.heading),
 			)),
 		)
-		return row && options.onPick ? box.on("mousedown", ({ button }) => button === 0 ? options.onPick?.(row.value) : undefined) : box
+		return row && options.onSelect ? box.on("mousedown", ({ button }) => button === 0 ? options.onSelect?.(row.value) : undefined) : box
 	}
 	return h.box.style({ flexDirection: "column", overflow: "hidden" }).children(
 		options.caption !== undefined && h.text.style({ fg: tone.muted }).children(options.caption), line(null),

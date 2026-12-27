@@ -64,7 +64,7 @@ export const TerminalRecords = OpenTui.component(Workbench, { message: Terminal,
 			h.text.style({ fg: tone.accent, wrapMode: "none", truncate: true }).children(`${m.table}  ${current ? index + 1 : 0}/${items.length}  ${fields.find((f) => f.key === m.sort.key)?.label ?? m.sort.key} ${m.sort.direction === "asc" ? "↑" : "↓"}  ${m.search}`),
 			h.box.style({ flexGrow: 1, flexBasis: 0, minHeight: 0, overflow: "hidden" }).onMount(Measure({}).pipe(Mount.map(Terminal.Measured))).children(
 				ready && Table(h, { rows: items, rowKey: (r) => r.id, visible: count, offset: start, active: current?.id, empty: "No matching records",
-					onPick: locked(m) ? undefined : (r) => Msg.Focused({ id: r.id }), narrow: m.width < 32,
+					onSelect: locked(m) ? undefined : (r) => Msg.Focused({ id: r.id }), narrow: m.width < 32,
 					columns: [{ key: TITLE, heading: "Name", cell: (r) => r.title, width: nameWidth },
 						...(other ? [{ key: other.key, heading: other.label, width: Math.max(1, m.width - nameWidth - 1), optional: true,
 							cell: (r: typeof items[number]) => formatValue(other, readValue(r, other.key)) }] : [])] })),
