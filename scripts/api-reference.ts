@@ -317,6 +317,8 @@ const interfaceRows = (body: T.TSInterfaceBody, source: string, context: TypeCon
 const declarationFiles = new Map<string, {
 	readonly source: string
 	readonly declarations: ReadonlyMap<string, T.Expression>
+	readonly interfaces: ReadonlyMap<string, T.TSInterfaceDeclaration>
+	readonly aliases: ReadonlyMap<string, T.TSType>
 	readonly imports: ReadonlyMap<string, { readonly file: string; readonly name: string }>
 }>()
 const declarationsOf = (file: string) => {
@@ -336,7 +338,15 @@ const declarationsOf = (file: string) => {
 			if (specifier.type === "ImportSpecifier") imports.set(specifier.local.name, { file: from, name: memberName(specifier.imported) ?? specifier.local.name })
 		}
 	}
-	const entry = { source, declarations, imports }
+	const interfaces = new Map<string, T.TSInterfaceDeclaration>()
+	const aliases = new Map<string, T.TSType>()
+	for (const statement of ast.program.body) {
+		if (statement.type !== "ExportNamedDeclaration") continue
+		const d = statement.declaration
+		if (d?.type === "TSInterfaceDeclaration") interfaces.set(d.id.name, d)
+		if (d?.type === "TSTypeAliasDeclaration") aliases.set(d.id.name, d.typeAnnotation)
+	}
+	const entry = { source, declarations, interfaces, aliases, imports }
 	declarationFiles.set(file, entry)
 	return entry
 }
@@ -419,7 +429,7 @@ const entriesOf = (file: string): ReadonlyArray<ApiEntry> => {
 		const defined = definedIn.find((other) => declarationsOf(other).declarations.has(name))
 		const shown = (file: string) => domain || !file.includes("/domain/")
 		const inFollowed = () => {
-			for (const file of followed) {
+			for (const file of [...followed, ...definedIn]) {
 				const other = declarationsOf(file)
 				if (other.declarations.has(name)) return from(file, name)
 				const next = other.imports.get(name)
@@ -607,6 +617,29 @@ const entriesOf = (file: string): ReadonlyArray<ApiEntry> => {
 		statement.type === "ExportNamedDeclaration" && statement.declaration?.type === "VariableDeclaration"
 			? statement.declaration.declarations.flatMap((d) => (d.id.type === "Identifier" ? [d.id.name] : []))
 			: [])
+	// A view can pass on an interface from the shared file where it now lives.
+	// Keep the declaration's source for its comments and field types.
+	const interfaceSources = new Map<string, ReturnType<typeof declarationsOf>>()
+	for (const statement of ast.program.body) {
+		if (statement.type !== "ExportNamedDeclaration" || !statement.source?.value.startsWith(".")) continue
+		const other = declarationsOf(posix.join(posix.dirname(file), statement.source.value))
+		for (const specifier of statement.specifiers) {
+			if (specifier.type !== "ExportSpecifier" || (statement.exportKind !== "type" && specifier.exportKind !== "type")) continue
+			const name = memberName(specifier.exported)
+			const declaration = other.interfaces.get(specifier.local.name)
+			if (name === null || declaration === undefined || interfaces.has(name)) continue
+			interfaces.set(name, declaration)
+			exportedInterfaces.add(name)
+			interfaceSources.set(name, other)
+		}
+	}
+	const fieldsOf = (name: string, declaration: T.TSInterfaceDeclaration) => {
+		const own = interfaceSources.get(name)
+		const context = contextOf(declaration.typeParameters)
+		return own === undefined ? interfaceRows(declaration.body, source, context) : interfaceRows(declaration.body, own.source, {
+			...context, aliases: own.aliases, declarations: own.declarations, lookup: (key) => own.declarations.get(key),
+		})
+	}
 	for (const [name, declaration] of interfaces) {
 		// a private options interface isn't part of the item's API
 		if (!name.endsWith("Options") || documentedInterfaces.has(name) || !exportedInterfaces.has(name)) continue
@@ -616,7 +649,7 @@ const entriesOf = (file: string): ReadonlyArray<ApiEntry> => {
 		const fn = exportedFunctions.find((f) => f.toLowerCase() === base.toLowerCase())
 		const component = fn ?? name
 		if (base === "" || entries.some((e) => e.name === component)) continue
-		const rows = interfaceRows(declaration.body, source, contextOf(declaration.typeParameters))
+		const rows = fieldsOf(name, declaration)
 		if (rows.length === 0) continue
 		entries.push({ name: component, kind: fn === undefined ? "type" : "function", props: rows, events: [], slots: [], agent: [] })
 	}
@@ -630,7 +663,7 @@ const entriesOf = (file: string): ReadonlyArray<ApiEntry> => {
 		const struct = structOf(name)
 		const declaration = struct === null ? interfaces.get(name) : undefined
 		if (struct === null && declaration === undefined) continue
-		const rows = struct !== null ? propsFrom(struct.object, struct.source, spread) : interfaceRows(declaration!.body, source, contextOf(declaration!.typeParameters))
+		const rows = struct !== null ? propsFrom(struct.object, struct.source, spread) : fieldsOf(name, declaration!)
 		if (rows.length === 0) continue
 		entries.push({ name, kind: "type", props: rows, events: [], slots: [], agent: [] })
 		queue.push(...named(rows))

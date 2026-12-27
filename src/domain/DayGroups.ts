@@ -15,8 +15,11 @@ export const dayKey = (iso: string, timeZone?: string): string => {
 }
 
 export interface DayOptions {
+	/** The instant it is now, ISO: days are counted back from its day. */
 	readonly now: string
+	/** The reader's IANA time zone, such as "Europe/London": it decides which day an instant falls on. */
 	readonly timeZone?: string | undefined
+	/** Writes weekdays and dates in this language. */
 	readonly locale?: string | undefined
 }
 

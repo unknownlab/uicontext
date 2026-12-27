@@ -38,6 +38,14 @@ describe("API reference", () => {
 		expect(entry("composer", "Composer")?.events.map((row) => row.name)).toContain("RequestedSend")
 	})
 
+	it("keeps shared data types in the manual when a view delegates to a core or re-exports an interface", () => {
+		const fields = (slug: string, name: string) => api[slug]?.entries.find((entry) => entry.name === name)?.props.map((row) => row.name)
+		expect(fields("date-time-picker", "UnavailableDates")).toEqual(["dates", "weekdays"])
+		expect(fields("date-divider", "DayOptions")).toEqual(["now", "timeZone", "locale"])
+		expect(fields("progress-ring", "RingDatum")).toEqual(["id", "label", "value", "max", "color"])
+		expect(fields("gauge", "GaugeBand")).toEqual(["upTo", "tone", "label"])
+	})
+
 	it("shows the values a type stands for, not how it's written", () => {
 		const rows = (slug: string, name: string) => api[slug]?.entries.find((entry) => entry.name === name)?.props ?? []
 		const type = (slug: string, name: string, prop: string) => rows(slug, name).find((row) => row.name === prop)?.type

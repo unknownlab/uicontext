@@ -4,9 +4,10 @@ import { round } from "./Scale.ts"
 
 export type GaugeTone = "good" | "warning" | "danger" | "neutral"
 export interface GaugeBand {
-	/** The upper end of a band. The first band starts at `min`. */
+	/** Where the band ends; it starts where the one before ended, or at `min` */
 	readonly upTo: number
 	readonly tone: GaugeTone
+	/** What being in it means: "OK", "Slow" */
 	readonly label: string
 }
 export interface GaugeReading {
