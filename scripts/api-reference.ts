@@ -627,7 +627,8 @@ const entriesOf = (file: string): ReadonlyArray<ApiEntry> => {
 			if (specifier.type !== "ExportSpecifier" || (statement.exportKind !== "type" && specifier.exportKind !== "type")) continue
 			const name = memberName(specifier.exported)
 			const declaration = other.interfaces.get(specifier.local.name)
-			if (name === null || declaration === undefined || interfaces.has(name)) continue
+			// A compatibility alias isn't a second declaration to document.
+			if (name !== specifier.local.name || declaration === undefined || interfaces.has(name)) continue
 			interfaces.set(name, declaration)
 			exportedInterfaces.add(name)
 			interfaceSources.set(name, other)

@@ -4,7 +4,7 @@ import type { Glyph } from "./domain/Glyph.ts"
 // The browser's view is SettingsDialog.ts, the phone's native/SettingsDialog.ts.
 
 export interface SettingsPage {
-	/** names the page in `value` and `onChange` */
+	/** Identifies the selected page and is passed back when the reader picks it. */
 	readonly value: string
 	readonly label: string
 	readonly glyph?: Glyph | undefined
