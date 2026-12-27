@@ -1,5 +1,11 @@
 export const fileBrowserLabels = {
 	"fileBrowser.actions": "Actions",
+	"fileBrowser.cancel": "Cancel",
+	"fileBrowser.clear": "Clear selection",
+	"fileBrowser.modified": "Modified",
+	"fileBrowser.name": "Name",
+	"fileBrowser.selectAll": "Select all",
+	"fileBrowser.size": "Size",
 	"fileBrowser.delete": "Delete",
 	"fileBrowser.doubleClickOrEnter": "Double-click or Enter opens.",
 	"fileBrowser.doubleClickOrEnter2": "Double-click or Enter opens. Drag onto a folder to move.",

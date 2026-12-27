@@ -666,6 +666,8 @@ export const multiHost: Readonly<Record<string, MultiHostPiece>> = {
 		props: "SuggestedEditsProps",
 		skips: { native: { can: "the core's canReview(props) reads it" } },
 	},
+	"file-browser": { title: "File Browser", core: "src/FileBrowser.core.ts", props: "FileBrowserProps",
+		views: { native: ["src/native/FileBrowser.ts", "src/native/FileBrowserView.ts"], desktop: ["src/native/desktop/FileBrowser.ts"] } },
 	"tree-view": { title: "Tree View", core: "src/TreeView.core.ts", views: { native: ["src/native/TreeView.ts"], desktop: ["src/native/desktop/TreeView.ts"] }, props: "TreeViewProps" },
 	"search-list": {
 		title: "Search List",
