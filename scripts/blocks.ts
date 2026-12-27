@@ -13,7 +13,9 @@ export const blockCategories = {
 } as const
 export type BlockCategory = keyof typeof blockCategories
 
-const auth = ["src/blocks/saas/AuthFrame.ts"]
+const auth = ["src/blocks/saas/AuthFrame.ts", "src/blocks/saas/auth.ts"]
+const signIn = ["src/blocks/saas/SignIn.core.ts", ...auth, "src/blocks/saas/Password.ts"]
+const twoFactor = ["src/blocks/saas/TwoFactorChallenge.core.ts", ...auth, "src/blocks/saas/CodeField.ts"]
 const section = "src/blocks/marketing/Section.ts"
 
 export const blocks = {
@@ -62,7 +64,7 @@ export const blocks = {
 		description: "Let members back in by password, passkey, single sign-on or an emailed link.",
 		category: "auth",
 		source: "src/blocks/saas/SignIn.ts",
-		files: [...auth, "src/blocks/saas/Password.ts"],
+		files: signIn,
 		uses: ["input", "password-input", "checkbox", "button"],
 	},
 	"sign-in-split": {
@@ -70,7 +72,7 @@ export const blocks = {
 		description: "Sign members in beside a customer’s words, for a sign-in page that also sells.",
 		category: "auth",
 		source: "src/blocks/saas/SignIn.ts",
-		files: auth,
+		files: signIn,
 		uses: ["input", "password-input", "checkbox", "button"],
 	},
 	"sign-up": {
@@ -86,7 +88,7 @@ export const blocks = {
 		description: "Send a reset link to someone locked out, and tell them when they can ask again.",
 		category: "auth",
 		source: "src/blocks/saas/PasswordReset.ts",
-		files: auth,
+		files: ["src/blocks/saas/ForgotPassword.core.ts", ...auth],
 		uses: ["input", "button"],
 	},
 	"reset-password": {
@@ -94,7 +96,7 @@ export const blocks = {
 		description: "Set a new password from the emailed link, or get a fresh link when it has expired.",
 		category: "auth",
 		source: "src/blocks/saas/PasswordReset.ts",
-		files: [...auth, "src/blocks/saas/Password.ts"],
+		files: ["src/blocks/saas/ForgotPassword.core.ts", ...auth, "src/blocks/saas/Password.ts"],
 		uses: ["input", "password-input", "button"],
 	},
 	"two-factor-setup": {
@@ -102,7 +104,7 @@ export const blocks = {
 		description: "Turn on two-step sign-in with an authenticator app, and save recovery codes before finishing.",
 		category: "auth",
 		source: "src/blocks/saas/TwoFactor.ts",
-		files: [...auth, "src/blocks/saas/CodeField.ts"],
+		files: twoFactor,
 		uses: ["copy-button", "checkbox", "button"],
 	},
 	"two-factor-challenge": {
@@ -110,7 +112,7 @@ export const blocks = {
 		description: "Ask for the second step after the password: a one-time code checked as it’s typed, or a recovery code.",
 		category: "auth",
 		source: "src/blocks/saas/TwoFactor.ts",
-		files: [...auth, "src/blocks/saas/CodeField.ts"],
+		files: twoFactor,
 		uses: ["input", "checkbox", "button"],
 	},
 	"verify-email": {
@@ -118,7 +120,7 @@ export const blocks = {
 		description: "Confirm a new account’s email with a short code, with a resend once the countdown ends.",
 		category: "auth",
 		source: "src/blocks/saas/VerifyEmail.ts",
-		files: [...auth, "src/blocks/saas/CodeField.ts"],
+		files: ["src/blocks/saas/VerifyEmail.core.ts", ...auth, "src/blocks/saas/CodeField.ts"],
 		uses: ["button"],
 	},
 	"accept-invite": {
@@ -142,7 +144,7 @@ export const blocks = {
 		description: "Get a new workspace to useful: the first steps to take, and how far along it is.",
 		category: "onboarding",
 		source: "src/blocks/saas/WelcomeChecklist.ts",
-		files: [],
+		files: ["src/blocks/saas/WelcomeChecklist.core.ts"],
 		uses: ["button"],
 	},
 	"tour-hint": {
@@ -198,7 +200,7 @@ export const blocks = {
 		description: "Let people choose what they hear about and where, and how often email arrives.",
 		category: "settings",
 		source: "src/blocks/saas/NotificationSettings.ts",
-		files: [],
+		files: ["src/blocks/saas/NotificationSettings.core.ts"],
 		uses: ["settings", "checkbox", "input"],
 	},
 	"team-settings": {
@@ -246,7 +248,7 @@ export const blocks = {
 		description: "Give an empty screen a next step: first run, no results, filtered out and all done.",
 		category: "states",
 		source: "src/blocks/saas/EmptyState.ts",
-		files: [],
+		files: ["src/blocks/saas/EmptyState.core.ts"],
 		uses: ["button", "empty-state"],
 	},
 	header: {

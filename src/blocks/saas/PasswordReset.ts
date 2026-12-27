@@ -1,4 +1,4 @@
-import { Command, Component, UiSchema } from "effect/ui"
+import { Component, UiSchema } from "effect/ui"
 import { Html, HtmlCommand } from "effect/ui/html"
 import * as stylex from "@stylexjs/stylex"
 import { Redacted, Schema } from "effect"
@@ -8,7 +8,8 @@ import { FormField, Input } from "../../FormControls.ts"
 import { sx, liveRegion } from "../../Sx.ts"
 import { color, font, space, weight } from "../../tokens.stylex.ts"
 import { AuthFrame, AuthHeader, authStyles, Brand, FormAlert, TextButton, TextLink } from "./AuthFrame.ts"
-import { clock, emailProblem, errorOf, isPending, outcomeOf, refusal, WaitOneSecond } from "./form.ts"
+import { clock, emailProblem, errorOf, isPending, outcomeOf, refusal } from "./form.ts"
+import { ForgotPasswordLogic, ForgotPasswordMessage } from "./ForgotPassword.core.ts"
 import { PathIcon, alertIcon, arrowLeftIcon, checkIcon, keyIcon, lockIcon, mailIcon } from "./Icons.ts"
 import { MIN_PASSWORD, PasswordInput, StrengthMeter } from "./Password.ts"
 import { localeSource } from "../../Locale.ts"
@@ -38,74 +39,15 @@ const BackToSignIn = <M>(h: Html.H<M>, href: string) =>
 // ForgotPassword
 // ---------------------------------------------------------------------------
 
-/** Seconds before a reset link can be sent again. */
-export const RESEND_AFTER = 60
-
-export const ForgotPasswordProps = /* @__PURE__ */ Schema.Struct({
-	brand: Brand,
-	links: Schema.Struct({ signIn: Schema.String }),
-	/** the app's answer to the `request` a `RequestedResetLink` carried */
-	outcome: Schema.optional(Schema.NullOr(Outcome)),
-})
-export type ForgotPasswordProps = typeof ForgotPasswordProps.Type
-
-export const ForgotPasswordModel = /* @__PURE__ */ Schema.Struct({
-	email: Schema.String,
-	tried: Schema.Boolean,
-	attempt: Schema.Number,
-	/** the last request came from "Send again" */
-	resending: Schema.Boolean,
-	/** seconds before "Send again" works */
-	wait: Schema.Number,
-})
-export type ForgotPasswordModel = typeof ForgotPasswordModel.Type
-
-export const ForgotPasswordMessage = /* @__PURE__ */ UiSchema.TaggedEnum({
-	UpdatedEmail: { email: Schema.String },
-	SubmittedForm: {},
-	ClickedSendAgain: {},
-	ClickedChangeEmail: {},
-	Ticked: { left: Schema.Number },
-})
-
-export const ForgotPasswordEvents = /* @__PURE__ */ UiSchema.TaggedEnum({
-	/** email a link to reset the password; answered the same whether or not the email has an account */
-	RequestedResetLink: { request: Schema.String, email: Schema.String },
-})
+export { RESEND_AFTER, ForgotPasswordProps, ForgotPasswordModel, ForgotPasswordMessage, ForgotPasswordEvents, ForgotPasswordLogic } from "./ForgotPassword.core.ts"
 
 const ForgotEmail = /* @__PURE__ */ Html.ref("ForgotPassword.email", "input")
 const silent = () => Component.noop
-const tick = (left: number) => WaitOneSecond.make({ left }).pipe(Command.map((left) => ForgotPasswordMessage.Ticked({ left })))
 
-export const ForgotPassword = /* @__PURE__ */ Html.component({
-	name: "ForgotPassword",
-	props: ForgotPasswordProps,
-	model: ForgotPasswordModel,
-	message: ForgotPasswordMessage,
-	events: ForgotPasswordEvents,
-	reads: { locale: localeSource },
-	restore: (model) => ({ ...model, tried: false, wait: 0 }),
-}).make({
-	init: () => ({ email: "", tried: false, attempt: 0, resending: false, wait: 0 }),
+export const ForgotPassword = /* @__PURE__ */ Html.component(ForgotPasswordLogic).make({
 	update: {
-		UpdatedEmail: ($, { email }) => $.evolve({ email }),
-		SubmittedForm: ($) => {
-			if (isPending($.props.outcome)) return $.model
-			if (emailProblem($.model.email) !== undefined) return $.evolve({ tried: true }).run(HtmlCommand.focus(ForgotEmail, silent))
-			const attempt = $.model.attempt + 1
-			return $.evolve({ tried: true, attempt, resending: false, wait: RESEND_AFTER })
-				.emit(ForgotPasswordEvents.RequestedResetLink({ request: `reset-link:${attempt}`, email: $.model.email.trim() }))
-				.run(tick(RESEND_AFTER))
-		},
-		ClickedSendAgain: ($) => {
-			if (isPending($.props.outcome) || $.model.wait > 0) return $.model
-			const attempt = $.model.attempt + 1
-			return $.evolve({ attempt, resending: true, wait: RESEND_AFTER })
-				.emit(ForgotPasswordEvents.RequestedResetLink({ request: `reset-link:${attempt}`, email: $.model.email.trim() }))
-				.run(tick(RESEND_AFTER))
-		},
-		ClickedChangeEmail: ($) => $.evolve({ email: "", tried: false, attempt: (n) => n + 1, resending: false, wait: 0 }).run(HtmlCommand.focus(ForgotEmail, silent)),
-		Ticked: ($, { left }) => (left > 0 ? $.evolve({ wait: left }).run(tick(left)) : $.evolve({ wait: 0 })),
+		SubmittedForm: ($) => $.model.tried && emailProblem($.model.email) !== undefined ? $.run(HtmlCommand.focus(ForgotEmail, silent)) : $.model,
+		ClickedChangeEmail: ($) => $.run(HtmlCommand.focus(ForgotEmail, silent)),
 	},
 	view: (h, model) => {
 		const props = h.props

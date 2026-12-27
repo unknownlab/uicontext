@@ -101,7 +101,9 @@ const CodeInput = Native.component({
 	init: () => ({}),
 	update: {
 		Typed: ($, { value }) => {
+			if ($.props.locked) return $.model
 			const next = cleaned(Redacted.value(value), $.props.kind, $.props.length)
+			if (next === Redacted.value($.props.code)) return $.model
 			const code = Redacted.make(next)
 			const changed = $.emit(CodeInputEvents.Changed({ value: code }))
 			return next.length === $.props.length ? changed.emit(CodeInputEvents.Completed({ value: code })) : changed
@@ -113,7 +115,8 @@ const CodeInput = Native.component({
 			.style(styles(themeOf(h)).input)
 			.value(Redacted.value(p.code))
 			.prop("editable", !p.locked)
-			.prop("maxLength", p.length)
+			// Native maxLength runs before input: it would cut “123 456” to “123 45”.
+			// The controlled value is bounded by cleaned() after removing separators.
 			.prop("keyboardType", p.kind === "numeric" ? "numeric" : "default")
 			.prop("autoCapitalize", "characters")
 			.prop("autoCorrect", false)

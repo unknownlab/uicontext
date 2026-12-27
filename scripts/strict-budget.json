@@ -1,8 +1,8 @@
 {
-	"non-null-assertion": 2020,
+	"non-null-assertion": 2010,
 	"any": 66,
 	"as-unknown-as": 33,
-	"schema-number": 1951,
+	"schema-number": 1941,
 	"object-type": 93,
 	"disable-comment": 74
 }

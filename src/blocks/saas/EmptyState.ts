@@ -1,41 +1,17 @@
-import { UiSchema } from "effect/ui"
 import { Html } from "effect/ui/html"
 import * as stylex from "@stylexjs/stylex"
-import { Schema } from "effect"
 import { Button, buttonStyle } from "../../Button.ts"
 import { sx } from "../../Sx.ts"
 import { color, corner, elevation, font, leading, space, stroke, tracking, weight, family } from "../../tokens.stylex.ts"
 import { PathIcon, plusIcon, folderIcon, searchIcon, xIcon, refreshIcon, arrowRightIcon, inboxIcon, checkIcon, fileIcon, usersIcon, receiptIcon } from "./Icons.ts"
-import { localeSource } from "../../Locale.ts"
+import { EmptyStateLogic, EmptyStateMessage } from "./EmptyState.core.ts"
+
+export { EmptyAction, EmptyStateProps, EmptyStateMessage, EmptyStateEvents, EmptyStateLogic } from "./EmptyState.core.ts"
 
 // An empty state with a next step: what isn't here, why, and the one or two things to do about it.
 // Four shapes cover most screens: a first run (nothing made yet), no search results (with a
 // suggested spelling), filters that hide everything (clear them), and done (nothing left to do).
 // A dashed frame marks space waiting to be filled; done needs no frame.
-
-export const EmptyAction = /* @__PURE__ */ Schema.Struct({
-	id: Schema.String,
-	label: Schema.String,
-	/** follow a link instead of asking the app */
-	href: Schema.optional(Schema.String),
-	primary: Schema.optional(Schema.Boolean),
-	icon: Schema.optional(Schema.Literals(["plus", "folder", "search", "x", "refresh", "arrowRight"])),
-})
-export type EmptyAction = typeof EmptyAction.Type
-
-export const EmptyStateProps = /* @__PURE__ */ Schema.Struct({
-	kind: Schema.Literals(["first-run", "no-results", "filtered", "done"]),
-	title: Schema.String,
-	hint: Schema.String,
-	actions: Schema.optional(Schema.Array(EmptyAction)),
-	/** no results: a spelling to try, offered as a link */
-	suggestion: Schema.optional(Schema.String),
-	icon: Schema.optional(Schema.Literals(["folder", "search", "inbox", "check", "file", "users", "receipt"])),
-})
-export type EmptyStateProps = typeof EmptyStateProps.Type
-
-export const EmptyStateMessage = /* @__PURE__ */ UiSchema.TaggedEnum({ ClickedAction: { id: Schema.String }, ClickedSuggestion: {} })
-export const EmptyStateEvents = /* @__PURE__ */ UiSchema.TaggedEnum({ RequestedAction: { id: Schema.String }, RequestedSuggestion: { query: Schema.String } })
 
 // the icons the props can name, so the block ships these and not the whole set
 const icons = { plus: plusIcon, folder: folderIcon, search: searchIcon, x: xIcon, refresh: refreshIcon, arrowRight: arrowRightIcon, inbox: inboxIcon, check: checkIcon, file: fileIcon, users: usersIcon, receipt: receiptIcon } as const
@@ -72,19 +48,7 @@ const styles = stylex.create({
 	actions: { display: "flex", gap: space.sm, flexWrap: "wrap", justifyContent: "center", marginTop: space.xs },
 })
 
-export const EmptyState = /* @__PURE__ */ Html.component({
-	name: "EmptyState",
-	props: EmptyStateProps,
-	model: Schema.Null,
-	message: EmptyStateMessage,
-	events: EmptyStateEvents,
-	reads: { locale: localeSource },
-}).make({
-	init: () => null,
-	update: {
-		ClickedAction: ($, { id }) => $.emit(EmptyStateEvents.RequestedAction({ id })),
-		ClickedSuggestion: ($) => ($.props.suggestion === undefined ? $.model : $.emit(EmptyStateEvents.RequestedSuggestion({ query: $.props.suggestion }))),
-	},
+export const EmptyState = /* @__PURE__ */ Html.component(EmptyStateLogic).make({
 	view: (h) => {
 		const props = h.props
 		const done = props.kind === "done"

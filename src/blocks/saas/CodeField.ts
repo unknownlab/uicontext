@@ -1,6 +1,7 @@
 import { blinking } from "../../Loop.ts"
-import { type Renderer, UiSchema } from "effect/ui"
-import { Html } from "effect/ui/html"
+import { codeDigits } from "./auth.ts"
+import { Component, type Renderer, UiSchema } from "effect/ui"
+import { Html, HtmlCommand } from "effect/ui/html"
 import * as stylex from "@stylexjs/stylex"
 import { Schema } from "effect"
 import { sx } from "../../Sx.ts"
@@ -19,6 +20,8 @@ export const CodeFieldProps = /* @__PURE__ */ Schema.Struct({
 	length: Schema.optional(Schema.Number),
 	/** the field's accessible name */
 	label: Schema.String,
+	/** Increment on each request. The input's ref is local to this child, even on a remount. */
+	focusRequest: Schema.optional(Schema.Int),
 	invalid: Schema.optional(Schema.Boolean),
 	disabled: Schema.optional(Schema.Boolean),
 	describedBy: Schema.optional(Schema.String),
@@ -27,6 +30,7 @@ export type CodeFieldProps = typeof CodeFieldProps.Type
 
 const CodeFieldMessage = /* @__PURE__ */ UiSchema.TaggedEnum({
 	UpdatedInput: { value: Schema.String },
+	RequestedFocus: {},
 	FocusedInput: {},
 	BlurredInput: {},
 })
@@ -39,10 +43,12 @@ export const CodeFieldEvents = /* @__PURE__ */ UiSchema.TaggedEnum({
 })
 
 /** The digits in what was typed or pasted, at most `length`. */
-export const codeDigits = (text: string, length = 6) => text.replaceAll(/\D/gu, "").slice(0, length)
+export { codeDigits } from "./auth.ts"
 
 /** The input inside a code field, to move focus to it. */
 export const CodeInputRef: Renderer.Ref<HTMLInputElement> = /* @__PURE__ */ Html.ref("CodeField.input", "input")
+
+const focusInput = () => HtmlCommand.focus(CodeInputRef, () => Component.noop)
 
 const styles = stylex.create({
 	root: { position: "relative", display: "flex", justifyContent: "center", gap: space.sm },
@@ -113,8 +119,10 @@ export const CodeField = /* @__PURE__ */ Html.component({
 	reads: { locale: localeSource },
 	restore: false,
 }).make({
-	init: () => ({ focused: false }),
+	init: ($) => $.props.focusRequest ? $.set({ focused: false }).run(focusInput()) : { focused: false },
+	onPropsChange: (props, previous) => props.focusRequest && props.focusRequest !== previous.focusRequest ? CodeFieldMessage.RequestedFocus() : undefined,
 	update: {
+		RequestedFocus: ($) => $.run(focusInput()),
 		UpdatedInput: ($, { value }) => {
 			const length = $.props.length ?? 6
 			const digits = codeDigits(value, length)

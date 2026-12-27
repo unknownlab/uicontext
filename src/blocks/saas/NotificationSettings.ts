@@ -1,59 +1,20 @@
-import { UiSchema } from "effect/ui"
 import { Html } from "effect/ui/html"
 import * as stylex from "@stylexjs/stylex"
-import { Schema } from "effect"
 import { Checkbox } from "../../Checkbox.ts"
 import { FormField, Select } from "../../FormControls.ts"
 import { SettingsBody, SettingsSection, sectionLevel } from "../../Settings.ts"
 import { sx } from "../../Sx.ts"
 import { color, font, leading, space, stroke, tracking, weight } from "../../tokens.stylex.ts"
 import { FormAlert } from "./AuthFrame.ts"
-import { localeSource } from "../../Locale.ts"
+import { NotificationSettingsLogic, NotificationSettingsMessage, cellKey, lockedOf, channelState, emailEnabled } from "./NotificationSettings.core.ts"
+
+export { NotificationChannel, NotificationEvent, NotificationGroup, NotificationSettingsProps, NotificationSettingsMessage, NotificationSettingsEvents, NotificationSettingsLogic } from "./NotificationSettings.core.ts"
 
 // Notification preferences as a matrix: what happens down the side, where it reaches you across the
 // top (in the app, by email, on your phone). Each box applies at once. A column's head box turns the
 // whole channel on or off, and shows mixed when only some are on. A box the app requires (billing
 // emails to owners) shows its value, stays put, and says why. Below, how often email arrives. On a
 // phone each row stacks: what it is, then its channels side by side, each named beside its box.
-
-export const NotificationChannel = /* @__PURE__ */ Schema.Struct({ id: Schema.String, label: Schema.String })
-export const NotificationEvent = /* @__PURE__ */ Schema.Struct({
-	id: Schema.String,
-	label: Schema.String,
-	description: Schema.optional(Schema.String),
-	/** channels the person can't change here, with the reason shown under the row */
-	locked: Schema.optional(Schema.Struct({ channels: Schema.Array(Schema.String), reason: Schema.String })),
-})
-export const NotificationGroup = /* @__PURE__ */ Schema.Struct({ title: Schema.String, events: Schema.Array(NotificationEvent) })
-
-export const NotificationSettingsProps = /* @__PURE__ */ Schema.Struct({
-	/** 2 when the block is part of a page with its own `h1`, such as one Settings page holding several */
-	headingLevel: Schema.optional(Schema.Literals([1, 2])),
-	channels: Schema.Array(NotificationChannel),
-	groups: Schema.Array(NotificationGroup),
-	/** which channels are on, as `event:channel` keys */
-	on: Schema.Array(Schema.String),
-	digest: Schema.String,
-	digestOptions: Schema.Array(Schema.Struct({ value: Schema.String, label: Schema.String })),
-	/** why the last change didn't apply */
-	error: Schema.optional(Schema.NullOr(Schema.String)),
-})
-export type NotificationSettingsProps = typeof NotificationSettingsProps.Type
-
-export const NotificationSettingsMessage = /* @__PURE__ */ UiSchema.TaggedEnum({
-	ToggledCell: { event: Schema.String, channel: Schema.String, on: Schema.Boolean },
-	ToggledColumn: { channel: Schema.String, on: Schema.Boolean },
-	PickedDigest: { digest: Schema.String },
-})
-
-export const NotificationSettingsEvents = /* @__PURE__ */ UiSchema.TaggedEnum({
-	/** turn these `event:channel` pairs on or off */
-	RequestedChange: { keys: Schema.Array(Schema.String), on: Schema.Boolean },
-	RequestedDigest: { digest: Schema.String },
-})
-
-const cellKey = (event: string, channel: string) => `${event}:${channel}`
-const lockedOf = (event: typeof NotificationEvent.Type, channel: string) => event.locked?.channels.includes(channel) === true
 
 // below 560px of the section's width the table's parts lay out as rows of boxes instead of a grid
 const wide = "@container (min-width: 560px)"
@@ -130,28 +91,11 @@ const styles = stylex.create({
 	hit: { position: "relative", "::after": { content: '""', position: "absolute", inset: -12 } },
 })
 
-export const NotificationSettings = /* @__PURE__ */ Html.component({
-	name: "NotificationSettings",
-	props: NotificationSettingsProps,
-	model: Schema.Null,
-	message: NotificationSettingsMessage,
-	events: NotificationSettingsEvents,
-	reads: { locale: localeSource },
-}).make({
-	init: () => null,
-	update: {
-		ToggledCell: ($, { event, channel, on }) => $.emit(NotificationSettingsEvents.RequestedChange({ keys: [cellKey(event, channel)], on })),
-		ToggledColumn: ($, { channel, on }) => {
-			const keys = $.props.groups.flatMap((g) => g.events.filter((e) => !lockedOf(e, channel)).map((e) => cellKey(e.id, channel)))
-			return $.emit(NotificationSettingsEvents.RequestedChange({ keys, on }))
-		},
-		PickedDigest: ($, { digest }) => $.emit(NotificationSettingsEvents.RequestedDigest({ digest })),
-	},
+export const NotificationSettings = /* @__PURE__ */ Html.component(NotificationSettingsLogic).make({
 	view: (h) => {
 		const props = h.props
 		const on = new Set(props.on)
-		const events = props.groups.flatMap((g) => g.events)
-		const emailOn = events.some((e) => on.has(cellKey(e.id, "email")))
+		const emailOn = emailEnabled(props)
 		return SettingsBody(h, {
 				headingLevel: props.headingLevel ?? 1,
 			title: "Notifications",
@@ -167,16 +111,15 @@ export const NotificationSettings = /* @__PURE__ */ Html.component({
 							h.tr.attrs(sx(styles.row)).children(
 								h.th.attrs({ scope: "col", ...sx(styles.group, styles.full) }).children("Activity"),
 								props.channels.map((channel) => {
-									const changeable = events.filter((e) => !lockedOf(e, channel.id))
-									const count = changeable.filter((e) => on.has(cellKey(e.id, channel.id))).length
-									const all = changeable.length > 0 && count === changeable.length
+									const { all, mixed, keys } = channelState(props, channel.id)
 									return h.th.key(channel.id).attrs({ scope: "col", ...sx(styles.head) }).children(
 										h.div.attrs(sx(styles.headInner)).children(
 											h.span.attrs({ id: `notify-col-${channel.id}` }).children(channel.label),
 											Checkbox(h, {
 												key: `col-${channel.id}`,
 												checked: all,
-												indeterminate: count > 0 && !all,
+												indeterminate: mixed,
+												disabled: keys.length === 0,
 												ariaLabel: `All ${channel.label.toLowerCase()} notifications`,
 												style: styles.hit,
 												onToggle: (checked) => NotificationSettingsMessage.ToggledColumn({ channel: channel.id, on: checked }),

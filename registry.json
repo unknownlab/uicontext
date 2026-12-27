@@ -110371,6 +110371,581 @@
       ]
     },
     {
+      "name": "sign-in-native",
+      "type": "registry:item",
+      "title": "Sign in for Effect UI Native",
+      "description": "Let members back in by password, passkey, single sign-on or an emailed link.",
+      "dependencies": [
+        "@effect/ui-native@4.2.2",
+        "effect@4.2.2",
+        "react-native-svg"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/blocks/Brand.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/blocks/Brand.ts"
+        },
+        {
+          "path": "src/blocks/saas/SignIn.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/blocks/saas/SignIn.core.ts"
+        },
+        {
+          "path": "src/blocks/saas/auth.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/blocks/saas/auth.ts"
+        },
+        {
+          "path": "src/domain/AiFill.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/AiFill.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/domain/Glyph.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Glyph.ts"
+        },
+        {
+          "path": "src/domain/OptionTone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/OptionTone.ts"
+        },
+        {
+          "path": "src/domain/Outcome.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Outcome.ts"
+        },
+        {
+          "path": "src/domain/Record.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Record.ts"
+        },
+        {
+          "path": "src/domain/RecordChartConfig.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/RecordChartConfig.ts"
+        },
+        {
+          "path": "src/icons/agent.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/icons/agent.ts"
+        },
+        {
+          "path": "src/icons/paths.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/icons/paths.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/formControls.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/formControls.ts"
+        },
+        {
+          "path": "src/locale/en/passwordInput.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/passwordInput.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/native/AccessibilityState.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/AccessibilityState.ts"
+        },
+        {
+          "path": "src/native/AuthFrame.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/AuthFrame.ts"
+        },
+        {
+          "path": "src/native/Button.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Button.ts"
+        },
+        {
+          "path": "src/native/Checkbox.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Checkbox.ts"
+        },
+        {
+          "path": "src/native/Icon.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Icon.ts"
+        },
+        {
+          "path": "src/native/InlineNotice.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/InlineNotice.ts"
+        },
+        {
+          "path": "src/native/PasswordInput.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/PasswordInput.ts"
+        },
+        {
+          "path": "src/native/SignIn.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/SignIn.ts"
+        },
+        {
+          "path": "src/native/TextField.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/TextField.ts"
+        },
+        {
+          "path": "src/native/Theme.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Theme.ts"
+        },
+        {
+          "path": "src/native/tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/tokens.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
+        },
+        {
+          "path": "src/variants.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/variants.ts"
+        }
+      ]
+    },
+    {
+      "name": "forgot-password-native",
+      "type": "registry:item",
+      "title": "Forgot password for Effect UI Native",
+      "description": "Send a reset link to someone locked out, and tell them when they can ask again.",
+      "dependencies": [
+        "@effect/ui-native@4.2.2",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/blocks/Brand.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/blocks/Brand.ts"
+        },
+        {
+          "path": "src/blocks/saas/ForgotPassword.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/blocks/saas/ForgotPassword.core.ts"
+        },
+        {
+          "path": "src/blocks/saas/auth.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/blocks/saas/auth.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/domain/Outcome.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Outcome.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/formControls.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/formControls.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/native/AccessibilityState.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/AccessibilityState.ts"
+        },
+        {
+          "path": "src/native/AuthFrame.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/AuthFrame.ts"
+        },
+        {
+          "path": "src/native/Button.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Button.ts"
+        },
+        {
+          "path": "src/native/ForgotPassword.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/ForgotPassword.ts"
+        },
+        {
+          "path": "src/native/InlineNotice.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/InlineNotice.ts"
+        },
+        {
+          "path": "src/native/TextField.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/TextField.ts"
+        },
+        {
+          "path": "src/native/Theme.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Theme.ts"
+        },
+        {
+          "path": "src/native/tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/tokens.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
+        },
+        {
+          "path": "src/variants.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/variants.ts"
+        }
+      ]
+    },
+    {
+      "name": "verify-email-native",
+      "type": "registry:item",
+      "title": "Verify email for Effect UI Native",
+      "description": "Confirm a new account’s email with a short code, with a resend once the countdown ends.",
+      "dependencies": [
+        "@effect/ui-native@4.2.2",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/blocks/Brand.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/blocks/Brand.ts"
+        },
+        {
+          "path": "src/blocks/saas/VerifyEmail.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/blocks/saas/VerifyEmail.core.ts"
+        },
+        {
+          "path": "src/blocks/saas/auth.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/blocks/saas/auth.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/domain/Outcome.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Outcome.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/native/AccessibilityState.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/AccessibilityState.ts"
+        },
+        {
+          "path": "src/native/AuthFrame.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/AuthFrame.ts"
+        },
+        {
+          "path": "src/native/Button.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Button.ts"
+        },
+        {
+          "path": "src/native/InlineNotice.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/InlineNotice.ts"
+        },
+        {
+          "path": "src/native/OneTimeCode.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/OneTimeCode.ts"
+        },
+        {
+          "path": "src/native/Theme.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Theme.ts"
+        },
+        {
+          "path": "src/native/VerifyEmail.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/VerifyEmail.ts"
+        },
+        {
+          "path": "src/native/tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/tokens.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
+        },
+        {
+          "path": "src/variants.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/variants.ts"
+        }
+      ]
+    },
+    {
+      "name": "two-factor-challenge-native",
+      "type": "registry:item",
+      "title": "Two-step challenge for Effect UI Native",
+      "description": "Ask for the second step after the password: a one-time code checked as it’s typed, or a recovery code.",
+      "dependencies": [
+        "@effect/ui-native@4.2.2",
+        "effect@4.2.2",
+        "react-native-svg"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/blocks/Brand.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/blocks/Brand.ts"
+        },
+        {
+          "path": "src/blocks/saas/TwoFactorChallenge.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/blocks/saas/TwoFactorChallenge.core.ts"
+        },
+        {
+          "path": "src/blocks/saas/auth.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/blocks/saas/auth.ts"
+        },
+        {
+          "path": "src/domain/AiFill.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/AiFill.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/domain/Glyph.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Glyph.ts"
+        },
+        {
+          "path": "src/domain/OptionTone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/OptionTone.ts"
+        },
+        {
+          "path": "src/domain/Outcome.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Outcome.ts"
+        },
+        {
+          "path": "src/domain/Record.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Record.ts"
+        },
+        {
+          "path": "src/domain/RecordChartConfig.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/RecordChartConfig.ts"
+        },
+        {
+          "path": "src/icons/agent.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/icons/agent.ts"
+        },
+        {
+          "path": "src/icons/paths.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/icons/paths.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/formControls.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/formControls.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/native/AccessibilityState.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/AccessibilityState.ts"
+        },
+        {
+          "path": "src/native/AuthFrame.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/AuthFrame.ts"
+        },
+        {
+          "path": "src/native/Button.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Button.ts"
+        },
+        {
+          "path": "src/native/Checkbox.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Checkbox.ts"
+        },
+        {
+          "path": "src/native/Icon.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Icon.ts"
+        },
+        {
+          "path": "src/native/OneTimeCode.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/OneTimeCode.ts"
+        },
+        {
+          "path": "src/native/TextField.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/TextField.ts"
+        },
+        {
+          "path": "src/native/Theme.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Theme.ts"
+        },
+        {
+          "path": "src/native/TwoFactorChallenge.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/TwoFactorChallenge.ts"
+        },
+        {
+          "path": "src/native/tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/tokens.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
+        },
+        {
+          "path": "src/variants.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/variants.ts"
+        }
+      ]
+    },
+    {
       "name": "billing-native",
       "type": "registry:item",
       "title": "Billing page for Effect UI Native",
@@ -110575,6 +111150,440 @@
           "path": "src/native/TextField.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/TextField.ts"
+        },
+        {
+          "path": "src/native/Theme.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Theme.ts"
+        },
+        {
+          "path": "src/native/tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/tokens.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
+        },
+        {
+          "path": "src/variants.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/variants.ts"
+        }
+      ]
+    },
+    {
+      "name": "welcome-checklist-native",
+      "type": "registry:item",
+      "title": "Welcome checklist for Effect UI Native",
+      "description": "Get a new workspace to useful: the first steps to take, and how far along it is.",
+      "dependencies": [
+        "@effect/ui-native@4.2.2",
+        "effect@4.2.2",
+        "react-native-svg"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/blocks/saas/WelcomeChecklist.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/blocks/saas/WelcomeChecklist.core.ts"
+        },
+        {
+          "path": "src/domain/AiFill.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/AiFill.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/domain/Glyph.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Glyph.ts"
+        },
+        {
+          "path": "src/domain/OptionTone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/OptionTone.ts"
+        },
+        {
+          "path": "src/domain/Progress.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Progress.ts"
+        },
+        {
+          "path": "src/domain/Record.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Record.ts"
+        },
+        {
+          "path": "src/domain/RecordChartConfig.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/RecordChartConfig.ts"
+        },
+        {
+          "path": "src/icons/agent.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/icons/agent.ts"
+        },
+        {
+          "path": "src/icons/paths.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/icons/paths.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/native/AccessibilityState.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/AccessibilityState.ts"
+        },
+        {
+          "path": "src/native/Button.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Button.ts"
+        },
+        {
+          "path": "src/native/Checkbox.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Checkbox.ts"
+        },
+        {
+          "path": "src/native/GroupHeader.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/GroupHeader.ts"
+        },
+        {
+          "path": "src/native/Icon.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Icon.ts"
+        },
+        {
+          "path": "src/native/Progress.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Progress.ts"
+        },
+        {
+          "path": "src/native/Skeleton.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Skeleton.ts"
+        },
+        {
+          "path": "src/native/Theme.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Theme.ts"
+        },
+        {
+          "path": "src/native/WelcomeChecklist.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/WelcomeChecklist.ts"
+        },
+        {
+          "path": "src/native/tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/tokens.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
+        },
+        {
+          "path": "src/variants.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/variants.ts"
+        }
+      ]
+    },
+    {
+      "name": "notification-settings-native",
+      "type": "registry:item",
+      "title": "Notification preferences for Effect UI Native",
+      "description": "Let people choose what they hear about and where, and how often email arrives.",
+      "dependencies": [
+        "@effect/ui-native@4.2.2",
+        "effect@4.2.2",
+        "react-native-svg"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/blocks/saas/NotificationSettings.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/blocks/saas/NotificationSettings.core.ts"
+        },
+        {
+          "path": "src/domain/AiFill.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/AiFill.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/domain/Glyph.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Glyph.ts"
+        },
+        {
+          "path": "src/domain/OptionTone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/OptionTone.ts"
+        },
+        {
+          "path": "src/domain/Record.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Record.ts"
+        },
+        {
+          "path": "src/domain/RecordChartConfig.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/RecordChartConfig.ts"
+        },
+        {
+          "path": "src/icons/agent.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/icons/agent.ts"
+        },
+        {
+          "path": "src/icons/paths.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/icons/paths.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/settings.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/settings.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/native/AccessibilityState.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/AccessibilityState.ts"
+        },
+        {
+          "path": "src/native/Button.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Button.ts"
+        },
+        {
+          "path": "src/native/Checkbox.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Checkbox.ts"
+        },
+        {
+          "path": "src/native/Icon.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Icon.ts"
+        },
+        {
+          "path": "src/native/InlineNotice.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/InlineNotice.ts"
+        },
+        {
+          "path": "src/native/LargeTitle.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/LargeTitle.ts"
+        },
+        {
+          "path": "src/native/NotificationSettings.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/NotificationSettings.ts"
+        },
+        {
+          "path": "src/native/RadioGroup.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/RadioGroup.ts"
+        },
+        {
+          "path": "src/native/Settings.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Settings.ts"
+        },
+        {
+          "path": "src/native/Theme.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Theme.ts"
+        },
+        {
+          "path": "src/native/tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/tokens.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
+        },
+        {
+          "path": "src/variants.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/variants.ts"
+        }
+      ]
+    },
+    {
+      "name": "empty-states-native",
+      "type": "registry:item",
+      "title": "Empty states for Effect UI Native",
+      "description": "Give an empty screen a next step: first run, no results, filtered out and all done.",
+      "dependencies": [
+        "@effect/ui-native@4.2.2",
+        "effect@4.2.2",
+        "react-native-svg"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/EmptyArt.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/EmptyArt.core.ts"
+        },
+        {
+          "path": "src/blocks/saas/EmptyState.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/blocks/saas/EmptyState.core.ts"
+        },
+        {
+          "path": "src/domain/AiFill.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/AiFill.ts"
+        },
+        {
+          "path": "src/domain/Glyph.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Glyph.ts"
+        },
+        {
+          "path": "src/domain/OptionTone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/OptionTone.ts"
+        },
+        {
+          "path": "src/domain/Record.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Record.ts"
+        },
+        {
+          "path": "src/domain/RecordChartConfig.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/RecordChartConfig.ts"
+        },
+        {
+          "path": "src/icons/agent.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/icons/agent.ts"
+        },
+        {
+          "path": "src/icons/paths.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/icons/paths.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/native/AccessibilityState.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/AccessibilityState.ts"
+        },
+        {
+          "path": "src/native/Button.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Button.ts"
+        },
+        {
+          "path": "src/native/EmptyState.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/EmptyState.ts"
+        },
+        {
+          "path": "src/native/EmptyStates.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/EmptyStates.ts"
+        },
+        {
+          "path": "src/native/Icon.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Icon.ts"
         },
         {
           "path": "src/native/Theme.ts",
@@ -111767,7 +112776,6 @@
         "checkfu/uicontext/checkbox",
         "checkfu/uicontext/glyphs",
         "checkfu/uicontext/input",
-        "checkfu/uicontext/locale",
         "checkfu/uicontext/password-input"
       ],
       "files": [
@@ -111812,9 +112820,19 @@
           "target": "~/src/ui/uicontext/components/blocks/saas/Password.ts"
         },
         {
+          "path": "src/blocks/saas/SignIn.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/blocks/saas/SignIn.core.ts"
+        },
+        {
           "path": "src/blocks/saas/SignIn.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/blocks/saas/SignIn.ts"
+        },
+        {
+          "path": "src/blocks/saas/auth.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/blocks/saas/auth.ts"
         },
         {
           "path": "src/blocks/saas/form.ts",
@@ -111845,6 +112863,16 @@
           "path": "src/locale/key.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
         },
         {
           "path": "src/tokens.stylex.ts",
@@ -111867,7 +112895,6 @@
         "checkfu/uicontext/checkbox",
         "checkfu/uicontext/glyphs",
         "checkfu/uicontext/input",
-        "checkfu/uicontext/locale",
         "checkfu/uicontext/password-input"
       ],
       "files": [
@@ -111912,9 +112939,19 @@
           "target": "~/src/ui/uicontext/components/blocks/saas/Password.ts"
         },
         {
+          "path": "src/blocks/saas/SignIn.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/blocks/saas/SignIn.core.ts"
+        },
+        {
           "path": "src/blocks/saas/SignIn.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/blocks/saas/SignIn.ts"
+        },
+        {
+          "path": "src/blocks/saas/auth.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/blocks/saas/auth.ts"
         },
         {
           "path": "src/blocks/saas/form.ts",
@@ -111945,6 +112982,16 @@
           "path": "src/locale/key.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
         },
         {
           "path": "src/tokens.stylex.ts",
@@ -112015,6 +113062,11 @@
           "path": "src/blocks/saas/SignUp.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/blocks/saas/SignUp.ts"
+        },
+        {
+          "path": "src/blocks/saas/auth.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/blocks/saas/auth.ts"
         },
         {
           "path": "src/blocks/saas/form.ts",
@@ -112101,6 +113153,11 @@
           "target": "~/src/ui/uicontext/components/blocks/saas/AuthFrame.ts"
         },
         {
+          "path": "src/blocks/saas/ForgotPassword.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/blocks/saas/ForgotPassword.core.ts"
+        },
+        {
           "path": "src/blocks/saas/Icons.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/blocks/saas/Icons.ts"
@@ -112114,6 +113171,11 @@
           "path": "src/blocks/saas/PasswordReset.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/blocks/saas/PasswordReset.ts"
+        },
+        {
+          "path": "src/blocks/saas/auth.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/blocks/saas/auth.ts"
         },
         {
           "path": "src/blocks/saas/form.ts",
@@ -112144,6 +113206,16 @@
           "path": "src/locale/key.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
         },
         {
           "path": "src/tokens.stylex.ts",
@@ -112200,6 +113272,11 @@
           "target": "~/src/ui/uicontext/components/blocks/saas/AuthFrame.ts"
         },
         {
+          "path": "src/blocks/saas/ForgotPassword.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/blocks/saas/ForgotPassword.core.ts"
+        },
+        {
           "path": "src/blocks/saas/Icons.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/blocks/saas/Icons.ts"
@@ -112213,6 +113290,11 @@
           "path": "src/blocks/saas/PasswordReset.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/blocks/saas/PasswordReset.ts"
+        },
+        {
+          "path": "src/blocks/saas/auth.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/blocks/saas/auth.ts"
         },
         {
           "path": "src/blocks/saas/form.ts",
@@ -112243,6 +113325,16 @@
           "path": "src/locale/key.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
         },
         {
           "path": "src/tokens.stylex.ts",
@@ -112320,6 +113412,16 @@
           "target": "~/src/ui/uicontext/components/blocks/saas/TwoFactor.ts"
         },
         {
+          "path": "src/blocks/saas/TwoFactorChallenge.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/blocks/saas/TwoFactorChallenge.core.ts"
+        },
+        {
+          "path": "src/blocks/saas/auth.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/blocks/saas/auth.ts"
+        },
+        {
           "path": "src/blocks/saas/form.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/blocks/saas/form.ts"
@@ -112348,6 +113450,16 @@
           "path": "src/locale/key.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
         },
         {
           "path": "src/tokens.stylex.ts",
@@ -112425,6 +113537,16 @@
           "target": "~/src/ui/uicontext/components/blocks/saas/TwoFactor.ts"
         },
         {
+          "path": "src/blocks/saas/TwoFactorChallenge.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/blocks/saas/TwoFactorChallenge.core.ts"
+        },
+        {
+          "path": "src/blocks/saas/auth.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/blocks/saas/auth.ts"
+        },
+        {
           "path": "src/blocks/saas/form.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/blocks/saas/form.ts"
@@ -112453,6 +113575,16 @@
           "path": "src/locale/key.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
         },
         {
           "path": "src/tokens.stylex.ts",
@@ -112522,14 +113654,19 @@
           "target": "~/src/ui/uicontext/components/blocks/saas/Icons.ts"
         },
         {
+          "path": "src/blocks/saas/VerifyEmail.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/blocks/saas/VerifyEmail.core.ts"
+        },
+        {
           "path": "src/blocks/saas/VerifyEmail.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/blocks/saas/VerifyEmail.ts"
         },
         {
-          "path": "src/blocks/saas/form.ts",
+          "path": "src/blocks/saas/auth.ts",
           "type": "registry:file",
-          "target": "~/src/ui/uicontext/components/blocks/saas/form.ts"
+          "target": "~/src/ui/uicontext/components/blocks/saas/auth.ts"
         },
         {
           "path": "src/direction/key.ts",
@@ -112555,6 +113692,16 @@
           "path": "src/locale/key.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
         },
         {
           "path": "src/tokens.stylex.ts",
@@ -112617,6 +113764,11 @@
           "path": "src/blocks/saas/Icons.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/blocks/saas/Icons.ts"
+        },
+        {
+          "path": "src/blocks/saas/auth.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/blocks/saas/auth.ts"
         },
         {
           "path": "src/blocks/saas/form.ts",
@@ -112713,6 +113865,11 @@
           "target": "~/src/ui/uicontext/components/blocks/saas/WorkspaceSetup.ts"
         },
         {
+          "path": "src/blocks/saas/auth.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/blocks/saas/auth.ts"
+        },
+        {
           "path": "src/blocks/saas/form.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/blocks/saas/form.ts"
@@ -112759,8 +113916,7 @@
         "effect@4.2.2"
       ],
       "registryDependencies": [
-        "checkfu/uicontext/button",
-        "checkfu/uicontext/locale"
+        "checkfu/uicontext/button"
       ],
       "files": [
         {
@@ -112789,6 +113945,11 @@
           "target": "~/src/ui/uicontext/components/blocks/saas/Icons.ts"
         },
         {
+          "path": "src/blocks/saas/WelcomeChecklist.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/blocks/saas/WelcomeChecklist.core.ts"
+        },
+        {
           "path": "src/blocks/saas/WelcomeChecklist.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/blocks/saas/WelcomeChecklist.ts"
@@ -112812,6 +113973,16 @@
           "path": "src/locale/key.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
         },
         {
           "path": "src/tokens.stylex.ts",
@@ -112943,6 +114114,11 @@
           "target": "~/src/ui/uicontext/components/blocks/saas/Pricing.ts"
         },
         {
+          "path": "src/blocks/saas/auth.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/blocks/saas/auth.ts"
+        },
+        {
           "path": "src/blocks/saas/form.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/blocks/saas/form.ts"
@@ -113030,6 +114206,11 @@
           "path": "src/blocks/saas/Icons.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/blocks/saas/Icons.ts"
+        },
+        {
+          "path": "src/blocks/saas/auth.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/blocks/saas/auth.ts"
         },
         {
           "path": "src/blocks/saas/form.ts",
@@ -113133,6 +114314,11 @@
           "path": "src/blocks/saas/Icons.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/blocks/saas/Icons.ts"
+        },
+        {
+          "path": "src/blocks/saas/auth.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/blocks/saas/auth.ts"
         },
         {
           "path": "src/blocks/saas/form.ts",
@@ -113245,6 +114431,11 @@
           "target": "~/src/ui/uicontext/components/blocks/saas/ProfileSettings.ts"
         },
         {
+          "path": "src/blocks/saas/auth.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/blocks/saas/auth.ts"
+        },
+        {
           "path": "src/blocks/saas/form.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/blocks/saas/form.ts"
@@ -113340,6 +114531,11 @@
           "target": "~/src/ui/uicontext/components/blocks/saas/SecuritySettings.ts"
         },
         {
+          "path": "src/blocks/saas/auth.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/blocks/saas/auth.ts"
+        },
+        {
           "path": "src/blocks/saas/form.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/blocks/saas/form.ts"
@@ -113389,7 +114585,6 @@
         "checkfu/uicontext/checkbox",
         "checkfu/uicontext/glyphs",
         "checkfu/uicontext/input",
-        "checkfu/uicontext/locale",
         "checkfu/uicontext/settings"
       ],
       "files": [
@@ -113429,9 +114624,19 @@
           "target": "~/src/ui/uicontext/components/blocks/saas/Icons.ts"
         },
         {
+          "path": "src/blocks/saas/NotificationSettings.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/blocks/saas/NotificationSettings.core.ts"
+        },
+        {
           "path": "src/blocks/saas/NotificationSettings.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/blocks/saas/NotificationSettings.ts"
+        },
+        {
+          "path": "src/blocks/saas/auth.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/blocks/saas/auth.ts"
         },
         {
           "path": "src/direction/key.ts",
@@ -113444,6 +114649,11 @@
           "target": "~/src/ui/uicontext/components/domain/Format.ts"
         },
         {
+          "path": "src/domain/Outcome.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Outcome.ts"
+        },
+        {
           "path": "src/icons/eye.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/icons/eye.ts"
@@ -113452,6 +114662,16 @@
           "path": "src/locale/key.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
         },
         {
           "path": "src/tokens.stylex.ts",
@@ -113575,6 +114795,11 @@
           "target": "~/src/ui/uicontext/components/blocks/saas/Icons.ts"
         },
         {
+          "path": "src/blocks/saas/auth.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/blocks/saas/auth.ts"
+        },
+        {
           "path": "src/blocks/saas/form.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/blocks/saas/form.ts"
@@ -113683,6 +114908,11 @@
           "path": "src/blocks/saas/Icons.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/blocks/saas/Icons.ts"
+        },
+        {
+          "path": "src/blocks/saas/auth.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/blocks/saas/auth.ts"
         },
         {
           "path": "src/blocks/saas/form.ts",
@@ -113868,6 +115098,11 @@
           "target": "~/src/ui/uicontext/components/blocks/saas/StatusPages.ts"
         },
         {
+          "path": "src/blocks/saas/auth.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/blocks/saas/auth.ts"
+        },
+        {
           "path": "src/blocks/saas/form.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/blocks/saas/form.ts"
@@ -113914,8 +115149,7 @@
         "effect@4.2.2"
       ],
       "registryDependencies": [
-        "checkfu/uicontext/button",
-        "checkfu/uicontext/locale"
+        "checkfu/uicontext/button"
       ],
       "files": [
         {
@@ -113937,6 +115171,11 @@
           "path": "src/Sx.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/Sx.ts"
+        },
+        {
+          "path": "src/blocks/saas/EmptyState.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/blocks/saas/EmptyState.core.ts"
         },
         {
           "path": "src/blocks/saas/EmptyState.ts",
@@ -113962,6 +115201,16 @@
           "path": "src/locale/key.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
         },
         {
           "path": "src/tokens.stylex.ts",
@@ -115705,6 +116954,11 @@
           "target": "~/src/ui/uicontext/components/blocks/saas/Icons.ts"
         },
         {
+          "path": "src/blocks/saas/auth.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/blocks/saas/auth.ts"
+        },
+        {
           "path": "src/blocks/saas/form.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/blocks/saas/form.ts"
@@ -116614,6 +117868,11 @@
           "target": "~/src/ui/uicontext/components/blocks/saas/NotificationCenter.ts"
         },
         {
+          "path": "src/blocks/saas/NotificationSettings.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/blocks/saas/NotificationSettings.core.ts"
+        },
+        {
           "path": "src/blocks/saas/NotificationSettings.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/blocks/saas/NotificationSettings.ts"
@@ -116627,6 +117886,11 @@
           "path": "src/blocks/saas/TeamSettings.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/blocks/saas/TeamSettings.ts"
+        },
+        {
+          "path": "src/blocks/saas/auth.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/blocks/saas/auth.ts"
         },
         {
           "path": "src/blocks/saas/form.ts",
@@ -117397,6 +118661,11 @@
           "path": "src/blocks/saas/Icons.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/blocks/saas/Icons.ts"
+        },
+        {
+          "path": "src/blocks/saas/auth.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/blocks/saas/auth.ts"
         },
         {
           "path": "src/blocks/saas/form.ts",
@@ -118427,6 +119696,11 @@
           "path": "src/blocks/saas/Icons.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/blocks/saas/Icons.ts"
+        },
+        {
+          "path": "src/blocks/saas/auth.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/blocks/saas/auth.ts"
         },
         {
           "path": "src/blocks/saas/form.ts",
@@ -120465,6 +121739,11 @@
           "path": "src/blocks/saas/TeamSettings.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/blocks/saas/TeamSettings.ts"
+        },
+        {
+          "path": "src/blocks/saas/auth.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/blocks/saas/auth.ts"
         },
         {
           "path": "src/blocks/saas/form.ts",

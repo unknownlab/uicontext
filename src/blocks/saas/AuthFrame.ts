@@ -1,7 +1,7 @@
 import type { View } from "effect/ui"
 import type { Html } from "effect/ui/html"
 import * as stylex from "@stylexjs/stylex"
-import { Schema } from "effect"
+import type { LegalLinks, Testimonial } from "./auth.ts"
 import { Mark } from "../../Glyph.ts"
 import { type Style, sx } from "../../Sx.ts"
 import { color, corner, elevation, font, leading, motion, space, stroke, density, tracking, weight, family } from "../../tokens.stylex.ts"
@@ -14,18 +14,7 @@ import { type Brand, brandLetter } from "../Brand.ts"
 
 export { Brand } from "../Brand.ts"
 
-/** A customer's words beside a split screen. */
-export const Testimonial = /* @__PURE__ */ Schema.Struct({
-	quote: Schema.String,
-	name: Schema.String,
-	/** their role and company: "Head of Operations, Northwind Freight" */
-	role: Schema.String,
-})
-export type Testimonial = typeof Testimonial.Type
-
-/** The legal line under the card, with its two links. */
-export const LegalLinks = /* @__PURE__ */ Schema.Struct({ terms: Schema.String, privacy: Schema.String })
-export type LegalLinks = typeof LegalLinks.Type
+export { LegalLinks, Testimonial } from "./auth.ts"
 
 export const authStyles = stylex.create({
 	screen: {

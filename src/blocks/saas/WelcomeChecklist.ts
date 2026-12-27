@@ -1,63 +1,18 @@
-import { UiSchema } from "effect/ui"
 import { Html } from "effect/ui/html"
 import * as stylex from "@stylexjs/stylex"
-import { Schema } from "effect"
 import { Button, buttonStyle } from "../../Button.ts"
 import { formatCount } from "../../domain/Format.ts"
 import { sx } from "../../Sx.ts"
 import { color, corner, elevation, font, leading, motion, space, stroke, tracking, weight, typography, family } from "../../tokens.stylex.ts"
 import { PathIcon, checkIcon, type IconPaths, fileIcon, compassIcon, chatIcon, folderIcon } from "./Icons.ts"
-import { localeSource } from "../../Locale.ts"
+import { WelcomeChecklistLogic, WelcomeChecklistMessage, firstOpen, type HelpLink } from "./WelcomeChecklist.core.ts"
+
+export { ChecklistStep, HelpLink, firstOpen, WelcomeChecklistProps, WelcomeChecklistMessage, WelcomeChecklistEvents, WelcomeChecklistLogic } from "./WelcomeChecklist.core.ts"
 
 // The first screen of an empty workspace: a short checklist that gets it useful, with how far along
 // it is. One step is open at a time, the first one not done, with what it's for and the button
 // that does it. A step can be ticked by hand (some happen elsewhere), and the whole list hidden.
 // Beside it, a few ways to get help. The app owns what's done: the list asks and reads props.
-
-export const ChecklistStep = /* @__PURE__ */ Schema.Struct({
-	id: Schema.String,
-	title: Schema.String,
-	description: Schema.String,
-	/** how long it takes: "2 min" */
-	duration: Schema.optional(Schema.String),
-	action: Schema.Struct({ label: Schema.String, href: Schema.optional(Schema.String) }),
-	done: Schema.Boolean,
-})
-export type ChecklistStep = typeof ChecklistStep.Type
-
-export const HelpLink = /* @__PURE__ */ Schema.Struct({
-	id: Schema.String,
-	title: Schema.String,
-	description: Schema.String,
-	href: Schema.String,
-	icon: Schema.Literals(["file", "compass", "chat", "folder"]),
-})
-export type HelpLink = typeof HelpLink.Type
-
-export const WelcomeChecklistProps = /* @__PURE__ */ Schema.Struct({
-	/** the person's first name */
-	name: Schema.String,
-	workspace: Schema.String,
-	steps: Schema.Array(ChecklistStep),
-	help: Schema.optional(Schema.Array(HelpLink)),
-})
-export type WelcomeChecklistProps = typeof WelcomeChecklistProps.Type
-
-export const WelcomeChecklistMessage = /* @__PURE__ */ UiSchema.TaggedEnum({
-	ClickedStep: { id: Schema.String },
-	ClickedAction: { id: Schema.String },
-	ClickedTick: { id: Schema.String, done: Schema.Boolean },
-	ClickedHide: {},
-})
-
-export const WelcomeChecklistEvents = /* @__PURE__ */ UiSchema.TaggedEnum({
-	/** start a step: its action has no link, so the app opens it */
-	RequestedStep: { id: Schema.String },
-	/** mark a step done or not done by hand */
-	RequestedDone: { id: Schema.String, done: Schema.Boolean },
-	/** hide the checklist for good */
-	RequestedHide: {},
-})
 
 const styles = stylex.create({
 	root: {
@@ -201,28 +156,9 @@ const styles = stylex.create({
 	doneIcon: { display: "grid", placeItems: "center", width: 48, height: 48, borderRadius: corner.pill, backgroundColor: color.success, color: color.panel },
 })
 
-/** The step open by default: the first not done. */
-export const firstOpen = (steps: ReadonlyArray<ChecklistStep>) => steps.find((s) => !s.done)?.id ?? null
-
 const helpIcons: Record<HelpLink["icon"], IconPaths> = { file: fileIcon, compass: compassIcon, chat: chatIcon, folder: folderIcon }
 
-export const WelcomeChecklist = /* @__PURE__ */ Html.component({
-	name: "WelcomeChecklist",
-	props: WelcomeChecklistProps,
-	/** the step the person opened; null follows the first not done */
-	model: Schema.Struct({ open: Schema.NullOr(Schema.String) }),
-	message: WelcomeChecklistMessage,
-	events: WelcomeChecklistEvents,
-	reads: { locale: localeSource },
-}).make({
-	init: () => ({ open: null }),
-	update: {
-		ClickedStep: ($, { id }) => $.evolve({ open: id }),
-		ClickedAction: ($, { id }) => $.emit(WelcomeChecklistEvents.RequestedStep({ id })),
-		// ticking a step done moves the list on to the next one
-		ClickedTick: ($, { id, done }) => $.evolve({ open: done ? null : id }).emit(WelcomeChecklistEvents.RequestedDone({ id, done })),
-		ClickedHide: ($) => $.emit(WelcomeChecklistEvents.RequestedHide()),
-	},
+export const WelcomeChecklist = /* @__PURE__ */ Html.component(WelcomeChecklistLogic).make({
 	view: (h, { open }) => {
 		const props = h.props
 		const done = props.steps.filter((s) => s.done).length

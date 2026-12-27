@@ -10,7 +10,8 @@ import { FormField, Input } from "../../FormControls.ts"
 import { sx, liveRegion } from "../../Sx.ts"
 import { color, corner, font, leading, space, stroke, tracking, weight, family } from "../../tokens.stylex.ts"
 import { AuthFrame, AuthHeader, authStyles, Brand, FormAlert, TextButton, TextLink } from "./AuthFrame.ts"
-import { CodeField, codeDigits, CodeInputRef } from "./CodeField.ts"
+import { CodeField } from "./CodeField.ts"
+import { challengeProblem, TwoFactorChallengeLogic, TwoFactorChallengeMessage } from "./TwoFactorChallenge.core.ts"
 import { errorOf, FocusById, isPending, outcomeOf } from "./form.ts"
 import { PathIcon, checkIcon, downloadIcon, keyIcon, shieldIcon } from "./Icons.ts"
 import { localeSource } from "../../Locale.ts"
@@ -183,7 +184,7 @@ export const TwoFactorSetup = /* @__PURE__ */ Html.component({
 		FilledCode: ($, { code }) => (isPending($.props.outcome) ? $.model : $.evolve({ code, tried: true }).emit(TwoFactorSetupEvents.RequestedVerify({ code }))),
 		SubmittedCode: ($) => {
 			if (isPending($.props.outcome)) return $.model
-			if ($.model.code.length < 6) return $.evolve({ tried: true }).run(HtmlCommand.focus(CodeInputRef, silent))
+			if ($.model.code.length < 6) return $.evolve({ tried: true }).run(FocusById.make({ id: "two-factor-setup-code" }))
 			return $.evolve({ tried: true }).emit(TwoFactorSetupEvents.RequestedVerify({ code: $.model.code }))
 		},
 		ClickedDownload: ($) => $.run(DownloadRecoveryCodes.make({ product: $.props.brand.name, codes: $.props.recoveryCodes ?? [] })),
@@ -278,80 +279,24 @@ export const TwoFactorSetup = /* @__PURE__ */ Html.component({
 // TwoFactorChallenge
 // ---------------------------------------------------------------------------
 
-export const TwoFactorChallengeProps = /* @__PURE__ */ Schema.Struct({
-	brand: Brand,
-	/** the app's answer to the `request` a `RequestedVerify` carried */
-	outcome: Schema.optional(Schema.NullOr(Outcome)),
-	links: Schema.Struct({ signIn: Schema.String, help: Schema.optional(Schema.String) }),
-})
-export type TwoFactorChallengeProps = typeof TwoFactorChallengeProps.Type
-
-export const TwoFactorChallengeModel = /* @__PURE__ */ Schema.Struct({
-	code: Schema.String,
-	recovery: Schema.String,
-	mode: Schema.Literals(["app", "recovery"]),
-	trust: Schema.Boolean,
-	tried: Schema.Boolean,
-	attempt: Schema.Number,
-})
-export type TwoFactorChallengeModel = typeof TwoFactorChallengeModel.Type
-
-export const TwoFactorChallengeMessage = /* @__PURE__ */ UiSchema.TaggedEnum({
-	ChangedCode: { code: Schema.String },
-	FilledCode: { code: Schema.String },
-	UpdatedRecovery: { recovery: Schema.String },
-	ToggledTrust: { checked: Schema.Boolean },
-	ClickedUseRecovery: {},
-	ClickedUseApp: {},
-	SubmittedForm: {},
-})
-
-export const TwoFactorChallengeEvents = /* @__PURE__ */ UiSchema.TaggedEnum({
-	/** check a code from the app (`kind: app`) or a recovery code; `trust` skips this on this device for 30 days */
-	RequestedVerify: { request: Schema.String, kind: Schema.Literals(["app", "recovery"]), code: Schema.String, trust: Schema.Boolean },
-})
+export { TwoFactorChallengeProps, TwoFactorChallengeModel, TwoFactorChallengeMessage, TwoFactorChallengeEvents, TwoFactorChallengeLogic } from "./TwoFactorChallenge.core.ts"
 
 const RecoveryInput = /* @__PURE__ */ Html.ref("TwoFactorChallenge.recovery", "input")
 
-export const TwoFactorChallenge = /* @__PURE__ */ Html.component({
-	name: "TwoFactorChallenge",
-	props: TwoFactorChallengeProps,
-	model: TwoFactorChallengeModel,
-	message: TwoFactorChallengeMessage,
-	events: TwoFactorChallengeEvents,
-	reads: { locale: localeSource },
-	restore: (model) => ({ ...model, code: "", recovery: "", tried: false }),
-}).make({
-	init: () => ({ code: "", recovery: "", mode: "app", trust: false, tried: false, attempt: 0 }),
+export const TwoFactorChallenge = /* @__PURE__ */ Html.component(TwoFactorChallengeLogic, { model: Schema.Struct({ focusRequest: Schema.Int }) }).make({
+	init: () => ({ focusRequest: 0 }),
 	update: {
-		ChangedCode: ($, { code }) => $.evolve({ code, tried: false }),
-		FilledCode: ($, { code }) => {
-			if (isPending($.props.outcome)) return $.model
-			const attempt = $.model.attempt + 1
-			return $.evolve({ code, tried: true, attempt }).emit(TwoFactorChallengeEvents.RequestedVerify({ request: `verify:${attempt}`, kind: "app", code, trust: $.model.trust }))
-		},
-		UpdatedRecovery: ($, { recovery }) => $.evolve({ recovery, tried: false }),
-		ToggledTrust: ($, { checked }) => $.evolve({ trust: checked }),
-		ClickedUseRecovery: ($) => $.evolve({ mode: "recovery", tried: false }).run(HtmlCommand.focus(RecoveryInput, silent)),
-		ClickedUseApp: ($) => $.evolve({ mode: "app", tried: false }).run(HtmlCommand.focus(CodeInputRef, silent)),
-		SubmittedForm: ($) => {
-			if (isPending($.props.outcome)) return $.model
-			const app = $.model.mode === "app"
-			const code = app ? codeDigits($.model.code) : $.model.recovery.trim()
-			if (app ? code.length < 6 : code === "") {
-				return $.evolve({ tried: true }).run(app ? HtmlCommand.focus(CodeInputRef, silent) : HtmlCommand.focus(RecoveryInput, silent))
-			}
-			const attempt = $.model.attempt + 1
-			return $.evolve({ tried: true, attempt }).emit(TwoFactorChallengeEvents.RequestedVerify({ request: `verify:${attempt}`, kind: $.model.mode, code, trust: $.model.trust }))
-		},
+		ClickedUseRecovery: ($) => $.run(HtmlCommand.focus(RecoveryInput, silent)),
+		ClickedUseApp: ($) => $.evolve({ focusRequest: (n) => n + 1 }),
+		SubmittedForm: ($) => challengeProblem($.model, null) === undefined ? $.model
+			: $.model.mode === "app" ? $.evolve({ focusRequest: (n) => n + 1 }) : $.run(HtmlCommand.focus(RecoveryInput, silent)),
 	},
 	view: (h, model) => {
 		const props = h.props
 		const outcome = outcomeOf(props.outcome, `verify:${model.attempt}`)
 		const busy = isPending(outcome)
 		const app = model.mode === "app"
-		const empty = model.tried && (app ? model.code.length < 6 : model.recovery.trim() === "")
-		const problem = empty ? (app ? "Enter all 6 digits." : "Enter a recovery code.") : model.tried && outcome?._tag === "Refused" ? outcome.reason : undefined
+		const problem = challengeProblem(model, outcome)
 		return AuthFrame(h, {
 			brand: props.brand,
 			footer: h.p.attrs(sx(authStyles.foot)).children(
@@ -370,7 +315,7 @@ export const TwoFactorChallenge = /* @__PURE__ */ Html.component({
 							? h.div.attrs(sx(styles.field)).children(
 									CodeField(h, {
 										key: "challenge",
-										props: { id: "two-factor-code", value: model.code, label: "6-digit code", invalid: problem !== undefined, ...(problem === undefined ? {} : { describedBy: "two-factor-code-error" }) },
+										props: { id: "two-factor-code", focusRequest: model.focusRequest, value: model.code, label: "6-digit code", invalid: problem !== undefined, ...(problem === undefined ? {} : { describedBy: "two-factor-code-error" }) },
 										onEmit: { RequestedChange: ({ value }) => TwoFactorChallengeMessage.ChangedCode({ code: value }), RequestedFill: ({ value }) => TwoFactorChallengeMessage.FilledCode({ code: value }) },
 									}),
 									problem !== undefined && h.p.attrs({ id: "two-factor-code-error", role: "alert", ...sx(styles.error) }).children(problem),

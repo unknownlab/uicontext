@@ -1,18 +1,17 @@
-import { Component, UiSchema } from "effect/ui"
+import { Component } from "effect/ui"
 import { Html, HtmlCommand } from "effect/ui/html"
 import * as stylex from "@stylexjs/stylex"
-import { Redacted, Schema } from "effect"
+import { Redacted } from "effect"
 import { Button } from "../../Button.ts"
 import { Checkbox } from "../../Checkbox.ts"
-import { Outcome } from "../../domain/Outcome.ts"
 import { FormField, Input } from "../../FormControls.ts"
 import { sx, liveRegion } from "../../Sx.ts"
 import { color, font, space, weight } from "../../tokens.stylex.ts"
-import { AuthFrame, AuthHeader, authStyles, Brand, FormAlert, LegalLinks, OrDivider, Testimonial, TextButton, TextLink } from "./AuthFrame.ts"
-import { AuthProvider, providerIcons, emailProblem, isPending, outcomeOf, refusal, requiredProblem } from "./form.ts"
+import { AuthFrame, AuthHeader, authStyles, FormAlert, OrDivider, TextButton, TextLink } from "./AuthFrame.ts"
+import { providerIcons, isPending, outcomeOf, refusal } from "./form.ts"
 import { PathIcon, mailIcon } from "./Icons.ts"
 import { PasswordInput } from "./Password.ts"
-import { localeSource } from "../../Locale.ts"
+import { problems, SignInLogic, SignInMessage } from "./SignIn.core.ts"
 
 // Sign in: a passkey or single sign-on first when the app offers them, then email and password, or
 // a one-time link by email. The app does the signing in: the screen asks (`RequestedSignIn`,
@@ -24,69 +23,11 @@ import { localeSource } from "../../Locale.ts"
 //     onEmit: { RequestedSignIn: ({ email, password, remember }) => Msg.RequestedSignIn({ ... }), ... },
 //   })
 
-export const SignInProps = /* @__PURE__ */ Schema.Struct({
-	brand: Brand,
-	/** sign-in methods above the form: a passkey, single sign-on */
-	providers: Schema.optional(Schema.Array(AuthProvider)),
-	/** offer a one-time sign-in link by email */
-	magicLink: Schema.optional(Schema.Boolean),
-	links: Schema.Struct({ forgotPassword: Schema.String, signUp: Schema.optional(Schema.String) }),
-	legal: Schema.optional(LegalLinks),
-	/** splits the screen, with a customer's words beside the form */
-	testimonial: Schema.optional(Testimonial),
-	/**
-	 * the app's answer: request `sign-in`, `provider:<id>`, or the `request` a `RequestedLink`
-	 * carried. A refusal shows its reason; an accepted link shows "Check your email".
-	 */
-	outcome: Schema.optional(Schema.NullOr(Outcome)),
-})
-export type SignInProps = typeof SignInProps.Type
-
-export const SignInModel = /* @__PURE__ */ Schema.Struct({
-	email: Schema.String,
-	password: Schema.String,
-	shown: Schema.Boolean,
-	remember: Schema.Boolean,
-	mode: Schema.Literals(["password", "link"]),
-	/** a submit was tried, so fields show what's wrong */
-	tried: Schema.Boolean,
-	/** the person edited a field since the last refusal, so it no longer applies */
-	edited: Schema.Boolean,
-	/** counts link requests: each carries `link:<n>`, so an answer to an older one is ignored */
-	attempt: Schema.Number,
-	/** the last link request was "send it again", from the Check your email card */
-	resending: Schema.Boolean,
-})
-export type SignInModel = typeof SignInModel.Type
-
-export const SignInMessage = /* @__PURE__ */ UiSchema.TaggedEnum({
-	UpdatedEmail: { email: Schema.String },
-	UpdatedPassword: { password: Schema.Redacted(Schema.String) },
-	ToggledShown: {},
-	ToggledRemember: { checked: Schema.Boolean },
-	ClickedUseLink: {},
-	ClickedUsePassword: {},
-	ClickedProvider: { provider: Schema.String },
-	SubmittedForm: {},
-	ClickedSendAgain: {},
-	ClickedChangeEmail: {},
-})
-
-export const SignInEvents = /* @__PURE__ */ UiSchema.TaggedEnum({
-	RequestedSignIn: { email: Schema.String, password: Schema.Redacted(Schema.String), remember: Schema.Boolean },
-	/** email a one-time sign-in link; answered the same whether or not the email has an account */
-	RequestedLink: { request: Schema.String, email: Schema.String },
-	RequestedProvider: { provider: Schema.String },
-})
+export { SignInProps, SignInModel, SignInMessage, SignInEvents, SignInLogic } from "./SignIn.core.ts"
 
 const EmailInput = /* @__PURE__ */ Html.ref("SignIn.email", "input")
 const PasswordField = /* @__PURE__ */ Html.ref("SignIn.password", "input")
 const silent = () => Component.noop
-
-const problems = (model: SignInModel) => ({
-	email: emailProblem(model.email),
-	password: model.mode === "password" ? requiredProblem(model.password, "Enter your password.") : undefined,
-})
 
 const styles = stylex.create({
 	providers: { display: "flex", flexDirection: "column", gap: space.md },
@@ -99,45 +40,15 @@ const styles = stylex.create({
 	sentActions: { display: "flex", flexDirection: "column", gap: space.md, alignItems: "center" },
 })
 
-export const SignIn = /* @__PURE__ */ Html.component({
-	name: "SignIn",
-	props: SignInProps,
-	model: SignInModel,
-	message: SignInMessage,
-	events: SignInEvents,
-	reads: { locale: localeSource },
-	// a password never reaches history
-	restore: (model) => ({ ...model, password: "", shown: false, tried: false }),
-}).make({
-	init: () => ({ email: "", password: "", shown: false, remember: true, mode: "password", tried: false, edited: false, attempt: 0, resending: false }),
+export const SignIn = /* @__PURE__ */ Html.component(SignInLogic).make({
 	update: {
-		UpdatedEmail: ($, { email }) => $.evolve({ email, edited: true }),
-		UpdatedPassword: ($, { password }) => $.evolve({ password: Redacted.value(password), edited: true }),
-		ToggledShown: ($) => $.evolve({ shown: (s) => !s }),
-		ToggledRemember: ($, { checked }) => $.evolve({ remember: checked }),
-		ClickedUseLink: ($) => $.evolve({ mode: "link", tried: false }),
-		ClickedUsePassword: ($) => $.evolve({ mode: "password", tried: false }),
-		ClickedProvider: ($, { provider }) =>
-			isPending($.props.outcome) ? $.model : $.emit(SignInEvents.RequestedProvider({ provider })),
 		SubmittedForm: ($) => {
-			if (isPending($.props.outcome)) return $.model
 			const found = problems($.model)
-			if (found.email !== undefined) return $.evolve({ tried: true }).run(HtmlCommand.focus(EmailInput, silent))
-			if (found.password !== undefined) return $.evolve({ tried: true }).run(HtmlCommand.focus(PasswordField, silent))
-			const email = $.model.email.trim()
-			const attempt = $.model.attempt + 1
-			return $.model.mode === "link"
-				? $.evolve({ tried: true, edited: false, attempt, resending: false }).emit(SignInEvents.RequestedLink({ request: `link:${attempt}`, email }))
-				: $.evolve({ tried: true, edited: false }).emit(SignInEvents.RequestedSignIn({ email, password: Redacted.make($.model.password), remember: $.model.remember }))
+			if (!$.model.tried || isPending($.props.outcome)) return $.model
+			if (found.email !== undefined) return $.run(HtmlCommand.focus(EmailInput, silent))
+			return found.password !== undefined ? $.run(HtmlCommand.focus(PasswordField, silent)) : $.model
 		},
-		ClickedSendAgain: ($) => {
-			if (isPending($.props.outcome)) return $.model
-			const attempt = $.model.attempt + 1
-			return $.evolve({ attempt, resending: true }).emit(SignInEvents.RequestedLink({ request: `link:${attempt}`, email: $.model.email.trim() }))
-		},
-		// back to the form: a new attempt number leaves the app's answer about the old email behind
-		ClickedChangeEmail: ($) =>
-			$.evolve({ mode: "link", tried: false, email: "", attempt: (n) => n + 1, resending: false }).run(HtmlCommand.focus(EmailInput, silent)),
+		ClickedChangeEmail: ($) => $.run(HtmlCommand.focus(EmailInput, silent)),
 	},
 	view: (h, model) => {
 		const props = h.props

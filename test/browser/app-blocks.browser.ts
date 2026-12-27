@@ -2,7 +2,7 @@ import { expect, it } from "vitest"
 import { page, userEvent } from "vitest/browser"
 import { CheckoutPreview } from "../../www/src/block-previews/saas/Billing.ts"
 import { SignInPreview } from "../../www/src/block-previews/saas/SignIn.ts"
-import { TwoFactorChallengePreview } from "../../www/src/block-previews/saas/Auth.ts"
+import { ForgotPasswordPreview, TwoFactorChallengePreview, VerifyEmailPreview } from "../../www/src/block-previews/saas/Auth.ts"
 import { WorkspaceSetupPreview } from "../../www/src/block-previews/saas/Onboarding.ts"
 import { mount } from "./harness.ts"
 
@@ -30,10 +30,43 @@ it("sign-in: an empty submit points at the email, and a refusal clears once the 
 it("two-step challenge: a code typed with a space checks itself, and a wrong one says so", async () => {
 	const { dispose } = mount(TwoFactorChallengePreview, {}, { height: 900 })
 	try {
-		await userEvent.click(page.getByLabelText("6-digit code"))
+		await page.getByRole("button", { name: "Verify", exact: true }).click()
+		await expect.element(page.getByLabelText("6-digit code")).toHaveFocus()
+		await page.getByRole("button", { name: "Use a recovery code instead" }).click()
+		await expect.element(page.getByLabelText("Recovery code")).toHaveFocus()
+		await page.getByRole("button", { name: "Use your authenticator app instead" }).click()
+		await expect.element(page.getByLabelText("6-digit code")).toHaveFocus()
 		await userEvent.keyboard("123 450")
 		await expect.element(page.getByLabelText("6-digit code")).toHaveValue("123450")
 		await expect.element(page.getByText(/Enter the one showing in your app now/)).toBeVisible()
+	} finally {
+		dispose()
+	}
+})
+
+it("changing the reset address returns focus to a blank email field", async () => {
+	const { dispose } = mount(ForgotPasswordPreview, {}, { height: 900 })
+	try {
+		const email = page.getByLabelText("Email", { exact: true })
+		await page.getByRole("button", { name: "Send reset link" }).click()
+		await expect.element(email).toHaveFocus()
+		await userEvent.keyboard("ada@example.org{Enter}")
+		await page.getByRole("button", { name: "Use a different email" }).click()
+		await expect.element(email).toHaveValue("")
+		await expect.element(email).toHaveFocus()
+	} finally {
+		dispose()
+	}
+})
+
+it("email verification: an incomplete submit focuses the code and completing it confirms the address", async () => {
+	const { dispose } = mount(VerifyEmailPreview, {}, { height: 900 })
+	try {
+		await page.getByRole("button", { name: "Verify email", exact: true }).click()
+		await expect.element(page.getByLabelText("Code from the email")).toHaveFocus()
+		await expect.element(page.getByText("Enter all 6 digits.")).toBeVisible()
+		await userEvent.keyboard("123-456")
+		await expect.element(page.getByRole("heading", { name: "Email verified" })).toBeVisible()
 	} finally {
 		dispose()
 	}

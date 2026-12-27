@@ -894,13 +894,20 @@ export const nativeOnly: Readonly<Record<string, { readonly title: string; reado
 
 /** Blocks with a phone counterpart, keyed by the block's name: each installs as `<block>-native`. */
 export const blockNative: Readonly<Record<string, { readonly views: readonly string[] }>> = {
+	"sign-in": { views: ["src/native/SignIn.ts"] },
+	"forgot-password": { views: ["src/native/ForgotPassword.ts"] },
+	"verify-email": { views: ["src/native/VerifyEmail.ts"] },
+	"two-factor-challenge": { views: ["src/native/TwoFactorChallenge.ts"] },
 	billing: { views: ["src/native/Billing.ts"] },
+	"welcome-checklist": { views: ["src/native/WelcomeChecklist.ts"] },
+	"notification-settings": { views: ["src/native/NotificationSettings.ts"] },
+	"empty-states": { views: ["src/native/EmptyStates.ts"] },
 	"assistant-panel": { views: ["src/blocks/AssistantPanel.core.ts", "src/native/AssistantPanel.ts"] },
 	"api-keys": { views: ["src/blocks/saas/ApiKeys.core.ts", "src/native/ApiKeys.ts"] },
 }
 
 /** Files native pieces draw with, installed with each that imports them: the theme, its generated values, the icons, the layout and reading direction, and the Intl polyfills an app entry loads first. */
-export const nativeShared = ["src/native/desktop/CommandKeys.ts", "src/native/StablePanes.ts", "src/native/Theme.ts", "src/native/tokens.ts", "src/native/Icon.ts", "src/native/Layout.ts", "src/native/Direction.ts", "src/native/TileRow.ts", "src/native/AccessibilityState.ts", "src/native/polyfills.ts", "src/native/TextLink.ts", "src/native/LargeTitle.ts", "src/native/BarActions.ts", "src/native/EdgeFade.ts", "src/native/Clipboard.ts", "src/native/canvas/Pdf.ts", "src/native/Video.ts", "src/native/Camera.ts"]
+export const nativeShared = ["src/native/AuthFrame.ts", "src/native/desktop/CommandKeys.ts", "src/native/StablePanes.ts", "src/native/Theme.ts", "src/native/tokens.ts", "src/native/Icon.ts", "src/native/Layout.ts", "src/native/Direction.ts", "src/native/TileRow.ts", "src/native/AccessibilityState.ts", "src/native/polyfills.ts", "src/native/TextLink.ts", "src/native/LargeTitle.ts", "src/native/BarActions.ts", "src/native/EdgeFade.ts", "src/native/Clipboard.ts", "src/native/canvas/Pdf.ts", "src/native/Video.ts", "src/native/Camera.ts"]
 
 /**
  * Pieces that only mean something in a browser, with why. Every other catalog piece gets a native
