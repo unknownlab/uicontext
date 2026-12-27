@@ -80,7 +80,7 @@ describe("native catalog actions", () => {
 		["button", "Retry", "retry"], ["button", "Dismiss", "hide"], ["button", "Create", "create"], ["button", "Feedback, 2", "expand"],
 		["button", "Add item", "add"], ["link", /Ada.*online.*Editor/u, "person"], ["radio", "2 of 5 stars, Fair", "score:null"],
 		["radio", "5 of 5 stars", "score:5"], ["radio", "No color", "ink:null"], ["radio", "Snow", "ink:#fff"],
-		["button", "Review", "Review my changes"], ["button", "Show 4 more", "more"], ["button", "Move person 1 down", "a->1"], ["button", "Remove person 2", "remove:b"],
+		["button", "Review my changes", "Review my changes"], ["button", "Show 4 more", "more"], ["button", "Move person 1 down", "a->1"], ["button", "Remove person 2", "remove:b"],
 	] as const)("%s %s dispatches the right message", (kind, name, result) => {
 		const s = start()
 		s.fire(role(kind, { name }), "press", { x: 0, y: 0 })

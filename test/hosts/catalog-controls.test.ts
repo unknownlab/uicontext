@@ -87,7 +87,9 @@ it("keeps raw readings in accessible descriptions, even when the dial is clamped
 	expect(reading("Travel")).toMatchObject({ now: 0 })
 	expect(reading("Meals")).toMatchObject({ now: 7 })
 	expect(gaugeShare(NaN, 0, 100)).toBe(0)
-	s.fire(button(/^Paid, 50 · 25% of Viewed, 25% continued · 150 dropped/u), "press", press)
+	const paid = button("Paid, 50 · 25% of Viewed, 25% continued · 150 dropped")
+	expect(Locator.textOf(s.get(paid))).toMatch(/Paid\s*50 · 25% of Viewed\s*25% continued · 150 dropped/u)
+	s.fire(paid, "press", press)
 	expect(Locator.textOf(s.get(Locator.testId("result")))).toBe("end")
 })
 

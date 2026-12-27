@@ -30,15 +30,20 @@ export const Funnel = <M>(h: Native.H<M>, options: FunnelOptions<M>) => {
 		const select = options.select
 		const selected = step.id === options.selected
 		const note = previous && t(h, "funnel.percentContinuedFormatvalueDropped", { percent: percent(step.fromBefore), formatValue: read(Math.max(0, previous.value - step.value)) })
-		const value = previous ? `${read(step.value)} · ${percent(step.ofFirst)}` : read(step.value)
-		const name = `${step.label}, ${value}` + (previous ? t(h, "funnel.ofValue", { value: steps[0]?.label ?? t(h, "funnel.theFirstStep") }) + `, ${note}` : "")
+		const value = previous
+			? `${read(step.value)} · ${percent(step.ofFirst)}${t(h, "funnel.ofValue", { value: steps[0]?.label ?? t(h, "funnel.theFirstStep") })}`
+			: read(step.value)
+		const name = [step.label, value, note].filter((part) => part !== undefined).join(", ")
 		const row = select ? Pressable(h, { onPress: select(step.id), props: pressFeedback({ backgroundColor: theme.color.hover }) })
 			.prop("role", "button").prop("accessibilityState", a11yState({ selected })) : h.view.prop("role", "listitem")
 		return row.key(step.id).prop("accessible", true).prop("accessibilityLabel", name)
 			.style({ minHeight: theme.density.row, padding: theme.space.sm, gap: theme.space.xs, borderRadius: theme.corner.control, ...(selected ? { backgroundColor: theme.color.selected } : {}) })
-			.children(note !== undefined && h.text.style({ ...theme.type.meta, color: theme.color.muted }).children(note),
+			.children(
 				h.view.style({ flexDirection: "row", gap: theme.space.md, justifyContent: "space-between" }).children(
-					h.text.style({ ...theme.type.control, color: theme.color.fg, flexShrink: 1 }).children(step.label), h.text.style({ ...theme.type.control, color: theme.color.fg }).children(value)),
+					h.text.style({ ...theme.type.control, color: theme.color.fg, flexShrink: 1 }).children(step.label),
+					h.text.style({ ...theme.type.control, color: theme.color.fg, flexShrink: 1 }).children(value),
+				),
+				note !== undefined && h.text.style({ ...theme.type.meta, color: theme.color.muted }).children(note),
 				h.view.style({ height: theme.space.sm, borderRadius: theme.corner.pill, backgroundColor: theme.color.line }).children(h.view.style({ height: "100%", borderRadius: theme.corner.pill,
 					width: `${Math.min(1, Math.max(0, step.ofFirst)) * 100}%`, backgroundColor: seriesColor(options.color, 0, theme.scheme, theme.color.accent) })))
 	}))

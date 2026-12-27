@@ -24,9 +24,10 @@ export const PromptSuggestions = <M>(h: Native.H<M>, options: PromptSuggestionsO
 	return h.view.prop("role", "list").prop("accessibilityLabel", options.label ?? t(h, "promptSuggestions.suggestions"))
 		.style({ flexDirection: "row", flexWrap: "wrap", gap: theme.space.sm, justifyContent: chips ? "center" : "flex-start" })
 		.children(options.suggestions.map((item) => {
+			const name = chips || item.detail === undefined ? item.title : `${item.title} ${item.detail}`
 			const prompt = promptOf(item)
 			return Pressable(h, { onPress: options.onSelect(item), props: pressFeedback({ backgroundColor: theme.color.hover }) })
-				.key(item.id).prop("role", "button").prop("accessibilityLabel", item.title).prop("accessibilityHint", prompt === item.title ? undefined : prompt)
+				.key(item.id).prop("role", "button").prop("accessibilityLabel", name).prop("accessibilityHint", prompt === name ? undefined : prompt)
 				.style({ minHeight: theme.density.control, maxWidth: "100%", paddingHorizontal: theme.space.lg, paddingVertical: theme.space.sm,
 					borderColor: theme.color.lineStrong, borderWidth: theme.stroke.hairline, backgroundColor: theme.color.panel, justifyContent: "center",
 					...(chips ? { borderRadius: theme.corner.pill } : { flexGrow: 1, flexBasis: 224, flexShrink: 1, gap: theme.space.xs, borderRadius: theme.corner.card }),
