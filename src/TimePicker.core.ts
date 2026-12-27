@@ -1,6 +1,6 @@
 import { UiSchema } from "effect/ui"
 import { Schema } from "effect"
-import { formatTimeOfDay, IsoTime, timeSlots, uses12Hour } from "./dates/DateMath.ts"
+import { formatTimeOfDay, IsoTime, parseTime, timeSlots, uses12Hour } from "./dates/DateMath.ts"
 
 // What a time picker is, on any host: its props, the change it asks for, and the times it offers.
 // The browser's view is TimePicker.ts, the phone's native/TimePicker.ts.
@@ -50,3 +50,16 @@ export const problemOf = (props: TimePickerProps, time: IsoTime): string | null 
 
 export const slotsOf = (props: TimePickerProps) =>
 	timeSlots(props.step ?? 30).filter((t) => problemOf(props, t) === null).map((t) => ({ value: t, label: timeLabel(props, t) }))
+
+/** Step spaces the suggestions, not the times the editor accepts. Keep an exact typed
+ * time first, even between slots. A partial query may still find a formatted clock label. */
+export const timeChoices = (props: TimePickerProps, draft: string) => {
+	const clean = (text: string) => text.toLowerCase().replace(/[:.\s]/gu, "")
+	const query = clean(draft)
+	const parsed = parseTime(draft)
+	const problem = parsed === null ? null : problemOf(props, parsed)
+	const typed = problem === null ? parsed : null
+	const slots = slotsOf(props).filter(({ value, label }) => value !== typed && (clean(value).includes(query) || clean(label).includes(query)))
+	if (typed !== null) slots.unshift({ value: typed, label: timeLabel(props, typed) })
+	return { slots, typed, problem }
+}

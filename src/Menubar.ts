@@ -1,8 +1,8 @@
-import { Schema } from "effect"
+import { menubarClosed, type MenubarState, type MenubarMenu } from "./Menubar.core.ts"
 import type { Html } from "effect/ui/html"
 import { Menu as KitMenu, Menubar as KitMenubar } from "effect/ui/kit"
 import * as stylex from "@stylexjs/stylex"
-import { eventOf, itemsOf, type MenuEntry, type MenuEvents, menuPopupStyle, menuRows } from "./Menu.ts"
+import { eventOf, itemsOf, type MenuEvents, menuPopupStyle, menuRows } from "./Menu.ts"
 import { motionStyles } from "./Motion.ts"
 import { type Style, sx } from "./Sx.ts"
 import { color, corner, density, font, motion, space, stroke, weight } from "./tokens.stylex.ts"
@@ -19,21 +19,7 @@ import { only } from "./Emit.ts"
 // Down opens a menu, and inside it Left and Right move to the neighbouring menu. Escape closes it
 // and puts focus back on its name.
 
-export const MenubarState = /* @__PURE__ */ Schema.Struct({
-	/** the menu that's open, by name, or null */
-	open: Schema.NullOr(Schema.String),
-	/** the submenu open inside it, or null */
-	submenu: Schema.NullOr(Schema.String),
-})
-export type MenubarState = typeof MenubarState.Type
-
-export const menubarClosed: MenubarState = { open: null, submenu: null }
-
-export interface MenubarMenu {
-	readonly name: string
-	readonly entries: ReadonlyArray<MenuEntry>
-	readonly disabled?: boolean | undefined
-}
+export { MenubarState, menubarClosed, type MenubarMenu } from "./Menubar.core.ts"
 
 const styles = stylex.create({
 	bar: {

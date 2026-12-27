@@ -20,7 +20,7 @@ export interface ActionToolbarOptions<M> {
 
 /** Each action remains an individual target. On compact widths actions wrap, never shrink below
  * a finger. `shortcut` is a hint for hardware keyboard users; the application owns its binding. */
-export const ActionToolbar = <M>(h: Native.H<M>, options: ActionToolbarOptions<M>) => {
+export const ActionToolbar = <M>(h: Native.H<M>, options: ActionToolbarOptions<M>, pointerButton?: typeof Button) => {
 	const t = themeOf(h)
 	const vertical = options.orientation === "vertical"
 	return h.view.key(options.key ?? options.label).prop("role", "toolbar").prop("accessibilityLabel", options.label)
@@ -31,7 +31,7 @@ export const ActionToolbar = <M>(h: Native.H<M>, options: ActionToolbarOptions<M
 				case "separator": return h.view.key(`line:${index}`).style({ backgroundColor: t.color.line, ...(vertical ? { height: t.stroke.hairline } : { width: t.stroke.hairline, height: t.font.lg }) })
 				case "spacer": return h.view.key(`gap:${index}`).style({ flexGrow: 1, minWidth: t.space.sm, minHeight: t.space.sm })
 				case "text": return h.text.key(`text:${index}`).style({ ...t.type.meta, color: t.color.muted }).children(item.text)
-				default: return Button(h, { label: item.label, size: "sm", icon: item.icon, iconOnly: !!item.icon && item.iconOnly, disabled: options.disabled || item.disabled,
+				default: return (pointerButton ?? Button)(h, { label: pointerButton && item.shortcut && !(item.iconOnly && item.icon) ? `${item.label}  ${item.shortcut}` : item.label, size: "sm", icon: item.icon, iconOnly: !!item.icon && item.iconOnly, disabled: options.disabled || item.disabled,
 					tone: item.tone ?? (item.pressed ? "accent" : "neutral"), emphasis: item.pressed ? "soft" : "ghost",
 					onPress: options.onPress(item.value, item.pressed === undefined ? undefined : !item.pressed),
 				}, item.pressed === undefined ? undefined : { selected: item.pressed }).key(item.value).prop("accessibilityHint", item.shortcut)

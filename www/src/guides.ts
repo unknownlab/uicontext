@@ -510,9 +510,13 @@ export const installation: Guide = {
 		{ id: "terminal", title: "In a terminal", blocks: [
 			{ words: "A terminal view installs as the piece's name plus `-tui`. It draws with OpenTUI. A piece with a Model shares it with the browser and the phone. To write another view, install just the Model, messages and update with `-core`." },
 			{ command: "npx shadcn@latest add https://uicontext.com/r/command-menu-tui.json", label: "Copy the terminal command menu install command" },
+			{ words: "For a menu inside a screen, use `menuItems` from `menu-tui`. Pass the same rows to the screen's `actionKeys` layout and to `Menu`. Store focus and the open submenu in the screen, not the rows. `timeItems` works the same way, with an editor before the times. For a table, pass the offset and number of visible rows; the other rows don't build their cells." },
 		] },
 		{ id: "desktop", title: "On a desktop", blocks: [
-			{ words: "In an Effect UI Native app with a pointer and a keyboard, Button, Text Field, Split View, Command Menu and Composer have `-desktop` views. Keep the larger `-native` controls on touch screens. The desktop Composer is `QuickReply`, a single line of text without attachments." },
+			{ words: "For a pointer and a keyboard, install the `-desktop` view in an Effect UI Native app. Keep the larger `-native` controls on touch screens. A checkbox or a group takes `hovered` and `onHover` if the screen wants to mark the item under the pointer. The desktop Composer is `QuickReply`, a single line of text without attachments." },
+			{ command: "npx shadcn@latest add https://uicontext.com/r/autocomplete-desktop.json https://uicontext.com/r/time-picker-desktop.json", label: "Copy the desktop fields install command" },
+			{ words: "In a search field, Up and Down move the highlight, Page Up and Page Down move by six and Enter picks. Escape closes the list. In `DesktopTimePicker`, the step spaces the suggestions: you can still type 9:31 PM between two five-minute slots. In `DesktopTable`, the screen sorts the full collection in `onSort` and passes back the rows for the current page." },
+			{ words: "`DesktopActionMenu` shows its actions below the trigger, in the layout rather than in a separate window. Type to filter, use Right to enter a submenu and Escape to go back. `DesktopMenubar` and `DesktopContextMenu` leave the open state to the screen. A context menu needs a host that reports the secondary pointer button; a keyboard command can set the same target." },
 			{ command: "npx shadcn@latest add https://uicontext.com/r/command-menu-desktop.json", label: "Copy the desktop command menu install command" },
 			{ words: "The install brings the source, not a desktop host. `DesktopMenu` opens from its trigger. On GPUI, only set `shortcut: true` if this menu owns the window's shortcuts: registering them replaces the whole list. Use `applicationMenu` once, at the root of the app." },
 		] },

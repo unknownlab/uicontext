@@ -1,11 +1,8 @@
 import { VirtualList } from "@effect/ui-native/kit/VirtualList"
 import { Pressable } from "@effect/ui-native/kit/Pressable"
 import * as Native from "@effect/ui-native/Native"
-import { Schema } from "effect"
-import { UiSchema } from "effect/ui"
-import { TimeZonePickerEvents, TimeZonePickerProps, localZoneOf, matchingZones, momentOf, optionsOf } from "../TimeZonePicker.core.ts"
+import { localZoneOf, momentOf, ZoneLogic, ZoneMessage as Msg, zoneMatches, zoneName as nameOf } from "../TimeZonePicker.core.ts"
 import { describeZone, isTimeZone, type ZoneOption } from "../dates/DateMath.ts"
-import { localeSource } from "../locale/key.ts"
 import { labels, localeRead } from "../locale/labels.ts"
 import { timeZonePickerLabels } from "../locale/en/timeZonePicker.ts"
 import { Button } from "./Button.ts"
@@ -13,30 +10,15 @@ import { Icon } from "./Icon.ts"
 import { InlineNotice } from "./InlineNotice.ts"
 import { Sheet } from "./Sheet.ts"
 import { TextField } from "./TextField.ts"
-import { themeOf, themeSource, pressFeedback } from "./Theme.ts"
+import { themeOf, pressFeedback } from "./Theme.ts"
 import { a11yState } from "./AccessibilityState.ts"
 
 export { TimeZonePickerProps, TimeZonePickerEvents, localZoneOf } from "../TimeZonePicker.core.ts"
 const { t } = labels(timeZonePickerLabels)
-const Msg = UiSchema.TaggedEnum({ Open: {}, Close: {}, Search: { query: Schema.String }, Pick: { value: Schema.String } })
-const closed = { open: false, query: "" }
-const nameOf = (z: ZoneOption) => `${z.city}${z.region ? `, ${z.region}` : ""} · ${z.offsetLabel}`
 
 /** Enumerate the time zones only while the sheet is visible. On small Intl builds, also accept a
  * full IANA name supported by the device even if it can't enumerate its zone database. */
-export const TimeZonePicker = Native.component({
-	name: "TimeZonePicker", props: TimeZonePickerProps,
-	model: Schema.Struct({ open: Schema.Boolean, query: Schema.String }),
-	message: Msg, events: TimeZonePickerEvents, reads: { theme: themeSource, locale: localeSource },
-}).make({
-	init: () => closed,
-	update: {
-		Open: ($) => $.props.disabled ? $.model : $.set({ open: true, query: "" }),
-		Close: ($) => $.set(closed),
-		Search: ($, { query }) => $.evolve({ query }),
-		Pick: ($, { value }) => !$.model.open || $.props.disabled || value === $.props.value || !isTimeZone(value)
-			? $.set(closed) : $.set(closed).emit(TimeZonePickerEvents.RequestedChange({ value })),
-	},
+export const TimeZonePicker = Native.component(ZoneLogic).make({
 	view: (h, model) => {
 		const props = h.props
 		const theme = themeOf(h)
@@ -49,9 +31,7 @@ export const TimeZonePicker = Native.component({
 		const current = isTimeZone(props.value) ? nameOf(describeZone(props.value, at, locale)) : props.value
 		const list = () => {
 			const query = model.query.trim()
-			const choices = optionsOf({ ...props, locale, value: isTimeZone(props.value) ? props.value : local })
-			const shown = matchingZones(choices, local, query)
-			if (query.includes("/") && !shown.some((z) => z.zone === query) && isTimeZone(query)) shown.unshift(describeZone(query, at, locale))
+			const shown = zoneMatches({ ...props, locale }, query)
 			const row = (z: ZoneOption) => {
 				const checked = props.value === z.zone
 				const name = nameOf(z)

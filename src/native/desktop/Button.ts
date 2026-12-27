@@ -1,5 +1,5 @@
 import type * as Native from "@effect/ui-native/Native"
-import { Button, type ButtonOptions } from "../Button.ts"
+import { Button, type ButtonOptions, type PressState } from "../Button.ts"
 import { themeOf, mix } from "../Theme.ts"
 import { desktop } from "../tokens.ts"
 
@@ -7,15 +7,16 @@ import { desktop } from "../tokens.ts"
 export const DesktopButton = <M>(
 	h: Native.H<M>,
 	options: ButtonOptions<M> & {
-		readonly hovered?: boolean
-		readonly onHover?: (over: boolean) => M
+		readonly hovered?: boolean | undefined
+		readonly onHover?: ((over: boolean) => M) | undefined
 	},
+	state?: PressState,
 ) => {
 	const { color: c } = themeOf(h)
 	const enabled = !options.disabled && !options.busy && options.onPress !== undefined
 	const edge = desktop.control
 	const filled = options.emphasis === "solid" || (!options.emphasis && options.tone && options.tone !== "neutral")
-	const button = Button(h, options).style({
+	const button = Button(h, options, state).prop("focusable", enabled).style({
 		minHeight: edge,
 		minWidth: edge,
 		...(options.iconOnly ? { width: edge } : {}),

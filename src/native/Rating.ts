@@ -4,7 +4,7 @@ import { labels, localeRead } from "../locale/labels.ts"
 import { reviewSummaryLabels } from "../locale/en/reviewSummary.ts"
 import { a11yState } from "./AccessibilityState.ts"
 import { iconPaths, PathIcon } from "./Icon.ts"
-import { themeOf, pressFeedback } from "./Theme.ts"
+import { type ControlTarget, themeOf, pressFeedback } from "./Theme.ts"
 
 const { t } = labels(reviewSummaryLabels)
 export interface RatingOptions<M> {
@@ -27,10 +27,10 @@ export interface RatingDisplayOptions {
 }
 
 const starCount = (max?: number) => max !== undefined && Number.isSafeInteger(max) && max > 0 ? max : 5
-export const Rating = <M>(h: Native.H<M>, options: RatingOptions<M>) => {
+export const Rating = <M>(h: Native.H<M>, options: RatingOptions<M>, target?: ControlTarget<M>, preview = options.value) => {
 	const theme = themeOf(h)
 	const max = starCount(options.max)
-	const word = options.value === null ? undefined : options.words?.[options.value - 1]
+	const word = preview === null ? undefined : options.words?.[preview - 1]
 	return h.view.style({ gap: theme.space.xs, opacity: options.disabled ? theme.state.disabled : 1 }).children(
 		options.showLabel && h.text.style({ ...theme.type.control, color: theme.color.fg }).children(options.label),
 		h.view.prop("role", "radiogroup").prop("accessibilityLabel", options.label).style({ flexDirection: "row", flexWrap: "wrap" }).children(
@@ -39,11 +39,12 @@ export const Rating = <M>(h: Native.H<M>, options: RatingOptions<M>) => {
 				const checked = options.value === n
 				const label = t(h, "reviewSummary.starsOf", { stars: n, max })
 				const canPick = !options.disabled && (!checked || options.clearable)
-				return Pressable(h, canPick ? { onPress: options.onChange(checked ? null : n), props: pressFeedback({ opacity: theme.state.pressed }) } : {})
+				const button = (canPick ? Pressable(h, { onPress: options.onChange(checked ? null : n), props: pressFeedback({ opacity: theme.state.pressed }) }) : h.view)
 					.key(String(n)).prop("role", "radio").prop("accessibilityLabel", options.words?.[i] ? `${label}, ${options.words[i]}` : label)
 					.prop("accessibilityState", a11yState({ checked, disabled: !!options.disabled }))
 					.style({ minWidth: theme.density.control, minHeight: theme.density.control, alignItems: "center", justifyContent: "center" })
-					.children(PathIcon(h, iconPaths.star, n <= (options.value ?? 0) ? { size: 24, fill: theme.color.caution } : { size: 24, color: theme.color.muted }))
+					.children(PathIcon(h, iconPaths.star, n <= (preview ?? 0) ? { size: 24, fill: theme.color.caution } : { size: 24, color: theme.color.muted }))
+				return target ? target(button, String(n), !!options.disabled) : button
 			}),
 		),
 		options.words !== undefined && h.text.style({ ...theme.type.meta, color: theme.color.muted }).children(word ?? ""),

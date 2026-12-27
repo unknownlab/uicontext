@@ -1,4 +1,6 @@
-import { UiSchema } from "effect/ui"
+import { Component, UiSchema } from "effect/ui"
+import { localeSource } from "./locale/key.ts"
+import { themeSource } from "./theme/key.ts"
 import { Schema } from "effect"
 import { describeZone, describeZones, instantMillis, isTimeZone, searchZones, TimeZoneId, type ZoneOption } from "./dates/DateMath.ts"
 
@@ -47,3 +49,30 @@ export const matchingZones = (options: ReadonlyArray<ZoneOption>, local: string,
 	const matches = query.trim() === "" ? options : searchZones(options, query)
 	return [...matches.filter((o) => o.zone === local), ...matches.filter((o) => o.zone !== local)]
 }
+
+/** Small Intl builds can resolve an IANA name even when they cannot list it. */
+export const zoneMatches = (props: TimeZonePickerProps, query: string) => {
+	const local = localZoneOf(props)
+	const shown = matchingZones(optionsOf({ ...props, value: isTimeZone(props.value) ? props.value : local }), local, query)
+	if (query.includes("/") && !shown.some((z) => z.zone === query) && isTimeZone(query)) shown.unshift(describeZone(query, momentOf(props.now), props.locale))
+	return shown
+}
+
+export const zoneName = (z: ZoneOption) => `${z.city}${z.region ? `, ${z.region}` : ""} · ${z.offsetLabel}`
+export const ZoneMessage = /* @__PURE__ */ UiSchema.TaggedEnum({ Open: {}, Close: {}, Search: { query: Schema.String }, Pick: { value: Schema.String } })
+const closed = { open: false, query: "" }
+const definition = /* @__PURE__ */ Component.define({
+	name: "TimeZonePicker", props: TimeZonePickerProps, model: Schema.Struct({ open: Schema.Boolean, query: Schema.String }),
+	message: ZoneMessage, events: TimeZonePickerEvents, reads: { theme: themeSource, locale: localeSource },
+})
+
+export const ZoneLogic = definition.logic({
+	init: () => closed,
+	update: {
+		Open: ($) => $.props.disabled ? $.model : $.set({ open: true, query: "" }),
+		Close: ($) => $.set(closed),
+		Search: ($, { query }) => $.evolve({ query }),
+		Pick: ($, { value }) => !$.model.open || $.props.disabled || value === $.props.value || !isTimeZone(value)
+			? $.set(closed) : $.set(closed).emit(TimeZonePickerEvents.RequestedChange({ value })),
+	},
+})

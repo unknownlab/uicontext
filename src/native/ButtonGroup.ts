@@ -13,10 +13,10 @@ export interface ButtonGroupOptions<M> extends Look {
 // Keep the full hit target for every action. Logical corner names join the inner edges in RTL too.
 const start = { borderTopStartRadius: 0, borderBottomStartRadius: 0 }
 const end = { borderTopEndRadius: 0, borderBottomEndRadius: 0 }
-export const ButtonGroup = <M>(h: Native.H<M>, options: ButtonGroupOptions<M>) => {
+export const ButtonGroup = <M>(h: Native.H<M>, options: ButtonGroupOptions<M>, render: typeof Button = Button) => {
 	const t = themeOf(h)
 	return h.view.prop("role", "group").prop("accessibilityLabel", options.label).style({ flexDirection: "row", alignSelf: "flex-start" }).children(
-		options.buttons.map((button, index) => Button(h, { ...button, size: options.size, tone: options.tone, emphasis: options.emphasis })
+		options.buttons.map((button, index) => render(h, { ...button, size: options.size, tone: options.tone, emphasis: options.emphasis })
 			.key(button.testID ?? String(index)).style({ flexShrink: 1,
 				...(index > 0 ? { ...start, borderStartWidth: t.stroke.hairline, borderStartColor: t.color.lineStrong } : {}),
 				...(index === options.buttons.length - 1 ? {} : { ...end, borderEndWidth: 0 }),

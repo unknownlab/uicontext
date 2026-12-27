@@ -23,6 +23,10 @@ export { defineTheme, ThemeKey, ThemeOptions, themeSource, ThemeValue }
 // can't drift. A component that draws pieces lists `reads: { theme: themeSource }`, as it does for
 // the locale; without a provider the default language in light is used.
 
+/** A host can adapt a pressable's feedback and target size without replacing its interaction. */
+type Control<M> = Native.ViewElement<M, never, Native.ViewEvents, "view">
+export type ControlTarget<M> = (node: Control<M>, value: string, inert: boolean) => Control<M>
+
 type Of<K extends string, V> = { readonly [P in K]: V }
 
 /** A type role as the text style React Native takes. */

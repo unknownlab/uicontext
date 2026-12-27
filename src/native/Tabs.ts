@@ -1,7 +1,7 @@
 import { Pressable } from "@effect/ui-native/kit/Pressable"
 import type * as Native from "@effect/ui-native/Native"
 import { formatNumber } from "../domain/Format.ts"
-import { themed, themeOf, pressFeedback } from "./Theme.ts"
+import { type ControlTarget, themed, themeOf, pressFeedback } from "./Theme.ts"
 import { tabRole } from "./AccessibilityState.ts"
 
 // Tabs on a phone: a row of tabs over their panels, the current one a lifted chip on a quiet well, or
@@ -122,7 +122,7 @@ export type TabRowOptions<M, V extends string, R = never> = Pick<TabsOptions<M, 
 }
 
 /** The row of tabs without panels: the caller draws what the current tab shows. */
-export const TabRow = <M, V extends string, R = never>(h: Native.H<M>, options: TabRowOptions<M, V, R>) => {
+export const TabRow = <M, V extends string, R = never>(h: Native.H<M>, options: TabRowOptions<M, V, R>, target?: ControlTarget<M>) => {
 	const theme = themeOf(h)
 	const s = styles(theme)
 	const under = options.variant === "underline" || (options.variant === undefined && theme.os === "android")
@@ -133,7 +133,7 @@ export const TabRow = <M, V extends string, R = never>(h: Native.H<M>, options: 
 		const disabled = item.disabled === true
 		const counted = item.count !== undefined && item.count > 0
 		// a disabled Pressable would replace the state with its own, so an inert tab just has no press
-		return Pressable(h, disabled || current ? {} : { onPress: options.onChange(item.value), props: { ...pressFeedback(under ? s.underPressed : pills ? s.pillPressed : s.pressed) } })
+		const button = (disabled || current ? h.view : Pressable(h, { onPress: options.onChange(item.value), props: { ...pressFeedback(under ? s.underPressed : pills ? s.pillPressed : s.pressed) } }))
 			.key(item.value)
 			.style({
 				...s.tab,
@@ -152,6 +152,7 @@ export const TabRow = <M, V extends string, R = never>(h: Native.H<M>, options: 
 						h.text.style({ ...s.countText, ...(current ? s.countTextCurrent : {}) }).children(formatNumber(item.count!)),
 					),
 			)
+		return target ? target(button, item.value, disabled) : button
 	}
 	return h.view.style({ ...s.toolbar, ...(under ? s.underToolbar : {}) }).prop("testID", options.testID).children(
 		h.scroll
@@ -166,7 +167,7 @@ export const TabRow = <M, V extends string, R = never>(h: Native.H<M>, options: 
 	)
 }
 
-export const Tabs = <M, V extends string, R = never>(h: Native.H<M>, options: TabsOptions<M, V, R>) => {
+export const Tabs = <M, V extends string, R = never>(h: Native.H<M>, options: TabsOptions<M, V, R>, target?: ControlTarget<M>) => {
 	const s = styles(themeOf(h))
 	const shared = options.panelMode === "shared"
 	// the test id names the whole, not the row
@@ -192,7 +193,7 @@ export const Tabs = <M, V extends string, R = never>(h: Native.H<M>, options: Ta
 		.style(s.root)
 		.prop("testID", options.testID)
 		.children(
-			TabRow(h, row),
+			TabRow(h, row, target),
 			options.beforePanels,
 			panels,
 		)

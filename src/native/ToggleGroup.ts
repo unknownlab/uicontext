@@ -1,7 +1,7 @@
 import { Pressable } from "@effect/ui-native/kit/Pressable"
 import type * as Native from "@effect/ui-native/Native"
 import type { View } from "effect/ui"
-import { themed, themeOf, pressFeedback, nested } from "./Theme.ts"
+import { type ControlTarget, themed, themeOf, pressFeedback, nested } from "./Theme.ts"
 
 // ToggleGroup on a phone: a row of buttons that stay pressed and share one value, such as Bold,
 // Italic and Underline. With `multiple` any number can be on; without it, at most one, and pressing
@@ -80,7 +80,7 @@ const styles = themed((t) => ({
 const toggled = (current: ReadonlyArray<string>, value: string, multiple: boolean): ReadonlyArray<string> =>
 	current.includes(value) ? current.filter((v) => v !== value) : multiple ? [...current, value] : [value]
 
-export const ToggleGroup = <M>(h: Native.H<M>, options: ToggleGroupOptions<M>) => {
+export const ToggleGroup = <M>(h: Native.H<M>, options: ToggleGroupOptions<M>, target?: ControlTarget<M>) => {
 	const s = styles(themeOf(h))
 	const group = h.view
 		.style({ ...s.root, ...(options.bare === true ? s.bare : {}), ...(options.orientation === "vertical" ? s.vertical : {}) })
@@ -93,7 +93,7 @@ export const ToggleGroup = <M>(h: Native.H<M>, options: ToggleGroupOptions<M>) =
 				const disabled = options.disabled === true || item.disabled === true
 				const iconOnly = options.iconOnly === true && item.icon !== undefined
 				// a disabled Pressable would replace the state with its own, so a disabled item just has no press
-				return Pressable(h, disabled ? {} : { onPress: options.onChange(toggled(options.value, item.value, options.multiple === true)), props: { ...pressFeedback(s.pressed) } })
+				const button = (disabled ? h.view : Pressable(h, { onPress: options.onChange(toggled(options.value, item.value, options.multiple === true)), props: { ...pressFeedback(s.pressed) } }))
 					.key(item.value)
 					.style({ ...s.item, ...(iconOnly ? s.iconOnly : {}), ...(on ? s.on : {}), ...(disabled ? s.disabled : {}) })
 					.prop("role", "button")
@@ -104,6 +104,7 @@ export const ToggleGroup = <M>(h: Native.H<M>, options: ToggleGroupOptions<M>) =
 						item.icon as Native.NoTextInput<M>,
 						iconOnly ? null : h.text.style({ ...s.label, ...(on ? s.labelOn : {}) }).prop("numberOfLines", 1).children(item.label),
 					)
+				return target ? target(button.prop("accessibilityHint", item.shortcut), item.value, disabled) : button
 			}),
 		)
 	return options.key === undefined ? group : group.key(options.key)

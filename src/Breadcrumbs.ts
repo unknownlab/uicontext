@@ -1,12 +1,11 @@
-import { UiSchema } from "effect/ui"
+import { BreadcrumbsLogic, BreadcrumbsMessage, type BreadcrumbStep, foldTrail } from "./Breadcrumbs.core.ts"
 import { Html } from "effect/ui/html"
 import * as stylex from "@stylexjs/stylex"
-import { Schema } from "effect"
 import { Menu } from "./Menu.ts"
 import { sx } from "./Sx.ts"
 import { color, corner, density, font, leading, motion, space, weight, stroke } from "./tokens.stylex.ts"
 import { only } from "./Emit.ts"
-import { labels, localeSource } from "./Locale.ts"
+import { labels } from "./Locale.ts"
 import { breadcrumbsLabels } from "./locale/en/breadcrumbs.ts"
 
 const { t } = labels(breadcrumbsLabels)
@@ -18,38 +17,7 @@ const { t } = labels(breadcrumbsLabels)
 //
 //   Breadcrumbs(h, { props: { trail: trailOf(pages, model.current) }, onEmit: { RequestedOpen: ({ id }) => ... } })
 
-export const BreadcrumbStep = /* @__PURE__ */ Schema.Struct({
-	id: Schema.String,
-	label: Schema.String,
-	/** an emoji */
-	icon: Schema.optional(Schema.String),
-	href: Schema.optional(Schema.String),
-})
-export type BreadcrumbStep = typeof BreadcrumbStep.Type
-
-export const BreadcrumbsProps = /* @__PURE__ */ Schema.Struct({
-	/** the steps from the top to the current page, which is last */
-	trail: Schema.Array(BreadcrumbStep),
-	/** the landmark's name: "Breadcrumb" */
-	label: Schema.optional(Schema.String),
-	/** the most steps shown before the middle folds into "…" (4) */
-	max: Schema.optional(Schema.Number),
-})
-export type BreadcrumbsProps = typeof BreadcrumbsProps.Type
-
-const BreadcrumbsMessage = /* @__PURE__ */ UiSchema.TaggedEnum({ ClickedStep: { id: Schema.String } })
-
-export const BreadcrumbsEvents = /* @__PURE__ */ UiSchema.TaggedEnum({
-	/** a step without a link, or a folded one, was chosen */
-	RequestedOpen: { id: Schema.String },
-})
-
-/** The steps shown, with the folded middle as null: first, …, the last `max - 2`. */
-export const foldTrail = <A>(trail: ReadonlyArray<A>, max: number): ReadonlyArray<A | null> => {
-	const keep = Math.max(3, max)
-	if (trail.length <= keep) return trail
-	return [trail[0]!, null, ...trail.slice(trail.length - (keep - 2))]
-}
+export { BreadcrumbStep, BreadcrumbsProps, BreadcrumbsEvents, foldTrail } from "./Breadcrumbs.core.ts"
 
 const narrow = "@container (max-width: 480px)"
 
@@ -108,18 +76,7 @@ const styles = stylex.create({
 	sep: { flexShrink: 0, color: color.faint, opacity: 0.7, fontSize: font.sm, userSelect: "none" },
 })
 
-export const Breadcrumbs = /* @__PURE__ */ Html.component({
-	name: "Breadcrumbs",
-	props: BreadcrumbsProps,
-	model: Schema.Struct({}),
-	message: BreadcrumbsMessage,
-	events: BreadcrumbsEvents,
-	reads: { locale: localeSource },
-}).make({
-	init: () => ({}),
-	update: {
-		ClickedStep: ($, { id }) => $.emit(BreadcrumbsEvents.RequestedOpen({ id })),
-	},
+export const Breadcrumbs = /* @__PURE__ */ Html.component(BreadcrumbsLogic).make({
 	view: (h) => {
 		const p = h.props
 		const shown = foldTrail(p.trail, p.max ?? 4)

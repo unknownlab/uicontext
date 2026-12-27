@@ -1,6 +1,6 @@
 import { Pressable } from "@effect/ui-native/kit/Pressable"
 import type * as Native from "@effect/ui-native/Native"
-import { themed, themeOf, pressFeedback } from "./Theme.ts"
+import { type ControlTarget, themed, themeOf, pressFeedback } from "./Theme.ts"
 
 // RadioGroup on a phone: one choice among a few, each a full-width row with a round mark. A press
 // anywhere on the row picks it; the caller keeps `value`. A description is read after its label.
@@ -69,7 +69,7 @@ const styles = themed((t) => ({
 	description: { ...t.type.body, color: t.color.muted },
 } as const))
 
-export const RadioGroup = <M>(h: Native.H<M>, options: RadioGroupOptions<M>) => {
+export const RadioGroup = <M>(h: Native.H<M>, options: RadioGroupOptions<M>, target?: ControlTarget<M>) => {
 	const s = styles(themeOf(h))
 	const horizontal = options.orientation === "horizontal"
 	const name = options.label ?? options.ariaLabel
@@ -86,7 +86,7 @@ export const RadioGroup = <M>(h: Native.H<M>, options: RadioGroupOptions<M>) => 
 				const disabled = options.disabled === true || option.disabled === true
 				const inert = disabled || options.readOnly === true || picked
 				// a disabled Pressable would replace the state with its own, so an inert one just has no press
-				return Pressable(h, inert ? {} : { onPress: options.onChange(option.value), props: { ...pressFeedback(s.pressed) } })
+				const radio = (inert ? h.view : Pressable(h, { onPress: options.onChange(option.value), props: { ...pressFeedback(s.pressed) } }))
 					.key(option.value)
 					.style({ ...s.option, ...(disabled ? s.disabled : {}) })
 					.prop("role", "radio")
@@ -105,6 +105,7 @@ export const RadioGroup = <M>(h: Native.H<M>, options: RadioGroupOptions<M>) => 
 								option.description !== undefined && h.text.style(s.description).children(option.description),
 							),
 					)
+				return target ? target(radio, option.value, disabled || !!options.readOnly) : radio
 			}),
 		)
 	return options.key === undefined ? group : group.key(options.key)

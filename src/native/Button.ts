@@ -146,7 +146,7 @@ export const Button = <M>(h: Native.H<M>, options: ButtonOptions<M>, state?: Pre
 			.children(label)
 	// a disabled Pressable would replace the state with its own, so an inert button just has no press
 	const said = { ...state, ...(disabled ? { disabled: true } : {}), ...(options.busy === true ? { busy: true } : {}) }
-	return Pressable(h, disabled || options.onPress === undefined ? {} : { onPress: options.onPress, props: { ...pressFeedback({ ...pressed, ...s.pressed }) } })
+	return (disabled || options.onPress === undefined ? h.view : Pressable(h, { onPress: options.onPress, props: { ...pressFeedback({ ...pressed, ...s.pressed }) } }))
 		.style({ ...s.root, ...s[size], ...box, ...(options.iconOnly === true ? s.iconOnly : {}), ...(options.disabled === true ? s.disabled : {}) })
 		.prop("role", "button")
 		.prop("accessibilityLabel", busy ? options.busyLabel : options.accessibilityLabel ?? options.label)

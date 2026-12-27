@@ -1,6 +1,7 @@
 import type * as Native from "@effect/ui-native/Native"
 import { labels } from "../locale/labels.ts"
 import { checkboxGroupLabels } from "../locale/en/checkboxGroup.ts"
+import type { ControlTarget } from "./Theme.ts"
 import { Checkbox } from "./Checkbox.ts"
 import { themed, themeOf } from "./Theme.ts"
 
@@ -66,7 +67,7 @@ const styles = themed((t) => ({
 	hint: { ...t.type.meta, fontWeight: t.weight.regular, color: t.color.muted },
 } as const))
 
-export const CheckboxGroup = <M>(h: Native.H<M>, options: CheckboxGroupOptions<M>) => {
+export const CheckboxGroup = <M>(h: Native.H<M>, options: CheckboxGroupOptions<M>, target?: ControlTarget<M>) => {
 	const s = styles(themeOf(h))
 	const { value } = options
 	const enabled = options.options.filter((o) => o.disabled !== true && options.disabled !== true)
@@ -93,7 +94,7 @@ export const CheckboxGroup = <M>(h: Native.H<M>, options: CheckboxGroupOptions<M
 						indeterminate: !allOn && onCount > 0,
 						disabled: enabled.length === 0,
 						onToggle: (on) => options.onChange(toggledAll(options.options, value, on && !allOn)),
-					}),
+					}, target),
 				),
 			h.view.style({ ...s.list, ...(options.columns === true ? s.columns : {}) }).children(
 				options.options.map((o) => {
@@ -106,7 +107,7 @@ export const CheckboxGroup = <M>(h: Native.H<M>, options: CheckboxGroupOptions<M
 						...(o.description === undefined ? {} : { description: o.description }),
 						...(error === undefined ? {} : { invalid: true }),
 						onToggle: (on) => options.onChange(toggledChoice(options.options, value, o.value, on)),
-					})
+					}, target)
 					return options.columns === true ? h.view.key(o.value).style(s.column).children(box) : box
 				}),
 			),

@@ -7,6 +7,7 @@ import { labels, localeRead } from "../locale/labels.ts"
 import { numberInputLabels } from "../locale/en/numberInput.ts"
 import { Icon, PathIcon } from "./Icon.ts"
 import { themed, themeOf, themeSource, pressFeedback } from "./Theme.ts"
+import { desktop } from "./tokens.ts"
 import { a11yState } from "./AccessibilityState.ts"
 
 const { t } = labels(numberInputLabels)
@@ -133,6 +134,7 @@ const FieldProps = Schema.Struct({
 	locale: Schema.optional(Schema.String),
 	suffix: Schema.optional(Schema.String),
 	buttons: Schema.Boolean,
+	pointer: Schema.optional(Schema.Boolean),
 	placeholder: Schema.optional(Schema.String),
 	description: Schema.optional(Schema.String),
 	error: Schema.optional(Schema.String),
@@ -195,6 +197,7 @@ export const NumberField = Native.component({
 	update: {
 		Typed: ($, { text }) => {
 			const p = $.props
+			if (p.disabled || p.readOnly) return $.model
 			return $.set({ text }).emit(FieldEvents.Changed({ value: parsed(text, p.locale ?? localeRead($)?.locale, p.format as Format | undefined) }))
 		},
 		Left: ($) => {
@@ -206,7 +209,9 @@ export const NumberField = Native.component({
 		},
 		Stepped: ($, { by }) => {
 			const p = $.props
+			if (p.disabled || p.readOnly) return $.model
 			const value = stepped(p.value, by, p.min, p.max)
+			if (value === p.value) return $.model
 			return $.set({ text: null }).emit(FieldEvents.Changed({ value })).emit(FieldEvents.Committed({ value }))
 		},
 	},
@@ -223,8 +228,10 @@ export const NumberField = Native.component({
 		const step = (by: number, large: number, name: string, d: string | undefined, end: boolean) => {
 			const off = locked || (by < 0 ? p.min !== undefined && p.value !== null && p.value <= p.min : p.max !== undefined && p.value !== null && p.value >= p.max)
 			// a disabled Pressable would replace the state with its own, so an inert button just has no press
-			return Pressable(h, off ? {} : { onPress: FieldMessage.Stepped({ by }), onLongPress: FieldMessage.Stepped({ by: large }), props: { ...pressFeedback(s.pressed) } })
-				.style({ ...s.step, ...(end ? s.stepEnd : s.stepStart), ...(off ? s.off : {}) })
+			return (off ? h.view : Pressable(h, { onPress: FieldMessage.Stepped({ by }), onLongPress: FieldMessage.Stepped({ by: large }), props: { ...pressFeedback(s.pressed) } }))
+				.style({ ...s.step, ...(end ? s.stepEnd : s.stepStart), ...(off ? s.off : {}),
+					...(p.pointer ? { width: desktop.field, height: desktop.field, cursor: off ? "auto" : "pointer" } : {}) })
+				.prop("focusable", p.pointer ? !off : undefined)
 				.prop("role", "button")
 				.prop("accessibilityLabel", t(h, by < 0 ? "numberInput.decreaseLabel" : "numberInput.increaseLabel", { label: name }))
 				.prop("accessibilityState", off ? { disabled: true } : {})
@@ -232,10 +239,10 @@ export const NumberField = Native.component({
 		}
 		return h.view.style({ ...s.field, ...(p.disabled ? s.disabled : {}) }).children(
 			h.text.style(s.label).prop("importantForAccessibility", "no").children(p.label, p.required && h.text.style(s.mark).children(" *")),
-			h.view.style({ ...s.row, ...(invalid ? s.invalid : {}) }).children(
+			h.view.style({ ...s.row, ...(invalid ? s.invalid : {}), ...(p.pointer ? { minHeight: desktop.field } : {}) }).children(
 				p.buttons && step(-p.step, -p.largeStep, p.label, MINUS, false),
 				h.input
-					.style(s.input)
+					.style({ ...s.input, ...(p.pointer ? { minHeight: desktop.field, fontSize: desktop.body } : {}) })
 					.value(shown)
 					.placeholder(p.placeholder)
 					.prop("placeholderTextColor", theme.color.faint)
@@ -247,6 +254,11 @@ export const NumberField = Native.component({
 					.prop("accessibilityValue", { ...(p.min === undefined ? {} : { min: p.min }), ...(p.max === undefined ? {} : { max: p.max }), ...(p.value === null ? {} : { now: p.value }), text: shown })
 					.prop("accessibilityState", a11yState({ disabled: p.disabled }))
 					.prop("testID", p.testID)
+					.on("keyPress", ({ key }) => {
+						if (!p.pointer || locked) return
+						const by = key === "ArrowUp" ? p.step : key === "ArrowDown" ? -p.step : key === "PageUp" ? p.largeStep : key === "PageDown" ? -p.largeStep : 0
+						return by === 0 ? undefined : FieldMessage.Stepped({ by })
+					})
 					.on("input", ({ value }) => FieldMessage.Typed({ text: value }))
 					.on("blur", FieldMessage.Left())
 					.on("submit", FieldMessage.Left()),
@@ -259,7 +271,7 @@ export const NumberField = Native.component({
 	},
 })
 
-export const NumberInput = <M>(h: Native.H<M>, options: NumberInputOptions<M>) => {
+export const NumberInput = <M>(h: Native.H<M>, options: NumberInputOptions<M>, pointer = false) => {
 	const step = options.step ?? 1
 	return NumberField(h, {
 		...(options.key === undefined ? {} : { key: options.key }),
@@ -273,6 +285,7 @@ export const NumberInput = <M>(h: Native.H<M>, options: NumberInputOptions<M>) =
 			...(options.format === undefined ? {} : { format: options.format }),
 			...(options.locale === undefined ? {} : { locale: options.locale }),
 			...(options.suffix === undefined ? {} : { suffix: options.suffix }),
+			...(pointer ? { pointer } : {}),
 			buttons: options.buttons !== false && options.readOnly !== true,
 			...(options.placeholder === undefined ? {} : { placeholder: options.placeholder }),
 			...(options.description === undefined ? {} : { description: options.description }),

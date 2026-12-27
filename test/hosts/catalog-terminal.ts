@@ -23,6 +23,11 @@ import { ShowMore, moreItem } from "../../src/tui/ShowMore.ts"
 import { SparkBars } from "../../src/tui/SparkBars.ts"
 import { Switch, switchItem } from "../../src/tui/Switch.ts"
 import { Tabs, tabItems } from "../../src/tui/Tabs.ts"
+import { Breadcrumbs, breadcrumbActions } from "../../src/tui/Breadcrumbs.ts"
+import { pageActions, Pagination } from "../../src/tui/Pagination.ts"
+import { Table } from "../../src/tui/Table.ts"
+import { TimePicker, timeItems } from "../../src/tui/TimePicker.ts"
+import { Menu, menuItems } from "../../src/tui/Menu.ts"
 import { TextField, type TextFieldOptions } from "../../src/tui/TextField.ts"
 import { tone } from "../../src/tui/tone.ts"
 
@@ -233,5 +238,72 @@ await Effect.gen(function* () {
 	yield* app.pressArrow("down")
 	yield* app.pressEnter
 	assert.equal(app.root.model()?.value, "Montréal")
+}).pipe(Effect.scoped, Effect.runPromise)
+const pages = { page: 1, total: 250, pageSize: 10, onPage: (page: number) => result(`page:${page}`) }
+const trail = { trail: ["Home", "Work", "Issues"].map((label) => ({ label, id: label })), onOpen: result }
+const menu = menuItems({ entries: [{ _tag: "Label", label: "Jobs" }, { _tag: "Item", label: "Delete", value: "delete", disabled: true },
+	{ _tag: "Checkbox", value: "archived", label: "Archived", checked: false }, { _tag: "Item", label: "Rerun", value: "run" }],
+	submenu: null, back: "Back", onSubmenu: () => result("submenu"), onSelect: (e) => result(e._tag === "RequestedToggle" ? String(e.checked) : e.value) })
+const grid = [{ id: "trail", x: 0, y: 0, items: breadcrumbActions(trail) }, { id: "pages", x: 0, y: 1, items: pageActions(pages) },
+	{ id: "menu", x: 0, y: 2, items: menu }]
+const Queue = OpenTui.component({ name: "TerminalQueue", model: Schema.Struct({ nav: Focus, value: Schema.String }), message: Msg }).make({
+	init: () => ({ nav: start("trail"), value: "" }),
+	update: ($, msg) => msg._tag === "Move" ? $.evolve({ nav: msg.nav }) : msg._tag === "Result" ? $.evolve({ value: msg.value }) : $.model,
+	subscriptions: ({ model }) => [actionKeys(grid, model.nav, move)],
+	view: (h, m) => h.box.style({ flexDirection: "column" }).children(
+		Breadcrumbs(h, cursor("trail", m.nav, move), trail),
+		Table(h, { caption: "Queue", rows: ["First", "Second", "Third"], rowKey: String, empty: "Empty", offset: 1, visible: 2,
+			columns: [{ key: "title", heading: "Job", cell: String, width: 10 }, { key: "count", heading: "Size", numeric: true, width: 6, cell: (s) => String(s.length) }] }),
+		Pagination(h, cursor("pages", m.nav, move), pages),
+		Menu(h, cursor("menu", m.nav, move), menu, "Empty"),
+	),
+})
+await Effect.gen(function* () {
+	const app = yield* OpenTuiTest.mount(Queue, {}, { width: 70, height: 12, useMouse: true })
+	const frame = yield* app.render
+	assert.match(frame, /Second\s+6/u)
+	assert.doesNotMatch(frame, /First/u)
+	yield* app.pressEnter
+	yield* app.pressArrow("right")
+	yield* app.pressEnter
+	assert.equal(app.root.model()?.value, "Work")
+	const lines = app.captureFrame().split("\n")
+	const y = lines.findIndex((line) => line.includes("Next"))
+	const line = lines[y]
+	assert.ok(line, frame)
+	yield* app.click(line.indexOf("Next") + 1, y)
+	assert.equal(app.root.model()?.value, "page:2")
+	yield* app.pressEscape
+	yield* app.pressArrow("down")
+	yield* app.pressArrow("down")
+	yield* app.pressEnter
+	yield* app.pressEnter
+	assert.equal(app.root.model()?.value, "true")
+	const row = lines.findIndex((line) => line.includes("Rerun"))
+	const rerun = lines[row]
+	assert.ok(rerun, frame)
+	yield* app.click(rerun.indexOf("Rerun") + 1, row)
+	assert.equal(app.root.model()?.value, "run")
+}).pipe(Effect.scoped, Effect.runPromise)
+
+const times = (draft: string) => timeItems({ draft, label: "Arrival", value: null, hour12: false, min: "08:00", max: "22:00",
+	step: 5, empty: "Nothing", clearLabel: "Clear", onChange: (time) => result(String(time)), onDraft: (text) => Msg.Query({ text }) })
+const Clock = OpenTui.component({ name: "TerminalClock", model: Schema.Struct({ nav: Focus, draft: Schema.String, value: Schema.String }), message: Msg }).make({
+	init: () => ({ nav: start("clock"), draft: "", value: "" }),
+	update: ($, msg) => msg._tag === "Move" ? $.evolve({ nav: msg.nav }) : msg._tag === "Result" ? $.evolve({ value: msg.value })
+		: msg._tag === "Query" ? $.evolve({ draft: msg.text }) : $.model,
+	subscriptions: ({ model }) => [actionKeys([{ id: "clock", x: 0, y: 0, items: times(model.draft).items }], model.nav, move)],
+	view: (h, m) => TimePicker(h, cursor("clock", m.nav, move), times(m.draft), 3),
+})
+await Effect.gen(function* () {
+	const app = yield* OpenTuiTest.mount(Clock, {}, { width: 40, height: 9, useMouse: true })
+	const frame = yield* app.render
+	assert.match(frame, /08:10/u)
+	assert.doesNotMatch(frame, /08:15/u)
+	yield* app.pressEnter
+	yield* app.pressEnter
+	yield* app.typeText("931p")
+	yield* app.pressEnter
+	assert.equal(app.root.model()?.value, "21:31")
 }).pipe(Effect.scoped, Effect.runPromise)
 console.log("PASS terminal controls: block and row focus, pointer, editing, resize, selection, refusal, paging and readings")

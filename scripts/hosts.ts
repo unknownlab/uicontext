@@ -194,14 +194,14 @@ export const multiHost: Readonly<Record<string, MultiHostPiece>> = {
 	"arabic-labels": { title: "Arabic Labels", views: { native: ["src/locale/ar.ts", "src/native/Locale.ts"] } },
 	"phone-input": { title: "Phone Input", core: "src/PhoneInput.core.ts", views: { native: ["src/native/PhoneInput.ts"] }, props: "PhoneInputProps" },
 	"address-input": { title: "Address Input", core: "src/AddressInput.core.ts", views: { native: ["src/native/AddressInput.ts"] }, props: "AddressInputProps" },
-	"multi-select": { title: "Multi-Select", core: "src/MultiSelect.core.ts", views: { native: ["src/native/MultiSelect.ts"], tui: ["src/tui/MultiSelect.ts"] }, props: "MultiSelectProps",
+	"multi-select": { title: "Multi-Select", core: "src/MultiSelect.core.ts", views: { native: ["src/native/MultiSelect.ts"], desktop: ["src/native/desktop/MultiSelect.ts"], tui: ["src/tui/MultiSelect.ts"] }, props: "MultiSelectProps",
 		skips: { native: { name: "only a browser submits named form fields" } } },
-	"time-zone-picker": { title: "Time Zone Picker", core: "src/TimeZonePicker.core.ts", views: { native: ["src/native/TimeZonePicker.ts"] }, props: "TimeZonePickerProps",
+	"time-zone-picker": { title: "Time Zone Picker", core: "src/TimeZonePicker.core.ts", views: { native: ["src/native/TimeZonePicker.ts"], desktop: ["src/native/desktop/TimeZonePicker.ts"] }, props: "TimeZonePickerProps",
 		skips: { native: { name: "only a browser submits named form fields" } } },
 	"date-time-picker": { title: "Date and Time Picker", core: "src/DateTimePicker.core.ts", views: { native: ["src/native/DateTimePicker.ts"] }, props: "DateTimePickerProps" },
 	"repeating-fields": { title: "Repeating Fields", views: { native: ["src/native/RepeatingFields.ts"] } },
-	"password-input": { title: "Password Input", views: { native: ["src/native/PasswordInput.ts"] } },
-	"swatch-picker": { title: "Swatch Picker", views: { native: ["src/native/SwatchPicker.ts"] } },
+	"password-input": { title: "Password Input", views: { native: ["src/native/PasswordInput.ts"], desktop: ["src/native/desktop/PasswordInput.ts"] } },
+	"swatch-picker": { title: "Swatch Picker", views: { native: ["src/native/SwatchPicker.ts"], desktop: ["src/native/desktop/SwatchPicker.ts"] } },
 	"date-divider": { title: "Date Divider", views: { native: ["src/native/DateDivider.ts"], tui: ["src/tui/DateDivider.ts"] } },
 	"empty-note": { title: "Empty Note", views: { native: ["src/native/EmptyNote.ts"] } },
 	"group-header": { title: "Group Header", views: { native: ["src/native/GroupHeader.ts"] } },
@@ -211,21 +211,26 @@ export const multiHost: Readonly<Record<string, MultiHostPiece>> = {
 	"spark-bars": { title: "Spark Bars", views: { native: ["src/native/SparkBars.ts"], tui: ["src/tui/SparkBars.ts"] } },
 	"show-more": { title: "Show More", views: { native: ["src/native/ShowMore.ts"], tui: ["src/tui/ShowMore.ts"] } },
 	banner: { title: "Banner", views: { native: ["src/native/Banner.ts"] } },
-	rating: { title: "Rating", views: { native: ["src/native/Rating.ts"], tui: ["src/tui/Rating.ts"] } },
+	rating: { title: "Rating", views: { native: ["src/native/Rating.ts"], desktop: ["src/native/desktop/Rating.ts"], tui: ["src/tui/Rating.ts"] } },
 	autocomplete: {
 		title: "Autocomplete", core: "src/Autocomplete.core.ts", props: "AutocompleteProps",
-		views: { native: ["src/native/Autocomplete.ts"], tui: ["src/tui/Autocomplete.ts"] },
+		views: { native: ["src/native/Autocomplete.ts"], desktop: ["src/native/desktop/Autocomplete.ts"], tui: ["src/tui/Autocomplete.ts"] },
 		skips: { native: { name: "only a browser submits named form fields", autocomplete: "HTML autofill tokens don't map to Native TextField's keyboard types" } },
 	},
-	"action-toolbar": { title: "Action Toolbar", views: { native: ["src/native/ActionToolbar.ts"], tui: ["src/tui/ActionToolbar.ts"] } },
-	"button-group": { title: "Button Group", views: { native: ["src/native/ButtonGroup.ts"] } },
+	"action-toolbar": { title: "Action Toolbar", views: { native: ["src/native/ActionToolbar.ts"], desktop: ["src/native/desktop/ActionToolbar.ts"], tui: ["src/tui/ActionToolbar.ts"] } },
+	"button-group": { title: "Button Group", views: { native: ["src/native/ButtonGroup.ts"], desktop: ["src/native/desktop/ButtonGroup.ts"] } },
+	breadcrumbs: { title: "Breadcrumbs", core: "src/Breadcrumbs.core.ts", props: "BreadcrumbsProps",
+		views: { native: ["src/native/Breadcrumbs.ts"], desktop: ["src/native/desktop/Breadcrumbs.ts"], tui: ["src/tui/Breadcrumbs.ts"] } },
+	pagination: { title: "Pagination", core: "src/Pagination.core.ts",
+		views: { native: ["src/native/Pagination.ts"], desktop: ["src/native/desktop/Pagination.ts"], tui: ["src/tui/Pagination.ts"] } },
+	table: { title: "Table", views: { native: ["src/native/Table.ts"], desktop: ["src/native/desktop/Table.ts"], tui: ["src/tui/Table.ts"] } },
 	"split-view": { title: "Split View", views: { native: ["src/native/SplitView.ts"], desktop: ["src/native/desktop/SplitView.ts"] } },
 	gauge: { title: "Gauge", views: { native: ["src/native/Gauge.ts"], tui: ["src/tui/Gauge.ts"] } },
 	"progress-ring": { title: "Progress Ring", views: { native: ["src/native/Radial.ts"] } },
 	funnel: { title: "Funnel", views: { native: ["src/native/Funnel.ts"] } },
 	button: { title: "Button", views: { native: ["src/native/Button.ts"], tui: ["src/tui/Button.ts"], desktop: ["src/native/desktop/Button.ts"] } },
 	input: { title: "Text Field", views: { native: ["src/native/TextField.ts"], tui: ["src/tui/TextField.ts"], desktop: ["src/native/desktop/TextField.ts"] } },
-	switch: { title: "Switch", views: { native: ["src/native/Switch.ts"], tui: ["src/tui/Switch.ts"] } },
+	switch: { title: "Switch", views: { native: ["src/native/Switch.ts"], desktop: ["src/native/desktop/Switch.ts"], tui: ["src/tui/Switch.ts"] } },
 	themes: { title: "Themes", views: { native: ["src/native/Theme.ts"] } },
 	sheet: { title: "Sheet", views: { native: ["src/native/Sheet.ts"] } },
 	badge: { title: "Badge", views: { native: ["src/native/Badge.ts"], tui: ["src/tui/Badge.ts"] } },
@@ -257,13 +262,13 @@ export const multiHost: Readonly<Record<string, MultiHostPiece>> = {
 	handoff: { title: "Handoff", core: "src/Handoff.core.ts", views: { native: ["src/native/Handoff.ts"] }, props: "HandoffProps", skips: { native: { outcome: "read through the core's handing and handRefusal" } } },
 	"similar-list": { title: "Similar List", views: { native: ["src/native/SimilarList.ts"] } },
 	"audit-log": { title: "Audit Log", views: { native: ["src/native/AuditLog.ts"] } },
-	toggle: { title: "Toggle", views: { native: ["src/native/Toggle.ts"] } },
-	"toggle-group": { title: "Toggle Group", views: { native: ["src/native/ToggleGroup.ts"] } },
-	"segmented-control": { title: "Segmented Control", views: { native: ["src/native/SegmentedControl.ts"] } },
-	"radio-group": { title: "Radio Group", views: { native: ["src/native/RadioGroup.ts"], tui: ["src/tui/RadioGroup.ts"] } },
-	checkbox: { title: "Checkbox", views: { native: ["src/native/Checkbox.ts"], tui: ["src/tui/Checkbox.ts"] } },
-	"checkbox-group": { title: "Checkbox Group", views: { native: ["src/native/CheckboxGroup.ts"] } },
-	"number-input": { title: "Number Input", views: { native: ["src/native/NumberInput.ts"] } },
+	toggle: { title: "Toggle", views: { native: ["src/native/Toggle.ts"], desktop: ["src/native/desktop/Toggle.ts"] } },
+	"toggle-group": { title: "Toggle Group", views: { native: ["src/native/ToggleGroup.ts"], desktop: ["src/native/desktop/ToggleGroup.ts"] } },
+	"segmented-control": { title: "Segmented Control", views: { native: ["src/native/SegmentedControl.ts"], desktop: ["src/native/desktop/SegmentedControl.ts"] } },
+	"radio-group": { title: "Radio Group", views: { native: ["src/native/RadioGroup.ts"], desktop: ["src/native/desktop/RadioGroup.ts"], tui: ["src/tui/RadioGroup.ts"] } },
+	checkbox: { title: "Checkbox", views: { native: ["src/native/Checkbox.ts"], desktop: ["src/native/desktop/Checkbox.ts"], tui: ["src/tui/Checkbox.ts"] } },
+	"checkbox-group": { title: "Checkbox Group", views: { native: ["src/native/CheckboxGroup.ts"], desktop: ["src/native/desktop/CheckboxGroup.ts"] } },
+	"number-input": { title: "Number Input", views: { native: ["src/native/NumberInput.ts"], desktop: ["src/native/desktop/NumberInput.ts"] } },
 	"one-time-code": { title: "One-Time Code", views: { native: ["src/native/OneTimeCode.ts"] } },
 	slider: { title: "Slider", views: { native: ["src/native/Slider.ts"] } },
 	"tag-input": {
@@ -334,7 +339,7 @@ export const multiHost: Readonly<Record<string, MultiHostPiece>> = {
 	menu: {
 		title: "Menu",
 		core: "src/Menu.core.ts",
-		views: { native: ["src/native/Menu.ts"] },
+		views: { native: ["src/native/Menu.ts"], desktop: ["src/native/desktop/Menu.ts"], tui: ["src/tui/Menu.ts"] },
 		props: "MenuProps",
 		skips: {
 			native: {
@@ -344,14 +349,15 @@ export const multiHost: Readonly<Record<string, MultiHostPiece>> = {
 			},
 		},
 	},
-	"context-menu": { title: "Context Menu", views: { native: ["src/native/ContextMenu.ts"] } },
+	"context-menu": { title: "Context Menu", views: { native: ["src/native/ContextMenu.ts"], desktop: ["src/native/desktop/ContextMenu.ts"] } },
+	menubar: { title: "Menubar", core: "src/Menubar.core.ts", views: { desktop: ["src/native/desktop/Menubar.ts"] } },
 	toast: { title: "Toast", views: { native: ["src/native/Toast.ts"] } },
 	popover: { title: "Popover", views: { native: ["src/native/Popover.ts"] } },
 	glyphs: { title: "Glyphs", views: { native: ["src/native/Glyph.ts"] } },
 	combobox: {
 		title: "Combobox",
 		core: "src/Picker.core.ts",
-		views: { native: ["src/native/Picker.ts"] },
+		views: { native: ["src/native/Picker.ts"], desktop: ["src/native/desktop/Picker.ts"] },
 		props: "ComboboxProps",
 		skips: {
 			native: {
@@ -815,7 +821,7 @@ export const multiHost: Readonly<Record<string, MultiHostPiece>> = {
 	"time-picker": {
 		title: "Time Picker",
 		core: "src/TimePicker.core.ts",
-		views: { native: ["src/native/TimePicker.ts"] },
+		views: { native: ["src/native/TimePicker.ts"], desktop: ["src/native/desktop/TimePicker.ts"], tui: ["src/tui/TimePicker.ts"] },
 		props: "TimePickerProps",
 		skips: { native: { id: "a form's ids mean nothing on a phone; the label names the field", name: "a phone has no form to submit the time in" } },
 	},
@@ -840,7 +846,7 @@ export const multiHost: Readonly<Record<string, MultiHostPiece>> = {
 			},
 		},
 	},
-	tabs: { title: "Tabs", views: { native: ["src/native/Tabs.ts"], tui: ["src/tui/Tabs.ts"] } },
+	tabs: { title: "Tabs", views: { native: ["src/native/Tabs.ts"], desktop: ["src/native/desktop/Tabs.ts"], tui: ["src/tui/Tabs.ts"] } },
 	"page-header": { title: "Page Header", views: { native: ["src/native/PageHeader.ts"] } },
 	"scroll-area": { title: "Scroll Area", views: { native: ["src/native/ScrollArea.ts"] } },
 	"line-chart": { title: "Line Chart", views: { native: ["src/native/Chart.ts"] } },
@@ -907,7 +913,7 @@ export const blockNative: Readonly<Record<string, { readonly views: readonly str
 }
 
 /** Files native pieces draw with, installed with each that imports them: the theme, its generated values, the icons, the layout and reading direction, and the Intl polyfills an app entry loads first. */
-export const nativeShared = ["src/native/AuthFrame.ts", "src/native/desktop/CommandKeys.ts", "src/native/StablePanes.ts", "src/native/Theme.ts", "src/native/tokens.ts", "src/native/Icon.ts", "src/native/Layout.ts", "src/native/Direction.ts", "src/native/TileRow.ts", "src/native/AccessibilityState.ts", "src/native/polyfills.ts", "src/native/TextLink.ts", "src/native/LargeTitle.ts", "src/native/BarActions.ts", "src/native/EdgeFade.ts", "src/native/Clipboard.ts", "src/native/canvas/Pdf.ts", "src/native/Video.ts", "src/native/Camera.ts"]
+export const nativeShared = ["src/native/AuthFrame.ts", "src/native/desktop/CommandKeys.ts", "src/native/desktop/Choices.ts", "src/native/desktop/MenuPanel.ts", "src/native/desktop/Reveal.ts", "src/native/desktop/Pointer.ts", "src/native/StablePanes.ts", "src/native/Theme.ts", "src/native/tokens.ts", "src/native/Icon.ts", "src/native/Layout.ts", "src/native/Direction.ts", "src/native/TileRow.ts", "src/native/AccessibilityState.ts", "src/native/polyfills.ts", "src/native/TextLink.ts", "src/native/LargeTitle.ts", "src/native/BarActions.ts", "src/native/EdgeFade.ts", "src/native/Clipboard.ts", "src/native/canvas/Pdf.ts", "src/native/Video.ts", "src/native/Camera.ts"]
 
 /**
  * Pieces that only mean something in a browser, with why. Every other catalog piece gets a native
@@ -920,11 +926,8 @@ export const webOnly: Readonly<Record<string, string>> = {
 	"key-hints": "a phone has no hardware keyboard to show keys for",
 	"page-keys": "a phone has no hardware keyboard to map",
 	"shortcut-editor": "a phone has no hardware keyboard to map",
-	menubar: "a phone has no menu bar",
 	"hover-card": "a phone has no hover",
 	tooltip: "a phone has no hover; the hint belongs in the control's label",
-	breadcrumbs: "a phone shows one screen at a time; PageHeader's back button names the screen under it",
-	pagination: "a phone scrolls a long list and loads more at the end",
 }
 
 /** Folders whose files load only on their host: the browser's "all" item leaves them out. */

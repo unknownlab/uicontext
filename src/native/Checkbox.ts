@@ -1,7 +1,7 @@
 import { Pressable } from "@effect/ui-native/kit/Pressable"
 import type * as Native from "@effect/ui-native/Native"
 import { PathIcon } from "./Icon.ts"
-import { themed, themeOf, pressFeedback } from "./Theme.ts"
+import { type ControlTarget, themed, themeOf, pressFeedback } from "./Theme.ts"
 import { a11yState } from "./AccessibilityState.ts"
 
 // Checkbox on a phone: a box with a tick, or a dash while some of what it stands for is ticked,
@@ -63,7 +63,7 @@ const styles = themed((t) => ({
 	description: { ...t.type.body, color: t.color.muted },
 } as const))
 
-export const Checkbox = <M>(h: Native.H<M>, options: CheckboxOptions<M>) => {
+export const Checkbox = <M>(h: Native.H<M>, options: CheckboxOptions<M>, target?: ControlTarget<M>) => {
 	const theme = themeOf(h)
 	const s = styles(theme)
 	const mixed = options.indeterminate === true
@@ -75,7 +75,7 @@ export const Checkbox = <M>(h: Native.H<M>, options: CheckboxOptions<M>) => {
 		.style({ ...s.box, ...(on ? s.on : options.invalid === true ? s.invalid : {}) })
 		.children(on && PathIcon(h, mixed ? DASH : TICK, { size: 14, viewBox: 12, strokeWidth: 1.75, color: theme.color.accentFg }))
 	// a disabled Pressable would replace the state with its own, so an inert box just has no press
-	const row = Pressable(h, inert ? {} : { onPress: options.onToggle(mixed ? true : !options.checked), props: { ...pressFeedback(s.pressed) } })
+	const row = (inert ? h.view : Pressable(h, { onPress: options.onToggle(mixed ? true : !options.checked), props: { ...pressFeedback(s.pressed) } }))
 		.style({ ...(options.label === undefined ? s.alone : s.row), ...(disabled ? s.disabled : {}) })
 		.prop("role", "checkbox")
 		.prop("accessibilityLabel", name === undefined || options.required !== true ? name : `${name}, required`)
@@ -95,5 +95,6 @@ export const Checkbox = <M>(h: Native.H<M>, options: CheckboxOptions<M>) => {
 						options.description !== undefined && h.text.style(s.description).children(options.description),
 					),
 		)
-	return options.key === undefined ? row : row.key(options.key)
+	const control = target ? target(row, options.key ?? options.testID ?? name ?? "", inert) : row
+	return options.key === undefined ? control : control.key(options.key)
 }

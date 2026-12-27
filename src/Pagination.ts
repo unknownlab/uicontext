@@ -8,6 +8,9 @@ import { mirrorInRtl } from "./Direction.ts"
 import { iconStroke } from "./IconStroke.ts"
 import { labels, localeSource } from "./Locale.ts"
 import { paginationLabels } from "./locale/en/pagination.ts"
+import { pageForSize, pageItems, pageRange } from "./Pagination.core.ts"
+
+export { pageItems, pageForSize } from "./Pagination.core.ts"
 
 const { t } = labels(paginationLabels)
 
@@ -96,26 +99,6 @@ const styles = stylex.create({
 	gap: { display: "inline-flex", alignItems: "center", justifyContent: "center", minInlineSize: 24, color: color.faint, userSelect: "none" },
 })
 
-/**
- * The pages to show, as numbers and gaps: always the first and last, and `siblings` either side of the
- * current page. The count stays the same as the current page moves, so the bar doesn't jump.
- *
- *   pageItems(1, 65)  → [1, 2, 3, 4, 5, "gap", 65]
- *   pageItems(30, 65) → [1, "gap", 29, 30, 31, "gap", 65]
- */
-export const pageItems = (page: number, pages: number, siblings = 1): ReadonlyArray<number | "gap"> => {
-	const slots = siblings * 2 + 5
-	if (pages <= slots) return Array.from({ length: pages }, (_, i) => i + 1)
-	const current = Math.min(Math.max(1, page), pages)
-	const near = slots - 2
-	if (current <= near - siblings - 1) return [...Array.from({ length: near }, (_, i) => i + 1), "gap", pages]
-	if (current >= pages - (near - siblings - 2)) return [1, "gap", ...Array.from({ length: near }, (_, i) => pages - near + 1 + i)]
-	return [1, "gap", ...Array.from({ length: siblings * 2 + 1 }, (_, i) => current - siblings + i), "gap", pages]
-}
-
-/** The page that keeps the first row in view when the page size changes. */
-export const pageForSize = (page: number, oldSize: number, newSize: number): number => Math.floor(((page - 1) * oldSize) / newSize) + 1
-
 export interface PaginationOptions<M> {
 	/** The current page, from 1. The caller keeps it. */
 	readonly page: number
@@ -149,13 +132,8 @@ const Arrow = <M>(h: Html.H<M>, d: string) =>
 
 export const Pagination = <M>(h: Html.H<M>, options: PaginationOptions<M>) => {
 	const { pageSize, total } = options
-	const pages = total === null ? null : Math.max(1, Math.ceil(total / pageSize))
-	const page = Math.max(1, pages === null ? options.page : Math.min(options.page, pages))
-	const first = total === 0 ? 0 : (page - 1) * pageSize + 1
-	const last = total === null ? page * pageSize : Math.min(total, page * pageSize)
-	const hasNext = pages === null ? options.hasMore === true : page < pages
+	const { page, pages, first, last, hasNext, noun } = pageRange(options)
 	const disabled = options.disabled === true
-	const noun = options.noun === undefined ? "" : ` ${total === 1 ? options.noun[0] : options.noun[1]}`
 	const goTo = (target: number, attrs: Record<string, string | undefined>, off: boolean) => {
 		if (options.href !== undefined && !off) {
 			return h.a.attrs({ ...attrs, href: options.href(target) }).on("click", () => options.onPage(target), { preventDefault: true })
