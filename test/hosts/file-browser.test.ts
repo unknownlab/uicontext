@@ -10,7 +10,7 @@ const drive: FileBrowserProps = { label: "Documents", items: [
 	{ id: "f", name: "Archive", parent: null, kind: "folder" },
 	{ id: "inside", name: "Inside", parent: "f", kind: "folder" },
 	{ id: "10", name: "Note 10", parent: null, kind: "file", size: 4000 },
-	{ id: "2", name: "Note 2", parent: null, kind: "file", size: 600 },
+	{ id: "2", name: "Note 2", parent: null, kind: "file", size: 600, modified: "2028-02-29" },
 ] }
 const button = (name: string) => role("button", { name })
 const press = { x: 0, y: 0 }
@@ -18,6 +18,8 @@ const item = (id: string) => Locator.testId(`files-item-${id}`)
 
 it("opens by tap, selects without opening, and forgets a row removed by the owner", () => run(Effect.gen(function* () {
 	const p = yield* Play.make(FileBrowser, drive)
+	yield* p.expect(button("Note 2 600 B")).toExist()
+	yield* p.expect(role("checkbox", { name: "Note 2" })).toExist()
 	yield* p.fire(item("f"), "press", press)
 	expect(p.root.emitted).toEqual([{ _tag: "RequestedChange", value: "f" }])
 	yield* p.fire(item("2"), "longPress", press)
@@ -33,6 +35,7 @@ it("opens by tap, selects without opening, and forgets a row removed by the owne
 
 it("keeps keyboard selection in display order, separates editing keys and revokes an open rename", () => run(Effect.gen(function* () {
 	const p = yield* Play.make(DesktopFileBrowser, drive)
+	yield* p.expect(button("Note 2 2028-02-29 600 B")).toExist()
 	const key = (key: string) => p.fire(Locator.testId("files-keys"), "keyPress", { key })
 	yield* p.fire(item("f"), "press", press)
 	yield* key("ArrowDown")

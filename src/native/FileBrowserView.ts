@@ -48,6 +48,9 @@ export const fileBrowserView = <Extra = never>(h: Native.H<Message | Extra>, pro
 	const draw = (item: FileItem) => {
 		const checked = selected.has(item.id)
 		const focused = pointer?.inside && item.id === m.active
+		const modified = pointer ? item.modified : undefined
+		const length = item.kind === "file" && item.size !== undefined ? bytes(item.size, locale) : undefined
+		const label = [item.name, modified, length].filter(Boolean).join(" ")
 		const press = pointer ? Msg.ClickedItem({ id: item.id, mod: false, shift: false }) : selected.size ? toggle(item.id) : Msg.OpenedItem({ id: item.id })
 		return h.view.key(item.id).style({ ...row, height: size, borderWidth: 1, borderColor: focused ? theme.color.accent : "transparent",
 			backgroundColor: checked ? theme.color.selected : theme.color.panel }).children(
@@ -55,11 +58,11 @@ export const fileBrowserView = <Extra = never>(h: Native.H<Message | Extra>, pro
 				.prop("accessibilityState", a11yState({ checked })).style({ width: size, height: size, alignItems: "center", justifyContent: "center", cursor: "pointer" })
 				.children(h.text.style({ ...theme.type.control, color: theme.color.accent }).children(checked ? "☑" : "☐")),
 			Pressable(h, { onPress: press, onLongPress: toggle(item.id), props: { delayLongPress: holdDelay, ...pressFeedback() } })
-				.prop("testID", `${base}-item-${item.id}`).prop("role", "button").prop("accessibilityLabel", item.name).prop("accessibilityState", a11yState({ selected: checked }))
+				.prop("testID", `${base}-item-${item.id}`).prop("role", "button").prop("accessibilityLabel", label).prop("accessibilityState", a11yState({ selected: checked }))
 				.style({ ...row, flex: 1, height: size, cursor: "pointer", paddingEnd: theme.space.sm }).children(
 					h.text.prop("numberOfLines", 1).style({ ...theme.type.control, color: theme.color.fg, flex: 1 }).children(item.name),
-					pointer && h.text.style(meta).children(item.modified ?? ""),
-					h.text.style(meta).children(item.kind === "folder" ? (localeRead(h)?.direction === "rtl" ? "‹" : "›") : bytes(item.size, locale))),
+					pointer && h.text.style(meta).children(modified ?? ""),
+					h.text.style(meta).children(item.kind === "folder" ? (localeRead(h)?.direction === "rtl" ? "‹" : "›") : length ?? "—")),
 		)
 	}
 	const total = rows.reduce((sum, r) => sum + (selected.has(r.id) ? r.size ?? 0 : 0), 0)
