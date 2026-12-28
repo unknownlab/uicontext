@@ -19,6 +19,7 @@ it("narrow, opens a row in place of the list and goes back with Back", async () 
 	mounted.push(m)
 	const list = await find(m.root, "section[aria-label='Runs']")
 	const detail = await find(m.root, "section[aria-label='Run log']")
+	await until(() => getComputedStyle(list.parentElement!).display === "grid", "the split layout is styled")
 	expect(visible(list)).toBe(true)
 	expect(visible(detail)).toBe(false)
 	await userEvent.click([...m.root.querySelectorAll("button")].find((b) => b.textContent?.startsWith("Nightly invoice sync") === true)!)
@@ -35,10 +36,21 @@ it("loads the next page once, however often it's pressed", async () => {
 	mounted.push(m)
 	const button = await find<HTMLButtonElement>(m.root, "button")
 	expect(button.textContent).toBe("Show 8 more")
-	await userEvent.click(button)
-	await until(() => button.getAttribute("aria-disabled") === "true", "the button waits")
-	// a synchronous click, so it lands inside the 700ms the page takes
-	button.click()
+	// Observe the busy transition in the page: the driver may return after the response.
+	let pressedAgain = false
+	const observer = new MutationObserver(() => {
+		if (button.getAttribute("aria-disabled") !== "true") return
+		observer.disconnect()
+		pressedAgain = true
+		button.click()
+	})
+	observer.observe(button, { attributes: true, attributeFilter: ["aria-disabled"] })
+	try {
+		await userEvent.click(button)
+		await until(() => pressedAgain, "the button waits")
+	} finally {
+		observer.disconnect()
+	}
 	await until(() => m.root.querySelectorAll("li").length === 16, "one page arrives")
 	// once the button is ready again, the second click has had its chance to fetch
 	await until(() => button.getAttribute("aria-disabled") !== "true", "the button is ready again")

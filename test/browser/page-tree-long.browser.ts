@@ -88,5 +88,6 @@ describe("a sidebar of 2,040 open pages", () => {
 		await until(() => nav.getAttribute("data-moved")?.startsWith("p-0-1>") === true, "the drop moves the page")
 		expect(nav.getAttribute("data-moved")).not.toBe("p-0-1>p-0")
 		await until(() => inView(root, "p-0-1"), "the page shows where it landed")
+		await until(() => document.activeElement === row(root, "p-0-1"), "keyboard navigation resumes on the moved page")
 	})
 })

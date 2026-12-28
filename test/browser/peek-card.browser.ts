@@ -1,8 +1,8 @@
 import { UiSchema } from "effect/ui"
 import { Html } from "effect/ui/html"
 import { Schema } from "effect"
-import { afterEach, expect, it } from "vitest"
-import { userEvent } from "vitest/browser"
+import { afterEach, beforeEach, expect, it } from "vitest"
+import { commands, userEvent } from "vitest/browser"
 import { Board } from "../../src/Board.ts"
 import type { Item, Property } from "../../src/domain/Record.ts"
 import { only } from "../../src/Emit.ts"
@@ -31,6 +31,9 @@ const BoardHost = Html.component({ name: "PeekCardBoard", props: Schema.Struct({
 	update: { Noop: ($) => $.model },
 	view: (h) => Board(h, { props: { label: "Chores", records, fields, view: { groupBy: "status" } }, onEmit: only({}) }),
 })
+
+// Space can also peek at the row under the pointer left by a previous test.
+beforeEach(async () => { await commands.parkPointer() })
 
 let dispose: (() => Promise<void>) | undefined
 afterEach(async () => {

@@ -1,6 +1,7 @@
 import { Html } from "effect/ui/html"
 import { Schema } from "effect"
-import { afterEach, expect, it } from "vitest"
+import { afterEach, beforeEach, expect, it } from "vitest"
+import { commands } from "vitest/browser"
 import type { Item, Property } from "../../src/domain/Record.ts"
 import { Board } from "../../src/Board.ts"
 import { Detail } from "../../src/Detail.ts"
@@ -63,6 +64,9 @@ const shown = (element: Element) => {
 
 /** Elements under `root` that name themselves an anchor. */
 const anchors = (root: Element) => Array.from(root.querySelectorAll("*")).filter((el) => getComputedStyle(el).anchorName !== "none")
+
+// Hover is an independent reason for the hint to stay open after blur.
+beforeEach(async () => { await commands.parkPointer() })
 
 const expectHintOnFocus = async (target: HTMLElement, other: HTMLElement) => {
 	expect(target.getAttribute("title")).toBeNull()

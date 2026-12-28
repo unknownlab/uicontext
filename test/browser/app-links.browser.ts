@@ -23,6 +23,7 @@ const LinksPage = Html.component({ name: "LinksPage", model: Schema.Struct({}), 
 	view: (h) => h.main.children(h.a.attr("href", "/thread/7#late").children("The message")),
 })
 
+const message = Promise.withResolvers<void>()
 const ThreadMessage = UiSchema.TaggedEnum({ Loaded: {} })
 
 // A thread long enough to scroll, whose linked message renders a moment after the page opens.
@@ -34,7 +35,7 @@ const ThreadPage = Html.component({
 	init: () => ({ loaded: false }),
 	update: { Loaded: ($) => $.evolve({ loaded: true }) },
 	subscriptions: () => [
-		Subscription.make("load", Stream.fromEffect(Effect.sleep("400 millis")).pipe(Stream.map(() => ThreadMessage.Loaded()))),
+		Subscription.make("load", Stream.fromEffect(Effect.promise(() => message.promise)).pipe(Stream.map(() => ThreadMessage.Loaded()))),
 	],
 	view: (h, { loaded }) =>
 		h.main.children(
@@ -73,7 +74,8 @@ it("goes to a #late element that renders after the link's navigation settled", a
 		// the thread opened with its message still loading: the Router found nothing to go to, and left the page at its top
 		expect(m.root.querySelector("#late")).toBeNull()
 		expect(window.scrollY).toBe(0)
-		// the message renders a moment later, and the page goes to it
+		// Release the response only after observing navigation, even on a slow click.
+		message.resolve()
 		const late = await find<HTMLElement>(m.root, "#late")
 		await until(() => {
 			const top = late.getBoundingClientRect().top

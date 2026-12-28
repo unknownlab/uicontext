@@ -106,7 +106,7 @@ export default defineConfig({
 			provider: playwright({ launchOptions: chrome ? { executablePath: chrome } : {} }),
 			instances: [{ browser: "chromium" }],
 			viewport: { width: 1200, height: 800 },
-			commands: { dragBy, pointTo, press, throttleCpu, touchScreen },
+			commands: { dragBy, pointTo, press, throttleCpu, touchScreen, parkPointer: (context) => context.page.mouse.move(-1, -1) },
 		},
 	},
 })

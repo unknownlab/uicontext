@@ -2,7 +2,7 @@ import { Html } from "effect/ui/html"
 import { Schema } from "effect"
 import { afterEach, expect, it } from "vitest"
 import { Bubble, BubbleGroup } from "../../src/Messaging.ts"
-import { find, mount } from "./harness.ts"
+import { find, frames, mount, until } from "./harness.ts"
 
 // One long word or address in your own message, on a phone: the bubble wraps it inside the thread,
 // in a column that ends at the thread's edge, rather than running off its start.
@@ -26,6 +26,10 @@ it("keeps a bubble of one long word inside its thread", async () => {
 	dispose = mounted.dispose
 	const thread = await find<HTMLElement>(mounted.root, "div[style]")
 	const bubble = thread.firstElementChild!.firstElementChild as HTMLElement
+	// The group's flex utility can already be present before the bubble's own rules load.
+	await until(() => getComputedStyle(bubble).overflowWrap === "break-word", "the message styles are loaded")
+	await document.fonts.ready
+	await frames()
 	const outer = thread.getBoundingClientRect()
 	const inner = bubble.getBoundingClientRect()
 	expect(inner.left).toBeGreaterThanOrEqual(outer.left)

@@ -7,6 +7,8 @@ import { vi } from "vitest"
 
 declare module "vitest/browser" {
 	interface BrowserCommands {
+		/** Leave the test frame before mounting a keyboard-only fixture. */
+		parkPointer: () => Promise<void>
 		/**
 		 * a real mouse drag of the element `selector` finds, by `dx`, `dy`, held still `hold` ms before
 		 * letting go; or, given `flick`, a quick one lasting `flick` ms by its events' clock (vitest.browser.config.ts)

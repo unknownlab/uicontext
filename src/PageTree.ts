@@ -740,10 +740,10 @@ export const PageTree = /* @__PURE__ */ Html.component({
 			case "DroppedOnRow": {
 				const target = pageOfKey(message.key)
 				if (sectionOfKey(message.key) === "favorites" || target === message.page) return $.evolve({ drop: null, dragging: null })
-				return requestMove(dropMove(props.pages, message.page, target, dropPlace(message.y, message.height)), null)
+				return requestMove(dropMove(props.pages, message.page, target, dropPlace(message.y, message.height)), message.page)
 			}
 			case "DroppedOnSection":
-				return requestMove({ page: message.page, parent: null, section: message.section, before: null }, null)
+				return requestMove({ page: message.page, parent: null, section: message.section, before: null }, message.page)
 			case "OpenedPage": {
 				const page = props.pages.find((p) => p.id === message.page)
 				return page === undefined ? $.model : $.emit(PageTreeEvents.RequestedOpen({ page: page.id }))

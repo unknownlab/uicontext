@@ -157,7 +157,8 @@ describe("Toast in the browser", () => {
 		window.dispatchEvent(new FocusEvent("blur"))
 		mounted.root.querySelector<HTMLButtonElement>("#save")!.click()
 		await until(() => region.querySelector('[role="dialog"]') !== null, "it shows again")
-		await userEvent.hover(region.querySelector<HTMLElement>('[role="dialog"]')!)
+		// Move directly: locator.hover can refocus the window while waiting for stability.
+		await commands.pointTo('[role="region"][aria-label="Notifications"] [role="dialog"]', 1)
 		await until(() => region.hasAttribute("data-expanded"), "hovering pauses the stack")
 		window.dispatchEvent(new FocusEvent("focus"))
 		// longer than the toast's 2.5s timeout, so it stays only because the hover paused it
