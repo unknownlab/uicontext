@@ -10,6 +10,8 @@ import { themeOf } from "./Theme.ts"
 
 export { UploadQueueEvents, UploadQueueProps } from "../upload/UploadQueue.core.ts"
 export type { UploadItem } from "../domain/Upload.ts"
+export { AddPickedUploads, ChangePickedUpload, ClearDonePickedUploads, makePickedUploads, pickedUploadsLayer,
+	PickedUploads, type PickedTransport, PickedUpload, UploadFailed, WatchPickedUploads } from "../upload/PickedUploads.ts"
 
 const { t } = labels(uploadQueueLabels)
 
@@ -47,7 +49,7 @@ export const UploadQueue = /* @__PURE__ */ Native.component(UploadQueueLogic).ma
 					h.text.prop("accessibilityLiveRegion", status === "failed" ? "polite" : "none")
 						.style({ ...theme.type.meta, color: status === "failed" ? theme.color.danger : theme.color.muted })
 						.children(status === "done" && `${t(h, "uploadQueue.uploaded")} · `, uploadMeta(h, item, locale)),
-					(status === "uploading" || status === "paused") && Progress(h, { label: name, hideLabel: true, value: uploadFraction(item), max: 1 }),
+					(status === "uploading" || status === "paused") && Progress(h, { label: name, hideLabel: true, value: item.size <= 0 && status === "uploading" ? null : uploadFraction(item), max: 1 }),
 					h.view.style(row).children(action("retry", Msg.ClickedRetry({ id })), action("pause", Msg.ClickedPause({ id })),
 						action("resume", Msg.ClickedResume({ id })), action("cancel", Msg.ClickedCancel({ id })), action("remove", Msg.ClickedRemove({ id }))),
 				)

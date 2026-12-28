@@ -17282,6 +17282,11 @@
           "target": "~/src/ui/uicontext/components/upload/Receive.ts"
         },
         {
+          "path": "src/upload/Transfers.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/upload/Transfers.ts"
+        },
+        {
           "path": "src/upload/UploadQueue.core.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/upload/UploadQueue.core.ts"
@@ -60470,9 +60475,19 @@
           "target": "~/src/ui/uicontext/components/upload/ImageCrop.ts"
         },
         {
+          "path": "src/upload/PickedUploads.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/upload/PickedUploads.ts"
+        },
+        {
           "path": "src/upload/Receive.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/upload/Receive.ts"
+        },
+        {
+          "path": "src/upload/Transfers.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/upload/Transfers.ts"
         },
         {
           "path": "src/upload/UploadQueue.core.ts",
@@ -107622,6 +107637,16 @@
           "path": "src/theme/key.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/theme/key.ts"
+        },
+        {
+          "path": "src/upload/PickedUploads.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/upload/PickedUploads.ts"
+        },
+        {
+          "path": "src/upload/Transfers.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/upload/Transfers.ts"
         },
         {
           "path": "src/upload/UploadQueue.core.ts",
