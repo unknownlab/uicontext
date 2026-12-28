@@ -103,6 +103,9 @@ const setup = async () => {
 	dispose = mounted.dispose
 	const editor = await find(mounted.root, '[role="textbox"][contenteditable="true"]')
 	const held = () => mounted.root.querySelector("output")!.textContent ?? ""
+	// AttachEditor populates the hidden editable before the live view replaces the preview.
+	// Focusing the shell too early can leave the first Enter before Start instead of after it.
+	await until(() => editor.textContent === "Start" && editor.getClientRects().length > 0, "the initial paragraph is live")
 	return { root: mounted.root, editor, held }
 }
 
