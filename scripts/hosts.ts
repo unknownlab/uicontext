@@ -821,7 +821,7 @@ export const multiHost: Readonly<Record<string, MultiHostPiece>> = {
 		props: "PropertyPickersProps",
 		skips: { native: { shortcuts: "a phone has no keys to open a field with" } },
 	},
-	form: { title: "Form", core: "src/forms/Form.core.ts", views: { native: ["src/native/Form.ts"], desktop: ["src/native/desktop/Form.ts"] } },
+	form: { title: "Form", core: "src/forms/Form.core.ts", views: { native: ["src/native/Form.ts"], desktop: ["src/native/desktop/Form.ts"], tui: ["src/tui/Form.ts"] } },
 	"form-layout": { title: "Form Layout", views: { native: ["src/native/FormLayout.ts"] } },
 	"form-wizard": { title: "Form Wizard", core: "src/forms/Wizard.core.ts", views: { native: ["src/native/Wizard.ts"] } },
 	"date-field": {
@@ -936,7 +936,7 @@ export const blockNative: Readonly<Record<string, { readonly views: readonly str
 }
 
 /** Files native pieces draw with, installed with each that imports them: the theme, its generated values, the icons, the layout and reading direction, and the Intl polyfills an app entry loads first. */
-export const nativeShared = ["src/native/AuthFrame.ts", "src/native/desktop/Keys.ts", "src/native/desktop/Overlay.ts", "src/native/desktop/CommandKeys.ts", "src/native/desktop/Choices.ts", "src/native/desktop/MenuPanel.ts", "src/native/desktop/Reveal.ts", "src/native/desktop/Pointer.ts", "src/native/StablePanes.ts", "src/native/Theme.ts", "src/native/tokens.ts", "src/native/Icon.ts", "src/native/Layout.ts", "src/native/Direction.ts", "src/native/TileRow.ts", "src/native/AccessibilityState.ts", "src/native/polyfills.ts", "src/native/TextLink.ts", "src/native/LargeTitle.ts", "src/native/BarActions.ts", "src/native/EdgeFade.ts", "src/native/Clipboard.ts", "src/native/canvas/Pdf.ts", "src/native/Video.ts", "src/native/Camera.ts"]
+export const nativeShared = ["src/native/AuthFrame.ts", "src/native/desktop/Keys.ts", "src/native/desktop/Overlay.ts", "src/native/desktop/CommandKeys.ts", "src/native/desktop/Choices.ts", "src/native/desktop/MenuPanel.ts", "src/native/desktop/Reveal.ts", "src/native/desktop/Pointer.ts", "src/native/StablePanes.ts", "src/native/Theme.ts", "src/native/tokens.ts", "src/native/Icon.ts", "src/native/Layout.ts", "src/native/Direction.ts", "src/native/TileRow.ts", "src/native/AccessibilityState.ts", "src/native/FieldName.ts", "src/native/polyfills.ts", "src/native/TextLink.ts", "src/native/LargeTitle.ts", "src/native/BarActions.ts", "src/native/EdgeFade.ts", "src/native/Clipboard.ts", "src/native/canvas/Pdf.ts", "src/native/Video.ts", "src/native/Camera.ts"]
 
 /**
  * Pieces that only mean something in a browser, with why. Every other catalog piece gets a native

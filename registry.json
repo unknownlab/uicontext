@@ -61609,6 +61609,11 @@
           "target": "~/src/ui/uicontext/components/locale/en/filePicker.ts"
         },
         {
+          "path": "src/locale/en/formControls.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/formControls.ts"
+        },
+        {
           "path": "src/locale/en/sheet.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/locale/en/sheet.ts"
@@ -61662,6 +61667,11 @@
           "path": "src/native/Direction.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Direction.ts"
+        },
+        {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
         },
         {
           "path": "src/native/Glyph.ts",
@@ -61949,6 +61959,11 @@
           "target": "~/src/ui/uicontext/components/native/EmailSignIn.ts"
         },
         {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
+        },
+        {
           "path": "src/native/OneTimeCode.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/OneTimeCode.ts"
@@ -62176,6 +62191,11 @@
           "path": "src/native/EmptyState.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/EmptyState.ts"
+        },
+        {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
         },
         {
           "path": "src/native/Icon.ts",
@@ -73409,6 +73429,11 @@
           "target": "~/src/ui/uicontext/components/native/Direction.ts"
         },
         {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
+        },
+        {
           "path": "src/native/Glyph.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Glyph.ts"
@@ -73653,6 +73678,11 @@
           "target": "~/src/ui/uicontext/components/native/Direction.ts"
         },
         {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
+        },
+        {
           "path": "src/native/Glyph.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Glyph.ts"
@@ -73885,6 +73915,11 @@
           "path": "src/native/Direction.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Direction.ts"
+        },
+        {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
         },
         {
           "path": "src/native/Glyph.ts",
@@ -74360,6 +74395,11 @@
           "path": "src/native/Direction.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Direction.ts"
+        },
+        {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
         },
         {
           "path": "src/native/Icon.ts",
@@ -74849,6 +74889,11 @@
           "target": "~/src/ui/uicontext/components/native/Direction.ts"
         },
         {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
+        },
+        {
           "path": "src/native/Icon.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Icon.ts"
@@ -75306,6 +75351,11 @@
           "target": "~/src/ui/uicontext/components/native/Button.ts"
         },
         {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
+        },
+        {
           "path": "src/native/PasswordInput.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/PasswordInput.ts"
@@ -75401,6 +75451,11 @@
           "path": "src/native/Button.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Button.ts"
+        },
+        {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
         },
         {
           "path": "src/native/PasswordInput.ts",
@@ -77005,6 +77060,11 @@
           "path": "src/native/Button.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Button.ts"
+        },
+        {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
         },
         {
           "path": "src/native/TextField.ts",
@@ -79882,6 +79942,11 @@
           "target": "~/src/ui/uicontext/components/native/AccessibilityState.ts"
         },
         {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
+        },
+        {
           "path": "src/native/TextField.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/TextField.ts"
@@ -81331,6 +81396,11 @@
           "target": "~/src/ui/uicontext/components/native/Direction.ts"
         },
         {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
+        },
+        {
           "path": "src/native/Glyph.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Glyph.ts"
@@ -81747,6 +81817,11 @@
           "target": "~/src/ui/uicontext/components/native/Direction.ts"
         },
         {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
+        },
+        {
           "path": "src/native/Glyph.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Glyph.ts"
@@ -81892,6 +81967,11 @@
           "path": "src/native/AccessibilityState.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/AccessibilityState.ts"
+        },
+        {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
         },
         {
           "path": "src/native/Separator.ts",
@@ -82263,6 +82343,11 @@
           "path": "src/native/Direction.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Direction.ts"
+        },
+        {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
         },
         {
           "path": "src/native/Glyph.ts",
@@ -83380,6 +83465,11 @@
           "target": "~/src/ui/uicontext/components/native/Button.ts"
         },
         {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
+        },
+        {
           "path": "src/native/Handoff.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Handoff.ts"
@@ -84074,6 +84164,36 @@
           "target": "~/scripts/uicontext-lock.ts"
         },
         {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/formControls.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/formControls.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
+        },
+        {
           "path": "src/native/RadioGroup.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/RadioGroup.ts"
@@ -84119,6 +84239,36 @@
           "path": "registry/app-setup/uicontext-lock.ts",
           "type": "registry:file",
           "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/formControls.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/formControls.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
         },
         {
           "path": "src/native/RadioGroup.ts",
@@ -84227,6 +84377,11 @@
           "target": "~/src/ui/uicontext/components/domain/AiFill.ts"
         },
         {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
           "path": "src/domain/Glyph.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/Glyph.ts"
@@ -84257,6 +84412,26 @@
           "target": "~/src/ui/uicontext/components/icons/paths.ts"
         },
         {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/formControls.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/formControls.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
           "path": "src/native/AccessibilityState.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/AccessibilityState.ts"
@@ -84265,6 +84440,11 @@
           "path": "src/native/Checkbox.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Checkbox.ts"
+        },
+        {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
         },
         {
           "path": "src/native/Icon.ts",
@@ -84320,6 +84500,11 @@
           "target": "~/src/ui/uicontext/components/domain/AiFill.ts"
         },
         {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
           "path": "src/domain/Glyph.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/Glyph.ts"
@@ -84350,6 +84535,26 @@
           "target": "~/src/ui/uicontext/components/icons/paths.ts"
         },
         {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/formControls.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/formControls.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
           "path": "src/native/AccessibilityState.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/AccessibilityState.ts"
@@ -84358,6 +84563,11 @@
           "path": "src/native/Checkbox.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Checkbox.ts"
+        },
+        {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
         },
         {
           "path": "src/native/Icon.ts",
@@ -84511,6 +84721,11 @@
           "target": "~/src/ui/uicontext/components/locale/en/count.ts"
         },
         {
+          "path": "src/locale/en/formControls.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/formControls.ts"
+        },
+        {
           "path": "src/locale/key.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/locale/key.ts"
@@ -84534,6 +84749,11 @@
           "path": "src/native/CheckboxGroup.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/CheckboxGroup.ts"
+        },
+        {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
         },
         {
           "path": "src/native/Icon.ts",
@@ -84634,6 +84854,11 @@
           "target": "~/src/ui/uicontext/components/locale/en/count.ts"
         },
         {
+          "path": "src/locale/en/formControls.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/formControls.ts"
+        },
+        {
           "path": "src/locale/key.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/locale/key.ts"
@@ -84657,6 +84882,11 @@
           "path": "src/native/CheckboxGroup.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/CheckboxGroup.ts"
+        },
+        {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
         },
         {
           "path": "src/native/Icon.ts",
@@ -84762,6 +84992,11 @@
           "target": "~/src/ui/uicontext/components/locale/en/count.ts"
         },
         {
+          "path": "src/locale/en/formControls.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/formControls.ts"
+        },
+        {
           "path": "src/locale/en/numberInput.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/locale/en/numberInput.ts"
@@ -84780,6 +85015,11 @@
           "path": "src/native/AccessibilityState.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/AccessibilityState.ts"
+        },
+        {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
         },
         {
           "path": "src/native/Icon.ts",
@@ -84880,6 +85120,11 @@
           "target": "~/src/ui/uicontext/components/locale/en/count.ts"
         },
         {
+          "path": "src/locale/en/formControls.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/formControls.ts"
+        },
+        {
           "path": "src/locale/en/numberInput.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/locale/en/numberInput.ts"
@@ -84898,6 +85143,11 @@
           "path": "src/native/AccessibilityState.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/AccessibilityState.ts"
+        },
+        {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
         },
         {
           "path": "src/native/Icon.ts",
@@ -85127,6 +85377,11 @@
           "target": "~/src/ui/uicontext/components/locale/en/count.ts"
         },
         {
+          "path": "src/locale/en/formControls.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/formControls.ts"
+        },
+        {
           "path": "src/locale/en/numberInput.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/locale/en/numberInput.ts"
@@ -85145,6 +85400,11 @@
           "path": "src/native/AccessibilityState.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/AccessibilityState.ts"
+        },
+        {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
         },
         {
           "path": "src/native/Icon.ts",
@@ -86469,6 +86729,11 @@
           "target": "~/src/ui/uicontext/components/locale/en/dateRangePicker.ts"
         },
         {
+          "path": "src/locale/en/formControls.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/formControls.ts"
+        },
+        {
           "path": "src/locale/key.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/locale/key.ts"
@@ -86492,6 +86757,11 @@
           "path": "src/native/Checkbox.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Checkbox.ts"
+        },
+        {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
         },
         {
           "path": "src/native/Icon.ts",
@@ -87395,6 +87665,11 @@
           "target": "~/src/ui/uicontext/components/native/Button.ts"
         },
         {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
+        },
+        {
           "path": "src/native/RadioGroup.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/RadioGroup.ts"
@@ -87627,6 +87902,11 @@
           "path": "src/native/Direction.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Direction.ts"
+        },
+        {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
         },
         {
           "path": "src/native/Glyph.ts",
@@ -95080,6 +95360,11 @@
           "target": "~/src/ui/uicontext/components/native/Direction.ts"
         },
         {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
+        },
+        {
           "path": "src/native/Glyph.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Glyph.ts"
@@ -95360,6 +95645,11 @@
           "target": "~/src/ui/uicontext/components/native/EventTriggers.ts"
         },
         {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
+        },
+        {
           "path": "src/native/Icon.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Icon.ts"
@@ -95625,6 +95915,11 @@
           "target": "~/src/ui/uicontext/components/native/CopyButton.ts"
         },
         {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
+        },
+        {
           "path": "src/native/Icon.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Icon.ts"
@@ -95874,6 +96169,11 @@
           "target": "~/src/ui/uicontext/components/native/EmptyState.ts"
         },
         {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
+        },
+        {
           "path": "src/native/Icon.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Icon.ts"
@@ -96088,6 +96388,11 @@
           "target": "~/src/ui/uicontext/components/native/Chip.ts"
         },
         {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
+        },
+        {
           "path": "src/native/Icon.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Icon.ts"
@@ -96239,6 +96544,11 @@
           "path": "src/native/Button.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Button.ts"
+        },
+        {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
         },
         {
           "path": "src/native/ReplayInput.ts",
@@ -96463,6 +96773,11 @@
           "path": "src/native/Direction.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Direction.ts"
+        },
+        {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
         },
         {
           "path": "src/native/Icon.ts",
@@ -97336,6 +97651,11 @@
           "target": "~/src/ui/uicontext/components/native/Direction.ts"
         },
         {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
+        },
+        {
           "path": "src/native/Glyph.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Glyph.ts"
@@ -97613,6 +97933,11 @@
           "path": "src/native/EmptyState.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/EmptyState.ts"
+        },
+        {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
         },
         {
           "path": "src/native/Icon.ts",
@@ -98622,6 +98947,11 @@
           "target": "~/src/ui/uicontext/components/locale/en/count.ts"
         },
         {
+          "path": "src/locale/en/formControls.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/formControls.ts"
+        },
+        {
           "path": "src/locale/en/segmentField.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/locale/en/segmentField.ts"
@@ -98665,6 +98995,11 @@
           "path": "src/native/Direction.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Direction.ts"
+        },
+        {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
         },
         {
           "path": "src/native/Icon.ts",
@@ -99730,6 +100065,11 @@
           "target": "~/src/ui/uicontext/components/native/ChatFind.ts"
         },
         {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
+        },
+        {
           "path": "src/native/Icon.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Icon.ts"
@@ -100530,6 +100870,11 @@
           "target": "~/src/ui/uicontext/components/native/DiffStat.ts"
         },
         {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
+        },
+        {
           "path": "src/native/Icon.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Icon.ts"
@@ -100701,6 +101046,11 @@
           "path": "src/native/Button.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Button.ts"
+        },
+        {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
         },
         {
           "path": "src/native/PlanReview.ts",
@@ -101759,6 +102109,11 @@
           "target": "~/src/ui/uicontext/components/native/Direction.ts"
         },
         {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
+        },
+        {
           "path": "src/native/Icon.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Icon.ts"
@@ -102151,6 +102506,11 @@
           "target": "~/src/ui/uicontext/components/native/EmptyState.ts"
         },
         {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
+        },
+        {
           "path": "src/native/Glyph.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Glyph.ts"
@@ -102430,6 +102790,11 @@
           "target": "~/src/ui/uicontext/components/locale/en/dialog.ts"
         },
         {
+          "path": "src/locale/en/formControls.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/formControls.ts"
+        },
+        {
           "path": "src/locale/en/queryView.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/locale/en/queryView.ts"
@@ -102503,6 +102868,11 @@
           "path": "src/native/EmptyState.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/EmptyState.ts"
+        },
+        {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
         },
         {
           "path": "src/native/Glyph.ts",
@@ -102817,6 +103187,11 @@
           "path": "src/native/EmptyState.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/EmptyState.ts"
+        },
+        {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
         },
         {
           "path": "src/native/Icon.ts",
@@ -103399,6 +103774,11 @@
           "path": "src/native/EmptyState.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/EmptyState.ts"
+        },
+        {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
         },
         {
           "path": "src/native/Icon.ts",
@@ -104104,6 +104484,11 @@
           "target": "~/src/ui/uicontext/components/native/Button.ts"
         },
         {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
+        },
+        {
           "path": "src/native/Icon.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Icon.ts"
@@ -104338,6 +104723,11 @@
           "target": "~/src/ui/uicontext/components/native/Checkbox.ts"
         },
         {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
+        },
+        {
           "path": "src/native/FormBuilder.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/FormBuilder.ts"
@@ -104507,6 +104897,11 @@
           "target": "~/src/ui/uicontext/components/locale/en/count.ts"
         },
         {
+          "path": "src/locale/en/formControls.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/formControls.ts"
+        },
+        {
           "path": "src/locale/en/notificationMatrix.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/locale/en/notificationMatrix.ts"
@@ -104530,6 +104925,11 @@
           "path": "src/native/Checkbox.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Checkbox.ts"
+        },
+        {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
         },
         {
           "path": "src/native/Icon.ts",
@@ -104761,6 +105161,11 @@
           "target": "~/src/ui/uicontext/components/native/Button.ts"
         },
         {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
+        },
+        {
           "path": "src/native/Icon.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Icon.ts"
@@ -104983,6 +105388,11 @@
           "path": "src/native/Direction.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Direction.ts"
+        },
+        {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
         },
         {
           "path": "src/native/Icon.ts",
@@ -105508,6 +105918,11 @@
           "target": "~/src/ui/uicontext/components/native/ChannelBrowser.ts"
         },
         {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
+        },
+        {
           "path": "src/native/Icon.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Icon.ts"
@@ -105755,6 +106170,11 @@
           "path": "src/native/Delegation.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Delegation.ts"
+        },
+        {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
         },
         {
           "path": "src/native/Glyph.ts",
@@ -106154,6 +106574,11 @@
           "target": "~/src/ui/uicontext/components/native/Button.ts"
         },
         {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
+        },
+        {
           "path": "src/native/TextField.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/TextField.ts"
@@ -106416,6 +106841,11 @@
           "path": "src/native/Button.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Button.ts"
+        },
+        {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
         },
         {
           "path": "src/native/Icon.ts",
@@ -107029,6 +107459,11 @@
           "path": "src/native/Button.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Button.ts"
+        },
+        {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
         },
         {
           "path": "src/native/Icon.ts",
@@ -107851,6 +108286,11 @@
           "path": "src/native/Direction.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Direction.ts"
+        },
+        {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
         },
         {
           "path": "src/native/FileBrowser.ts",
@@ -109259,6 +109699,11 @@
           "path": "src/native/Direction.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Direction.ts"
+        },
+        {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
         },
         {
           "path": "src/native/Fields.ts",
@@ -110715,6 +111160,11 @@
           "target": "~/src/ui/uicontext/components/native/Direction.ts"
         },
         {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
+        },
+        {
           "path": "src/native/FormView.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/FormView.ts"
@@ -111017,6 +111467,11 @@
           "path": "src/native/Direction.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Direction.ts"
+        },
+        {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
         },
         {
           "path": "src/native/Glyph.ts",
@@ -111642,6 +112097,11 @@
           "target": "~/src/ui/uicontext/components/native/FieldEditor.ts"
         },
         {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
+        },
+        {
           "path": "src/native/Icon.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Icon.ts"
@@ -111949,6 +112409,11 @@
           "path": "src/native/Direction.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Direction.ts"
+        },
+        {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
         },
         {
           "path": "src/native/Icon.ts",
@@ -113745,6 +114210,11 @@
           "target": "~/src/ui/uicontext/components/native/Direction.ts"
         },
         {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
+        },
+        {
           "path": "src/native/Glyph.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Glyph.ts"
@@ -113883,6 +114353,11 @@
           "target": "~/src/ui/uicontext/components/native/AccessibilityState.ts"
         },
         {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
+        },
+        {
           "path": "src/native/Form.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Form.ts"
@@ -113970,6 +114445,11 @@
           "target": "~/src/ui/uicontext/components/native/AccessibilityState.ts"
         },
         {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
+        },
+        {
           "path": "src/native/Form.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Form.ts"
@@ -114008,6 +114488,59 @@
           "path": "src/theme/key.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/theme/key.ts"
+        }
+      ]
+    },
+    {
+      "name": "form-tui",
+      "type": "registry:item",
+      "title": "Form in the terminal",
+      "description": "The form in the terminal: its core and a terminal view.",
+      "dependencies": [
+        "@effect/ui-opentui@4.2.2",
+        "@opentui/core@0.9.12",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/forms/Form.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/forms/Form.core.ts"
+        },
+        {
+          "path": "src/layout/Focus.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/layout/Focus.ts"
+        },
+        {
+          "path": "src/tui/Actions.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Actions.ts"
+        },
+        {
+          "path": "src/tui/Form.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Form.ts"
+        },
+        {
+          "path": "src/tui/TextField.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/TextField.ts"
+        },
+        {
+          "path": "src/tui/tone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/tone.ts"
         }
       ]
     },
@@ -114554,6 +115087,11 @@
           "target": "~/src/ui/uicontext/components/native/DateField.ts"
         },
         {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
+        },
+        {
           "path": "src/native/TextField.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/TextField.ts"
@@ -114943,6 +115481,11 @@
           "target": "~/src/ui/uicontext/components/locale/en/datePicker.ts"
         },
         {
+          "path": "src/locale/en/formControls.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/formControls.ts"
+        },
+        {
           "path": "src/locale/en/segmentField.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/locale/en/segmentField.ts"
@@ -114986,6 +115529,11 @@
           "path": "src/native/Direction.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Direction.ts"
+        },
+        {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
         },
         {
           "path": "src/native/Icon.ts",
@@ -115284,6 +115832,11 @@
           "target": "~/src/ui/uicontext/components/locale/en/count.ts"
         },
         {
+          "path": "src/locale/en/formControls.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/formControls.ts"
+        },
+        {
           "path": "src/locale/en/segmentField.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/locale/en/segmentField.ts"
@@ -115322,6 +115875,11 @@
           "path": "src/native/Direction.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Direction.ts"
+        },
+        {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
         },
         {
           "path": "src/native/Icon.ts",
@@ -117853,6 +118411,11 @@
           "target": "~/src/ui/uicontext/components/locale/en/count.ts"
         },
         {
+          "path": "src/locale/en/formControls.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/formControls.ts"
+        },
+        {
           "path": "src/locale/en/numberInput.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/locale/en/numberInput.ts"
@@ -117876,6 +118439,11 @@
           "path": "src/native/AccessibilityState.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/AccessibilityState.ts"
+        },
+        {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
         },
         {
           "path": "src/native/Icon.ts",
@@ -118241,6 +118809,11 @@
           "target": "~/src/ui/uicontext/components/native/Checkbox.ts"
         },
         {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
+        },
+        {
           "path": "src/native/Icon.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Icon.ts"
@@ -118424,6 +118997,11 @@
           "target": "~/src/ui/uicontext/components/native/Checkbox.ts"
         },
         {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
+        },
+        {
           "path": "src/native/Form.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Form.ts"
@@ -118571,6 +119149,11 @@
           "target": "~/src/ui/uicontext/components/native/Button.ts"
         },
         {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
+        },
+        {
           "path": "src/native/Form.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Form.ts"
@@ -118704,9 +119287,24 @@
           "target": "~/src/ui/uicontext/components/icons/paths.ts"
         },
         {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/formControls.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/formControls.ts"
+        },
+        {
           "path": "src/locale/key.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
         },
         {
           "path": "src/native/AccessibilityState.ts",
@@ -118727,6 +119325,11 @@
           "path": "src/native/Checkbox.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Checkbox.ts"
+        },
+        {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
         },
         {
           "path": "src/native/Icon.ts",
@@ -119059,6 +119662,11 @@
           "target": "~/src/ui/uicontext/components/native/Direction.ts"
         },
         {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
+        },
+        {
           "path": "src/native/Form.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Form.ts"
@@ -119219,6 +119827,11 @@
           "path": "src/native/Button.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Button.ts"
+        },
+        {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
         },
         {
           "path": "src/native/ForgotPassword.ts",
@@ -119491,6 +120104,11 @@
           "target": "~/src/ui/uicontext/components/native/Checkbox.ts"
         },
         {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
+        },
+        {
           "path": "src/native/Icon.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Icon.ts"
@@ -119704,6 +120322,11 @@
           "target": "~/src/ui/uicontext/components/native/Direction.ts"
         },
         {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
+        },
+        {
           "path": "src/native/Icon.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Icon.ts"
@@ -119847,6 +120470,11 @@
           "target": "~/src/ui/uicontext/components/locale/en/count.ts"
         },
         {
+          "path": "src/locale/en/formControls.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/formControls.ts"
+        },
+        {
           "path": "src/locale/key.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/locale/key.ts"
@@ -119870,6 +120498,11 @@
           "path": "src/native/Checkbox.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Checkbox.ts"
+        },
+        {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
         },
         {
           "path": "src/native/GroupHeader.ts",
@@ -119995,6 +120628,11 @@
           "target": "~/src/ui/uicontext/components/locale/en/count.ts"
         },
         {
+          "path": "src/locale/en/formControls.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/formControls.ts"
+        },
+        {
           "path": "src/locale/en/settings.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/locale/en/settings.ts"
@@ -120023,6 +120661,11 @@
           "path": "src/native/Checkbox.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Checkbox.ts"
+        },
+        {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
         },
         {
           "path": "src/native/Icon.ts",
@@ -120421,6 +121064,11 @@
           "target": "~/src/ui/uicontext/components/locale/en/filePicker.ts"
         },
         {
+          "path": "src/locale/en/formControls.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/formControls.ts"
+        },
+        {
           "path": "src/locale/en/sheet.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/locale/en/sheet.ts"
@@ -120489,6 +121137,11 @@
           "path": "src/native/Direction.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Direction.ts"
+        },
+        {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
         },
         {
           "path": "src/native/Glyph.ts",
@@ -120719,6 +121372,11 @@
           "target": "~/src/ui/uicontext/components/native/Direction.ts"
         },
         {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
+        },
+        {
           "path": "src/native/Icon.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Icon.ts"
@@ -120890,6 +121548,11 @@
           "path": "src/native/Direction.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Direction.ts"
+        },
+        {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
         },
         {
           "path": "src/native/Layout.ts",
@@ -135370,6 +136033,11 @@
           "target": "~/src/ui/uicontext/components/native/EmptyState.ts"
         },
         {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
+        },
+        {
           "path": "src/native/Glyph.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Glyph.ts"
@@ -136046,6 +136714,11 @@
           "path": "src/native/EmptyState.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/EmptyState.ts"
+        },
+        {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
         },
         {
           "path": "src/native/Glyph.ts",
@@ -137235,6 +137908,11 @@
           "path": "src/native/FavoriteButton.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/FavoriteButton.ts"
+        },
+        {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
         },
         {
           "path": "src/native/Fields.ts",
@@ -139031,6 +139709,11 @@
           "target": "~/src/ui/uicontext/components/native/EmptyState.ts"
         },
         {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
+        },
+        {
           "path": "src/native/Fields.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Fields.ts"
@@ -140425,6 +141108,11 @@
           "target": "~/src/ui/uicontext/components/native/EmptyState.ts"
         },
         {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
+        },
+        {
           "path": "src/native/FilePicker.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/FilePicker.ts"
@@ -141215,6 +141903,11 @@
           "path": "src/native/Direction.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Direction.ts"
+        },
+        {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
         },
         {
           "path": "src/native/Form.ts",
@@ -142238,6 +142931,11 @@
           "target": "~/src/ui/uicontext/components/native/FieldEditor.ts"
         },
         {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
+        },
+        {
           "path": "src/native/Fields.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Fields.ts"
@@ -142891,6 +143589,11 @@
           "target": "~/src/ui/uicontext/components/native/EmptyState.ts"
         },
         {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
+        },
+        {
           "path": "src/native/Glyph.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Glyph.ts"
@@ -143477,6 +144180,11 @@
           "path": "src/native/EmptyState.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/EmptyState.ts"
+        },
+        {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
         },
         {
           "path": "src/native/Glyph.ts",
@@ -144077,6 +144785,11 @@
           "target": "~/src/ui/uicontext/components/native/EmptyState.ts"
         },
         {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
+        },
+        {
           "path": "src/native/Glyph.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Glyph.ts"
@@ -144528,6 +145241,11 @@
           "path": "src/native/Direction.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Direction.ts"
+        },
+        {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
         },
         {
           "path": "src/native/Glyph.ts",
@@ -145589,6 +146307,11 @@
           "target": "~/src/ui/uicontext/components/native/EmptyState.ts"
         },
         {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
+        },
+        {
           "path": "src/native/Glyph.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Glyph.ts"
@@ -146550,6 +147273,11 @@
           "path": "src/native/EmptyState.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/EmptyState.ts"
+        },
+        {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
         },
         {
           "path": "src/native/Glyph.ts",
@@ -147626,6 +148354,11 @@
           "path": "src/native/EmptyState.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/EmptyState.ts"
+        },
+        {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
         },
         {
           "path": "src/native/Glyph.ts",
@@ -148965,6 +149698,11 @@
           "path": "src/native/FactGrid.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/FactGrid.ts"
+        },
+        {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
         },
         {
           "path": "src/native/Glyph.ts",
@@ -150347,6 +151085,11 @@
           "target": "~/src/ui/uicontext/components/native/EventTriggers.ts"
         },
         {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
+        },
+        {
           "path": "src/native/Glyph.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Glyph.ts"
@@ -151278,6 +152021,11 @@
           "path": "src/native/EmptyState.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/EmptyState.ts"
+        },
+        {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
         },
         {
           "path": "src/native/Glyph.ts",

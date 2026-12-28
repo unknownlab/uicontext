@@ -1887,6 +1887,7 @@ export const fr: Translation = {
 	"flowDiagram.zoomOut": "Zoom arrière",
 	"flowDiagram.zoomZoomlabelResetTo": "Zoom {zoomLabel}, rétablir à 100 %",
 	"formControls.optional": "(facultatif)",
+	"formControls.requiredLabel": "{label}, champ obligatoire",
 	"formLayout.discard": "Abandonner",
 	"formLayout.discardAndLeave": "Abandonner et quitter",
 	"formLayout.discardUnsavedChanges": "Abandonner les modifications non enregistrées ?",

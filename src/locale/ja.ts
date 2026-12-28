@@ -1887,6 +1887,7 @@ export const ja: Translation = {
 	"flowDiagram.zoomOut": "縮小",
 	"flowDiagram.zoomZoomlabelResetTo": "ズーム {zoomLabel}、100% にリセット",
 	"formControls.optional": "（任意）",
+	"formControls.requiredLabel": "{label}（必須）",
 	"formLayout.discard": "破棄",
 	"formLayout.discardAndLeave": "破棄して移動",
 	"formLayout.discardUnsavedChanges": "未保存の変更を破棄しますか？",

@@ -12,6 +12,8 @@ import { MultiSelectMessage, nextSelected } from "../../src/MultiSelect.core.ts"
 import { TimeZonePicker, TimeZonePickerEvents } from "../../src/native/TimeZonePicker.ts"
 import { DateTimePicker, DateTimePickerEvents } from "../../src/native/DateTimePicker.ts"
 import { DateTimePickerMessage as DateMsg, dateTimeFields, resolveDateTime } from "../../src/DateTimePicker.core.ts"
+import { FormField, make } from "../../src/native/Form.ts"
+import { DesktopFormField } from "../../src/native/desktop/Form.ts"
 import { LocaleProvider, localeSource, type LocaleOptions } from "../../src/native/Locale.ts"
 import type { LocaleProvider as WebLocale } from "../../src/Locale.ts"
 import { directionSource } from "../../src/direction/key.ts"
@@ -35,7 +37,9 @@ const multi = { label: "Team", options, selected: ["a"], max: 1 }
 const now = "2026-03-08T01:00:00Z"
 const meeting = { now, value: null, label: "Meet", timeZone: "America/New_York", localZone: "UTC", zonePicker: true, hour12: false, locale: "en-US" }
 
+const Contact = make(Schema.Struct({ phone: Schema.String }))
 const Form = Native.component({
+	props: Schema.Struct({ pending: Schema.optional(Schema.Boolean), checking: Schema.optional(Schema.Boolean) }),
 	name: "CatalogForm", model: Schema.Struct({ selected: Schema.Array(Schema.String), phone: Schema.String, zone: Schema.String, shown: Schema.Boolean, secret: Schema.String }),
 	message: UiSchema.TaggedEnum({ Selected: { selected: Schema.Array(Schema.String) }, Phone: { phone: Schema.String }, Zone: { zone: Schema.String }, Reveal: {}, Typed: { secret: Schema.String } }),
 	reads: { locale: localeSource, direction: directionSource },
@@ -47,6 +51,12 @@ const Form = Native.component({
 	},
 	view: (h, m) => h.view.children(
 		h.text.prop("testID", "resolved").children(`${h.reads.locale?.locale} ${h.reads.direction} ${h.reads.locale?.currency} ${h.reads.locale?.timeZone}`),
+		...[FormField, DesktopFormField].map((draw, index) => draw(h, {
+			form: `contact${index}`, label: "Tel", pending: h.props.pending,
+			field: { ...Contact.validate(Contact.init({ phone: m.phone })).field("phone"), checking: !!h.props.checking },
+			onSubmit: { _tag: "Phone" as const, phone: "submitted" },
+			onChange: (phone: string) => ({ _tag: "Phone" as const, phone }),
+		})),
 		MultiSelect(h, { props: { ...multi, selected: m.selected }, onEmit: { RequestedChange: ({ selected }) => ({ _tag: "Selected", selected }) } }),
 		PhoneInput(h, { props: { label: "Mobile", value: m.phone, country: "US", countries: ["GB", "US"] }, onEmit: { RequestedChange: ({ value }) => ({ _tag: "Phone", phone: value }) } }),
 		TimeZonePicker(h, { props: { value: m.zone, now, label: "Zone", localZone: "UTC" }, onEmit: { RequestedChange: ({ value }) => ({ _tag: "Zone", zone: value }) } }),
@@ -94,12 +104,34 @@ for (const os of ["ios", "android"] as const) {
 	}).pipe(Effect.scoped, Effect.provide(Layer.mergeAll(TestHost.layer(), TestDevice.layer(os))), Effect.runPromise))
 }
 
+it("keeps drafts editable during checks but locks both editors while saving", () => Effect.gen(function*() {
+	const p = yield* Play.make(Form, {})
+	yield* p.fire(Locator.testId("contact1-phone"), "input", { value: "+49" })
+	for (const [pending, checking] of [[false, true], [true, false], [false, false]] as const) {
+		p.root.setProps({ pending, checking })
+		yield* TestHost.settle
+		for (const id of ["contact0-phone", "contact1-phone"]) {
+			const node = p.root.get(Locator.testId(id))
+			expect(node.props).toMatchObject({ editable: !pending, value: "+49" })
+			if (!("handlers" in node)) throw new Error(`Missing input: ${id}`)
+			expect(!!node.handlers.input).toBe(!pending)
+			expect(!!node.handlers.submit).toBe(!pending && !checking)
+		}
+	}
+}).pipe(Effect.scoped, Effect.provide(Layer.mergeAll(TestHost.layer(), TestDevice.layer("android"))), Effect.runPromise))
+
 it("updates the provider, direction and actual control names with each installed dictionary", () => Effect.gen(function*() {
 	const p = yield* Play.make(Localized, { locale: "de", labels: de })
+	yield* p.fire(Locator.testId("contact0-phone"), "input", { value: "+49" })
 	for (const [locale, labels] of [["de", de], ["ar", ar], ["es", es], ["fr", fr], ["ja", ja]] as const) {
 		p.root.setProps({ locale, labels })
 		yield* TestHost.settle
 		yield* p.expect(role("button", { name: labels["passwordInput.show"] })).toExist()
+		for (const id of ["contact0-phone", "contact1-phone"]) {
+			expect(p.root.get(Locator.testId(id)).props).toMatchObject({
+				accessibilityLabel: labels["formControls.requiredLabel"].replace("{label}", "Tel"), value: "+49",
+			})
+		}
 		expect(Locator.textOf(p.root.get(Locator.testId("resolved")))).toBe(`${locale} ${locale === "ar" ? "rtl" : "ltr"} EUR Europe/Paris`)
 	}
 }).pipe(Effect.scoped, Effect.provide(Layer.mergeAll(TestHost.layer(), TestDevice.layer("ios"))), Effect.runPromise))

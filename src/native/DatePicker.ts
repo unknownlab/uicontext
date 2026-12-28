@@ -27,6 +27,7 @@ import { datePickerLabels } from "../locale/en/datePicker.ts"
 import { segmentFieldLabels } from "../locale/en/segmentField.ts"
 import { a11yState } from "./AccessibilityState.ts"
 import { Button } from "./Button.ts"
+import { fieldName } from "./FieldName.ts"
 import { Icon } from "./Icon.ts"
 import { Sheet } from "./Sheet.ts"
 import { themed, themeOf, themeSource, pressFeedback } from "./Theme.ts"
@@ -393,7 +394,7 @@ export const DatePicker = Native.component({
 				Pressable(h, props.disabled === true ? {} : { onPress: DatePickerMessage.Opened() })
 					.style({ flex: 1, flexDirection: "row", alignItems: "center", gap: theme.space.md, minHeight: theme.density.control })
 					.prop("role", "button")
-					.prop("accessibilityLabel", `${props.required === true ? `${props.label}, required` : props.label}, ${shown ?? t(h, "datePicker.noDate")}`)
+					.prop("accessibilityLabel", `${fieldName(h, props.label, props.required)}, ${shown ?? t(h, "datePicker.noDate")}`)
 					.prop("accessibilityHint", hint === "" ? undefined : hint)
 					.prop("accessibilityState", props.disabled === true ? { disabled: true } : { expanded: model.open })
 					.children(

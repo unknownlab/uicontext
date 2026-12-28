@@ -2184,6 +2184,7 @@ export const ar: Translation = {
 	"flowDiagram.zoomOut": "تصغير",
 	"flowDiagram.zoomZoomlabelResetTo": "التكبير {zoomLabel}، إعادة التعيين إلى الحجم الفعلي",
 	"formControls.optional": "(اختياري)",
+	"formControls.requiredLabel": "{label}، حقل مطلوب",
 	"formLayout.discard": "تجاهل",
 	"formLayout.discardAndLeave": "تجاهل ومغادرة",
 	"formLayout.discardUnsavedChanges": "تجاهل التغييرات غير المحفوظة؟",

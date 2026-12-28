@@ -5,6 +5,7 @@ import { Schema } from "effect"
 import { localeSource } from "../locale/key.ts"
 import { labels, localeRead } from "../locale/labels.ts"
 import { numberInputLabels } from "../locale/en/numberInput.ts"
+import { fieldName } from "./FieldName.ts"
 import { Icon, PathIcon } from "./Icon.ts"
 import { themed, themeOf, themeSource, pressFeedback } from "./Theme.ts"
 import { desktop } from "./tokens.ts"
@@ -249,7 +250,7 @@ export const NumberField = Native.component({
 					.prop("selectionColor", theme.color.accent)
 					.prop("editable", !locked)
 					.prop("keyboardType", format?.maximumFractionDigits === 0 && (p.min ?? 0) >= 0 ? "numeric" : "decimal-pad")
-					.prop("accessibilityLabel", p.required ? `${p.label}, required` : p.label)
+					.prop("accessibilityLabel", fieldName(h, p.label, p.required))
 					.prop("accessibilityHint", hint === "" ? undefined : hint)
 					.prop("accessibilityValue", { ...(p.min === undefined ? {} : { min: p.min }), ...(p.max === undefined ? {} : { max: p.max }), ...(p.value === null ? {} : { now: p.value }), text: shown })
 					.prop("accessibilityState", a11yState({ disabled: p.disabled }))

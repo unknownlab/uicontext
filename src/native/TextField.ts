@@ -2,6 +2,7 @@ import type * as Native from "@effect/ui-native/Native"
 import { labels } from "../locale/labels.ts"
 import { formControlsLabels } from "../locale/en/formControls.ts"
 import { themed, themeOf } from "./Theme.ts"
+import { fieldName } from "./FieldName.ts"
 import { a11yState } from "./AccessibilityState.ts"
 
 const { t } = labels(formControlsLabels)
@@ -121,14 +122,14 @@ export const TextField = <M>(h: Native.H<M>, options: TextFieldOptions<M>) => {
 		.prop("keyboardType", options.keyboard ?? "default")
 		.prop("autoCapitalize", options.autoCapitalize ?? "sentences")
 		.prop("returnKeyType", options.returnKey)
-		.prop("autoFocus", options.autoFocus === true)
-		.prop("accessibilityLabel", options.required === true ? `${options.label}, required` : options.label)
+		.prop("autoFocus", options.disabled !== true && options.autoFocus === true)
+		.prop("accessibilityLabel", fieldName(h, options.label, options.required))
 		.prop("accessibilityHint", hint === "" ? undefined : hint)
 		.prop("accessibilityState", a11yState({ disabled: options.disabled === true }))
 		.prop("testID", options.testID)
-		.on("input", ({ value }) => options.onChange(value))
+	if (!options.disabled) input = input.on("input", ({ value }) => options.onChange(value))
 	if (options.inputRef) input = input.ref(options.inputRef)
-	if (options.onSubmit !== undefined) input = input.on("submit", options.onSubmit)
+	if (!options.disabled && options.onSubmit !== undefined) input = input.on("submit", options.onSubmit)
 	if (options.onFocus !== undefined) input = input.on("focus", options.onFocus)
 	if (options.onBlur !== undefined) input = input.on("blur", options.onBlur)
 	if (options.secure || options.autoCorrect !== undefined) input = input.prop("autoCorrect", options.secure ? false : options.autoCorrect)

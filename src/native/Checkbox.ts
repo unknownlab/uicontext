@@ -1,5 +1,6 @@
 import { Pressable } from "@effect/ui-native/kit/Pressable"
 import type * as Native from "@effect/ui-native/Native"
+import { fieldName } from "./FieldName.ts"
 import { PathIcon } from "./Icon.ts"
 import { type ControlTarget, themed, themeOf, pressFeedback } from "./Theme.ts"
 import { a11yState } from "./AccessibilityState.ts"
@@ -78,7 +79,7 @@ export const Checkbox = <M>(h: Native.H<M>, options: CheckboxOptions<M>, target?
 	const row = (inert ? h.view : Pressable(h, { onPress: options.onToggle(mixed ? true : !options.checked), props: { ...pressFeedback(s.pressed) } }))
 		.style({ ...(options.label === undefined ? s.alone : s.row), ...(disabled ? s.disabled : {}) })
 		.prop("role", "checkbox")
-		.prop("accessibilityLabel", name === undefined || options.required !== true ? name : `${name}, required`)
+		.prop("accessibilityLabel", name === undefined ? undefined : fieldName(h, name, options.required))
 		.prop("accessibilityHint", options.description)
 		.prop("accessibilityState", a11yState({ checked: mixed ? "mixed" : options.checked, ...(disabled ? { disabled: true } : {}) }))
 		.prop("testID", options.testID)

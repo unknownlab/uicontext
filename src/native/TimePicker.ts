@@ -9,6 +9,7 @@ import { labels, localeRead } from "../locale/labels.ts"
 import { segmentFieldLabels } from "../locale/en/segmentField.ts"
 import { timePickerLabels } from "../locale/en/timePicker.ts"
 import { problemOf, slotsOf, TimePickerEvents, TimePickerProps } from "../TimePicker.core.ts"
+import { fieldName } from "./FieldName.ts"
 import { Icon } from "./Icon.ts"
 import { Sheet } from "./Sheet.ts"
 import { themed, themeOf, themeSource, pressFeedback } from "./Theme.ts"
@@ -134,7 +135,7 @@ export const TimePicker = Native.component({
 				Pressable(h, props.disabled === true ? {} : { onPress: TimePickerMessage.Opened() })
 					.style(s.open)
 					.prop("role", "button")
-					.prop("accessibilityLabel", `${props.required === true ? `${props.label}, required` : props.label}, ${shown ?? placeholder}`)
+					.prop("accessibilityLabel", `${fieldName(h, props.label, props.required)}, ${shown ?? placeholder}`)
 					.prop("accessibilityHint", hint === "" ? undefined : hint)
 					.prop("accessibilityState", props.disabled === true ? { disabled: true } : { expanded: model.open })
 					.children(

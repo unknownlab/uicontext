@@ -156,7 +156,7 @@ These preliminary ranges are cumulative engineering effort, not deadlines. Do no
 <details>
 <summary>131 user tasks, host constraints and test evidence</summary>
 
-Snapshot: `61e2a780c`, 966 registry items. This is the first pass for [phases 01–04](#multiplatform-roadmap), not a release checklist. The 131 tasks include file controls from the Forms catalog; implementation of those belongs to phase 05.
+Initial snapshot: `61e2a780c`, 966 registry items. Adding `form-tui` brings the registry to 967 items. This is the first pass for [phases 01–04](#multiplatform-roadmap), not a release checklist. The 131 tasks include file controls from the Forms catalog; implementation of those belongs to phase 05.
 
 ### Start with the form journey
 
@@ -165,13 +165,13 @@ Snapshot: `61e2a780c`, 966 registry items. This is the first pass for [phases 01
 | Web | Chromium: validate an empty form, focus the first error, handle server refusal, resume a wizard draft, close a picker inside a dialog and return focus. | Combine these separate fixtures into one narrow-window journey with retry. |
 | Native | TestHost: sign-up validation, refused draft and retry; calendar selection; control names and direction after switching dictionaries. | Drive the combined journey with the keyboard open on Android and iOS. Check spoken errors and focus after dismissing the sheet. |
 | Desktop | TestHost: reject blocked dates, cancel calendar text with Escape, dismiss a popover, keep a rejected list open. | Use GPUI pointer and keyboard to check focus reveal and draft retention in a short pane after submission fails. |
-| TUI | OpenTUI: click into Note, edit across 58→32 columns, leave Team without selecting, resume at the same caret, hit the selection limit, correct it and submit Note again. | Team is an inline picker. Selection refusal is not a failed save. Bind form-core to a reusable error summary and focus the first invalid field, including after a height reduction. |
+| TUI | OpenTUI: cancel Team and resume Note at the same caret across 58→32 columns. Separately, validate two fields, resize to 24×4, return to a rejected ID and retry without losing the name. | Combine picker cancellation with a delayed save and cancellation during validation. Check long translated errors in short panes. |
 
 Start with focus and labels (01), then busy and disabled actions and scroll reveal (02). Use those to test failed saves and draft recovery (03) before nested dismissal and navigation (04). No phase is complete.
 
 ### Reading the tables
 
-**Task key** is the exact Web registry name. Append `-native`, `-desktop` or `-tui` for N, D or T when a view exists. W means Web. A core is not a view. Counts of named views are 131 / 95 / 45 / 23. The last column is an outstanding check or known constraint, not a list of reproduced defects.
+**Task key** is the exact Web registry name. Append `-native`, `-desktop` or `-tui` for N, D or T when a view exists. W means Web. A core is not a view. Counts of named views are 131 / 95 / 45 / 24. The last column is an outstanding check or known constraint, not a list of reproduced defects.
 
 - **P** partial: named source, but the task lacks full interaction evidence here. Without a reference the only evidence credited is the `registry.json` source listing, not a passing test.
 - **M** missing: no matching installable view or established substitute. The task itself is the gap. This does not rule out application-specific compositions.
@@ -190,10 +190,10 @@ These are selected passing cases, not a complete test index. Browser references 
 - **D** `date-pickers`: localized segmented input, RTL calendar, range selection and typed time.
 - **A** `account-setup`: validation, retry, paste and wizard drafts on TestHost.
 - **N** `native-forms`: busy and disabled controls, number drafts, slider direction, calendar and clock sheets.
-- **L** `catalog-forms`: dictionary changes, choice limits, phone paste, password visibility and zone filtering. This does not certify every translated string.
+- **L** `catalog-forms`: required names and draft retention on Native and Desktop TestHost across five dictionaries, pending and checking states, choice limits, phone paste, password visibility and zone filtering. This does not certify every translated string.
 - **K** `desktop-fields`: filtered choices, exact minutes and secret visibility. **R** `date-entry`: calendar cancellation, range and repeated wall time; terminal date rules only.
 - **O** `desktop-overlays`: popover dismissal. **B** `desktop-navigation`: panel bounds, scroll offsets, tree focus, tab and sidebar rules.
-- **T** `catalog-terminal` runs `catalog-terminal.ts` on OpenTUI. Includes frame assertions as well as action tests; P with T may only mean the output was inspected.
+- **T** `catalog-terminal` runs `catalog-terminal.ts` and `form-terminal.ts` on OpenTUI. Includes frame assertions as well as action tests; P with T may only mean the output was inspected.
 
 ### 01 Foundations
 
@@ -284,7 +284,7 @@ These are selected passing cases, not a complete test index. Browser references 
 
 | Task key | User task | W | N | D | T | Gap or next check |
 | --- | --- | --- | --- | --- | --- | --- |
-| `form` | Validate and submit fields | V F | P A | P | M | Focus the first error and retain edits on refusal. TUI has form-core and individual controls, not a form view. |
+| `form` | Validate and submit fields | V F | P A L | P L | V T | `form-tui` binds string editors to `form-core`. Pass `formItems(...).items` to `actionKeys`, call `focusError` after refusal and pass the measured pane height to `Form`. Check mixed controls and delayed responses next. |
 | `form-layout` | Review unsaved changes | V F | P | M | M | Keep save actions reachable above the keyboard and guard navigation. |
 | `repeating-fields` | Add and reorder rows | V F | P | M | M | Preserve errors by row identity and transfer focus after removal. |
 | `form-wizard` | Resume a multi-step draft | V F | P A | M | M | Keep an errored step editable and restore skipped steps correctly. |

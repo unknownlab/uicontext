@@ -30,5 +30,6 @@ export interface FormFieldOptions<M> extends Omit<TextFieldOptions<M>, "value" |
 export const FormField = <M>(h: Native.H<M>, options: FormFieldOptions<M>) => {
 	const { form, field, pending } = options
 	return TextField(h, { ...options, testID: options.testID ?? fieldId(form, field.path), inputRef: fieldRef(form, field.path),
-		value: String(field.value ?? ""), required: field.required, disabled: pending || options.disabled, error: field.error })
+		value: String(field.value ?? ""), required: field.required, disabled: pending || options.disabled,
+		onSubmit: field.checking ? undefined : options.onSubmit, error: field.error })
 }

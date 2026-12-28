@@ -1,5 +1,6 @@
 import { Pressable } from "@effect/ui-native/kit/Pressable"
 import type * as Native from "@effect/ui-native/Native"
+import { fieldName } from "./FieldName.ts"
 import { type ControlTarget, themed, themeOf, pressFeedback } from "./Theme.ts"
 
 // RadioGroup on a phone: one choice among a few, each a full-width row with a round mark. A press
@@ -76,7 +77,7 @@ export const RadioGroup = <M>(h: Native.H<M>, options: RadioGroupOptions<M>, tar
 	const group = h.view
 		.style({ ...s.group, ...(horizontal ? s.horizontal : {}) })
 		.prop("role", "radiogroup")
-		.prop("accessibilityLabel", name === undefined || options.required !== true ? name : `${name}, required`)
+		.prop("accessibilityLabel", name === undefined ? undefined : fieldName(h, name, options.required))
 		.prop("testID", options.testID)
 		.children(
 			options.label !== undefined &&
