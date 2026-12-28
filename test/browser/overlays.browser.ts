@@ -156,7 +156,13 @@ describe("Toast in the browser", () => {
 		// long that takes on a busy machine; then the window comes back and only the hover holds it.
 		window.dispatchEvent(new FocusEvent("blur"))
 		mounted.root.querySelector<HTMLButtonElement>("#save")!.click()
-		await until(() => region.querySelector('[role="dialog"]') !== null, "it shows again")
+		const toast = await find<HTMLElement>(region, '[role="dialog"]')
+		// The driver samples one point. Wait for the entering toast to settle under that point.
+		await until(() => {
+			const box = toast.getBoundingClientRect()
+			return !toast.hasAttribute("data-starting-style") && toast.getAnimations().length === 0 &&
+				toast.contains(document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2))
+		}, "the new toast is stationary and receives pointer events")
 		// Move directly: locator.hover can refocus the window while waiting for stability.
 		await commands.pointTo('[role="region"][aria-label="Notifications"] [role="dialog"]', 1)
 		await until(() => region.hasAttribute("data-expanded"), "hovering pauses the stack")

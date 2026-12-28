@@ -24,6 +24,11 @@ it("marks the heading reached as a panel scrolls, and the last one at its end", 
 	const panel = await find(m.root, "[role=region]")
 	await until(() => current(m.root).join() === "Before you start", "the first heading is current before any scroll")
 	const scopes = await find(m.root, "#guide-scopes")
+	// The initial current link can render before the guide's constrained grid is scrollable.
+	await until(() => {
+		const style = getComputedStyle(panel)
+		return style.display === "grid" && style.overflowY === "auto" && panel.scrollHeight > panel.clientHeight
+	}, "the guide has a scrollable panel")
 	panel.scrollTop += scopes.getBoundingClientRect().top - panel.getBoundingClientRect().top
 	await until(() => current(m.root).join() === "What it can read", "the heading at the top is current")
 	const list = await find(m.root, "nav ul")
