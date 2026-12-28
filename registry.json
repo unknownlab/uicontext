@@ -140612,7 +140612,7 @@
       "name": "tables-desktop",
       "type": "registry:item",
       "title": "Database on desktop",
-      "description": "Search and sort companies and contacts, inspect fields in a resizable pane, create records, edit values and confirm deletions.",
+      "description": "Cycle saved views, follow related records, edit fields in a resizable inspector and confirm deletion of selected rows.",
       "dependencies": [
         "@effect/ui-native@4.2.2",
         "@formatjs/intl-getcanonicallocales@4.0.0",
@@ -140637,6 +140637,11 @@
           "path": "src/Conversation.core.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/Conversation.core.ts"
+        },
+        {
+          "path": "src/DataGrid.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/DataGrid.core.ts"
         },
         {
           "path": "src/Pagination.core.ts",
@@ -140727,6 +140732,11 @@
           "path": "src/domain/RecordQuery.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/RecordQuery.ts"
+        },
+        {
+          "path": "src/domain/RecordTree.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/RecordTree.ts"
         },
         {
           "path": "src/domain/Run.ts",
@@ -140959,6 +140969,11 @@
           "target": "~/src/ui/uicontext/components/templates/tables/queries/ListRecords.ts"
         },
         {
+          "path": "src/templates/tables/queries/ListViews.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/templates/tables/queries/ListViews.ts"
+        },
+        {
           "path": "src/templates/tables/services/Base.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/templates/tables/services/Base.ts"
@@ -140994,7 +141009,7 @@
       "name": "tables-tui",
       "type": "registry:item",
       "title": "Database in the terminal",
-      "description": "Search companies and contacts, sort by a field and edit, create or delete records from the keyboard.",
+      "description": "Search and sort records, cycle saved views (v), open the first link (o), select rows (x) or a range (r) and confirm deletion with y.",
       "dependencies": [
         "@effect/ui-opentui@4.2.2",
         "@opentui/core@0.9.12",
@@ -141015,6 +141030,11 @@
           "path": "src/Conversation.core.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/Conversation.core.ts"
+        },
+        {
+          "path": "src/DataGrid.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/DataGrid.core.ts"
         },
         {
           "path": "src/RequestNonce.ts",
@@ -141097,6 +141117,11 @@
           "target": "~/src/ui/uicontext/components/domain/RecordQuery.ts"
         },
         {
+          "path": "src/domain/RecordTree.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/RecordTree.ts"
+        },
+        {
           "path": "src/domain/Run.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/Run.ts"
@@ -141145,6 +141170,11 @@
           "path": "src/templates/tables/queries/ListRecords.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/templates/tables/queries/ListRecords.ts"
+        },
+        {
+          "path": "src/templates/tables/queries/ListViews.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/templates/tables/queries/ListViews.ts"
         },
         {
           "path": "src/templates/tables/services/Base.ts",

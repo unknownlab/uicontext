@@ -12,7 +12,7 @@ const Terminal = UiSchema.TaggedEnum({
 })
 const model = Schema.Struct({ width: Schema.Int, height: Schema.Int, searching: Schema.Boolean, key: Schema.String })
 const visible = (height: number) => Math.max(1, height - 1)
-const keys = hints([["↑↓", "row"], ["←→", "field"], ["↵", "edit"], ["/", "find"], ["s", "sort"], ["Tab", "table"], ["n", "new"], ["Del", "delete"], ["q", "quit"]])
+const keys = hints([["↑↓", "row"], ["←→", "field"], ["↵", "edit"], ["/", "find"], ["s", "sort"], ["v", "view"], ["x", "select"], ["r", "range"], ["o", "first link"], ["Tab", "table"], ["n", "new"], ["Del", "delete"], ["q", "quit"]])
 
 export const TerminalRecords = OpenTui.component(Workbench, { message: Terminal, model }).make({
 	init: () => ({ width: 60, height: 10, searching: false, key: TITLE }),
@@ -21,10 +21,12 @@ export const TerminalRecords = OpenTui.component(Workbench, { message: Terminal,
 		Search: ($, { active }) => $.evolve({ searching: active }),
 		PickedField: ($, { key }) => $.evolve({ key }),
 		PickedTable: ($) => $.evolve({ key: TITLE }),
+		NextView: ($) => $.evolve({ key: TITLE }),
+		OpenedLink: ($) => $.evolve({ key: TITLE }),
 		Quit: ($) => $.run(OpenTuiCommand.quit()),
 	},
 	subscriptions: ({ model: m, queries }) => {
-		const { fields, failed, ready } = workspace(queries, m)
+		const { fields, failed, ready, links } = workspace(queries, m)
 		const i = Math.max(0, fields.findIndex((f) => f.key === m.key))
 		return [OpenTuiSubscription.onKeyPress<typeof Msg.Type | typeof Terminal.Type>((e) => {
 			if (e.defaultPrevented || e.ctrl || e.meta || e.option || m.busy) return
@@ -43,6 +45,9 @@ export const TerminalRecords = OpenTui.component(Workbench, { message: Terminal,
 			if (key === "down" || key === "up") return Msg.Moved({ by: key === "down" ? 1 : -1 })
 			if (key === "pagedown" || key === "pageup") return Msg.Moved({ by: (key === "pagedown" ? 1 : -1) * visible(m.height) })
 			if (key === "right" || key === "left") return Terminal.PickedField({ key: fields[(i + (key === "right" ? 1 : -1) + fields.length) % fields.length]?.key ?? TITLE })
+			if (key === "v") return Msg.NextView()
+			if (key === "o" && links[0]) return Msg.OpenedLink({ id: links[0].id })
+			if (key === "x" || key === "r") return Msg.Selected({ extend: key === "r" })
 			if (key === "s") return Msg.Sorted({ sort: { key: m.key, direction: m.sort.key === m.key && m.sort.direction === "asc" ? "desc" : "asc" } })
 			if (key === "n") return Msg.PressedNew()
 			if (key === "return") return Msg.Edited({ key: m.key })
@@ -50,25 +55,26 @@ export const TerminalRecords = OpenTui.component(Workbench, { message: Terminal,
 		}, { preventDefault: true })]
 	},
 	view: (h, m) => {
-		const { fields, field, items, index, current, failed, ready, removing } = workspace(h.queries, m)
+		const { fields, field, items, index, current, failed, ready, removing, saved, grid } = workspace(h.queries, m)
 		const active = fields.find((f) => f.key === m.key) ?? fields[0]
 		const count = visible(m.height)
 		const { start } = windowAround(items.length, index, count)
 		const nameWidth = m.width < 32 ? m.width : Math.floor(m.width / 2)
-		const other = active?.key === TITLE ? fields[1] : active
+		const other = active?.key === TITLE ? grid.grouped ?? fields[1] : active
+		const selected = new Set(m.selected)
 		const draft = m.editor
-		const status = m.busy ? "Saving…" : m.deleting !== null ? `Delete ${removing?.title ?? "record"}?  y yes   n cancel` :
+		const status = m.busy ? "Saving…" : m.deleting !== null ? `Delete ${removing ?? "record"}?  y yes   n cancel` :
 			draft ? `${draft.id === null ? "New record" : field?.label ?? draft.key}   ↵ save   Esc cancel` : m.searching ? "Find by name   ↵ done" :
 				failed ? "Unable to read records.  r retry" : !ready ? "Loading…" : keys
 		return h.box.style({ width: "100%", height: "100%", flexDirection: "column" }).children(
-			h.text.style({ fg: tone.accent, wrapMode: "none", truncate: true }).children(`${m.table}  ${current ? index + 1 : 0}/${items.length}  ${fields.find((f) => f.key === m.sort.key)?.label ?? m.sort.key} ${m.sort.direction === "asc" ? "↑" : "↓"}  ${m.search}`),
+			h.text.style({ fg: tone.accent, wrapMode: "none", truncate: true }).children(`${m.table}  ${current ? index + 1 : 0}/${items.length}  ${fields.find((f) => f.key === m.sort.key)?.label ?? m.sort.key} ${m.sort.direction === "asc" ? "↑" : "↓"}  ${saved?.label ?? ""} ${selected.size ? `${selected.size} selected` : ""} ${m.search}`),
 			h.box.style({ flexGrow: 1, flexBasis: 0, minHeight: 0, overflow: "hidden" }).onMount(Measure({}).pipe(Mount.map(Terminal.Measured))).children(
 				ready && Table(h, { rows: items, rowKey: (r) => r.id, visible: count, offset: start, active: current?.id, empty: "No matching records",
 					onSelect: locked(m) ? undefined : (r) => Msg.Focused({ id: r.id }), narrow: m.width < 32,
-					columns: [{ key: TITLE, heading: "Name", cell: (r) => r.title, width: nameWidth },
+					columns: [{ key: TITLE, heading: "Name", cell: (r) => selected.has(r.id) ? `✓ ${r.title}` : r.title, width: nameWidth },
 						...(other ? [{ key: other.key, heading: other.label, width: Math.max(1, m.width - nameWidth - 1), optional: true,
 							cell: (r: typeof items[number]) => formatValue(other, readValue(r, other.key)) }] : [])] })),
-			active && current && h.text.style({ fg: tone.fg, wrapMode: "none", truncate: true }).children(`${active.label}${editable(active) ? "" : " (read only)"}: ${formatValue(active, readValue(current, active.key))}`),
+			active && current && h.text.style({ fg: tone.fg, wrapMode: "none", truncate: true }).children(`${active.label}${editable(active, current) ? "" : " (read only)"}: ${formatValue(active, readValue(current, active.key))}`),
 			draft && field?.options && h.text.style({ fg: tone.muted }).children(choiceText(field) ?? ""),
 			m.error !== null && h.text.style({ fg: tone.danger }).children(m.error),
 			h.text.style({ fg: m.deleting !== null ? tone.danger : tone.muted }).children(status),

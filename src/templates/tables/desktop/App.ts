@@ -27,6 +27,7 @@ export const DesktopRecords = Native.component(Workbench, {
 		Hovered: ($, { id }) => $.evolve({ hovered: id }),
 		Closed: ($) => locked($.model) ? $.model : $.evolve({ open: false }).run(search),
 		Focused: ($) => $.evolve({ open: true }),
+		OpenedLink: ($) => $.evolve({ open: true }),
 		PressedNew: ($) => $.evolve({ open: true }).run(edit),
 		Edited: ($) => $.evolve({ open: true }).run(edit),
 		Refused: ($) => $.run(edit),
@@ -34,11 +35,11 @@ export const DesktopRecords = Native.component(Workbench, {
 	},
 	view: (h, m) => {
 		const t = themeOf(h)
-		const { items, current, fields, field, index, removing, failed, ready } = workspace(h.queries, m)
+		const { items, current, fields, field, index, removing, failed, ready, saved, grid, links } = workspace(h.queries, m)
 		const disabled = locked(m)
 		const page = Math.floor(index / pageSize) + 1
 		const start = (page - 1) * pageSize
-		const detailColumn = fields.find((f) => f.key === (m.table === "Companies" ? "stage" : "role"))
+		const detailColumn = grid.grouped ?? fields.find((f) => f.key === (m.table === "Companies" ? "stage" : "role")) ?? fields[1]
 		const row = { flexDirection: "row", gap: t.space.sm, flexWrap: "wrap" } as const
 		const caption = { ...t.type.meta, color: t.color.muted }
 		const label = { ...t.type.control, color: t.color.fg }
@@ -46,6 +47,10 @@ export const DesktopRecords = Native.component(Workbench, {
 			h.view.style(row).children(
 				TableName.literals.map((table) => DesktopButton(h, { label: table, disabled, onPress: Msg.PickedTable({ table }) }, { selected: table === m.table }).key(table)),
 				DesktopButton(h, { label: `New ${noun[m.table][0]}`, tone: "primary", disabled: disabled || !ready, onPress: Msg.PressedNew() })),
+			ready && h.view.style(row).children(
+				DesktopButton(h, { label: `Next view: ${saved?.label ?? "Default"}`, disabled, onPress: Msg.NextView() }),
+				current && DesktopButton(h, { label: m.selected.includes(current.id) ? "Deselect row" : "Select row", disabled, onPress: Msg.Selected({ extend: false }) }),
+				m.anchor !== null && DesktopButton(h, { label: "Select range", disabled, onPress: Msg.Selected({ extend: true }) })),
 			ready && DesktopField(h, { id: "records-search", label: "Find by name", placeholder: "Find by name", value: m.search, disabled,
 				onChange: (text) => Msg.Searched({ text }), onSubmit: current && Msg.Edited({ key: TITLE }),
 				onKey: (key) => {
@@ -60,7 +65,7 @@ export const DesktopRecords = Native.component(Workbench, {
 					sort: { key: m.sort.key, descending: m.sort.direction === "desc" }, sortable: disabled ? [] : fields.map((f) => f.key),
 					onSort: (key, descending) => Msg.Sorted({ sort: { key, direction: descending ? "desc" : "asc" } }),
 					columns: [{ key: TITLE, heading: "Name", rowHeader: true, width: 236,
-						cell: (r) => DesktopButton(h, { label: r.title, disabled, emphasis: current?.id === r.id ? "soft" : "ghost", onPress: Msg.Focused({ id: r.id }) },
+						cell: (r) => DesktopButton(h, { label: m.selected.includes(r.id) ? `✓ ${r.title}` : r.title, disabled, emphasis: current?.id === r.id ? "soft" : "ghost", onPress: Msg.Focused({ id: r.id }) },
 							{ selected: current?.id === r.id }).style({ justifyContent: "flex-start" }) },
 						...(detailColumn ? [{ key: detailColumn.key, heading: detailColumn.label, cell: (r: typeof items[number]) => formatValue(detailColumn, readValue(r, detailColumn.key)) }] : [])],
 				})),
@@ -70,8 +75,9 @@ export const DesktopRecords = Native.component(Workbench, {
 			.keyboardShouldPersistTaps("handled").contentContainerStyle({ gap: t.space.md, padding: t.space.lg }).children(
 			h.view.style({ ...row, alignItems: "center", justifyContent: "space-between" }).children(
 				h.text.prop("role", "heading").style({ ...label, flexShrink: 1 }).children(m.editor?.id === null ? `New ${noun[m.table][0]}` : current?.title ?? "Select a record"),
-				!m.editor && current && DesktopTrigger(h, { props: { id: "delete-record", label: "Delete record", open: m.deleting !== null }, onEmit: () => Msg.PressedDelete() }),
+				!m.editor && current && DesktopTrigger(h, { props: { id: "delete-record", label: m.selected.length ? `Delete selected (${m.selected.length})` : "Delete record", open: m.deleting !== null }, onEmit: () => Msg.PressedDelete() }),
 			),
+			!m.editor && links.map((link) => DesktopButton(h, { label: `Open ${link.label}`, disabled, onPress: Msg.OpenedLink({ id: link.id }) }).key(link.id)),
 			m.editor ? h.view.key("edit").style({ gap: t.space.sm }).children(
 				h.text.style(caption).children(field?.label ?? m.editor.key),
 				DesktopField(h, { id: "records-value", value: m.editor.text, label: field?.label ?? m.editor.key, disabled: m.busy,
@@ -83,14 +89,14 @@ export const DesktopRecords = Native.component(Workbench, {
 			) : current && fields.map((f) => {
 				const text = formatValue(f, readValue(current, f.key)) || "—"
 				return h.view.key(f.key).style({ gap: t.space.xs }).children(h.text.style(caption).children(f.label),
-					editable(f) ? DesktopButton(h, { label: text, accessibilityLabel: `Edit ${f.label}: ${text}`, disabled, emphasis: "ghost", onPress: Msg.Edited({ key: f.key }) })
+					editable(f, current) ? DesktopButton(h, { label: text, accessibilityLabel: `Edit ${f.label}: ${text}`, disabled, emphasis: "ghost", onPress: Msg.Edited({ key: f.key }) })
 						.style({ justifyContent: "flex-start" }) : h.text.style(label).children(text))
 			}),
 		)
 		return h.view.style({ flex: 1, backgroundColor: t.color.panel }).children(
 			DesktopSplitView(h, { list, detail, open: m.open, listLabel: m.table, backLabel: m.table, detailLabel: "Record", onBack: m.editor ? Msg.Canceled() : Pane.Closed(),
 				listWidth: m.width, onResize: (width) => Pane.Resized({ width }) }),
-			DesktopConfirmDialog(h, { key: "delete-record", title: `Delete ${removing?.title ?? "record"}?`, description: "This also removes its links.", open: m.deleting !== null,
+			DesktopConfirmDialog(h, { key: "delete-record", title: `Delete ${removing ?? "record"}?`, description: "This also removes its links.", open: m.deleting !== null,
 				confirmLabel: "Delete", confirmDisabled: m.busy || !removing, onConfirm: Msg.ConfirmedDelete(), onCancel: Msg.Canceled() }),
 		)
 	},

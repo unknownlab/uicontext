@@ -8,8 +8,8 @@ export const template = {
 	dir: "tables",
 	entry: "Tables",
 	keyboard: {
-		desktop: "Search and sort companies and contacts, inspect fields in a resizable pane, create records, edit values and confirm deletions.",
-		tui: "Search companies and contacts, sort by a field and edit, create or delete records from the keyboard.",
+		desktop: "Cycle saved views, follow related records, edit fields in a resizable inspector and confirm deletion of selected rows.",
+		tui: "Search and sort records, cycle saved views (v), open the first link (o), select rows (x) or a range (r) and confirm deletion with y.",
 	},
 	screens: [
 		{ path: "/", title: "Home", description: "The first table on its first saved view." },
