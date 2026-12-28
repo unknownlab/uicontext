@@ -2,6 +2,7 @@ import { UiSchema } from "effect/ui"
 import { Html } from "effect/ui/html"
 import * as stylex from "@stylexjs/stylex"
 import { Schema } from "effect"
+import { filterLog, levelCounts, levels, levelTags, LogLevel, LogLine, logTime } from "./LogViewer.core.ts"
 import { ConversationViewport } from "./ConversationViewport.ts"
 import { formatNumber } from "./domain/Format.ts"
 import { pulsing } from "./Loop.ts"
@@ -26,20 +27,7 @@ const { t } = labels(logViewerLabels)
 // Only the newest `limit` lines that pass the filter are drawn (2,000 by default); the count above
 // says how many there are in all.
 
-export const LogLevel = /* @__PURE__ */ Schema.Literals(["debug", "info", "warn", "error"])
-export type LogLevel = typeof LogLevel.Type
-
-export const LogLine = /* @__PURE__ */ Schema.Struct({
-	id: Schema.String,
-	/** When it was written, ISO: "2026-12-05T09:14:03.218Z". */
-	time: Schema.String,
-	level: LogLevel,
-	/** What wrote it: "api", "worker-2", "build". */
-	source: Schema.optional(Schema.String),
-	/** The line itself. Newlines inside it (a stack trace) are kept. */
-	message: Schema.String,
-})
-export type LogLine = typeof LogLine.Type
+export { filterLog, levelCounts, LogLevel, LogLine, logTime } from "./LogViewer.core.ts"
 
 export const LogViewerProps = /* @__PURE__ */ Schema.Struct({
 	/** What the log is, for screen readers: "Deploy log". */
@@ -65,36 +53,7 @@ const LogViewerMessage = /* @__PURE__ */ UiSchema.TaggedEnum({
 	ToggledWrap: {},
 })
 
-const levels: ReadonlyArray<LogLevel> = ["error", "warn", "info", "debug"]
-const levelTags: Record<LogLevel, string> = { error: "ERR", warn: "WRN", info: "INF", debug: "DBG" }
 const levelNames: Record<LogLevel, string> = { error: "Errors", warn: "Warnings", info: "Info", debug: "Debug" }
-
-/** The lines that pass the levels and the filter, in order. */
-export const filterLog = (lines: ReadonlyArray<LogLine>, shown: ReadonlyArray<LogLevel>, query: string): ReadonlyArray<LogLine> => {
-	const q = query.trim().toLowerCase()
-	const on = new Set(shown)
-	return lines.filter((line) => on.has(line.level) && (q === "" || line.message.toLowerCase().includes(q) || (line.source ?? "").toLowerCase().includes(q)))
-}
-
-/** How many lines each level holds. */
-export const levelCounts = (lines: ReadonlyArray<LogLine>): Record<LogLevel, number> => {
-	const counts: Record<LogLevel, number> = { error: 0, warn: 0, info: 0, debug: 0 }
-	for (const line of lines) counts[line.level]++
-	return counts
-}
-
-const clocks = new Map<string, Intl.DateTimeFormat>()
-/** "09:14:03.218": a line's time of day, in the zone given. */
-export const logTime = (iso: string, timeZone?: string, locale?: string): string => {
-	const key = `${timeZone ?? ""}|${locale ?? ""}`
-	let clock = clocks.get(key)
-	if (clock === undefined) {
-		clock = new Intl.DateTimeFormat(locale ?? "en-GB", { ...(timeZone === undefined ? {} : { timeZone }), hour: "2-digit", minute: "2-digit", second: "2-digit", fractionalSecondDigits: 3, hourCycle: "h23" })
-		clocks.set(key, clock)
-	}
-	const ms = Date.parse(iso)
-	return Number.isNaN(ms) ? iso : clock.format(ms)
-}
 
 const styles = stylex.create({
 	root: { display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: space.sm, minInlineSize: 0 },

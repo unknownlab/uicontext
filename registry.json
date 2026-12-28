@@ -32821,6 +32821,11 @@
           "target": "~/src/ui/uicontext/components/Locale.ts"
         },
         {
+          "path": "src/LogViewer.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/LogViewer.core.ts"
+        },
+        {
           "path": "src/LogViewer.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/LogViewer.ts"
@@ -56138,6 +56143,11 @@
           "path": "src/Locale.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/Locale.ts"
+        },
+        {
+          "path": "src/LogViewer.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/LogViewer.core.ts"
         },
         {
           "path": "src/LogViewer.ts",
@@ -109387,6 +109397,70 @@
           "path": "src/variants.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/variants.ts"
+        }
+      ]
+    },
+    {
+      "name": "log-viewer-core",
+      "type": "registry:item",
+      "title": "Log Viewer core",
+      "description": "Filter log lines, count levels, format timestamps and navigate a window by line ID.",
+      "dependencies": [
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/LogViewer.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/LogViewer.core.ts"
+        }
+      ]
+    },
+    {
+      "name": "log-viewer-tui",
+      "type": "registry:item",
+      "title": "Log Viewer in the terminal",
+      "description": "The log viewer in the terminal: its core and a terminal view.",
+      "dependencies": [
+        "@effect/ui-opentui@4.2.2",
+        "@opentui/core@0.9.12",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/LogViewer.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/LogViewer.core.ts"
+        },
+        {
+          "path": "src/tui/LogViewer.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/LogViewer.ts"
+        },
+        {
+          "path": "src/tui/tone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/tone.ts"
         }
       ]
     },
