@@ -9,7 +9,9 @@ const Message = UiSchema.TaggedEnum({
 	RequestedFileChange: { id: Schema.String, action: Schema.Literals(["cancel", "retry", "remove"]) },
 })
 
-// `files` comes from your transfer: each file's bytes sent and its Outcome (Pending, Accepted, Refused)
+// `files` comes from your transfer: each file's bytes sent and its Outcome (Pending, Accepted, Refused).
+// On Native, install upload-queue-native and import UploadQueue from native/UploadQueue.ts.
+// Keep the picked URI in your transport, keyed by id. Pass pausable only for resumable transfers.
 export const Attachments = (h: Html.H<typeof Message.Type>, files: ReadonlyArray<UploadItem>) =>
 	UploadQueue(h, {
 		props: { label: "Attachments", files },
