@@ -6,16 +6,13 @@ import { FilePicker } from "../../../../src/native/FilePicker.ts"
 
 const Message = UiSchema.TaggedEnum({ PickedImport: { file: PickedFile } })
 
-// Your app's pickers, from the native modules it bundles. Each answers with what the person chose,
-// null when they cancel, or "denied".
+// App pickers return assets, null on cancellation, or "denied".
 declare const documents: { pick: (o: { type: ReadonlyArray<string>; multiple: boolean }) => Promise<{ canceled: boolean; assets: ReadonlyArray<{ uri: string; name: string; mimeType?: string; size?: number }> }> }
 declare const photoLibrary: { pick: (o: { multiple: boolean }) => Promise<{ canceled: boolean; assets: ReadonlyArray<{ uri: string; width: number; height: number }> }> }
 declare const fileSystem: { readAsString: (uri: string) => Promise<string> }
 
 export const Pickers = filePickerLayer({
-	// Refuse imports over 4 MiB or with unknown sizes before reading. For large uploads
-	// omit `read` and stream the returned URIs with your own transfer service.
-	maxReadBytes: 4 * 1024 * 1024,
+	maxReadBytes: 4 * 1024 * 1024, // For large files omit `read` and stream the URIs.
 	files: async ({ accept, multiple }) => {
 		const picked = await documents.pick({ type: accept, multiple })
 		return picked.canceled ? null : picked.assets
