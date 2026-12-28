@@ -20,6 +20,8 @@ The 230 unmatched base entries (36 Native, 86 Desktop, 108 TUI) are audit candid
 
 ## First deliverable: a capability matrix
 
+The [first Base UI audit](BASE-UI.md) covers all 131 entries. It separates named views from tested interactions and lists the next checks for the form journey on each host.
+
 For each base entry, record the user task, existing registry name or equivalent, missing behavior, host constraints and test evidence. Classify each host as **missing**, **partial**, **verified**, **equivalent** or **not applicable**. Explain alternatives and exclusions. Track unavailable runtimes as unverified, not as exclusions.
 
 Start with a user journey: navigate to a form, edit and validate fields, open a picker, cancel without losing edits, submit, recover from an error and return focus. Exercise touch, pointer and keyboard where supported, including small windows and terminal resize. Use failures to order work within each phase.
