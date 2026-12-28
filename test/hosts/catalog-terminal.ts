@@ -145,8 +145,22 @@ await Effect.gen(function* () {
 	yield* app.pressArrow("down")
 	assert.equal(state().nav.block, "people")
 	assert.equal(paint(), "")
+	// Leave the picker without applying a choice, then resume the same editor by keyboard.
 	yield* app.pressEnter
 	yield* app.pressArrow("down")
+	yield* app.pressEscape
+	yield* app.pressArrow("up")
+	yield* app.pressEnter
+	assert.match(app.captureFrame(), /› Note/u)
+	yield* app.pressEnter
+	yield* app.pressKey("?")
+	assert.equal(state().note, "Café4!?2")
+	assert.deepEqual(state().selected, [])
+	yield* app.pressEscape
+	yield* app.pressEscape
+	yield* app.pressArrow("down")
+	yield* app.pressEnter
+	assert.match(paint(), /José/u)
 	yield* app.pressEnter
 	assert.deepEqual(state().selected, ["a"])
 	yield* app.pressArrow("down")
@@ -163,6 +177,13 @@ await Effect.gen(function* () {
 	yield* app.pressArrow("down")
 	yield* app.pressEnter
 	assert.deepEqual(state().selected, ["c"])
+	assert.equal(state().error, "")
+	yield* app.pressEscape
+	yield* app.pressArrow("up")
+	yield* app.pressEnter
+	yield* app.pressEnter
+	yield* app.pressEnter
+	assert.equal(state().result, "Café4!?2")
 }).pipe(Effect.scoped, Effect.runPromise)
 
 await Effect.gen(function* () {
