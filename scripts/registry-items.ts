@@ -266,7 +266,8 @@ export const buildItems = (): ReadonlyArray<RegistryItem> => {
 	// A piece that runs beyond the browser installs its core alone, or with one host's view (scripts/hosts.ts).
 	for (const [name, { title, core, views }] of Object.entries(multiHost)) {
 		if (core !== undefined) {
-			items.push(makeItem(`${name}-core`, `${title} core`, `The ${title.toLowerCase()}'s Model, messages and update, with no host: write a view for any host.`, [core], { standalone: true }))
+			const description = name === "data-grid" ? "Project saved views into ordered columns, grouped and nested rows, selections and cell ranges without a renderer." : `The ${title.toLowerCase()}'s Model, messages and update, with no host: write a view for any host.`
+			items.push(makeItem(`${name}-core`, `${title} core`, description, [core], { standalone: true }))
 		}
 		for (const [host, files] of Object.entries(views)) {
 			const where = hostTitles[host as keyof typeof hostTitles]

@@ -22558,6 +22558,11 @@
           "target": "~/src/ui/uicontext/components/CollectionFocus.ts"
         },
         {
+          "path": "src/DataGrid.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/DataGrid.core.ts"
+        },
+        {
           "path": "src/DataGrid.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/DataGrid.ts"
@@ -55623,6 +55628,11 @@
           "path": "src/DashboardGrid.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/DashboardGrid.ts"
+        },
+        {
+          "path": "src/DataGrid.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/DataGrid.core.ts"
         },
         {
           "path": "src/DataGrid.ts",
@@ -109377,6 +109387,72 @@
           "path": "src/variants.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/variants.ts"
+        }
+      ]
+    },
+    {
+      "name": "data-grid-core",
+      "type": "registry:item",
+      "title": "Data Grid core",
+      "description": "Project saved views into ordered columns, grouped and nested rows, selections and cell ranges without a renderer.",
+      "dependencies": [
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/DataGrid.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/DataGrid.core.ts"
+        },
+        {
+          "path": "src/domain/AiFill.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/AiFill.ts"
+        },
+        {
+          "path": "src/domain/Glyph.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Glyph.ts"
+        },
+        {
+          "path": "src/domain/OptionTone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/OptionTone.ts"
+        },
+        {
+          "path": "src/domain/Outcome.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Outcome.ts"
+        },
+        {
+          "path": "src/domain/Record.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Record.ts"
+        },
+        {
+          "path": "src/domain/RecordChartConfig.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/RecordChartConfig.ts"
+        },
+        {
+          "path": "src/domain/RecordQuery.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/RecordQuery.ts"
+        },
+        {
+          "path": "src/domain/RecordTree.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/RecordTree.ts"
         }
       ]
     },

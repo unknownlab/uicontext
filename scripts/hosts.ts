@@ -700,6 +700,7 @@ export const multiHost: Readonly<Record<string, MultiHostPiece>> = {
 		props: "NavProps",
 		skips: { native: { agentId: "agents reach the browser's sidebar; a phone has no WebMCP, and a relay over NativeHttpClient needs a server the kit doesn't ship" } },
 	},
+	"data-grid": { title: "Data Grid", core: "src/DataGrid.core.ts", views: {} },
 	"record-list": {
 		title: "Record List",
 		core: "src/RecordList.core.ts",

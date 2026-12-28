@@ -1,4 +1,5 @@
 import { Command, Component, Mount, UiSchema } from "effect/ui"
+import { selectRow } from "./DataGrid.core.ts"
 import { browserClipboardLayer } from "./BrowserClipboard.ts"
 import { writeClipboard } from "./Clipboard.ts"
 import { Html, HtmlCommand } from "effect/ui/html"
@@ -912,18 +913,8 @@ export const DataGrid = /* @__PURE__ */ Html.component({
 
 		const toggleOne = (itemId: string, shift: boolean) => {
 			if (props.selectable === false || !layout.index.has(itemId)) return $.model
-			if (shift && model.anchor !== null) {
-				const a = layout.index.get(model.anchor) ?? 0
-				const b = layout.index.get(itemId) ?? 0
-				const span = layout.order.slice(Math.min(a, b), Math.max(a, b) + 1).map((i) => i.id)
-				return changeSelection([...model.selected, ...span], model.anchor)
-			}
-			return model.selected.includes(itemId)
-				? changeSelection(
-						model.selected.filter((id) => id !== itemId),
-						itemId,
-					)
-				: changeSelection([...model.selected, itemId], itemId)
+			const next = selectRow(layout, model.selected, model.anchor, itemId, shift)
+			return changeSelection(next.selected, next.anchor)
 		}
 
 		const card = props.peek !== "sheet"

@@ -13,6 +13,7 @@ export const contracts = {
 		fixture: "contracts",
 		file: "workflows.ts",
 		guidance: [
+			"For a custom renderer, install data-grid-core and call gridLayout({ records, fields, view }). Use visible for a row window, entries for group headers, selectRow for ID selection and rangeOf for cell ranges. Replace immutable snapshots after a write.",
 			"The grid handles the active cell, selection and showing an edit before it saves. Handle RequestedEdit with an app command, and reply through outcomes with the request's ID.",
 			"On success, pass the saved row with an Accepted outcome. On refusal, pass a Refused outcome with the reason and leave the row unchanged. Edits from people and agents can share the same command and rules.",
 		],
