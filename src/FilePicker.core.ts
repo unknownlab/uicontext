@@ -102,6 +102,9 @@ export type SourceAnswer = ReadonlyArray<SourceFile> | null | undefined | "denie
 
 /** The app's pickers, wrapped from whatever native modules it bundles. */
 export interface FileSource {
+	/** Preflight the total reported bytes before reading text or bytes. When set, unknown sizes fail closed.
+	 * This is not a streaming limit: enforce actual byte limits in the reader, or pick URIs without `read`. */
+	readonly maxReadBytes?: number | undefined
 	/** the system's document picker */
 	readonly files?: ((options: { readonly accept: ReadonlyArray<string>; readonly multiple: boolean }) => Promise<SourceAnswer>) | undefined
 	/** the photo library */
@@ -164,11 +167,18 @@ export const filePickerLayer = (source: FileSource): Layer.Layer<PickFiles> => {
 	let made = 0
 	return PickFiles.toLayer(({ from, accept = [], multiple = false, read }) =>
 		Effect.gen(function* () {
-			const open = from === "photos" ? source.photos?.({ multiple }) : source.files?.({ accept, multiple })
-			if (open === undefined) return yield* new PickFailed({ reason: "unavailable" })
-			const answer = yield* Effect.tryPromise({ try: () => open, catch: () => new PickFailed({ reason: "unavailable" }) })
+			// Native bridges may throw before returning a promise as well as reject it.
+			const answer = yield* Effect.tryPromise({
+				try: () => {
+					const open = from === "photos" ? source.photos?.({ multiple }) : source.files?.({ accept, multiple })
+					if (open === undefined) throw new Error("no picker")
+					return open
+				},
+				catch: () => new PickFailed({ reason: "unavailable" }),
+			})
 			if (answer === "denied") return yield* new PickFailed({ reason: "denied" })
-			const chosen = (answer ?? []).slice(0, multiple ? undefined : 1).map((file): PickedFile => {
+			const picked = (answer ?? []).slice(0, multiple ? undefined : 1)
+			const chosen = picked.map((file): PickedFile => {
 				const name = file.name || nameOfUri(file.uri)
 				return {
 					id: `picked-${++made}`,
@@ -183,6 +193,20 @@ export const filePickerLayer = (source: FileSource): Layer.Layer<PickFiles> => {
 			const kept = accept.length === 0 ? chosen : chosen.filter((file) => matchesType(file, accept))
 			if (kept.length === 0 && chosen.length > 0) return yield* new PickFailed({ reason: "refused", file: chosen[0]!.name })
 			if (read === undefined) return kept
+			// Check the whole accepted batch before starting even the first read. A missing size
+			// is different from the explicit zero that an empty file reports.
+			let remaining = source.maxReadBytes
+			if (remaining !== undefined) {
+				const accepted = new Set(kept)
+				for (const [index, file] of chosen.entries()) {
+					if (!accepted.has(file)) continue
+					const size = picked[index]?.size
+					if (!Number.isSafeInteger(remaining) || size == null || !Number.isSafeInteger(size) || size < 0 || size > remaining) {
+						return yield* new PickFailed({ reason: "unreadable", file: file.name })
+					}
+					remaining -= size
+				}
+			}
 			const unreadable = (file: PickedFile) => () => new PickFailed({ reason: "unreadable", file: file.name })
 			if (read === "bytes") {
 				return yield* Effect.forEach(kept, (file) =>

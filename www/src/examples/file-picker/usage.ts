@@ -13,6 +13,9 @@ declare const photoLibrary: { pick: (o: { multiple: boolean }) => Promise<{ canc
 declare const fileSystem: { readAsString: (uri: string) => Promise<string> }
 
 export const Pickers = filePickerLayer({
+	// Refuse imports over 4 MiB or with unknown sizes before reading. For large uploads
+	// omit `read` and stream the returned URIs with your own transfer service.
+	maxReadBytes: 4 * 1024 * 1024,
 	files: async ({ accept, multiple }) => {
 		const picked = await documents.pick({ type: accept, multiple })
 		return picked.canceled ? null : picked.assets

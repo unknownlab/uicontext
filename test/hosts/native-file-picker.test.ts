@@ -73,6 +73,38 @@ describe("PickFiles", () => {
 		expect(refused._tag === "Failure" && refused.failure).toMatchObject({ reason: "refused", file: "a.pdf" })
 	})
 
+	it("checks every accepted size before any read and leaves large URI-only picks available", async () => {
+		const readText = vi.fn(async () => "ok")
+		const files = [{ uri: "file:///a.csv", size: 2 }, { uri: "file:///b.csv", size: 3 }, { uri: "file:///huge.pdf", size: 2 ** 34 }]
+		const args = { from: "files", read: "text", multiple: true } as const
+		const source = { files: async () => files, readText }
+		const small = filePickerLayer({ ...source, maxReadBytes: 4 })
+		const denied = await pick(small, args)
+		expect(denied._tag === "Failure" && denied.failure).toMatchObject({ reason: "unreadable", file: "b.csv" })
+		const uris = await pick(small, { from: "files", multiple: true })
+		expect(uris._tag === "Success" && uris.success[2]?.size).toBe(2 ** 34)
+		expect(readText).not.toHaveBeenCalled()
+		const ok = await pick(filePickerLayer({ ...source, maxReadBytes: 5 }), { ...args, accept: [".csv"] })
+		expect(ok._tag === "Success" && ok.success.length).toBe(2)
+		expect(readText).toHaveBeenCalledTimes(2)
+	})
+
+	it("can retry after a bridge throws synchronously and distinguishes unknown from zero bytes", async () => {
+		let calls = 0
+		const readBytes = vi.fn(async () => new Uint8Array())
+		const source = filePickerLayer({ maxReadBytes: 0, readBytes, files: asyncPicker })
+		function asyncPicker() {
+			if (++calls === 1) throw new Error("bridge unavailable")
+			return Promise.resolve([{ uri: "file:///empty.txt", size: calls === 2 ? null : 0 }])
+		}
+		const args = { from: "files", read: "bytes" } as const
+		const [failed, unknown, empty] = await picks(source, args, args, args)
+		expect(failed?._tag === "Failure" && failed.failure.reason).toBe("unavailable")
+		expect(unknown?._tag === "Failure" && unknown.failure.reason).toBe("unreadable")
+		expect(empty?._tag === "Success" && empty.success[0]?.base64).toBe("")
+		expect(readBytes).toHaveBeenCalledOnce()
+	})
+
 	it("says when the person said no, or the app has no picker", async () => {
 		const denied = await pick(filePickerLayer({ photos: () => Promise.resolve("denied") }), { from: "photos" })
 		expect(denied._tag === "Failure" && denied.failure.reason).toBe("denied")
