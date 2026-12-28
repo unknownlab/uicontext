@@ -17,9 +17,22 @@ it("retries a failed message and follows it to Read", async () => {
 	const text = () => m.root.textContent ?? ""
 	await until(() => text().includes("Not sent"), "the failed message")
 	expect(m.root.querySelector("[role=alert]")).not.toBeNull()
-	await userEvent.click(m.root.querySelector<HTMLButtonElement>("button")!)
-	await until(() => text().includes("Sending…"), "sending")
-	await until(() => text().includes("Read 2:41"), "read, with its time")
+	// The driver can take longer to acknowledge Retry than the first receipt takes to arrive.
+	// Observe the actual rendered states in the page, in order, from before the click.
+	const states = ["Sending…", "Sent", "Delivered", "Read 2:41"]
+	let next = 0
+	const observer = new MutationObserver(() => {
+		const expected = states[next]
+		if (expected !== undefined && text().includes(expected)) next++
+	})
+	observer.observe(m.root, { subtree: true, childList: true, characterData: true })
+	try {
+		await userEvent.click(m.root.querySelector<HTMLButtonElement>("button")!)
+		await until(() => next === states.length, "sending, sent, delivered and read in order")
+	} finally {
+		observer.disconnect()
+	}
+	expect(text()).toContain("Read 2:41")
 	expect(text()).toContain("Seen by Ben Okafor, Mira Patel, and 2 others")
 })
 
