@@ -44,11 +44,12 @@ export const DraftList = <M>(h: Native.H<M>, options: DraftListOptions<M>) => {
 	const s = styles(theme)
 	return h.view.style(s.list).prop("accessibilityLabel", options.label).prop("testID", options.testID).children(...options.drafts.map((draft, i) => {
 		const name = draft.heading ?? say(h, "draftList.untitled")
+		const label = [say(h, "draftList.open", { name }), draft.preview, draft.meta].filter(Boolean).join(" ")
 		return h.view.key(draft.id).children(
 			h.view.style(s.row).children(
 				Pressable(h, { onPress: options.onOpen(draft.id), props: { ...pressFeedback(s.pressed) } })
 					.style(s.open).prop("role", "button").prop("testID", `draft-${draft.id}`)
-					.prop("accessibilityLabel", draft.meta === undefined ? say(h, "draftList.open", { name }) : `${say(h, "draftList.open", { name })}, ${draft.meta}`)
+					.prop("accessibilityLabel", label)
 					.children(
 						draft.glyph !== undefined && h.view.style(s.glyph).children(GlyphView(h, draft.glyph, 14)),
 						h.view.style(s.text).children(
