@@ -6,7 +6,9 @@ import { Button, buttonStyle } from "../Button.ts"
 import { Dialog, DialogBody } from "../Dialog.ts"
 import { initials } from "../domain/Format.ts"
 import { Outcome } from "../domain/Outcome.ts"
-import { acceptAttribute, checkFiles, describeAccept, UploadAccept, UploadRefusal } from "../domain/Upload.ts"
+import { acceptAttribute, checkFiles, describeAccept, UploadRefusal } from "../domain/Upload.ts"
+import { AvatarUploadProps, defaultAccept } from "./AvatarUpload.core.ts"
+export { AvatarUploadProps } from "./AvatarUpload.core.ts"
 import { Avatar } from "../Glyph.ts"
 import { spinning } from "../Loop.ts"
 import { sx, liveRegion } from "../Sx.ts"
@@ -51,30 +53,6 @@ export const AvatarUploadEvents = /* @__PURE__ */ UiSchema.TaggedEnum({
 	RequestedRemove: {},
 })
 
-export const AvatarUploadProps = /* @__PURE__ */ Schema.Struct({
-	/** whose picture: a person's or a workspace's name, for the initials and the alt text */
-	name: Schema.String,
-	/** a stable id, which picks the initials' color */
-	id: Schema.optional(Schema.String),
-	/** the stored picture's URL, or null for initials */
-	src: Schema.NullOr(Schema.String),
-	/** what it is: "Profile photo", "Workspace logo" */
-	label: Schema.String,
-	/** a circle for a person, a rounded square for a workspace or an app; circle by default */
-	shape: Schema.optional(Schema.Literals(["circle", "square"])),
-	/** the picture's size on the page, in px; 64 by default */
-	size: Schema.optional(Schema.Number),
-	/** what pictures it takes; PNG, JPG, WebP or GIF up to 10 MB by default */
-	accept: Schema.optional(UploadAccept),
-	/** the saved file's width and height in px; 512 by default */
-	output: Schema.optional(Schema.Number),
-	/** the app's answer to the latest save ("save") or removal ("remove") */
-	outcome: Schema.optional(Schema.NullOr(Outcome)),
-	/** why the picture can't be changed now; the buttons hide and this shows */
-	disabledReason: Schema.optional(Schema.NullOr(Schema.String)),
-	locale: Schema.optional(Schema.String),
-})
-export type AvatarUploadProps = typeof AvatarUploadProps.Type
 
 const AvatarUploadModel = /* @__PURE__ */ Schema.Struct({
 	/** the picture being cropped, as an object URL, and its crop */
@@ -90,12 +68,6 @@ const AvatarUploadModel = /* @__PURE__ */ Schema.Struct({
 })
 type AvatarUploadModel = typeof AvatarUploadModel.Type
 
-const defaultAccept: UploadAccept = {
-	types: ["image/png", "image/jpeg", "image/webp", "image/gif"],
-	typeLabel: "PNG, JPG, WebP or GIF",
-	typeNoun: "a picture we can show",
-	maxSize: 10 * 1024 * 1024,
-}
 
 /** Makes an object URL for the chosen picture, so the cropper can show it. */
 const OpenImage = /* @__PURE__ */ Command.make("AvatarUpload.OpenImage", { args: { file: Schema.instanceOf(File) } }, ({ file }) =>

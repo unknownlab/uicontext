@@ -205,6 +205,8 @@ describe("native parity", () => {
 			// These views pass a whole object to a projection. Require both the call on native and a
 			// field read in the corresponding core, not a blanket exemption for future props.
 			const projection = _name === "locale" && source.includes("localeValue(props)") ? ["locale", "direction", "currency", "timeZone", "labels"]
+				: _name === "image-crop" && source.includes("cropKey(image, props, key)") ? ["disabled", "maxZoom", "value", "aspect"]
+				: _name === "avatar-upload" && source.includes("avatarTransfer(props, draft)") ? ["output"]
 				: _name === "csv-import" && source.includes("importControls(h, props)") ? ["noun", "nouns", "fields", "preview", "maxSize", "sample", "locale"]
 				: _name === "recurrence-editor" && source.includes("scheduleControls(h, props, model)") ? ["value", "from", "timeZone", "cron", "weekStart", "preview", "locale"]
 				: _name === "inline-edit" && source.includes("Native.component(InlineEditLogic)") ? ["allowEmpty", "maxLength"]

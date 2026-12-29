@@ -4,7 +4,9 @@ import * as stylex from "@stylexjs/stylex"
 import { Effect, Queue, Schema, Stream } from "effect"
 import { sx, visuallyHidden } from "../Sx.ts"
 import { color, corner, density, font, motion, space, stroke, state } from "../tokens.stylex.ts"
-import { areaAtZoom, clampArea, coverArea, CropArea, panArea, placement, type Size, zoomArea, zoomOf } from "./crop.ts"
+import { areaAtZoom, coverArea, CropArea, panArea, placement, type Size, zoomArea, zoomOf } from "./crop.ts"
+import { aspectOf, cropKey, currentArea, ImageCropEvents, ImageCropProps, maxZoomOf } from "./ImageCrop.core.ts"
+export { ImageCropEvents, ImageCropProps } from "./ImageCrop.core.ts"
 import { iconStroke } from "../IconStroke.ts"
 import { labels, localeSource } from "../Locale.ts"
 import { imageCropLabels } from "../locale/en/imageCrop.ts"
@@ -36,28 +38,6 @@ const CropMessage = /* @__PURE__ */ UiSchema.TaggedEnum({
 })
 type CropMessage = typeof CropMessage.Type
 
-export const ImageCropEvents = /* @__PURE__ */ UiSchema.TaggedEnum({
-	/** the area to keep, in the image's pixels */
-	RequestedCrop: { area: CropArea },
-})
-
-export const ImageCropProps = /* @__PURE__ */ Schema.Struct({
-	/** the picture: a URL, or an object URL for a file the person just chose */
-	src: Schema.String,
-	/** what's being cropped, as the control's name: "Profile photo" */
-	label: Schema.String,
-	/** the area kept, in the image's pixels; null to start centered */
-	value: Schema.NullOr(CropArea),
-	/** the frame's width ÷ height; 1 by default */
-	aspect: Schema.optional(Schema.Number),
-	/** a circle mask for a profile photo (its aspect is 1) */
-	shape: Schema.optional(Schema.Literals(["rect", "circle"])),
-	/** how far in it can go, from the whole picture; 4 by default */
-	maxZoom: Schema.optional(Schema.Number),
-	/** shows the crop and takes no changes */
-	disabled: Schema.optional(Schema.Boolean),
-})
-export type ImageCropProps = typeof ImageCropProps.Type
 
 const ImageCropModel = /* @__PURE__ */ Schema.Struct({
 	/** the picture's own size, once it loads */
@@ -301,19 +281,12 @@ const fromGesture = (gesture: Gesture): CropMessage =>
 			? CropMessage.EndedGesture()
 			: CropMessage.MovedImage({ dx: gesture.dx, dy: gesture.dy, scale: gesture.scale, ax: gesture.ax, ay: gesture.ay })
 
-const aspectOf = (props: ImageCropProps) => (props.shape === "circle" ? 1 : Math.max(0.05, props.aspect ?? 1))
-const maxZoomOf = (props: ImageCropProps) => Math.max(1, props.maxZoom ?? 4)
 
 /** The image's size, when it's the picture `src` names. */
 const imageOf = (model: ImageCropModel, props: ImageCropProps): Size | null =>
 	model.natural !== null && model.natural.src === props.src ? model.natural : null
 
 /** The area shown: the app's, kept to the rules, or cover until it has one. */
-const currentArea = (image: Size, props: ImageCropProps) =>
-	props.value === null ? coverArea(image, aspectOf(props)) : clampArea(image, aspectOf(props), props.value, maxZoomOf(props))
-
-const NUDGE = 0.02
-const STEP = 1.1
 
 export const ImageCrop = /* @__PURE__ */ Html.component({
 	name: "ImageCrop",
@@ -346,20 +319,7 @@ export const ImageCrop = /* @__PURE__ */ Html.component({
 		PressedKey: ($, { key, shift }) => {
 			const image = imageOf($.model, $.props)
 			if (image === null || $.props.disabled === true) return $.model
-			const aspect = aspectOf($.props)
-			const max = maxZoomOf($.props)
-			const area = currentArea(image, $.props)
-			const by = shift ? NUDGE * 5 : NUDGE
-			const next =
-				// physical arrows: they pan the crop over the image, whose pixels never mirror
-				key === "ArrowLeft" ? panArea(image, aspect, area, -by, 0, max)
-				: key === "ArrowRight" ? panArea(image, aspect, area, by, 0, max)
-				: key === "ArrowUp" ? panArea(image, aspect, area, 0, -by, max)
-				: key === "ArrowDown" ? panArea(image, aspect, area, 0, by, max)
-				: key === "+" || key === "=" ? zoomArea(image, aspect, area, shift ? STEP * STEP : STEP, 0.5, 0.5, max)
-				: key === "-" || key === "_" ? zoomArea(image, aspect, area, 1 / (shift ? STEP * STEP : STEP), 0.5, 0.5, max)
-				: key === "0" ? coverArea(image, aspect)
-				: null
+			const next = cropKey(image, $.props, key, shift)
 			return next === null ? $.model : $.emit(ImageCropEvents.RequestedCrop({ area: next }))
 		},
 		ChangedZoom: ($, { zoom }) => {

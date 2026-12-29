@@ -17674,6 +17674,11 @@
           "target": "~/src/ui/uicontext/components/tokens.stylex.ts"
         },
         {
+          "path": "src/upload/ImageCrop.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/upload/ImageCrop.core.ts"
+        },
+        {
           "path": "src/upload/ImageCrop.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/upload/ImageCrop.ts"
@@ -17813,9 +17818,19 @@
           "target": "~/src/ui/uicontext/components/tokens.stylex.ts"
         },
         {
+          "path": "src/upload/AvatarUpload.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/upload/AvatarUpload.core.ts"
+        },
+        {
           "path": "src/upload/AvatarUpload.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/upload/AvatarUpload.ts"
+        },
+        {
+          "path": "src/upload/ImageCrop.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/upload/ImageCrop.core.ts"
         },
         {
           "path": "src/upload/Receive.ts",
@@ -60855,6 +60870,11 @@
           "target": "~/src/ui/uicontext/components/touch.stylex.ts"
         },
         {
+          "path": "src/upload/AvatarUpload.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/upload/AvatarUpload.core.ts"
+        },
+        {
           "path": "src/upload/AvatarUpload.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/upload/AvatarUpload.ts"
@@ -60878,6 +60898,11 @@
           "path": "src/upload/FileField.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/upload/FileField.ts"
+        },
+        {
+          "path": "src/upload/ImageCrop.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/upload/ImageCrop.core.ts"
         },
         {
           "path": "src/upload/ImageCrop.ts",
@@ -120466,6 +120491,596 @@
           "path": "src/upload/Dropzone.core.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/upload/Dropzone.core.ts"
+        },
+        {
+          "path": "src/upload/words.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/upload/words.ts"
+        },
+        {
+          "path": "src/variants.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/variants.ts"
+        }
+      ]
+    },
+    {
+      "name": "image-crop-core",
+      "type": "registry:item",
+      "title": "Image Crop core",
+      "description": "The image crop's Model, messages and update, with no host: write a view for any host.",
+      "dependencies": [
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/upload/ImageCrop.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/upload/ImageCrop.core.ts"
+        },
+        {
+          "path": "src/upload/crop.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/upload/crop.ts"
+        }
+      ]
+    },
+    {
+      "name": "image-crop-native",
+      "type": "registry:item",
+      "title": "Image Crop for Effect UI Native",
+      "description": "The image crop for Effect UI Native: its core and a native view.",
+      "dependencies": [
+        "@effect/ui-native@4.2.2",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/imageCrop.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/imageCrop.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/native/AccessibilityState.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/AccessibilityState.ts"
+        },
+        {
+          "path": "src/native/Button.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Button.ts"
+        },
+        {
+          "path": "src/native/ImageCrop.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/ImageCrop.ts"
+        },
+        {
+          "path": "src/native/Theme.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Theme.ts"
+        },
+        {
+          "path": "src/native/tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/tokens.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
+        },
+        {
+          "path": "src/upload/ImageCrop.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/upload/ImageCrop.core.ts"
+        },
+        {
+          "path": "src/upload/crop.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/upload/crop.ts"
+        },
+        {
+          "path": "src/variants.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/variants.ts"
+        }
+      ]
+    },
+    {
+      "name": "image-crop-desktop",
+      "type": "registry:item",
+      "title": "Image Crop for Effect UI Native on desktop",
+      "description": "The image crop for Effect UI Native on desktop: its core and a desktop view.",
+      "dependencies": [
+        "@effect/ui-native@4.2.2",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/imageCrop.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/imageCrop.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/native/AccessibilityState.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/AccessibilityState.ts"
+        },
+        {
+          "path": "src/native/Button.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Button.ts"
+        },
+        {
+          "path": "src/native/ImageCrop.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/ImageCrop.ts"
+        },
+        {
+          "path": "src/native/Theme.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Theme.ts"
+        },
+        {
+          "path": "src/native/desktop/Button.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/Button.ts"
+        },
+        {
+          "path": "src/native/desktop/ImageCrop.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/ImageCrop.ts"
+        },
+        {
+          "path": "src/native/tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/tokens.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
+        },
+        {
+          "path": "src/upload/ImageCrop.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/upload/ImageCrop.core.ts"
+        },
+        {
+          "path": "src/upload/crop.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/upload/crop.ts"
+        },
+        {
+          "path": "src/variants.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/variants.ts"
+        }
+      ]
+    },
+    {
+      "name": "avatar-upload-core",
+      "type": "registry:item",
+      "title": "Avatar Upload core",
+      "description": "The avatar upload's Model, messages and update, with no host: write a view for any host.",
+      "dependencies": [
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/domain/Outcome.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Outcome.ts"
+        },
+        {
+          "path": "src/domain/Upload.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Upload.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/upload.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/upload.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/upload/AvatarUpload.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/upload/AvatarUpload.core.ts"
+        },
+        {
+          "path": "src/upload/ImageCrop.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/upload/ImageCrop.core.ts"
+        },
+        {
+          "path": "src/upload/crop.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/upload/crop.ts"
+        },
+        {
+          "path": "src/upload/words.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/upload/words.ts"
+        }
+      ]
+    },
+    {
+      "name": "avatar-upload-native",
+      "type": "registry:item",
+      "title": "Avatar Upload for Effect UI Native",
+      "description": "The avatar upload for Effect UI Native: its core and a native view.",
+      "dependencies": [
+        "@effect/ui-native@4.2.2",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/domain/Outcome.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Outcome.ts"
+        },
+        {
+          "path": "src/domain/Upload.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Upload.ts"
+        },
+        {
+          "path": "src/locale/en/avatarUpload.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/avatarUpload.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/imageCrop.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/imageCrop.ts"
+        },
+        {
+          "path": "src/locale/en/upload.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/upload.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/native/AccessibilityState.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/AccessibilityState.ts"
+        },
+        {
+          "path": "src/native/AvatarUpload.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/AvatarUpload.ts"
+        },
+        {
+          "path": "src/native/Button.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Button.ts"
+        },
+        {
+          "path": "src/native/ImageCrop.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/ImageCrop.ts"
+        },
+        {
+          "path": "src/native/Theme.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Theme.ts"
+        },
+        {
+          "path": "src/native/tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/tokens.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
+        },
+        {
+          "path": "src/upload/AvatarUpload.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/upload/AvatarUpload.core.ts"
+        },
+        {
+          "path": "src/upload/ImageCrop.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/upload/ImageCrop.core.ts"
+        },
+        {
+          "path": "src/upload/crop.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/upload/crop.ts"
+        },
+        {
+          "path": "src/upload/words.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/upload/words.ts"
+        },
+        {
+          "path": "src/variants.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/variants.ts"
+        }
+      ]
+    },
+    {
+      "name": "avatar-upload-desktop",
+      "type": "registry:item",
+      "title": "Avatar Upload for Effect UI Native on desktop",
+      "description": "The avatar upload for Effect UI Native on desktop: its core and a desktop view.",
+      "dependencies": [
+        "@effect/ui-native@4.2.2",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/domain/Outcome.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Outcome.ts"
+        },
+        {
+          "path": "src/domain/Upload.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Upload.ts"
+        },
+        {
+          "path": "src/locale/en/avatarUpload.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/avatarUpload.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/imageCrop.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/imageCrop.ts"
+        },
+        {
+          "path": "src/locale/en/upload.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/upload.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/native/AccessibilityState.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/AccessibilityState.ts"
+        },
+        {
+          "path": "src/native/AvatarUpload.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/AvatarUpload.ts"
+        },
+        {
+          "path": "src/native/Button.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Button.ts"
+        },
+        {
+          "path": "src/native/ImageCrop.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/ImageCrop.ts"
+        },
+        {
+          "path": "src/native/Theme.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Theme.ts"
+        },
+        {
+          "path": "src/native/desktop/AvatarUpload.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/AvatarUpload.ts"
+        },
+        {
+          "path": "src/native/desktop/Button.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/Button.ts"
+        },
+        {
+          "path": "src/native/desktop/ImageCrop.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/ImageCrop.ts"
+        },
+        {
+          "path": "src/native/tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/tokens.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
+        },
+        {
+          "path": "src/upload/AvatarUpload.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/upload/AvatarUpload.core.ts"
+        },
+        {
+          "path": "src/upload/ImageCrop.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/upload/ImageCrop.core.ts"
+        },
+        {
+          "path": "src/upload/crop.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/upload/crop.ts"
         },
         {
           "path": "src/upload/words.ts",
