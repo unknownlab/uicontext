@@ -18,6 +18,8 @@ export interface MultiHostPiece {
 	/** the host-free Model, messages and update; none for a stateless piece */
 	readonly core?: string
 	readonly views: Readonly<Partial<Record<Host, readonly string[]>>>
+	/** Host-specific usage in the install description, also shown by MCP. */
+	readonly summary?: Readonly<Partial<Record<Host, string>>>
 	/** the core's props schema, by its export name, so a host that skips a prop has to say so */
 	readonly props?: string
 	/** props a host's view doesn't use yet, with why */
@@ -64,6 +66,7 @@ export const multiHost: Readonly<Record<string, MultiHostPiece>> = {
 			native: ["src/native/Composer.ts"],
 			desktop: ["src/native/desktop/Composer.ts"],
 		},
+		summary: { desktop: "a single-line reply without attachments" },
 		props: "ComposerProps",
 		skips: {
 			native: {
@@ -209,7 +212,11 @@ export const multiHost: Readonly<Record<string, MultiHostPiece>> = {
 	"swatch-picker": { title: "Swatch Picker", views: { native: ["src/native/SwatchPicker.ts"], desktop: ["src/native/desktop/SwatchPicker.ts"] } },
 	"date-divider": { title: "Date Divider", views: { native: ["src/native/DateDivider.ts"], desktop: ["src/native/desktop/DateDivider.ts", "src/native/DateDivider.ts"], tui: ["src/tui/DateDivider.ts"] } },
 	"empty-note": { title: "Empty Note", views: { native: ["src/native/EmptyNote.ts"], desktop: ["src/native/desktop/EmptyNote.ts"] } },
-	"group-header": { title: "Group Header", views: { native: ["src/native/GroupHeader.ts"] } },
+	"group-header": {
+		title: "Group Header",
+		views: { native: ["src/native/GroupHeader.ts"], desktop: ["src/native/desktop/GroupHeader.ts"] },
+		summary: { desktop: "DesktopGroupHeader folds a group with onToggle and leaves end actions separate; the list owns sticky placement" },
+	},
 	"person-label": { title: "Person Label", views: { native: ["src/native/PersonLabel.ts"], desktop: ["src/native/desktop/PersonLabel.ts", "src/native/PersonLabel.ts"] } },
 	"aspect-ratio": { title: "Aspect Ratio", views: { native: ["src/native/AspectRatio.ts"], desktop: ["src/native/desktop/AspectRatio.ts", "src/native/AspectRatio.ts"] } },
 	"prompt-suggestions": { title: "Prompt Suggestions", views: { native: ["src/native/PromptSuggestions.ts"], tui: ["src/tui/PromptSuggestions.ts"] } },
@@ -344,7 +351,11 @@ export const multiHost: Readonly<Record<string, MultiHostPiece>> = {
 	"bar-list": { title: "Bar List", views: { native: ["src/native/BarList.ts"] } },
 	stepper: { title: "Stepper", core: "src/Stepper.core.ts", views: { native: ["src/native/Stepper.ts"], desktop: ["src/native/desktop/Stepper.ts", "src/forms/StepNavigation.ts"], tui: ["src/tui/Stepper.ts", "src/forms/StepNavigation.ts"] } },
 	"color-dot": { title: "Color Dot", views: { native: ["src/native/ColorDot.ts"], desktop: ["src/native/desktop/ColorDot.ts", "src/native/ColorDot.ts"] } },
-	"fact-grid": { title: "Fact Grid", views: { native: ["src/native/FactGrid.ts"] } },
+	"fact-grid": {
+		title: "Fact Grid",
+		views: { native: ["src/native/FactGrid.ts"], desktop: ["src/native/desktop/FactGrid.ts"] },
+		summary: { desktop: "DesktopFactGrid fits text and rich values to the measured pane width, respecting columns and minWidth" },
+	},
 	fields: { title: "Fields", views: { native: ["src/native/Fields.ts"] } },
 	alert: { title: "Alert", views: { native: ["src/native/Callout.ts"], desktop: ["src/native/desktop/Alert.ts", "src/native/Callout.ts"], tui: ["src/tui/Alert.ts"] } },
 	"inline-notice": { title: "Inline Notice", views: { native: ["src/native/InlineNotice.ts"], desktop: ["src/native/desktop/InlineNotice.ts", "src/native/InlineNotice.ts"], tui: ["src/tui/InlineNotice.ts"] } },
@@ -475,7 +486,14 @@ export const multiHost: Readonly<Record<string, MultiHostPiece>> = {
 		views: { native: ["src/native/RecordChart.ts"] },
 		props: "RecordChartProps",
 	},
-	"description-list": { title: "Description List", views: { native: ["src/native/DescriptionList.ts"] } },
+	"description-list": {
+		title: "Description List",
+		views: { native: ["src/native/DescriptionList.ts"], desktop: ["src/native/desktop/DescriptionList.ts"], tui: ["src/tui/DescriptionList.ts"] },
+		summary: {
+			desktop: "DesktopDescriptionList lays out pairs at the measured width; provide clipboardLayer or handle onCopy",
+			tui: "give descriptionItems the pane width and onCopy, use its items in actionKeys and pass the result to DescriptionList",
+		},
+	},
 	settings: { title: "Settings", views: { native: ["src/native/Settings.ts", "src/native/SettingsDialog.ts"] } },
 	"setting-list": {
 		title: "Setting List",
@@ -985,7 +1003,7 @@ export const blockKeyboard: Readonly<Record<string, { readonly desktop: string; 
 }
 
 /** Files native pieces draw with, installed with each that imports them: the theme, its generated values, the icons, the layout and reading direction, and the Intl polyfills an app entry loads first. */
-export const nativeShared = ["src/native/WorkspaceRows.ts", "src/native/desktop/WorkspaceRows.ts", "src/native/desktop/ContactField.ts", "src/native/AuthFrame.ts", "src/native/desktop/Keys.ts", "src/native/desktop/Overlay.ts", "src/native/desktop/CommandKeys.ts", "src/native/desktop/Choices.ts", "src/native/desktop/MenuPanel.ts", "src/native/desktop/Reveal.ts", "src/native/desktop/Pointer.ts", "src/native/StablePanes.ts", "src/native/Theme.ts", "src/native/tokens.ts", "src/native/Icon.ts", "src/native/Layout.ts", "src/native/Direction.ts", "src/native/TileRow.ts", "src/native/AccessibilityState.ts", "src/native/FieldName.ts", "src/native/polyfills.ts", "src/native/TextLink.ts", "src/native/LargeTitle.ts", "src/native/BarActions.ts", "src/native/EdgeFade.ts", "src/native/Clipboard.ts", "src/native/canvas/Pdf.ts", "src/native/Video.ts", "src/native/Camera.ts"]
+export const nativeShared = ["src/native/WorkspaceRows.ts", "src/native/desktop/WorkspaceRows.ts", "src/native/desktop/ContactField.ts", "src/native/desktop/RecordColumns.ts", "src/native/AuthFrame.ts", "src/native/desktop/Keys.ts", "src/native/desktop/Overlay.ts", "src/native/desktop/CommandKeys.ts", "src/native/desktop/Choices.ts", "src/native/desktop/MenuPanel.ts", "src/native/desktop/Reveal.ts", "src/native/desktop/Pointer.ts", "src/native/StablePanes.ts", "src/native/Theme.ts", "src/native/tokens.ts", "src/native/Icon.ts", "src/native/Layout.ts", "src/native/Direction.ts", "src/native/TileRow.ts", "src/native/AccessibilityState.ts", "src/native/FieldName.ts", "src/native/polyfills.ts", "src/native/TextLink.ts", "src/native/LargeTitle.ts", "src/native/BarActions.ts", "src/native/EdgeFade.ts", "src/native/Clipboard.ts", "src/native/canvas/Pdf.ts", "src/native/Video.ts", "src/native/Camera.ts"]
 
 /**
  * Pieces that only mean something in a browser, with why. Every other catalog piece gets a native

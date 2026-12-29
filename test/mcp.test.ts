@@ -95,6 +95,20 @@ describe("the MCP index", () => {
 		expect(index.pieces.find((p) => p.name === "grouped-list-native")?.api.map((part) => part.name)).toContain("GroupedRow")
 	})
 
+	it("points to each record summary's host entry, not its shared layout helper", () => {
+		for (const [slug, host, entry, usage] of [
+			["group-header", "desktop", "GroupHeader", "onToggle"],
+			["fact-grid", "desktop", "FactGrid", "minWidth"],
+			["description-list", "desktop", "DescriptionList", "clipboardLayer"],
+			["description-list", "tui", "DescriptionList", "descriptionItems"],
+		] as const) {
+			const piece = index.pieces.find((p) => p.name === `${slug}-${host}`)
+			expect(piece?.files).toEqual([`src/ui/uicontext/components/${host === "desktop" ? "native/desktop" : "tui"}/${entry}.ts`])
+			expect(piece?.description).toContain(usage)
+			expect(piece?.url).toBe(`https://uicontext.com${componentHref(slug)}`)
+		}
+	})
+
 	it("names only what the source exports today: no renamed parts, imports or callbacks, no deprecated props", () => {
 		const stale: Array<string> = []
 		// a part may be a type from a piece it builds on; a renamed one is exported nowhere. A type

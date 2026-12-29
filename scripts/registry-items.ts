@@ -264,16 +264,16 @@ export const buildItems = (): ReadonlyArray<RegistryItem> => {
 	items.push(makeItem("domain", "Domain", "The shared schemas every piece speaks: actors, records, messages, run status, outcomes, permissions and time.", domainFiles, { standalone: true }))
 	items.push(makeItem("all", "Full UI Kit", "Every UiContext component, theme, and helper.", sourceFiles, { standalone: true }))
 	// A piece that runs beyond the browser installs its core alone, or with one host's view (scripts/hosts.ts).
-	for (const [name, { title, core, views }] of Object.entries(multiHost)) {
+	for (const [name, { title, core, views, summary }] of Object.entries(multiHost)) {
 		if (core !== undefined) {
 			const description = name === "log-viewer" ? "Filter log lines, count levels, format timestamps and navigate a window by line ID."
 				: name === "data-grid" ? "Project saved views into ordered columns, grouped and nested rows, selections and cell ranges without a renderer." : `The ${title.toLowerCase()}'s Model, messages and update, with no host: write a view for any host.`
 			items.push(makeItem(`${name}-core`, `${title} core`, description, [core], { standalone: true }))
 		}
 		for (const [host, files] of Object.entries(views)) {
-			const where = hostTitles[host as keyof typeof hostTitles]
-			const what = host === "desktop" && name === "composer" ? "a single-line reply without attachments"
-				: core === undefined ? `the ${where} view, in the browser's options and tokens` : `its core and a ${where} view`
+			const key = host as keyof typeof hostTitles
+			const where = hostTitles[key]
+			const what = summary?.[key] ?? (core === undefined ? `the ${where} view, in the browser's options and tokens` : `its core and a ${where} view`)
 			const on = host === "desktop" ? "for Effect UI Native on desktop" : host === "native" ? "for Effect UI Native" : "in the terminal"
 			// A core or a terminal view needs the file it imports, not the browser item that owns it.
 			items.push(makeItem(`${name}-${host}`, `${title} ${on}`, `The ${title.toLowerCase()} ${on}: ${what}.`, [...(core === undefined ? [] : [core]), ...files], { native: host !== "tui", standalone: host === "tui" }))
