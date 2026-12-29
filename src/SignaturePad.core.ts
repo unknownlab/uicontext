@@ -51,7 +51,7 @@ export const SignaturePadEvents = /* @__PURE__ */ UiSchema.TaggedEnum({
 })
 
 export const Message = /* @__PURE__ */ UiSchema.TaggedEnum({
-	Measured: { width: Schema.Number },
+	Measured: { width: Schema.Finite },
 	Pen: { event: PadEvent },
 	ClickedUndo: {},
 	ClickedClear: {},
@@ -62,7 +62,7 @@ export const Message = /* @__PURE__ */ UiSchema.TaggedEnum({
 const definition = /* @__PURE__ */ Component.define({
 	name: "SignaturePad",
 	props: SignaturePadProps,
-	model: Schema.Struct({ width: Schema.Number, mode: Schema.Literals(["draw", "type"]), strokes: Schema.Array(Stroke), drawing: Schema.Boolean, text: Schema.String }),
+	model: Schema.Struct({ width: Schema.Finite, mode: Schema.Literals(["draw", "type"]), strokes: Schema.Array(Stroke), drawing: Schema.Boolean, text: Schema.String }),
 	message: Message,
 	events: SignaturePadEvents,
 	reads: { locale: localeSource, theme: themeSource },
