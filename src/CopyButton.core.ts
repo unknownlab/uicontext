@@ -11,6 +11,7 @@ export { clipboardLayer } from "./Clipboard.ts"
 
 export const CopyButtonMessage = /* @__PURE__ */ UiSchema.TaggedEnum({
 	ClickedCopy: {},
+	ChangedValue: {},
 	CompletedCopy: { attempt: Schema.Number, copied: Schema.Boolean },
 	CompletedFeedbackDelay: { attempt: Schema.Number },
 })
@@ -64,8 +65,12 @@ const CopyButtonDefinition = /* @__PURE__ */ Component.define({
  */
 export const CopyButtonLogic = /* @__PURE__ */ CopyButtonDefinition.logic({
 	init: () => ({ attempt: 0, feedback: "idle" as const }),
+	onPropsChange: (props, previous) => props.value !== previous.value ? CopyButtonMessage.ChangedValue() : undefined,
 	update: ($, message) =>
 		CopyButtonMessage.match(message, {
+			// A reused row may now show a different value. Invalidate the write and its feedback
+			// without retaining the old clipboard payload in the model or the component key.
+			ChangedValue: () => $.evolve({ attempt: $.model.attempt + 1, feedback: "idle" }),
 			ClickedCopy: () => {
 				const attempt = $.model.attempt + 1
 				return $.evolve({ attempt, feedback: "idle" }).run(WriteClipboard.make({ value: $.props.value, attempt }))

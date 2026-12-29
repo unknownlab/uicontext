@@ -14,7 +14,8 @@ export const DesktopCopyButton = Native.component(CopyButtonLogic).make({
 		const theme = themeOf(h)
 		const copied = feedback === "copied"
 		const label = copied ? t(h, "copyButton.copied") : h.props.label
-		return h.view.style({ gap: theme.space.xs, alignItems: "flex-start" }).children(
+		// Keep the trailing icon under the pointer when the error below it needs more width.
+		return h.view.style({ gap: theme.space.xs, alignItems: h.props.iconOnly ? "flex-end" : "flex-start" }).children(
 			DesktopButton(h, { label, size: "sm", emphasis: h.props.emphasis ?? "outline", onPress: CopyButtonMessage.ClickedCopy(),
 				accessibilityLabel: copied ? label : h.props.accessibleName ?? label, iconOnly: h.props.iconOnly,
 				icon: Icon(h, copied ? "check" : "copy", { size: 16, color: copied ? theme.color.success : theme.color.muted }) }),

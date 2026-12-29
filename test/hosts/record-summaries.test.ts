@@ -4,7 +4,9 @@ import { Effect, Schema } from "effect"
 import { UiSchema } from "effect/ui"
 import { Locator, Play, Scene } from "effect/ui/testing"
 import { expect, it } from "vitest"
+import { CopyButtonMessage, WriteClipboard } from "../../src/CopyButton.core.ts"
 import { DesktopButton } from "../../src/native/desktop/Button.ts"
+import { DesktopCopyButton } from "../../src/native/desktop/CopyButton.ts"
 import { clipboardLayer, DesktopDescriptionList } from "../../src/native/desktop/DescriptionList.ts"
 import { DesktopFactGrid } from "../../src/native/desktop/FactGrid.ts"
 import { DesktopGroupHeader } from "../../src/native/desktop/GroupHeader.ts"
@@ -72,6 +74,25 @@ it("leaves room for every gap at the exact wrapping boundary and caps plain tile
 	expect(recordColumns(0, 16, 0, 0)).toEqual({ count: 1, width: 0 })
 })
 
+it.each([true, false])("never reports the previous record's write (copied: %s) on a new value", (copied) => {
+	const props = { label: "Copy number", value: "10482", iconOnly: true }
+	const s = Scene.start(DesktopCopyButton, props)
+	s.fire(button(props.label), "press", press)
+	s.props({ ...props, value: "10483" })
+	s.resolve(WriteClipboard, CopyButtonMessage.CompletedCopy({ attempt: 1, copied }))
+	s.expect(button(props.label)).toExist()
+	s.expect(role("alert")).toBeAbsent()
+})
+
+it("clears existing feedback on a value change, but not on a new label", () => {
+	const props = { label: "Copy", value: "10482" }
+	const s = Scene.start(DesktopCopyButton, props)
+	s.fire(button(props.label), "press", press)
+	s.resolve(WriteClipboard, CopyButtonMessage.CompletedCopy({ attempt: 1, copied: true }))
+	s.props({ ...props, label: "Copy number" }).expect(button("Copied")).toExist()
+	s.props({ ...props, value: "10483" }).expect(button("Copied")).toBeAbsent()
+})
+
 it("reports a refused write, then retries the original unformatted value", () => {
 	const writes: string[] = []
 	return run(Effect.gen(function* () {
@@ -82,6 +103,8 @@ it("reports a refused write, then retries the original unformatted value", () =>
 		yield* app.fire(button("Copy number"), "press", press)
 		yield* app.expect(button("Copied")).toExist()
 		yield* app.expect(role("alert")).toBeAbsent()
+		app.root.setProps({ width: 640, delegated: false })
+		yield* app.expect(button("Copied")).toExist()
 		expect(writes).toEqual(["10482", "10482"])
 	}).pipe(Effect.provide(clipboardLayer((text) => {
 		writes.push(text)
