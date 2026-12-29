@@ -3,6 +3,7 @@ import type { Html } from "effect/ui/html"
 import * as stylex from "@stylexjs/stylex"
 import { Effect, Queue, Schema, Stream } from "effect"
 import { Button } from "../Button.ts"
+import { rowLimits } from "./RepeatingFields.core.ts"
 import { formatCount } from "../domain/Format.ts"
 import { type Style, sx, visuallyHidden } from "../Sx.ts"
 import { color, corner, elevation, font, motion, space, density, weight, stroke, state } from "../tokens.stylex.ts"
@@ -349,9 +350,7 @@ export const RepeatingFields = <M, R extends { readonly id: string }, C extends 
 	h: Html.H<M>,
 	options: RepeatingFieldsOptions<M, R, C>,
 ) => {
-	const min = options.min ?? 0
-	const count = options.rows.length
-	const full = options.max !== undefined && count >= options.max
+	const { min, count, full } = rowLimits(options)
 	const reorder = options.onMove !== undefined && count > 1 && options.disabled !== true
 	const instructions = `${options.id}-reorder-help`
 	return h.fieldset

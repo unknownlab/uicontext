@@ -156,7 +156,7 @@ These preliminary ranges are cumulative engineering effort, not deadlines. Do no
 <details>
 <summary>131 user tasks, host constraints and test evidence</summary>
 
-Initial snapshot: `61e2a780c`, 966 registry items. With `form-tui`, grouped choices, feedback controls, Transfer List, key hints, searchable choices and trees, the registry has 999 items. The full catalog now has 238 Native, 55 Desktop and 47 TUI views; the baseline above is historical. This is the first pass for [phases 01–04](#multiplatform-roadmap), not a release checklist. The 131 tasks include file controls from the Forms catalog; implementation of those belongs to phase 05.
+Initial snapshot: `61e2a780c`, 966 registry items. With `form-tui`, grouped choices, feedback controls, Transfer List, key hints, searchable choices, trees and form navigation, the registry has 1,011 items. The full catalog now has 238 Native, 60 Desktop and 51 TUI views; the baseline above is historical. This is the first pass for [phases 01–04](#multiplatform-roadmap), not a release checklist. The 131 tasks include file controls from the Forms catalog; implementation of those belongs to phase 05.
 
 ### Start with the form journey
 
@@ -288,9 +288,9 @@ These are selected passing cases, not a complete test index. Browser references 
 | Task key | User task | W | N | D | T | Gap or next check |
 | --- | --- | --- | --- | --- | --- | --- |
 | `form` | Validate and submit fields | V F | P A L | P L | V T | `form-tui` binds string editors to `form-core`. Pass `formItems(...).items` to `actionKeys`, call `focusError` after refusal and pass the measured pane height to `Form`. Check mixed controls and delayed responses next. |
-| `form-layout` | Review unsaved changes | V F | P | M | M | Keep save actions reachable above the keyboard and guard navigation. |
-| `repeating-fields` | Add and reorder rows | V F | P | M | M | Preserve errors by row identity and transfer focus after removal. |
-| `form-wizard` | Resume a multi-step draft | V F | P A | M | M | Keep an errored step editable and restore skipped steps correctly. |
+| `form-layout` | Review unsaved changes | V F | P | P | P | Keep save actions reachable above the keyboard and guard navigation. |
+| `repeating-fields` | Add and reorder rows | V F | P | P | P | Preserve errors by row identity and transfer focus after removal. |
+| `form-wizard` | Resume a multi-step draft | V F | P A | P | P | Keep an errored step editable and restore skipped steps correctly. |
 | `date-field` | Type a calendar day | V D | P | P | P R | Distinguish invalid from clear. Fabric uses text drafts rather than DOM segments. |
 | `date-picker` | Choose a calendar day | V D | P N | P R | M | Cancel typed search without overwriting the field. TUI date-field-tui is entry only. |
 | `recurrence-editor` | Schedule repeating events | P | M | M | M | Check end conditions and month boundaries through a clock change. |
@@ -343,8 +343,8 @@ These are selected passing cases, not a complete test index. Browser references 
 | `sidebar-customizer` | Arrange navigation links | P | P | M | M | Offer non-drag ordering and preserve a route back to hidden links. |
 | `search` | Reopen a recent result | P | P | M | M | Clear stale suggestions and keep history scoped to the current account. |
 | `pagination` | Move between result pages | P | P | P | V T | Handle unknown totals and focus after the last page disappears. |
-| `show-more` | Reveal additional rows | P | P | M | P T | Prevent duplicate requests and keep the first new row reachable. |
-| `stepper` | Find the current setup step | P | P | M | M | Distinguish current, failed and complete without relying on color. |
+| `show-more` | Reveal additional rows | P | P | P | P T | Prevent duplicate requests and keep the first new row reachable. |
+| `stepper` | Find the current setup step | P | P | P | P | Distinguish current, failed and complete without relying on color. |
 | `navigation-menu` | Follow grouped links | P | M | P | M | Check nested dismissal and the current destination in RTL. |
 | `split-view` | Read list and detail together | P | P | P | M | Return to the selected row when panes stack. |
 | `resizable-panels` | Resize adjacent panes | P | M | P B | M | Clamp sizes and keep editors mounted during fold and restore. |

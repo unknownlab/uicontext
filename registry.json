@@ -15775,6 +15775,11 @@
           "target": "~/src/ui/uicontext/components/domain/Format.ts"
         },
         {
+          "path": "src/forms/RepeatingFields.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/forms/RepeatingFields.core.ts"
+        },
+        {
           "path": "src/forms/RepeatingFields.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/forms/RepeatingFields.ts"
@@ -15793,6 +15798,11 @@
           "path": "src/locale/en/count.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/lineItems.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/lineItems.ts"
         },
         {
           "path": "src/locale/en/locale.ts",
@@ -58730,14 +58740,29 @@
           "target": "~/src/ui/uicontext/components/forms/Form.ts"
         },
         {
+          "path": "src/forms/FormLayout.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/forms/FormLayout.core.ts"
+        },
+        {
           "path": "src/forms/FormLayout.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/forms/FormLayout.ts"
         },
         {
+          "path": "src/forms/RepeatingFields.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/forms/RepeatingFields.core.ts"
+        },
+        {
           "path": "src/forms/RepeatingFields.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/forms/RepeatingFields.ts"
+        },
+        {
+          "path": "src/forms/StepNavigation.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/forms/StepNavigation.ts"
         },
         {
           "path": "src/forms/Wizard.core.ts",
@@ -76330,10 +76355,66 @@
       ]
     },
     {
+      "name": "repeating-fields-core",
+      "type": "registry:item",
+      "title": "Repeating Fields core",
+      "description": "The repeating fields's Model, messages and update, with no host: write a view for any host.",
+      "dependencies": [
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/forms/RepeatingFields.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/forms/RepeatingFields.core.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/lineItems.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/lineItems.ts"
+        },
+        {
+          "path": "src/locale/en/repeatingFields.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/repeatingFields.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        }
+      ]
+    },
+    {
       "name": "repeating-fields-native",
       "type": "registry:item",
       "title": "Repeating Fields for Effect UI Native",
-      "description": "The repeating fields for Effect UI Native: the native view, in the browser's options and tokens.",
+      "description": "The repeating fields for Effect UI Native: its core and a native view.",
       "dependencies": [
         "@effect/ui-native@4.2.2",
         "effect@4.2.2"
@@ -76355,9 +76436,19 @@
           "target": "~/src/ui/uicontext/components/domain/Format.ts"
         },
         {
+          "path": "src/forms/RepeatingFields.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/forms/RepeatingFields.core.ts"
+        },
+        {
           "path": "src/locale/en/count.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/lineItems.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/lineItems.ts"
         },
         {
           "path": "src/locale/en/repeatingFields.ts",
@@ -76413,6 +76504,191 @@
           "path": "src/variants.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/variants.ts"
+        }
+      ]
+    },
+    {
+      "name": "repeating-fields-desktop",
+      "type": "registry:item",
+      "title": "Repeating Fields for Effect UI Native on desktop",
+      "description": "The repeating fields for Effect UI Native on desktop: its core and a desktop view.",
+      "dependencies": [
+        "@effect/ui-native@4.2.2",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/forms/RepeatingFields.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/forms/RepeatingFields.core.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/lineItems.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/lineItems.ts"
+        },
+        {
+          "path": "src/locale/en/repeatingFields.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/repeatingFields.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/native/AccessibilityState.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/AccessibilityState.ts"
+        },
+        {
+          "path": "src/native/Button.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Button.ts"
+        },
+        {
+          "path": "src/native/RepeatingFields.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/RepeatingFields.ts"
+        },
+        {
+          "path": "src/native/Theme.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Theme.ts"
+        },
+        {
+          "path": "src/native/desktop/Button.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/Button.ts"
+        },
+        {
+          "path": "src/native/desktop/RepeatingFields.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/RepeatingFields.ts"
+        },
+        {
+          "path": "src/native/tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/tokens.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
+        },
+        {
+          "path": "src/variants.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/variants.ts"
+        }
+      ]
+    },
+    {
+      "name": "repeating-fields-tui",
+      "type": "registry:item",
+      "title": "Repeating Fields in the terminal",
+      "description": "The repeating fields in the terminal: its core and a terminal view.",
+      "dependencies": [
+        "@effect/ui-opentui@4.2.2",
+        "@opentui/core@0.9.12",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/forms/RepeatingFields.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/forms/RepeatingFields.core.ts"
+        },
+        {
+          "path": "src/layout/Focus.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/layout/Focus.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/lineItems.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/lineItems.ts"
+        },
+        {
+          "path": "src/locale/en/repeatingFields.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/repeatingFields.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/tui/Actions.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Actions.ts"
+        },
+        {
+          "path": "src/tui/RepeatingFields.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/RepeatingFields.ts"
+        },
+        {
+          "path": "src/tui/tone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/tone.ts"
         }
       ]
     },
@@ -77604,6 +77880,108 @@
           "path": "src/native/Theme.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Theme.ts"
+        },
+        {
+          "path": "src/native/tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/tokens.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
+        },
+        {
+          "path": "src/variants.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/variants.ts"
+        }
+      ]
+    },
+    {
+      "name": "show-more-desktop",
+      "type": "registry:item",
+      "title": "Show More for Effect UI Native on desktop",
+      "description": "The show more for Effect UI Native on desktop: the desktop view, in the browser's options and tokens.",
+      "dependencies": [
+        "@effect/ui-native@4.2.2",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/domain/More.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/More.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/showMore.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/showMore.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/native/AccessibilityState.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/AccessibilityState.ts"
+        },
+        {
+          "path": "src/native/Button.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Button.ts"
+        },
+        {
+          "path": "src/native/ShowMore.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/ShowMore.ts"
+        },
+        {
+          "path": "src/native/Theme.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Theme.ts"
+        },
+        {
+          "path": "src/native/desktop/Button.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/Button.ts"
+        },
+        {
+          "path": "src/native/desktop/ShowMore.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/ShowMore.ts"
         },
         {
           "path": "src/native/tokens.ts",
@@ -93881,10 +94259,36 @@
       ]
     },
     {
+      "name": "stepper-core",
+      "type": "registry:item",
+      "title": "Stepper core",
+      "description": "The stepper's Model, messages and update, with no host: write a view for any host.",
+      "dependencies": [
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/Stepper.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/Stepper.core.ts"
+        }
+      ]
+    },
+    {
       "name": "stepper-native",
       "type": "registry:item",
       "title": "Stepper for Effect UI Native",
-      "description": "The stepper for Effect UI Native: the native view, in the browser's options and tokens.",
+      "description": "The stepper for Effect UI Native: its core and a native view.",
       "dependencies": [
         "@effect/ui-native@4.2.2",
         "effect@4.2.2",
@@ -93995,6 +94399,206 @@
           "path": "src/theme/key.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/theme/key.ts"
+        }
+      ]
+    },
+    {
+      "name": "stepper-desktop",
+      "type": "registry:item",
+      "title": "Stepper for Effect UI Native on desktop",
+      "description": "The stepper for Effect UI Native on desktop: its core and a desktop view.",
+      "dependencies": [
+        "@effect/ui-native@4.2.2",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/Stepper.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/Stepper.core.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/forms/StepNavigation.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/forms/StepNavigation.ts"
+        },
+        {
+          "path": "src/forms/Wizard.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/forms/Wizard.core.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/stepper.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/stepper.ts"
+        },
+        {
+          "path": "src/locale/en/wizard.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/wizard.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/native/AccessibilityState.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/AccessibilityState.ts"
+        },
+        {
+          "path": "src/native/Button.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Button.ts"
+        },
+        {
+          "path": "src/native/Theme.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Theme.ts"
+        },
+        {
+          "path": "src/native/desktop/Button.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/Button.ts"
+        },
+        {
+          "path": "src/native/desktop/Stepper.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/Stepper.ts"
+        },
+        {
+          "path": "src/native/tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/tokens.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
+        },
+        {
+          "path": "src/variants.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/variants.ts"
+        }
+      ]
+    },
+    {
+      "name": "stepper-tui",
+      "type": "registry:item",
+      "title": "Stepper in the terminal",
+      "description": "The stepper in the terminal: its core and a terminal view.",
+      "dependencies": [
+        "@effect/ui-opentui@4.2.2",
+        "@opentui/core@0.9.12",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/Stepper.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/Stepper.core.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/forms/StepNavigation.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/forms/StepNavigation.ts"
+        },
+        {
+          "path": "src/forms/Wizard.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/forms/Wizard.core.ts"
+        },
+        {
+          "path": "src/layout/Focus.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/layout/Focus.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/stepper.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/stepper.ts"
+        },
+        {
+          "path": "src/locale/en/wizard.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/wizard.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/tui/Actions.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Actions.ts"
+        },
+        {
+          "path": "src/tui/Stepper.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Stepper.ts"
+        },
+        {
+          "path": "src/tui/tone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/tone.ts"
         }
       ]
     },
@@ -117460,10 +118064,66 @@
       ]
     },
     {
+      "name": "form-layout-core",
+      "type": "registry:item",
+      "title": "Form Layout core",
+      "description": "The form layout's Model, messages and update, with no host: write a view for any host.",
+      "dependencies": [
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/forms/Form.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/forms/Form.core.ts"
+        },
+        {
+          "path": "src/forms/FormLayout.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/forms/FormLayout.core.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/formLayout.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/formLayout.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        }
+      ]
+    },
+    {
       "name": "form-layout-native",
       "type": "registry:item",
       "title": "Form Layout for Effect UI Native",
-      "description": "The form layout for Effect UI Native: the native view, in the browser's options and tokens.",
+      "description": "The form layout for Effect UI Native: its core and a native view.",
       "dependencies": [
         "@effect/ui-native@4.2.2",
         "effect@4.2.2"
@@ -117493,6 +118153,11 @@
           "path": "src/forms/Form.core.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/forms/Form.core.ts"
+        },
+        {
+          "path": "src/forms/FormLayout.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/forms/FormLayout.core.ts"
         },
         {
           "path": "src/layout/key.ts",
@@ -117593,6 +118258,256 @@
           "path": "src/variants.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/variants.ts"
+        }
+      ]
+    },
+    {
+      "name": "form-layout-desktop",
+      "type": "registry:item",
+      "title": "Form Layout for Effect UI Native on desktop",
+      "description": "The form layout for Effect UI Native on desktop: its core and a desktop view.",
+      "dependencies": [
+        "@effect/ui-native@4.2.2",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/direction/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/direction/key.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/forms/Form.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/forms/Form.core.ts"
+        },
+        {
+          "path": "src/forms/FormLayout.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/forms/FormLayout.core.ts"
+        },
+        {
+          "path": "src/layout/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/layout/key.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/dialog.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/dialog.ts"
+        },
+        {
+          "path": "src/locale/en/formLayout.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/formLayout.ts"
+        },
+        {
+          "path": "src/locale/en/sheet.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/sheet.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/native/AccessibilityState.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/AccessibilityState.ts"
+        },
+        {
+          "path": "src/native/BarActions.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/BarActions.ts"
+        },
+        {
+          "path": "src/native/Button.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Button.ts"
+        },
+        {
+          "path": "src/native/Dialog.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Dialog.ts"
+        },
+        {
+          "path": "src/native/Direction.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Direction.ts"
+        },
+        {
+          "path": "src/native/FormLayout.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FormLayout.ts"
+        },
+        {
+          "path": "src/native/Layout.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Layout.ts"
+        },
+        {
+          "path": "src/native/Sheet.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Sheet.ts"
+        },
+        {
+          "path": "src/native/Theme.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Theme.ts"
+        },
+        {
+          "path": "src/native/desktop/Button.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/Button.ts"
+        },
+        {
+          "path": "src/native/desktop/Dialog.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/Dialog.ts"
+        },
+        {
+          "path": "src/native/desktop/FormLayout.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/FormLayout.ts"
+        },
+        {
+          "path": "src/native/desktop/Keys.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/Keys.ts"
+        },
+        {
+          "path": "src/native/desktop/Overlay.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/Overlay.ts"
+        },
+        {
+          "path": "src/native/desktop/Reveal.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/Reveal.ts"
+        },
+        {
+          "path": "src/native/tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/tokens.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
+        },
+        {
+          "path": "src/variants.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/variants.ts"
+        }
+      ]
+    },
+    {
+      "name": "form-layout-tui",
+      "type": "registry:item",
+      "title": "Form Layout in the terminal",
+      "description": "The form layout in the terminal: its core and a terminal view.",
+      "dependencies": [
+        "@effect/ui-opentui@4.2.2",
+        "@opentui/core@0.9.12",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/forms/Form.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/forms/Form.core.ts"
+        },
+        {
+          "path": "src/forms/FormLayout.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/forms/FormLayout.core.ts"
+        },
+        {
+          "path": "src/layout/Focus.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/layout/Focus.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/formLayout.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/formLayout.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/tui/Actions.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Actions.ts"
+        },
+        {
+          "path": "src/tui/FormLayout.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/FormLayout.ts"
+        },
+        {
+          "path": "src/tui/tone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/tone.ts"
         }
       ]
     },
@@ -117832,6 +118747,216 @@
           "path": "src/variants.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/variants.ts"
+        }
+      ]
+    },
+    {
+      "name": "form-wizard-desktop",
+      "type": "registry:item",
+      "title": "Form Wizard for Effect UI Native on desktop",
+      "description": "The form wizard for Effect UI Native on desktop: its core and a desktop view.",
+      "dependencies": [
+        "@effect/ui-native@4.2.2",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/Stepper.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/Stepper.core.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/forms/StepNavigation.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/forms/StepNavigation.ts"
+        },
+        {
+          "path": "src/forms/Wizard.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/forms/Wizard.core.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/stepper.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/stepper.ts"
+        },
+        {
+          "path": "src/locale/en/wizard.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/wizard.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/native/AccessibilityState.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/AccessibilityState.ts"
+        },
+        {
+          "path": "src/native/Button.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Button.ts"
+        },
+        {
+          "path": "src/native/Theme.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Theme.ts"
+        },
+        {
+          "path": "src/native/desktop/Button.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/Button.ts"
+        },
+        {
+          "path": "src/native/desktop/Stepper.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/Stepper.ts"
+        },
+        {
+          "path": "src/native/desktop/Wizard.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/Wizard.ts"
+        },
+        {
+          "path": "src/native/tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/tokens.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
+        },
+        {
+          "path": "src/variants.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/variants.ts"
+        }
+      ]
+    },
+    {
+      "name": "form-wizard-tui",
+      "type": "registry:item",
+      "title": "Form Wizard in the terminal",
+      "description": "The form wizard in the terminal: its core and a terminal view.",
+      "dependencies": [
+        "@effect/ui-opentui@4.2.2",
+        "@opentui/core@0.9.12",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/Stepper.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/Stepper.core.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/forms/StepNavigation.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/forms/StepNavigation.ts"
+        },
+        {
+          "path": "src/forms/Wizard.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/forms/Wizard.core.ts"
+        },
+        {
+          "path": "src/layout/Focus.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/layout/Focus.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/stepper.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/stepper.ts"
+        },
+        {
+          "path": "src/locale/en/wizard.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/wizard.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/tui/Actions.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Actions.ts"
+        },
+        {
+          "path": "src/tui/Stepper.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Stepper.ts"
+        },
+        {
+          "path": "src/tui/Wizard.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Wizard.ts"
+        },
+        {
+          "path": "src/tui/tone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/tone.ts"
         }
       ]
     },
