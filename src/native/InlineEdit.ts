@@ -6,6 +6,7 @@ import { dialogLabels } from "../locale/en/dialog.ts"
 import { tableLabels } from "../locale/en/table.ts"
 import { inlineEditLabels } from "../locale/en/inlineEdit.ts"
 import { Button } from "./Button.ts"
+import { fieldRef, focusField } from "./Form.ts"
 import { TextField } from "./TextField.ts"
 import { themeOf } from "./Theme.ts"
 
@@ -20,11 +21,14 @@ interface Field {
 	readonly onChange: (value: string) => Message
 	readonly onSubmit: Message
 	readonly onKey: (key: string) => Message | undefined
-	readonly autoFocus: true
+	readonly inputRef: ReturnType<typeof fieldRef>
 }
 
 /** Explicit cancellation must not race a blur caused by pressing the cancel button. */
 export const inlineEditor = (button: typeof Button, input: (h: Native.H<Message>, field: Field) => Native.NoTextInput<Message>) => Native.component(InlineEditLogic).make({
+	// Fabric may recycle a mounted input when a button is replaced beside another field.
+	// Resolve the new editor in this component's ref scope, not by its translated label.
+	update: { ClickedText: ($) => $.model.editing ? $.run(focusField("inline", "draft")) : $.model },
 	view: (h, model) => {
 		const props = h.props
 		const theme = themeOf(h)
@@ -35,7 +39,7 @@ export const inlineEditor = (button: typeof Button, input: (h: Native.H<Message>
 		const save = Msg.PressedKey({ key: "Enter" })
 		const cancel = Msg.PressedKey({ key: "Escape" })
 		return h.view.style({ gap: theme.space.xs }).children(
-			input(h, { id: props.label, label: props.label, placeholder: props.placeholder, value: model.draft, autoFocus: true,
+			input(h, { id: props.label, label: props.label, placeholder: props.placeholder, value: model.draft, inputRef: fieldRef("inline", "draft"),
 				onChange: (value) => Msg.UpdatedDraft({ value }), onSubmit: save, onKey: (key) => key === "Escape" ? cancel : undefined }),
 			h.view.style({ flexDirection: "row", flexWrap: "wrap", gap: theme.space.xs }).children(
 				button(h, { label: t(h, "filter.save"), size: "sm", onPress: save }),

@@ -98362,6 +98362,11 @@
           "target": "~/src/ui/uicontext/components/domain/Format.ts"
         },
         {
+          "path": "src/forms/Form.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/forms/Form.core.ts"
+        },
+        {
           "path": "src/locale/en/count.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/locale/en/count.ts"
@@ -98415,6 +98420,11 @@
           "path": "src/native/FieldName.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/FieldName.ts"
+        },
+        {
+          "path": "src/native/Form.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Form.ts"
         },
         {
           "path": "src/native/InlineEdit.ts",
@@ -98484,6 +98494,11 @@
           "target": "~/src/ui/uicontext/components/domain/Format.ts"
         },
         {
+          "path": "src/forms/Form.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/forms/Form.core.ts"
+        },
+        {
           "path": "src/locale/en/count.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/locale/en/count.ts"
@@ -98537,6 +98552,11 @@
           "path": "src/native/FieldName.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/FieldName.ts"
+        },
+        {
+          "path": "src/native/Form.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Form.ts"
         },
         {
           "path": "src/native/InlineEdit.ts",

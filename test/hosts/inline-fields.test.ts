@@ -1,4 +1,8 @@
 import { expect, it } from "vitest"
+import { Story } from "effect/ui/testing"
+import { InlineEdit } from "../../src/native/InlineEdit.ts"
+import { focusField } from "../../src/native/Form.ts"
+import { DesktopInlineEdit } from "../../src/native/desktop/InlineEdit.ts"
 import type { InputGroup } from "../../src/FormControls.ts"
 import { editStep, idleEdit, InlineEditMessage as Edit } from "../../src/InlineEdit.core.ts"
 import { emptyTags, tagStep, TagInputMessage as Tag } from "../../src/TagInput.core.ts"
@@ -10,6 +14,18 @@ import { type Accepts, parity } from "./native.ts"
 parity<Accepts<InputGroupOptions, Omit<Parameters<typeof InputGroup>[1], "style">>>(true)
 
 const props = { label: "Project", value: "Old" }
+it.each([InlineEdit, DesktopInlineEdit])("requests focus in the newly opened inline field only", (component) => {
+	const session = Story.start(component, props)
+	session.send(Edit.ClickedText())
+	expect(session.current.pending).toMatchObject([{ command: { name: "NativeForm.Focus", args: { form: "inline", path: "draft" } } }])
+	session.keepPending(focusField("inline", "draft")).send(Edit.UpdatedDraft({ value: "Discard me" }))
+	session.send(Edit.PressedKey({ key: "Escape" }))
+	expect(session.model).toEqual(idleEdit)
+	const locked = Story.start(component, { ...props, disabled: true })
+	locked.send(Edit.ClickedText())
+	expect(locked.current.pending).toEqual([])
+})
+
 const start = editStep(props, idleEdit, Edit.ClickedText()).state
 const draft = editStep(props, start, Edit.UpdatedDraft({ value: " New " })).state
 it("commits once across Enter and blur; cancellation and disabling discard a draft", () => {
