@@ -11222,6 +11222,11 @@
           "target": "~/src/ui/uicontext/components/Emit.ts"
         },
         {
+          "path": "src/Kbd.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/Kbd.core.ts"
+        },
+        {
           "path": "src/Kbd.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/Kbd.ts"
@@ -11397,6 +11402,16 @@
           "path": "src/Emit.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/Emit.ts"
+        },
+        {
+          "path": "src/Kbd.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/Kbd.core.ts"
+        },
+        {
+          "path": "src/KeyHints.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/KeyHints.core.ts"
         },
         {
           "path": "src/KeyHints.ts",
@@ -56170,6 +56185,11 @@
           "target": "~/src/ui/uicontext/components/JsonViewer.ts"
         },
         {
+          "path": "src/Kbd.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/Kbd.core.ts"
+        },
+        {
           "path": "src/Kbd.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/Kbd.ts"
@@ -56183,6 +56203,11 @@
           "path": "src/KeptDraft.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/KeptDraft.ts"
+        },
+        {
+          "path": "src/KeyHints.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/KeyHints.core.ts"
         },
         {
           "path": "src/KeyHints.ts",
@@ -73781,6 +73806,424 @@
           "path": "src/variants.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/variants.ts"
+        }
+      ]
+    },
+    {
+      "name": "kbd-core",
+      "type": "registry:item",
+      "title": "Kbd core",
+      "description": "The kbd's Model, messages and update, with no host: write a view for any host.",
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/Kbd.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/Kbd.core.ts"
+        }
+      ]
+    },
+    {
+      "name": "kbd-native",
+      "type": "registry:item",
+      "title": "Kbd for Effect UI Native",
+      "description": "The kbd for Effect UI Native: its core and a native view.",
+      "dependencies": [
+        "@effect/ui-native@4.2.2",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/Kbd.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/Kbd.core.ts"
+        },
+        {
+          "path": "src/native/Kbd.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Kbd.ts"
+        },
+        {
+          "path": "src/native/Theme.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Theme.ts"
+        },
+        {
+          "path": "src/native/tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/tokens.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
+        }
+      ]
+    },
+    {
+      "name": "kbd-desktop",
+      "type": "registry:item",
+      "title": "Kbd for Effect UI Native on desktop",
+      "description": "The kbd for Effect UI Native on desktop: its core and a desktop view.",
+      "dependencies": [
+        "@effect/ui-native@4.2.2",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/Kbd.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/Kbd.core.ts"
+        },
+        {
+          "path": "src/native/Kbd.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Kbd.ts"
+        },
+        {
+          "path": "src/native/Theme.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Theme.ts"
+        },
+        {
+          "path": "src/native/desktop/Kbd.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/Kbd.ts"
+        },
+        {
+          "path": "src/native/tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/tokens.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
+        }
+      ]
+    },
+    {
+      "name": "kbd-tui",
+      "type": "registry:item",
+      "title": "Kbd in the terminal",
+      "description": "The kbd in the terminal: its core and a terminal view.",
+      "dependencies": [
+        "@effect/ui-opentui@4.2.2",
+        "@opentui/core@0.9.12"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/Kbd.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/Kbd.core.ts"
+        },
+        {
+          "path": "src/tui/Kbd.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Kbd.ts"
+        },
+        {
+          "path": "src/tui/tone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/tone.ts"
+        }
+      ]
+    },
+    {
+      "name": "key-hints-core",
+      "type": "registry:item",
+      "title": "Key Hints core",
+      "description": "The key hints's Model, messages and update, with no host: write a view for any host.",
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/Kbd.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/Kbd.core.ts"
+        },
+        {
+          "path": "src/KeyHints.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/KeyHints.core.ts"
+        }
+      ]
+    },
+    {
+      "name": "key-hints-native",
+      "type": "registry:item",
+      "title": "Key Hints for Effect UI Native",
+      "description": "The key hints for Effect UI Native: its core and a native view.",
+      "dependencies": [
+        "@effect/ui-native@4.2.2",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/Kbd.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/Kbd.core.ts"
+        },
+        {
+          "path": "src/KeyHints.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/KeyHints.core.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/keyHints.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/keyHints.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/native/Kbd.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Kbd.ts"
+        },
+        {
+          "path": "src/native/KeyHints.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/KeyHints.ts"
+        },
+        {
+          "path": "src/native/Theme.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Theme.ts"
+        },
+        {
+          "path": "src/native/tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/tokens.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
+        }
+      ]
+    },
+    {
+      "name": "key-hints-desktop",
+      "type": "registry:item",
+      "title": "Key Hints for Effect UI Native on desktop",
+      "description": "The key hints for Effect UI Native on desktop: its core and a desktop view.",
+      "dependencies": [
+        "@effect/ui-native@4.2.2",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/Kbd.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/Kbd.core.ts"
+        },
+        {
+          "path": "src/KeyHints.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/KeyHints.core.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/keyHints.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/keyHints.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/native/Kbd.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Kbd.ts"
+        },
+        {
+          "path": "src/native/KeyHints.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/KeyHints.ts"
+        },
+        {
+          "path": "src/native/Theme.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Theme.ts"
+        },
+        {
+          "path": "src/native/desktop/KeyHints.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/KeyHints.ts"
+        },
+        {
+          "path": "src/native/tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/tokens.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
+        }
+      ]
+    },
+    {
+      "name": "key-hints-tui",
+      "type": "registry:item",
+      "title": "Key Hints in the terminal",
+      "description": "The key hints in the terminal: its core and a terminal view.",
+      "dependencies": [
+        "@effect/ui-opentui@4.2.2",
+        "@opentui/core@0.9.12"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/Kbd.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/Kbd.core.ts"
+        },
+        {
+          "path": "src/KeyHints.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/KeyHints.core.ts"
+        },
+        {
+          "path": "src/tui/KeyHints.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/KeyHints.ts"
+        },
+        {
+          "path": "src/tui/tone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/tone.ts"
         }
       ]
     },

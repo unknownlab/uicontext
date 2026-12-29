@@ -156,7 +156,7 @@ These preliminary ranges are cumulative engineering effort, not deadlines. Do no
 <details>
 <summary>131 user tasks, host constraints and test evidence</summary>
 
-Initial snapshot: `61e2a780c`, 966 registry items. With `form-tui`, grouped choices, feedback controls and Transfer List, the registry has 982 items. The full catalog now has 235 Native, 51 Desktop and 40 TUI views; the baseline above is historical. This is the first pass for [phases 01–04](#multiplatform-roadmap), not a release checklist. The 131 tasks include file controls from the Forms catalog; implementation of those belongs to phase 05.
+Initial snapshot: `61e2a780c`, 966 registry items. With `form-tui`, grouped choices, feedback controls, Transfer List and key hints, the registry has 990 items. The full catalog now has 237 Native, 53 Desktop and 42 TUI views; the baseline above is historical. This is the first pass for [phases 01–04](#multiplatform-roadmap), not a release checklist. The 131 tasks include file controls from the Forms catalog; implementation of those belongs to phase 05.
 
 ### Start with the form journey
 
@@ -171,7 +171,7 @@ Start with focus and labels (01), then busy and disabled actions and scroll reve
 
 ### Reading the tables
 
-**Task key** is the exact Web registry name. Append `-native`, `-desktop` or `-tui` for N, D or T when a view exists. W means Web. A core is not a view. Counts of named views are 131 / 96 / 49 / 33. The last column is an outstanding check or known constraint, not a list of reproduced defects.
+**Task key** is the exact Web registry name. Append `-native`, `-desktop` or `-tui` for N, D or T when a view exists. W means Web. A core is not a view. Counts of named views are 131 / 98 / 51 / 35. The last column is an outstanding check or known constraint, not a list of reproduced defects.
 
 - **P** partial: named source, but the task lacks full interaction evidence here. Without a reference the only evidence credited is the `registry.json` source listing, not a passing test.
 - **M** missing: no matching installable view or established substitute. The task itself is the gap. This does not rule out application-specific compositions.
@@ -241,9 +241,9 @@ These are selected passing cases, not a complete test index. Browser references 
 | `switch` | Enable a preference | P | P | P | P T | Keep the name stable and roll back rejected changes. |
 | `radio-group` | Pick exactly one option | P | P N | P | P T | Skip disabled rows and expose the group name and current choice. |
 | `segmented-control` | Switch between modes | P | P N | P | P T | Keep long labels and counts distinct at narrow widths. |
-| `kbd` | Read a key combination | P | M | M | M | Map modifier names to the host, including tablet keyboards. |
+| `kbd` | Read a key combination | P | P | P | P | The caller supplies the modifier convention. Check spoken keys with a tablet keyboard. |
 | `page-keys` | Invoke a page shortcut | P | M | M | M | Scope chords to the active pane; do not steal editor or modal keys. |
-| `key-hints` | Discover active shortcuts | P | M | M | M | Refresh hints on focus and input-device changes. |
+| `key-hints` | Discover active shortcuts | P | P | P | P | Display only. The owner tracks supported actions and sets `touch` for an external keyboard on Native. |
 | `badge` | Read a compact label | P | P | M | P T | Preserve text under truncation and low contrast. |
 | `sla-badge` | Spot a deadline breach | P | P | M | M | Check expiry boundaries, time zone and non-color urgency. |
 | `count-badge` | Read a total | P | P | M | M | Announce exact counts even when the visible value is capped. |

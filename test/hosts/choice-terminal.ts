@@ -9,6 +9,8 @@ import { Banner, bannerItems } from "../../src/tui/Banner.ts"
 import { ButtonGroup, buttonItems } from "../../src/tui/ButtonGroup.ts"
 import { CheckboxGroup, checkboxItems } from "../../src/tui/CheckboxGroup.ts"
 import { FavoriteButton, type FavoriteItem } from "../../src/tui/FavoriteButton.ts"
+import { Kbd } from "../../src/tui/Kbd.ts"
+import { KeyHints } from "../../src/tui/KeyHints.ts"
 import { Measure } from "../../src/tui/Measure.ts"
 import { SegmentedControl, segmentItems } from "../../src/tui/SegmentedControl.ts"
 import { Thumbs, thumbItems } from "../../src/tui/Thumbs.ts"
@@ -64,6 +66,8 @@ const Panel = OpenTui.component({ name: "TerminalChoicesPanel", message: Msg, mo
 			ButtonGroup(h, at(0), c.buttons), Toggle(h, at(1), c.pin), ToggleGroup(h, at(2), c.marks, m.width < 48 ? 1 : 3),
 			SegmentedControl(h, at(3), c.modes), CheckboxGroup(h, at(4), c.topics), FavoriteButton(h, at(5), c.star),
 			Thumbs(h, at(6), c.thumbs), m.banner && Banner(h, at(7), c.banner),
+			Kbd(h, "mod+shift+p"),
+			KeyHints(h, { hints: [{ keys: m.width < 48 ? ["up", "down"] : ["left", "right"], label: "Move" }, { keys: "enter", label: "Apply" }] }),
 		)
 	},
 })
@@ -82,6 +86,8 @@ await Effect.gen(function* () {
 	yield* app.render
 	yield* app.settle
 	assert.match(app.captureFrame(), /● Inbox 1\.234/u)
+	assert.match(app.captureFrame(), /Ctrl\+Shift\+P/u)
+	assert.match(app.captureFrame(), /←\/→ Move   Enter Apply/u)
 	yield* click("Sync")
 	assert.equal(state().result, "")
 	yield* app.pressArrow("right")
@@ -98,6 +104,7 @@ await Effect.gen(function* () {
 	yield* app.settle
 	assert.match(app.captureFrame(), /› \[●\] Italic/u)
 	assert.doesNotMatch(app.captureFrame(), /Bold/u)
+	assert.match(app.captureFrame(), /↑\/↓ Move   Enter Apply/u)
 	yield* app.pressArrow("up")
 	yield* app.pressEnter
 	assert.deepEqual(state().marks, ["i"])

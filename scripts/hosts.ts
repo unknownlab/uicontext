@@ -194,6 +194,8 @@ export const multiHost: Readonly<Record<string, MultiHostPiece>> = {
 	"arabic-labels": { title: "Arabic Labels", views: { native: ["src/locale/ar.ts", "src/native/Locale.ts"] } },
 	"phone-input": { title: "Phone Input", core: "src/PhoneInput.core.ts", views: { native: ["src/native/PhoneInput.ts"] }, props: "PhoneInputProps" },
 	"address-input": { title: "Address Input", core: "src/AddressInput.core.ts", views: { native: ["src/native/AddressInput.ts"] }, props: "AddressInputProps" },
+	kbd: { title: "Kbd", core: "src/Kbd.core.ts", views: { native: ["src/native/Kbd.ts"], desktop: ["src/native/desktop/Kbd.ts"], tui: ["src/tui/Kbd.ts"] } },
+	"key-hints": { title: "Key Hints", core: "src/KeyHints.core.ts", views: { native: ["src/native/KeyHints.ts"], desktop: ["src/native/desktop/KeyHints.ts"], tui: ["src/tui/KeyHints.ts"] } },
 	"transfer-list": { title: "Transfer List", core: "src/TransferList.core.ts", views: { native: ["src/native/TransferList.ts", "src/native/TransferPanels.ts"], desktop: ["src/native/desktop/TransferList.ts"], tui: ["src/tui/TransferList.ts"] }, props: "TransferListProps" },
 	"multi-select": { title: "Multi-Select", core: "src/MultiSelect.core.ts", views: { native: ["src/native/MultiSelect.ts"], desktop: ["src/native/desktop/MultiSelect.ts"], tui: ["src/tui/MultiSelect.ts"] }, props: "MultiSelectProps",
 		skips: { native: { name: "only a browser submits named form fields" } } },
@@ -946,8 +948,6 @@ export const nativeShared = ["src/native/AuthFrame.ts", "src/native/desktop/Keys
 export const webOnly: Readonly<Record<string, string>> = {
 	"app-setup": "the browser's build setup; native-setup is the phone's",
 	"cookie-consent": "an app asks for tracking through the platform, not a banner",
-	kbd: "a phone has no hardware keyboard to show keys for",
-	"key-hints": "a phone has no hardware keyboard to show keys for",
 	"page-keys": "a phone has no hardware keyboard to map",
 	"shortcut-editor": "a phone has no hardware keyboard to map",
 }

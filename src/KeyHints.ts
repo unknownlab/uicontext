@@ -1,12 +1,14 @@
 import type { View } from "effect/ui"
 import type { Html } from "effect/ui/html"
 import * as stylex from "@stylexjs/stylex"
-import { Kbd, spokenKeys } from "./Kbd.ts"
+import { Kbd } from "./Kbd.ts"
+import { alternatives, type KeyHint, spokenHint } from "./KeyHints.core.ts"
 import { type Style, sx, visuallyHidden } from "./Sx.ts"
 import { color, font, space, stroke } from "./tokens.stylex.ts"
 import { labels, localeSource } from "./Locale.ts"
 import { keyHintsLabels } from "./locale/en/keyHints.ts"
 
+export { type KeyHint, spokenHint } from "./KeyHints.core.ts"
 const { t } = labels(keyHintsLabels)
 
 // KeyHints: the strip of keys along the foot of a palette, a picker or a viewer: "↑ ↓ Move · ↵ Open ·
@@ -42,13 +44,6 @@ const styles = stylex.create({
 	keys: { display: "inline-flex", alignItems: "center", gap: space.xxs },
 })
 
-export interface KeyHint {
-	/** One key or combination ("enter", "mod+k"), or a list of keys that do the same thing (["up", "down"]). */
-	readonly keys: string | ReadonlyArray<string>
-	/** What they do: "Move", "Open", "Close". */
-	readonly label: string
-}
-
 export interface KeyHintsOptions {
 	/** The hints, in order. */
 	readonly hints: ReadonlyArray<KeyHint>
@@ -64,12 +59,6 @@ export interface KeyHintsOptions {
 	readonly mac?: boolean | undefined
 	readonly style?: Style | undefined
 }
-
-const alternatives = (keys: KeyHint["keys"]): ReadonlyArray<string> => (typeof keys === "string" ? [keys] : keys)
-
-/** "Up arrow or Down arrow: Move": a hint as a screen reader hears it. */
-export const spokenHint = (hint: KeyHint, options: { readonly mac?: boolean } = {}): string =>
-	`${alternatives(hint.keys).map((k) => spokenKeys(k, options)).join(" or ")}: ${hint.label}`
 
 /** A strip of keys and what they do, hidden on touch screens. */
 export const KeyHints = <M>(h: Html.H<M>, options: KeyHintsOptions): View.Content<M> => {
