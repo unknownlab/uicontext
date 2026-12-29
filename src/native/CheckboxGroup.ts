@@ -1,4 +1,5 @@
 import type * as Native from "@effect/ui-native/Native"
+import { type CheckboxChoice, checkboxSelection, toggledAll, toggledChoice } from "../domain/CheckboxGroup.ts"
 import { labels } from "../locale/labels.ts"
 import { checkboxGroupLabels } from "../locale/en/checkboxGroup.ts"
 import type { ControlTarget } from "./Theme.ts"
@@ -14,13 +15,7 @@ const { t } = labels(checkboxGroupLabels)
 //   CheckboxGroup(h, { legend: "Email me about", options, value: model.topics,
 //     onChange: (topics) => Msg.ChangedTopics({ topics }), all: "Everything" })
 
-export interface CheckboxChoice {
-	readonly value: string
-	readonly label: string
-	/** a line under the label: what turning it on does */
-	readonly description?: string | undefined
-	readonly disabled?: boolean | undefined
-}
+export type { CheckboxChoice } from "../domain/CheckboxGroup.ts"
 
 export interface CheckboxGroupOptions<M> {
 	/** names the group among others in the same view; needed for more than one */
@@ -47,14 +42,6 @@ export interface CheckboxGroupOptions<M> {
 	readonly testID?: string | undefined
 }
 
-/** The values on after turning `choice` on or off, in the options' order. */
-const toggledChoice = (options: ReadonlyArray<CheckboxChoice>, value: ReadonlyArray<string>, choice: string, on: boolean) =>
-	options.map((o) => o.value).filter((v) => (v === choice ? on : value.includes(v)))
-
-/** What the All checkbox turns on: every enabled choice, keeping disabled ones as they are; or none. */
-const toggledAll = (options: ReadonlyArray<CheckboxChoice>, value: ReadonlyArray<string>, on: boolean) =>
-	options.filter((o) => (o.disabled === true ? value.includes(o.value) : on)).map((o) => o.value)
-
 const styles = themed((t) => ({
 	group: { gap: t.space.xs },
 	legend: { ...t.type.control, color: t.color.fg },
@@ -70,11 +57,8 @@ const styles = themed((t) => ({
 export const CheckboxGroup = <M>(h: Native.H<M>, options: CheckboxGroupOptions<M>, target?: ControlTarget<M>) => {
 	const s = styles(themeOf(h))
 	const { value } = options
-	const enabled = options.options.filter((o) => o.disabled !== true && options.disabled !== true)
-	const onCount = options.options.filter((o) => value.includes(o.value)).length
-	const allOn = enabled.length > 0 && enabled.every((o) => value.includes(o.value))
-	const atMax = options.max !== undefined && onCount >= options.max
-	const error = options.showErrors === true && options.min !== undefined && onCount < options.min ? `Choose at least ${options.min}.` : undefined
+	const { onCount, allOn, allDisabled, atMax, minimum, locked } = checkboxSelection(options)
+	const error = minimum === undefined ? undefined : t(h, "checkboxGroup.minimum", { min: minimum })
 	const limit = options.max === undefined ? undefined : atMax ? t(h, "checkboxGroup.thatSMaxThe", { max: options.max }) : t(h, "checkboxGroup.upToMax", { max: options.max })
 	const group = h.view
 		.style(s.group)
@@ -92,7 +76,7 @@ export const CheckboxGroup = <M>(h: Native.H<M>, options: CheckboxGroupOptions<M
 						label: `${options.all}${t(h, "checkboxGroup.oncountOfLength", { onCount, length: options.options.length })}`,
 						checked: allOn,
 						indeterminate: !allOn && onCount > 0,
-						disabled: enabled.length === 0,
+						disabled: allDisabled,
 						onToggle: (on) => options.onChange(toggledAll(options.options, value, on && !allOn)),
 					}, target),
 				),
@@ -103,7 +87,7 @@ export const CheckboxGroup = <M>(h: Native.H<M>, options: CheckboxGroupOptions<M
 						key: o.value,
 						label: o.label,
 						checked,
-						disabled: options.disabled === true || o.disabled === true || (atMax && !checked),
+						disabled: locked(o),
 						...(o.description === undefined ? {} : { description: o.description }),
 						...(error === undefined ? {} : { invalid: true }),
 						onToggle: (on) => options.onChange(toggledChoice(options.options, value, o.value, on)),

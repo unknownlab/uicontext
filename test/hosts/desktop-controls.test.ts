@@ -4,6 +4,9 @@ import { UiSchema } from "effect/ui"
 import { Locator, Scene } from "effect/ui/testing"
 import { expect, it } from "vitest"
 import { DesktopActionToolbar } from "../../src/native/desktop/ActionToolbar.ts"
+import { DesktopBanner } from "../../src/native/desktop/Banner.ts"
+import { DesktopFavoriteButton } from "../../src/native/desktop/FavoriteButton.ts"
+import { DesktopThumbs } from "../../src/native/desktop/Thumbs.ts"
 import { DesktopButtonGroup } from "../../src/native/desktop/ButtonGroup.ts"
 import { DesktopCheckbox } from "../../src/native/desktop/Checkbox.ts"
 import { DesktopCheckboxGroup } from "../../src/native/desktop/CheckboxGroup.ts"
@@ -36,6 +39,10 @@ const Controls = Native.component({
 		const selected = model.value === "on"
 		const toggle = (on: boolean) => pick(on ? "on" : "off")
 		return h.view.children(
+			DesktopFavoriteButton(h, { on: selected, onPress: toggle(!selected), disabled }),
+			DesktopThumbs(h, { rating: model.value === "up" || model.value === "down" ? model.value : null,
+				onRate: (rating) => pick(rating ?? "clear"), disabled, ...hover }),
+			DesktopBanner(h, { title: "Save failed", tone: "danger", action: { label: "Retry", onPress: pick("retry") }, onDismiss: pick("dismiss") }),
 			DesktopSwitch(h, { label: "Sound", checked: selected, onToggle: toggle, disabled }),
 			DesktopCheckbox(h, { label: "Updates", checked: selected, indeterminate: model.value === "", disabled, onToggle: toggle, ...hover }),
 			DesktopCheckboxGroup(h, { legend: "Alerts", options: [{ label: "Push", value: "push" }, { label: "Email", value: "email" }],
@@ -60,7 +67,7 @@ const Controls = Native.component({
 
 it("exposes disabled and capped choices without turning them into focus stops", () => {
 	const s = Scene.start(Controls, { disabled: true })
-	for (const item of [role("switch"), check("Updates"), check("Push"), radio("Dark"), radio("Days"), button("Reset"), button("Bold"), button("Italic")]) {
+	for (const item of [role("switch"), check("Updates"), check("Push"), radio("Dark"), radio("Days"), button("Reset"), button("Bold"), button("Italic"), button("Helpful"), button("Not helpful"), button("Add to favorites")]) {
 		expect(s.get(item).props).toMatchObject({ focusable: false, cursor: "auto", accessibilityState: { disabled: true } })
 	}
 	expect(s.get(check("Email")).props).toMatchObject({ focusable: true, minHeight: desktop.control })
@@ -83,6 +90,29 @@ it("keeps controlled values, shortcuts, mixed states and tab panels on the point
 	s.fire(button("Archive"), "pointerEnter", {}).expect(Locator.text("View history")).toBeAbsent()
 	s.fire(button("Archive"), "press", press).expect(Locator.text("View history")).toExist()
 	expect(s.get(role("tabpanel", { name: "Recent" })).props?.accessibilityElementsHidden).toBe(true)
+})
+
+it("keeps star and rating names in sync and separates banner recovery from dismissal", () => {
+	const s = Scene.start(Controls, { disabled: false })
+	const value = () => Locator.textOf(s.get(Locator.testId("chosen")))
+	s.fire(button("Add to favorites"), "press", press)
+	expect(s.get(button("Remove from favorites")).props).toMatchObject({ focusable: true, accessibilityState: { selected: true } })
+	s.fire(button("Remove from favorites"), "press", press)
+	expect(value()).toBe("off")
+	s.fire(button("Helpful"), "pointerEnter", {})
+	expect(value()).toBe("off")
+	s.fire(button("Helpful"), "press", press)
+	expect(value()).toBe("up")
+	s.fire(button("Not helpful"), "press", press)
+	expect(s.get(button("Not helpful")).props).toMatchObject({ focusable: true, width: desktop.control, accessibilityState: { selected: true } })
+	s.fire(button("Not helpful"), "press", press)
+	expect(value()).toBe("clear")
+	s.expect(role("alert", { name: "Announcement: Save failed" })).toExist()
+	for (const name of ["Retry", "Dismiss"]) {
+		expect(s.get(button(name)).props).toMatchObject({ focusable: true, cursor: "pointer" })
+		s.fire(button(name), "press", press)
+		expect(value()).toBe(name.toLowerCase())
+	}
 })
 
 it("previews scores and colors without committing either value", () => {

@@ -1,6 +1,6 @@
 import { type OpenTui, OpenTuiSubscription } from "@effect/ui-opentui"
 import { type Block, type Focus, type Item, navigate, point } from "../layout/Focus.ts"
-import { tone } from "./tone.ts"
+import { tone, windowAround } from "./tone.ts"
 
 export { Focus, locate, navigate, point, start } from "../layout/Focus.ts"
 
@@ -56,6 +56,22 @@ export const Frame = <M, R = never>(h: OpenTui.H<M>, at: Cursor<M>, title: strin
 	return h.box.key(at.block).style({ border: true, flexDirection: "column", borderColor: active ? tone.accent : tone.line,
 		borderStyle: outside ? "double" : "rounded", minWidth: 0, minHeight: 0, overflow: "hidden" })
 		.title((outside ? "◆ " : "") + title).children(children)
+}
+
+export type Orientation = "horizontal" | "vertical"
+export const position = (index: number, orientation?: Orientation) =>
+	orientation === "vertical" ? { x: 0, y: index } : { x: index, y: 0 }
+
+/** Window only the painted items. Keep the full set in actionKeys so arrows can reveal more. */
+export const actionStrip = <M, A extends Action<M>>(h: OpenTui.H<M>, at: Cursor<M>, items: readonly A[],
+	draw: (item: A) => OpenTui.NoTextInput<M>, visible = items.length, initial?: string) => {
+	const saved = items.findIndex((item) => item.id === at.focus.last[at.block])
+	const index = saved < 0 ? Math.max(0, items.findIndex((item) => item.id === initial)) : saved
+	const { start, end } = windowAround(items.length, index, Math.max(1, visible))
+	const vertical = items.some((item) => item.y > 0)
+	return h.box.style({ flexDirection: vertical ? "column" : "row", minWidth: 0 }).children(
+		...items.slice(start, end).map((item) => h.box.key(item.id).style(vertical ? { height: 1 } : { flexGrow: 1, flexBasis: 0, minWidth: 0 }).children(draw(item))),
+	)
 }
 
 export const actionRow = <M>(h: OpenTui.H<M>, at: Cursor<M>, item: Action<M>, text: string) => {

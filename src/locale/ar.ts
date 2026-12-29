@@ -616,6 +616,7 @@ export const ar: Translation = {
 	"chart.noDataForThis": "لا بيانات لهذه الفترة.",
 	"chart.viewAsChart": "العرض كمخطط",
 	"chart.viewAsTable": "العرض كجدول",
+	"checkboxGroup.minimum": "اختر {min} على الأقل.",
 	"checkboxGroup.oncountOfLength": " · {onCount} من {length}",
 	"checkboxGroup.thatSMaxThe": "هذه {max}، وهو أقصى ما يمكنك اختياره.",
 	"checkboxGroup.upToMax": "حتى {max}.",

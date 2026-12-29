@@ -615,6 +615,7 @@ export const ja: Translation = {
 	"chart.noDataForThis": "この期間のデータはありません。",
 	"chart.viewAsChart": "グラフで表示",
 	"chart.viewAsTable": "表で表示",
+	"checkboxGroup.minimum": "{min} 個以上選択してください。",
 	"checkboxGroup.oncountOfLength": " · {onCount}/{length}",
 	"checkboxGroup.thatSMaxThe": "選択できるのは最大 {max} 個です。",
 	"checkboxGroup.upToMax": "最大 {max} 個。",

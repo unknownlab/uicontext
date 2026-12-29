@@ -1,5 +1,8 @@
 import { afterEach, expect, it } from "vitest"
 import { userEvent } from "vitest/browser"
+import { Schema } from "effect"
+import { Html } from "effect/ui/html"
+import { CheckboxGroup } from "../../src/CheckboxGroup.ts"
 import { JobTitle } from "../../www/src/examples/autocomplete/demo.ts"
 import { WebhookRegions } from "../../www/src/examples/checkbox-group/regions.ts"
 import { ProjectHeader } from "../../www/src/examples/inline-edit/demo.ts"
@@ -67,6 +70,26 @@ it("suggests as you type and fills in the one picked with the keys", async () =>
 	await until(() => input.value === "Data scientist", "Enter fills in the second")
 	await userEvent.type(input, " lead")
 	expect(input.value).toBe("Data scientist lead")
+})
+
+const Capped = Html.component({ name: "Capped", model: Schema.Array(Schema.String), message: Schema.Array(Schema.String) }).make({
+	init: () => ["fixed"], update: (_, values) => values,
+	view: (h, value) => CheckboxGroup(h, { id: "alerts", legend: "Alerts", all: "All", max: 2, value, onChange: (values) => values,
+		options: [{ label: "Fixed", value: "fixed", disabled: true }, { label: "Push", value: "push" }, { label: "Mail", value: "mail" }] }),
+})
+
+it("does not let All bypass the limit when a locked checkbox consumes a slot", async () => {
+	const m = mount(Capped, {}, { width: 320 })
+	mounted.push(m)
+	const all = await find(m.root, "label:has(#alerts-all)")
+	expect(all.hasAttribute("data-disabled")).toBe(true)
+	expect(all.querySelector(":disabled")).not.toBeNull()
+	// The driver refuses clicks on disabled labels. Exercise native label forwarding directly.
+	all.click()
+	expect(all.textContent).toBe("All · 1 of 3")
+	await userEvent.click(await find(m.root, "label:has(#alerts-push)"))
+	await until(() => m.root.querySelector("label[data-disabled]:has(#alerts-mail)") !== null, "Mail is locked at the cap")
+	expect(all.textContent).toBe("All · 2 of 3")
 })
 
 it("says at least one is needed after a try, and turns the rest off at three", async () => {

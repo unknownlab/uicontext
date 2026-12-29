@@ -1,6 +1,7 @@
 import { Pressable } from "@effect/ui-native/kit/Pressable"
 import type * as Native from "@effect/ui-native/Native"
 import type { View } from "effect/ui"
+import { toggled } from "../domain/Toggle.ts"
 import { type ControlTarget, themed, themeOf, pressFeedback, nested } from "./Theme.ts"
 
 // ToggleGroup on a phone: a row of buttons that stay pressed and share one value, such as Bold,
@@ -75,10 +76,6 @@ const styles = themed((t) => ({
 	label: { ...t.type.control, fontSize: t.font.sm, color: t.color.muted },
 	labelOn: { color: t.color.fg },
 } as const))
-
-/** The values after pressing `value`: added or removed, and alone unless `multiple`. */
-const toggled = (current: ReadonlyArray<string>, value: string, multiple: boolean): ReadonlyArray<string> =>
-	current.includes(value) ? current.filter((v) => v !== value) : multiple ? [...current, value] : [value]
 
 export const ToggleGroup = <M>(h: Native.H<M>, options: ToggleGroupOptions<M>, target?: ControlTarget<M>) => {
 	const s = styles(themeOf(h))

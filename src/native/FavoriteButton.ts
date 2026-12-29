@@ -22,9 +22,9 @@ export interface FavoriteButtonOptions<M> {
 	readonly testID?: string | undefined
 }
 
-export const FavoriteButton = <M>(h: Native.H<M>, options: FavoriteButtonOptions<M>) => {
+export const FavoriteButton = <M>(h: Native.H<M>, options: FavoriteButtonOptions<M>, render: typeof Button<M> = Button) => {
 	const t = themeOf(h)
-	return Button(h, {
+	return render(h, {
 		label: say(h, options.on ? "favoriteButton.remove" : "favoriteButton.add"),
 		iconOnly: true,
 		emphasis: "ghost",

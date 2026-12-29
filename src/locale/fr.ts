@@ -615,6 +615,7 @@ export const fr: Translation = {
 	"chart.noDataForThis": "Aucune donnée pour cette période.",
 	"chart.viewAsChart": "Afficher en graphique",
 	"chart.viewAsTable": "Afficher en tableau",
+	"checkboxGroup.minimum": "Nombre minimum de choix : {min}.",
 	"checkboxGroup.oncountOfLength": " · {onCount} sur {length}",
 	"checkboxGroup.thatSMaxThe": "Cela fait {max}, le maximum autorisé.",
 	"checkboxGroup.upToMax": "Jusqu’à {max}.",

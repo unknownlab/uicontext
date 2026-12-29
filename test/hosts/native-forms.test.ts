@@ -318,11 +318,11 @@ describe("native checkboxes, codes and numbers", () => {
 		expect(styleOf(s.get(remember)).accessibilityState).toEqual({ checked: true })
 	})
 
-	it("CheckboxGroup: All shows mixed, ticks every choice, and max holds the rest", () => {
+	it("CheckboxGroup: All shows mixed but cannot bypass max, and max holds the rest", () => {
 		const s = Scene.start(Choices, {})
 		s.expect(role("group", { name: "Email me about" })).toExist()
 		const all = role("checkbox", { name: "Everything · 1 of 3" })
-		expect(styleOf(s.get(all)).accessibilityState).toEqual({ checked: "mixed" })
+		expect(styleOf(s.get(all)).accessibilityState).toEqual({ checked: "mixed", disabled: true })
 		expect(styleOf(s.get(role("checkbox", { name: "Tips" }))).accessibilityHint).toBe("Once a week")
 		s.fire(role("checkbox", { name: "Tips" }), "press", tap)
 		s.expect(Locator.text("topics news,tips;")).toExist().expect(Locator.text("That's 2, the most you can choose.")).toExist()

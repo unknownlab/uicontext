@@ -14950,6 +14950,11 @@
           "target": "~/src/ui/uicontext/components/direction/key.ts"
         },
         {
+          "path": "src/domain/CheckboxGroup.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/CheckboxGroup.ts"
+        },
+        {
           "path": "src/domain/Format.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/Format.ts"
@@ -54463,6 +54468,11 @@
           "target": "~/src/ui/uicontext/components/domain/ChatWorkflow.ts"
         },
         {
+          "path": "src/domain/CheckboxGroup.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/CheckboxGroup.ts"
+        },
+        {
           "path": "src/domain/Checkpoint.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/Checkpoint.ts"
@@ -54876,6 +54886,11 @@
           "path": "src/domain/Time.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/Time.ts"
+        },
+        {
+          "path": "src/domain/Toggle.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Toggle.ts"
         },
         {
           "path": "src/domain/ToolCall.ts",
@@ -58100,6 +58115,11 @@
           "target": "~/src/ui/uicontext/components/domain/ChatWorkflow.ts"
         },
         {
+          "path": "src/domain/CheckboxGroup.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/CheckboxGroup.ts"
+        },
+        {
           "path": "src/domain/Checkpoint.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/Checkpoint.ts"
@@ -58513,6 +58533,11 @@
           "path": "src/domain/Time.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/Time.ts"
+        },
+        {
+          "path": "src/domain/Toggle.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Toggle.ts"
         },
         {
           "path": "src/domain/ToolCall.ts",
@@ -76662,6 +76687,181 @@
       ]
     },
     {
+      "name": "banner-desktop",
+      "type": "registry:item",
+      "title": "Banner for Effect UI Native on desktop",
+      "description": "The banner for Effect UI Native on desktop: the desktop view, in the browser's options and tokens.",
+      "dependencies": [
+        "@effect/ui-native@4.2.2",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/locale/en/banner.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/banner.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/native/AccessibilityState.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/AccessibilityState.ts"
+        },
+        {
+          "path": "src/native/Banner.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Banner.ts"
+        },
+        {
+          "path": "src/native/Button.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Button.ts"
+        },
+        {
+          "path": "src/native/Theme.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Theme.ts"
+        },
+        {
+          "path": "src/native/desktop/Banner.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/Banner.ts"
+        },
+        {
+          "path": "src/native/desktop/Button.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/Button.ts"
+        },
+        {
+          "path": "src/native/tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/tokens.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
+        },
+        {
+          "path": "src/variants.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/variants.ts"
+        }
+      ]
+    },
+    {
+      "name": "banner-tui",
+      "type": "registry:item",
+      "title": "Banner in the terminal",
+      "description": "The banner in the terminal: the terminal view, in the browser's options and tokens.",
+      "dependencies": [
+        "@effect/ui-opentui@4.2.2",
+        "@opentui/core@0.9.12",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/layout/Focus.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/layout/Focus.ts"
+        },
+        {
+          "path": "src/locale/en/banner.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/banner.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/tui/Actions.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Actions.ts"
+        },
+        {
+          "path": "src/tui/Banner.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Banner.ts"
+        },
+        {
+          "path": "src/tui/Button.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Button.ts"
+        },
+        {
+          "path": "src/tui/ButtonGroup.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/ButtonGroup.ts"
+        },
+        {
+          "path": "src/tui/tone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/tone.ts"
+        }
+      ]
+    },
+    {
       "name": "rating-native",
       "type": "registry:item",
       "title": "Rating for Effect UI Native",
@@ -77859,6 +78059,54 @@
           "path": "src/variants.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/variants.ts"
+        }
+      ]
+    },
+    {
+      "name": "button-group-tui",
+      "type": "registry:item",
+      "title": "Button Group in the terminal",
+      "description": "The button group in the terminal: the terminal view, in the browser's options and tokens.",
+      "dependencies": [
+        "@effect/ui-opentui@4.2.2",
+        "@opentui/core@0.9.12",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/layout/Focus.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/layout/Focus.ts"
+        },
+        {
+          "path": "src/tui/Actions.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Actions.ts"
+        },
+        {
+          "path": "src/tui/Button.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Button.ts"
+        },
+        {
+          "path": "src/tui/ButtonGroup.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/ButtonGroup.ts"
+        },
+        {
+          "path": "src/tui/tone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/tone.ts"
         }
       ]
     },
@@ -80898,6 +81146,212 @@
       ]
     },
     {
+      "name": "favorite-button-desktop",
+      "type": "registry:item",
+      "title": "Favorite Button for Effect UI Native on desktop",
+      "description": "The favorite button for Effect UI Native on desktop: the desktop view, in the browser's options and tokens.",
+      "dependencies": [
+        "@effect/ui-native@4.2.2",
+        "effect@4.2.2",
+        "react-native-svg"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/domain/AiFill.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/AiFill.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/domain/Glyph.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Glyph.ts"
+        },
+        {
+          "path": "src/domain/OptionTone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/OptionTone.ts"
+        },
+        {
+          "path": "src/domain/Record.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Record.ts"
+        },
+        {
+          "path": "src/domain/RecordChartConfig.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/RecordChartConfig.ts"
+        },
+        {
+          "path": "src/icons/agent.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/icons/agent.ts"
+        },
+        {
+          "path": "src/icons/paths.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/icons/paths.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/favoriteButton.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/favoriteButton.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/native/AccessibilityState.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/AccessibilityState.ts"
+        },
+        {
+          "path": "src/native/Button.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Button.ts"
+        },
+        {
+          "path": "src/native/FavoriteButton.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FavoriteButton.ts"
+        },
+        {
+          "path": "src/native/Icon.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Icon.ts"
+        },
+        {
+          "path": "src/native/Theme.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Theme.ts"
+        },
+        {
+          "path": "src/native/desktop/Button.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/Button.ts"
+        },
+        {
+          "path": "src/native/desktop/FavoriteButton.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/FavoriteButton.ts"
+        },
+        {
+          "path": "src/native/tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/tokens.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
+        },
+        {
+          "path": "src/variants.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/variants.ts"
+        }
+      ]
+    },
+    {
+      "name": "favorite-button-tui",
+      "type": "registry:item",
+      "title": "Favorite Button in the terminal",
+      "description": "The favorite button in the terminal: the terminal view, in the browser's options and tokens.",
+      "dependencies": [
+        "@effect/ui-opentui@4.2.2",
+        "@opentui/core@0.9.12",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/layout/Focus.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/layout/Focus.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/favoriteButton.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/favoriteButton.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/tui/Actions.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Actions.ts"
+        },
+        {
+          "path": "src/tui/FavoriteButton.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/FavoriteButton.ts"
+        },
+        {
+          "path": "src/tui/tone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/tone.ts"
+        }
+      ]
+    },
+    {
       "name": "draft-list-native",
       "type": "registry:item",
       "title": "Draft List for Effect UI Native",
@@ -83339,6 +83793,217 @@
       ]
     },
     {
+      "name": "thumbs-desktop",
+      "type": "registry:item",
+      "title": "Thumbs for Effect UI Native on desktop",
+      "description": "The thumbs for Effect UI Native on desktop: the desktop view, in the browser's options and tokens.",
+      "dependencies": [
+        "@effect/ui-native@4.2.2",
+        "effect@4.2.2",
+        "react-native-svg"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/domain/AiFill.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/AiFill.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/domain/Glyph.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Glyph.ts"
+        },
+        {
+          "path": "src/domain/OptionTone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/OptionTone.ts"
+        },
+        {
+          "path": "src/domain/Record.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Record.ts"
+        },
+        {
+          "path": "src/domain/RecordChartConfig.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/RecordChartConfig.ts"
+        },
+        {
+          "path": "src/domain/Thumb.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Thumb.ts"
+        },
+        {
+          "path": "src/icons/agent.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/icons/agent.ts"
+        },
+        {
+          "path": "src/icons/paths.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/icons/paths.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/thumbs.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/thumbs.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/native/AccessibilityState.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/AccessibilityState.ts"
+        },
+        {
+          "path": "src/native/Icon.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Icon.ts"
+        },
+        {
+          "path": "src/native/Theme.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Theme.ts"
+        },
+        {
+          "path": "src/native/Thumbs.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Thumbs.ts"
+        },
+        {
+          "path": "src/native/desktop/Pointer.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/Pointer.ts"
+        },
+        {
+          "path": "src/native/desktop/Thumbs.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/Thumbs.ts"
+        },
+        {
+          "path": "src/native/tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/tokens.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
+        }
+      ]
+    },
+    {
+      "name": "thumbs-tui",
+      "type": "registry:item",
+      "title": "Thumbs in the terminal",
+      "description": "The thumbs in the terminal: the terminal view, in the browser's options and tokens.",
+      "dependencies": [
+        "@effect/ui-opentui@4.2.2",
+        "@opentui/core@0.9.12",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/domain/Thumb.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Thumb.ts"
+        },
+        {
+          "path": "src/layout/Focus.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/layout/Focus.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/thumbs.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/thumbs.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/tui/Actions.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Actions.ts"
+        },
+        {
+          "path": "src/tui/Thumbs.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Thumbs.ts"
+        },
+        {
+          "path": "src/tui/Toggle.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Toggle.ts"
+        },
+        {
+          "path": "src/tui/tone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/tone.ts"
+        }
+      ]
+    },
+    {
       "name": "handoff-core",
       "type": "registry:item",
       "title": "Handoff core",
@@ -83921,6 +84586,49 @@
       ]
     },
     {
+      "name": "toggle-tui",
+      "type": "registry:item",
+      "title": "Toggle in the terminal",
+      "description": "The toggle in the terminal: the terminal view, in the browser's options and tokens.",
+      "dependencies": [
+        "@effect/ui-opentui@4.2.2",
+        "@opentui/core@0.9.12",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/layout/Focus.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/layout/Focus.ts"
+        },
+        {
+          "path": "src/tui/Actions.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Actions.ts"
+        },
+        {
+          "path": "src/tui/Toggle.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Toggle.ts"
+        },
+        {
+          "path": "src/tui/tone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/tone.ts"
+        }
+      ]
+    },
+    {
       "name": "toggle-group-native",
       "type": "registry:item",
       "title": "Toggle Group for Effect UI Native",
@@ -83939,6 +84647,11 @@
           "path": "registry/app-setup/uicontext-lock.ts",
           "type": "registry:file",
           "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/domain/Toggle.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Toggle.ts"
         },
         {
           "path": "src/native/Theme.ts",
@@ -83988,6 +84701,11 @@
           "target": "~/scripts/uicontext-lock.ts"
         },
         {
+          "path": "src/domain/Toggle.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Toggle.ts"
+        },
+        {
           "path": "src/native/Theme.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Theme.ts"
@@ -84021,6 +84739,59 @@
           "path": "src/theme/key.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/theme/key.ts"
+        }
+      ]
+    },
+    {
+      "name": "toggle-group-tui",
+      "type": "registry:item",
+      "title": "Toggle Group in the terminal",
+      "description": "The toggle group in the terminal: the terminal view, in the browser's options and tokens.",
+      "dependencies": [
+        "@effect/ui-opentui@4.2.2",
+        "@opentui/core@0.9.12",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/domain/Toggle.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Toggle.ts"
+        },
+        {
+          "path": "src/layout/Focus.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/layout/Focus.ts"
+        },
+        {
+          "path": "src/tui/Actions.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Actions.ts"
+        },
+        {
+          "path": "src/tui/Toggle.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Toggle.ts"
+        },
+        {
+          "path": "src/tui/ToggleGroup.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/ToggleGroup.ts"
+        },
+        {
+          "path": "src/tui/tone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/tone.ts"
         }
       ]
     },
@@ -84140,6 +84911,59 @@
           "path": "src/theme/key.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/theme/key.ts"
+        }
+      ]
+    },
+    {
+      "name": "segmented-control-tui",
+      "type": "registry:item",
+      "title": "Segmented Control in the terminal",
+      "description": "The segmented control in the terminal: the terminal view, in the browser's options and tokens.",
+      "dependencies": [
+        "@effect/ui-opentui@4.2.2",
+        "@opentui/core@0.9.12",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/layout/Focus.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/layout/Focus.ts"
+        },
+        {
+          "path": "src/tui/Actions.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Actions.ts"
+        },
+        {
+          "path": "src/tui/RadioGroup.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/RadioGroup.ts"
+        },
+        {
+          "path": "src/tui/SegmentedControl.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/SegmentedControl.ts"
+        },
+        {
+          "path": "src/tui/tone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/tone.ts"
         }
       ]
     },
@@ -84676,6 +85500,11 @@
           "target": "~/src/ui/uicontext/components/domain/AiFill.ts"
         },
         {
+          "path": "src/domain/CheckboxGroup.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/CheckboxGroup.ts"
+        },
+        {
           "path": "src/domain/Format.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/Format.ts"
@@ -84809,6 +85638,11 @@
           "target": "~/src/ui/uicontext/components/domain/AiFill.ts"
         },
         {
+          "path": "src/domain/CheckboxGroup.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/CheckboxGroup.ts"
+        },
+        {
           "path": "src/domain/Format.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/Format.ts"
@@ -84922,6 +85756,84 @@
           "path": "src/theme/key.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/theme/key.ts"
+        }
+      ]
+    },
+    {
+      "name": "checkbox-group-tui",
+      "type": "registry:item",
+      "title": "Checkbox Group in the terminal",
+      "description": "The checkbox group in the terminal: the terminal view, in the browser's options and tokens.",
+      "dependencies": [
+        "@effect/ui-opentui@4.2.2",
+        "@opentui/core@0.9.12",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/domain/CheckboxGroup.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/CheckboxGroup.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/layout/Focus.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/layout/Focus.ts"
+        },
+        {
+          "path": "src/locale/en/checkboxGroup.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/checkboxGroup.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/tui/Actions.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Actions.ts"
+        },
+        {
+          "path": "src/tui/Checkbox.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Checkbox.ts"
+        },
+        {
+          "path": "src/tui/CheckboxGroup.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/CheckboxGroup.ts"
+        },
+        {
+          "path": "src/tui/tone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/tone.ts"
         }
       ]
     },
@@ -97479,6 +98391,11 @@
           "path": "src/domain/AiFill.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/AiFill.ts"
+        },
+        {
+          "path": "src/domain/CheckboxGroup.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/CheckboxGroup.ts"
         },
         {
           "path": "src/domain/Conditions.ts",
@@ -111023,6 +111940,11 @@
           "path": "src/domain/AiFill.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/AiFill.ts"
+        },
+        {
+          "path": "src/domain/CheckboxGroup.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/CheckboxGroup.ts"
         },
         {
           "path": "src/domain/Format.ts",
@@ -137265,6 +138187,11 @@
           "target": "~/src/ui/uicontext/components/domain/Chat.ts"
         },
         {
+          "path": "src/domain/CheckboxGroup.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/CheckboxGroup.ts"
+        },
+        {
           "path": "src/domain/Checks.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/Checks.ts"
@@ -139044,6 +139971,11 @@
           "target": "~/src/ui/uicontext/components/domain/Chat.ts"
         },
         {
+          "path": "src/domain/CheckboxGroup.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/CheckboxGroup.ts"
+        },
+        {
           "path": "src/domain/Citation.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/Citation.ts"
@@ -140561,6 +141493,11 @@
           "path": "src/domain/Chat.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/Chat.ts"
+        },
+        {
+          "path": "src/domain/CheckboxGroup.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/CheckboxGroup.ts"
         },
         {
           "path": "src/domain/Citation.ts",
@@ -142521,6 +143458,11 @@
           "target": "~/src/ui/uicontext/components/domain/Chat.ts"
         },
         {
+          "path": "src/domain/CheckboxGroup.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/CheckboxGroup.ts"
+        },
+        {
           "path": "src/domain/Citation.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/Citation.ts"
@@ -143304,6 +144246,11 @@
           "target": "~/src/ui/uicontext/components/domain/AiFill.ts"
         },
         {
+          "path": "src/domain/CheckboxGroup.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/CheckboxGroup.ts"
+        },
+        {
           "path": "src/domain/Format.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/Format.ts"
@@ -143960,6 +144907,11 @@
           "path": "src/domain/BlockButton.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/BlockButton.ts"
+        },
+        {
+          "path": "src/domain/CheckboxGroup.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/CheckboxGroup.ts"
         },
         {
           "path": "src/domain/Citation.ts",
@@ -147791,6 +148743,11 @@
           "target": "~/src/ui/uicontext/components/domain/ChatWorkflow.ts"
         },
         {
+          "path": "src/domain/CheckboxGroup.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/CheckboxGroup.ts"
+        },
+        {
           "path": "src/domain/Citation.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/Citation.ts"
@@ -149223,6 +150180,11 @@
           "path": "src/domain/Chat.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/Chat.ts"
+        },
+        {
+          "path": "src/domain/CheckboxGroup.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/CheckboxGroup.ts"
         },
         {
           "path": "src/domain/Citation.ts",

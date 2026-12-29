@@ -3,6 +3,7 @@ import { Html } from "effect/ui/html"
 import { Schema } from "effect"
 import { splitMatch } from "../src/Autocomplete.ts"
 import { toggledAll, toggledChoice } from "../src/CheckboxGroup.ts"
+import { checkboxSelection } from "../src/domain/CheckboxGroup.ts"
 import { Separator } from "../src/Separator.ts"
 import { moveItem } from "../src/SortableList.ts"
 import { StatusTimeline } from "../src/StatusTimeline.ts"
@@ -26,6 +27,14 @@ describe("checkbox group", () => {
 		expect(toggledAll(options, ["c"], true)).toEqual(["a", "b", "c"])
 		expect(toggledAll(options, [], true)).toEqual(["a", "b"])
 		expect(toggledAll(options, ["a", "c"], false)).toEqual(["c"])
+	})
+
+	it("counts locked choices toward max but always allows clearing an overfull selection", () => {
+		const state = (value: string[], max: number) => checkboxSelection({ options, value, max })
+		expect(state([], 2).allDisabled).toBe(false)
+		expect(state(["c"], 2).allDisabled).toBe(true)
+		expect(state(["a", "b", "c"], 2)).toMatchObject({ allDisabled: false, allOn: true, atMax: true })
+		expect(checkboxSelection({ options, value: ["a", "b"], disabled: true })).toMatchObject({ allOn: true, allDisabled: true })
 	})
 
 	it("is a fieldset with its legend, and All shows a dash while some are on", async () => {

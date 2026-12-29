@@ -156,7 +156,7 @@ These preliminary ranges are cumulative engineering effort, not deadlines. Do no
 <details>
 <summary>131 user tasks, host constraints and test evidence</summary>
 
-Initial snapshot: `61e2a780c`, 966 registry items. Adding `form-tui` brings the registry to 967 items. This is the first pass for [phases 01–04](#multiplatform-roadmap), not a release checklist. The 131 tasks include file controls from the Forms catalog; implementation of those belongs to phase 05.
+Initial snapshot: `61e2a780c`, 966 registry items. With `form-tui`, grouped choices and feedback controls, the registry has 978 items. The full catalog now has 234 Native, 50 Desktop and 39 TUI views; the baseline above is historical. This is the first pass for [phases 01–04](#multiplatform-roadmap), not a release checklist. The 131 tasks include file controls from the Forms catalog; implementation of those belongs to phase 05.
 
 ### Start with the form journey
 
@@ -171,7 +171,7 @@ Start with focus and labels (01), then busy and disabled actions and scroll reve
 
 ### Reading the tables
 
-**Task key** is the exact Web registry name. Append `-native`, `-desktop` or `-tui` for N, D or T when a view exists. W means Web. A core is not a view. Counts of named views are 131 / 95 / 45 / 24. The last column is an outstanding check or known constraint, not a list of reproduced defects.
+**Task key** is the exact Web registry name. Append `-native`, `-desktop` or `-tui` for N, D or T when a view exists. W means Web. A core is not a view. Counts of named views are 131 / 95 / 48 / 32. The last column is an outstanding check or known constraint, not a list of reproduced defects.
 
 - **P** partial: named source, but the task lacks full interaction evidence here. Without a reference the only evidence credited is the `registry.json` source listing, not a passing test.
 - **M** missing: no matching installable view or established substitute. The task itself is the gap. This does not rule out application-specific compositions.
@@ -193,7 +193,8 @@ These are selected passing cases, not a complete test index. Browser references 
 - **L** `catalog-forms`: required names and draft retention on Native and Desktop TestHost across five dictionaries, pending and checking states, choice limits, phone paste, password visibility and zone filtering. This does not certify every translated string.
 - **K** `desktop-fields`: filtered choices, exact minutes and secret visibility. **R** `date-entry`: calendar cancellation, range and repeated wall time; terminal date rules only.
 - **O** `desktop-overlays`: popover dismissal. **B** `desktop-navigation`: panel bounds, scroll offsets, tree focus, tab and sidebar rules.
-- **T** `catalog-terminal` runs `catalog-terminal.ts` and `form-terminal.ts` on OpenTUI. Includes frame assertions as well as action tests; P with T may only mean the output was inspected.
+- **G** `desktop-controls`: pointer targets, rating changes, bookmark action names and banner actions on TestHost. `coverage-batch4` in Chromium also checks that All cannot exceed the checkbox limit.
+- **T** `catalog-terminal` runs `catalog-terminal.ts`, `form-terminal.ts` and `choice-terminal.ts` on OpenTUI. Includes frame assertions as well as action tests; P with T may only mean the output was inspected.
 
 ### 01 Foundations
 
@@ -216,18 +217,18 @@ These are selected passing cases, not a complete test index. Browser references 
 | Task key | User task | W | N | D | T | Gap or next check |
 | --- | --- | --- | --- | --- | --- | --- |
 | `button` | Invoke an action once | P | P N | P | P T | Reject disabled and repeated busy presses; check the announced busy name. |
-| `button-group` | Choose an adjacent action | P | P | P | M | Preserve target size and focus order when labels wrap. |
-| `toggle` | Flip a pressed state | P | P N | P | M | Expose selection without color and respect owner refusal. |
-| `favorite-button` | Bookmark an item | P | P | M | M | Undo a rejected change and update the action name. |
-| `thumbs` | Rate an AI result | P | P | M | M | Change or clear feedback without sending twice. |
+| `button-group` | Choose an adjacent action | P | P | P | P T | TUI skips busy buttons. Check long translated labels in a single row. |
+| `toggle` | Flip a pressed state | P | P N | P | P T | Expose selection without color and respect owner refusal. |
+| `favorite-button` | Bookmark an item | P | P | P G | P T | Undo a rejected change and update the action name. |
+| `thumbs` | Rate an AI result | P | P | P G | P T | Change and clear work locally. Check pending and rejected writes. |
 | `handoff` | Send context to another agent | P | P | M | M | Retain instructions when changing destination or cancelling. |
-| `toggle-group` | Select one or several modes | P | P N | P | M | Skip locked choices and preserve the allowed minimum. |
+| `toggle-group` | Select one or several modes | P | P N | P | P T | TUI skips locked choices across a resize. Use a segmented control when one choice must stay selected. |
 | `input` | Edit a draft | P | P | P | V T | Check caret after resize and picker exit; IME composition needs separate input tests. |
 | `status` | Identify a record state | P | P | M | M | Keep the state readable without hue or icons. |
 | `glyphs` | Distinguish compact markers | P | P | M | M | Provide text alternatives and check missing glyph fallback. |
 | `action-toolbar` | Reach related commands | P | P | P | P T | Skip unavailable commands and keep overflow reachable after resize. |
 | `alert` | Understand a warning | P | P | M | M | Expose severity and recovery without moving focus unexpectedly. |
-| `banner` | Dismiss a page message | P | P | M | M | Keep actions reachable when text wraps and restore focus on close. |
+| `banner` | Dismiss a page message | P | P | P G | P T | Keep actions reachable when text wraps and restore focus on close. |
 | `empty-state` | Start from an empty collection | P | P | M | M | Distinguish no data from no matches and offer the right action. |
 | `query-view` | Recover a failed query | P | P | M | M | Retain results on paging failure and prevent duplicate retries. |
 | `empty-note` | Act on an empty section | P | P | M | M | Preserve the single action in a narrow pane. |
@@ -238,7 +239,7 @@ These are selected passing cases, not a complete test index. Browser references 
 | `checkbox` | Mark a choice | P | P N | P | P T | Distinguish mixed, checked and disabled without color. |
 | `switch` | Enable a preference | P | P | P | P T | Keep the name stable and roll back rejected changes. |
 | `radio-group` | Pick exactly one option | P | P N | P | P T | Skip disabled rows and expose the group name and current choice. |
-| `segmented-control` | Switch between modes | P | P N | P | M | Keep long labels and counts distinct at narrow widths. |
+| `segmented-control` | Switch between modes | P | P N | P | P T | Keep long labels and counts distinct at narrow widths. |
 | `kbd` | Read a key combination | P | M | M | M | Map modifier names to the host, including tablet keyboards. |
 | `page-keys` | Invoke a page shortcut | P | M | M | M | Scope chords to the active pane; do not steal editor or modal keys. |
 | `key-hints` | Discover active shortcuts | P | M | M | M | Refresh hints on focus and input-device changes. |
@@ -274,7 +275,7 @@ These are selected passing cases, not a complete test index. Browser references 
 | `meter` | Compare a reading to a limit | P | P | M | P T | Keep the out-of-range meaning when the bar is clamped. |
 | `scroll-area` | Reach offscreen content | P | P | P B | M | Reveal a focused child after keyboard appearance or pane resize. |
 | `inline-edit` | Correct a value in place | P | M | M | M | Cancel without committing on blur and keep rejected text editable. |
-| `checkbox-group` | Choose several items | P | P N | P | M | Check mixed state, maximum refusal and disabled children. |
+| `checkbox-group` | Choose several items | P G | P N | P G | P T | Locked choices count toward the cap. Check focus when a live update disables the current choice. |
 | `separator` | Distinguish sections | P | P | M | P T | Avoid extra focus stops and check narrow cell rendering. |
 | `date-divider` | Find a day boundary | P | P | M | P T | Check local midnight and reading order across time zones. |
 | `autocomplete` | Accept or ignore a suggestion | P | P | P K | V T | Do not replace free text on highlight or accept stale matches. |

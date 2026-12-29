@@ -5,7 +5,7 @@ import { labels } from "../locale/labels.ts"
 import { thumbsLabels } from "../locale/en/thumbs.ts"
 import { a11yState } from "./AccessibilityState.ts"
 import { Icon } from "./Icon.ts"
-import { pressFeedback, themed, themeOf } from "./Theme.ts"
+import { type ControlTarget, pressFeedback, themed, themeOf } from "./Theme.ts"
 
 export { pressThumb, Thumb } from "../domain/Thumb.ts"
 
@@ -34,13 +34,13 @@ export interface ThumbsOptions<M> {
 }
 
 /** A thumb up and a thumb down, each a toggle; the one given is lit. */
-export const Thumbs = <M>(h: Native.H<M>, options: ThumbsOptions<M>) => {
+export const Thumbs = <M>(h: Native.H<M>, options: ThumbsOptions<M>, target?: ControlTarget<M>) => {
 	const theme = themeOf(h)
 	const s = styles(theme)
 	const disabled = options.disabled === true
 	const thumb = (kind: Thumb) => {
 		const on = options.rating === kind
-		return Pressable(h, { onPress: options.onRate(pressThumb(options.rating, kind)), props: { ...pressFeedback(s.pressed), disabled } })
+		const button = Pressable(h, { onPress: options.onRate(pressThumb(options.rating, kind)), props: { ...pressFeedback(s.pressed), disabled } })
 			.key(kind)
 			.style({ ...s.thumb, ...(on ? s.on : {}), ...(disabled ? s.off : {}) })
 			.prop("role", "button")
@@ -48,6 +48,7 @@ export const Thumbs = <M>(h: Native.H<M>, options: ThumbsOptions<M>) => {
 			.prop("accessibilityState", a11yState({ selected: on, disabled }))
 			.prop("testID", options.testID === undefined ? undefined : `${options.testID}-${kind}`)
 			.children(Icon(h, kind === "up" ? "thumbUp" : "thumbDown", { size: 18, color: on ? theme.color.fg : theme.color.faint }))
+		return target ? target(button, kind, disabled) : button
 	}
 	return h.view.style(s.group).prop("accessibilityLabel", options.label ?? t(h, "thumbs.rate")).children(thumb("up"), thumb("down"))
 }

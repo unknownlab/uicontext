@@ -1,6 +1,7 @@
 import type { Html } from "effect/ui/html"
 import * as stylex from "@stylexjs/stylex"
 import { Checkbox } from "./Checkbox.ts"
+import { type CheckboxChoice, checkboxSelection, toggledAll, toggledChoice } from "./domain/CheckboxGroup.ts"
 import { type Style, sx, liveRegion } from "./Sx.ts"
 import { color, density, font, leading, space, stroke, weight } from "./tokens.stylex.ts"
 import { labels, localeSource } from "./Locale.ts"
@@ -19,13 +20,7 @@ const { t } = labels(checkboxGroupLabels)
 // It's a fieldset, so a screen reader names each checkbox with the question. `min` and `max` show an
 // error once the choice breaks them, with the words on the group; the caller decides when to check.
 
-export interface CheckboxChoice {
-	readonly value: string
-	readonly label: string
-	/** a line under the label: what turning it on does */
-	readonly description?: string | undefined
-	readonly disabled?: boolean | undefined
-}
+export { type CheckboxChoice, toggledAll, toggledChoice } from "./domain/CheckboxGroup.ts"
 
 const styles = stylex.create({
 	fieldset: { display: "grid", gap: space.sm, minInlineSize: 0, margin: 0, padding: 0, borderWidth: 0 },
@@ -83,25 +78,11 @@ export interface CheckboxGroupOptions<M> {
 	readonly style?: Style | undefined
 }
 
-/** The values on after turning `value` on or off, in the options' order. */
-export const toggledChoice = (options: ReadonlyArray<CheckboxChoice>, value: ReadonlyArray<string>, choice: string, on: boolean) =>
-	options.map((o) => o.value).filter((v) => (v === choice ? on : value.includes(v)))
-
-/** What the All checkbox turns on: every enabled choice, keeping disabled ones as they are; or none. */
-export const toggledAll = (options: ReadonlyArray<CheckboxChoice>, value: ReadonlyArray<string>, on: boolean) =>
-	options.filter((o) => (o.disabled === true ? value.includes(o.value) : on)).map((o) => o.value)
-
 /** Several choices under one question, any number of them on. */
 export const CheckboxGroup = <M>(h: Html.H<M>, options: CheckboxGroupOptions<M>) => {
 	const { id, value } = options
-	const enabled = options.options.filter((o) => o.disabled !== true && options.disabled !== true)
-	const onCount = options.options.filter((o) => value.includes(o.value)).length
-	const allOn = enabled.length > 0 && enabled.every((o) => value.includes(o.value))
-	const atMax = options.max !== undefined && onCount >= options.max
-	const error =
-		options.showErrors === true && options.min !== undefined && onCount < options.min
-			? `Choose at least ${options.min}.`
-			: undefined
+	const { onCount, allOn, allDisabled, atMax, minimum, locked } = checkboxSelection(options)
+	const error = minimum === undefined ? undefined : t(h, "checkboxGroup.minimum", { min: minimum })
 	const describedBy = [options.description === undefined ? undefined : `${id}-description`, error === undefined ? undefined : `${id}-error`].filter(Boolean).join(" ") || undefined
 	const row = (key: string, checked: boolean, indeterminate: boolean, disabled: boolean, label: string, description: string | undefined, onToggle: (on: boolean) => M, isAll: boolean, choice?: string) =>
 		h.li.key(key).attrs(isAll ? sx(styles.allRow) : {}).children(
@@ -134,12 +115,12 @@ export const CheckboxGroup = <M>(h: Html.H<M>, options: CheckboxGroupOptions<M>)
 			options.all === undefined
 				? null
 				: h.ul.attrs(sx(styles.list)).children(
-						row("all", allOn, !allOn && onCount > 0, enabled.length === 0, options.all, undefined, (on) => options.onChange(toggledAll(options.options, value, on && !allOn)), true),
+						row("all", allOn, !allOn && onCount > 0, allDisabled, options.all, undefined, (on) => options.onChange(toggledAll(options.options, value, on && !allOn)), true),
 					),
 			h.ul.attrs(sx(styles.list, options.columns && styles.columns)).children(
 				options.options.map((o) => {
 					const checked = value.includes(o.value)
-					const disabled = options.disabled === true || o.disabled === true || (atMax && !checked)
+					const disabled = locked(o)
 					return row(o.value, checked, false, disabled, o.label, o.description, (on) => options.onChange(toggledChoice(options.options, value, o.value, on)), false, o.value)
 				}),
 			),
