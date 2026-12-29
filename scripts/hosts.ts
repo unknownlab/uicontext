@@ -672,7 +672,8 @@ export const multiHost: Readonly<Record<string, MultiHostPiece>> = {
 	"upload-queue": { title: "Upload Queue", core: "src/upload/UploadQueue.core.ts", props: "UploadQueueProps", views: { native: ["src/native/UploadQueue.ts"] } },
 	"file-browser": { title: "File Browser", core: "src/FileBrowser.core.ts", props: "FileBrowserProps",
 		views: { native: ["src/native/FileBrowser.ts", "src/native/FileBrowserView.ts"], desktop: ["src/native/desktop/FileBrowser.ts"] } },
-	"tree-view": { title: "Tree View", core: "src/TreeView.core.ts", views: { native: ["src/native/TreeView.ts"], desktop: ["src/native/desktop/TreeView.ts"] }, props: "TreeViewProps" },
+	"tree-select": { title: "Tree Select", core: "src/TreeSelect.core.ts", views: { native: ["src/native/TreeSelect.ts"], desktop: ["src/native/desktop/TreeSelect.ts"], tui: ["src/tui/TreeSelect.ts"] }, props: "TreeSelectProps" },
+	"tree-view": { title: "Tree View", core: "src/TreeView.core.ts", views: { native: ["src/native/TreeView.ts"], desktop: ["src/native/desktop/TreeView.ts"], tui: ["src/tui/TreeView.ts"] }, props: "TreeViewProps" },
 	"search-list": {
 		title: "Search List",
 		core: "src/SearchList.core.ts",

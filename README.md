@@ -156,7 +156,7 @@ These preliminary ranges are cumulative engineering effort, not deadlines. Do no
 <details>
 <summary>131 user tasks, host constraints and test evidence</summary>
 
-Initial snapshot: `61e2a780c`, 966 registry items. With `form-tui`, grouped choices, feedback controls, Transfer List, key hints and searchable choices, the registry has 994 items. The full catalog now has 237 Native, 54 Desktop and 45 TUI views; the baseline above is historical. This is the first pass for [phases 01–04](#multiplatform-roadmap), not a release checklist. The 131 tasks include file controls from the Forms catalog; implementation of those belongs to phase 05.
+Initial snapshot: `61e2a780c`, 966 registry items. With `form-tui`, grouped choices, feedback controls, Transfer List, key hints, searchable choices and trees, the registry has 999 items. The full catalog now has 238 Native, 55 Desktop and 47 TUI views; the baseline above is historical. This is the first pass for [phases 01–04](#multiplatform-roadmap), not a release checklist. The 131 tasks include file controls from the Forms catalog; implementation of those belongs to phase 05.
 
 ### Start with the form journey
 
@@ -322,7 +322,7 @@ These are selected passing cases, not a complete test index. Browser references 
 | `combobox` | Choose a filtered value | P | P | P K | P | Separate query from committed selection on Escape or refusal. |
 | `multi-select` | Choose several matches | P | P L | P K | V T | Recover from a limit error without dropping previous edits. |
 | `transfer-list` | Move choices between lists | P S | P S | P S | P S | Check focus reveal on long lists and software keyboard dismissal. |
-| `tree-select` | Choose a nested value | P | M | M | M | Restore expanded ancestors after filtering and distinguish expansion from selection. |
+| `tree-select` | Choose a nested value | P | P | P | P | Restore expanded ancestors after filtering and distinguish expansion from selection. |
 | `command-menu` | Search and run a command | P | P | P | P | Route keys only to the active palette and restore editor focus on dismissal. |
 | `menubar` | Navigate command groups | P | M | P | M | Check direction and submenu return; Desktop is not an OS menu. |
 
@@ -334,7 +334,7 @@ These are selected passing cases, not a complete test index. Browser references 
 | `app-frame` | Use a shared page frame | P | P | M | M | Keep page actions reachable when a sidebar becomes a drawer. |
 | `tab-strip` | Reorder or close documents | P | M | P B | M | Protect pinned tabs and retain the active document after refused close. |
 | `sidebar` | Follow a section link | P | P | P B | M | Restore folds after filtering. sidebar-desktop exports DesktopNav. |
-| `tree-view` | Explore nested items | P | P | P B | M | Preserve focus independently of selection when collapsing branches. |
+| `tree-view` | Explore nested items | P | P | P B | P | Preserve focus independently of selection when collapsing branches. |
 | `org-chart` | Explore reporting lines | P | M | M | M | Provide a linear path to managers and reports at small widths. |
 | `page-header` | Return to the previous screen | P | P | M | M | Keep Back named and actions reachable beside long titles. |
 | `tabs` | Switch panels | P | P | P | P T | Separate focus from activation and retain drafts in hidden panels. |
