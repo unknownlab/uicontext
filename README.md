@@ -156,7 +156,7 @@ These preliminary ranges are cumulative engineering effort, not deadlines. Do no
 <details>
 <summary>131 user tasks, host constraints and test evidence</summary>
 
-Initial snapshot: `61e2a780c`, 966 registry items. The registry now has 1,118 items, including searchable choices, form navigation, feedback controls, keyboard overlays, application shells and ordered collections. The full catalog has 249 Native, 108 Desktop and 84 TUI views; the baseline above is historical. This is the first pass for [phases 01–04](#multiplatform-roadmap), not a release checklist. The 131 tasks include file controls from the Forms catalog; implementation of those belongs to phase 05.
+Initial snapshot: `61e2a780c`, 966 registry items. The registry now has 1,133 items, including searchable choices, form navigation, feedback controls, keyboard overlays, application shells and ordered collections. The full catalog has 254 Native, 113 Desktop and 84 TUI views; the baseline above is historical. This is the first pass for [phases 01–04](#multiplatform-roadmap), not a release checklist. The 131 tasks include file controls from the Forms catalog; implementation of those belongs to phase 05.
 
 ### Start with the form journey
 
@@ -237,7 +237,7 @@ These are selected passing cases, not a complete test index. Browser references 
 | `inline-notice` | Read a save result | P | P | P | P T | Check repeated announcements; a terminal line is not a live region. |
 | `copy-button` | Copy one value | P | P | P | P | Handle denial without reporting success; host supplies clipboard access. |
 | `copy-actions` | Choose a copy format | P | P | P | M | Retain selection and report a failed write for the right format. |
-| `qr-code` | Scan a value | P | M | M | M | Check quiet zone and physical readability; offer plain text in small terminals. |
+| `qr-code` | Scan a value | P | P | P | M | Check quiet zone and physical readability; offer plain text in small terminals. |
 | `checkbox` | Mark a choice | P | P N | P | P T | Distinguish mixed, checked and disabled without color. |
 | `switch` | Enable a preference | P | P | P | P T | Keep the name stable and roll back rejected changes. |
 | `radio-group` | Pick exactly one option | P | P N | P | P T | Skip disabled rows and expose the group name and current choice. |
@@ -263,16 +263,16 @@ These are selected passing cases, not a complete test index. Browser references 
 | `avatar-group` | Inspect a group of people | P | P | P | M | Expose hidden members behind the overflow count. |
 | `person-label` | Identify a person in a row | P | P | P | M | Retain a disambiguating detail when the name truncates. |
 | `aspect-ratio` | Reserve proportional media space | P | P | P | M | Check resize before loading; terminal cells need a physical ratio assumption. |
-| `thumbnail-tile` | Open a media preview | P | M | M | M | Keep title and action available on image failure; offer text in TUI. |
-| `masonry` | Browse uneven tiles | P | M | M | M | Preserve reading order and scroll position on reflow. |
+| `thumbnail-tile` | Open a media preview | P | P | P | M | Keep title and action available on image failure; offer text in TUI. |
+| `masonry` | Browse uneven tiles | P | P | P | M | Preserve reading order and scroll position on reflow. |
 | `skeleton` | Recognize loading content | P | P | P | M | Avoid announcing placeholders; provide static reduced-motion feedback. |
 | `slider` | Adjust a bounded value | P | P N | P | P | Check direction, commit versus preview and access to both range thumbs. |
 | `rating` | Set or clear a score | P | P | P | P T | Expose selected value separately from hover and focus. |
 | `review-summary` | Interpret a rating distribution | P | P | P | P | Provide counts for each bucket including zero reviews. |
-| `feedback-survey` | Score and explain feedback | P | M | M | M | Keep comments through a failed submission and retry. |
+| `feedback-survey` | Score and explain feedback | P | P | P | M | Keep comments through a failed submission and retry. |
 | `accordion` | Reveal a section | P | P | P | P | Restore header focus when collapsing a focused child. |
 | `tooltip` | Read a short hint | P | M | P | M | Support focus and dismissal; touch needs an explicit help action. |
-| `carousel` | Browse slides | P | M | M | M | Offer previous and next without swiping and stop automatic motion on focus. |
+| `carousel` | Browse slides | P | P | P | M | Offer previous and next without swiping and stop automatic motion on focus. |
 | `progress` | Track work | P | P | P | P T | Distinguish unknown progress from zero and completion. |
 | `meter` | Compare a reading to a limit | P | P | P | P T | Keep the out-of-range meaning when the bar is clamped. |
 | `scroll-area` | Reach offscreen content | P | P | P B | M | Reveal a focused child after keyboard appearance or pane resize. |

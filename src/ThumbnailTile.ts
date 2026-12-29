@@ -118,16 +118,8 @@ export interface ThumbnailTileOptions<M> {
 }
 
 /** "Quarterly-report-final", ".pdf": a name split so its end stays when the start is cut. */
-export const splitName = (name: string): readonly [string, string] => {
-	const dot = name.lastIndexOf(".")
-	const keep = dot > 0 && name.length - dot <= 6 ? Math.max(0, dot - 3) : Math.max(0, name.length - 4)
-	return name.length <= 12 ? [name, ""] : [name.slice(0, keep), name.slice(keep)]
-}
-
-const extension = (name: string) => {
-	const dot = name.lastIndexOf(".")
-	return dot > 0 && name.length - dot <= 6 ? name.slice(dot + 1) : "File"
-}
+import { extension, splitName } from "./ThumbnailTile.core.ts"
+export { splitName } from "./ThumbnailTile.core.ts"
 
 /** A file or picture as a small card: picture or type, name with its end kept, and a quieter line. */
 export const ThumbnailTile = <M>(h: Html.H<M>, options: ThumbnailTileOptions<M>): View.Content<M> => {

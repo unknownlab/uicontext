@@ -692,6 +692,11 @@ export const multiHost: Readonly<Record<string, MultiHostPiece>> = {
 	"app-bootstrap": { title: "App Bootstrap", core: "src/app/Bootstrap.core.ts", views: { native: ["src/native/AppBootstrap.ts"], desktop: ["src/native/desktop/AppBootstrap.ts"], tui: ["src/tui/AppBootstrap.ts"] } },
 	"app-frame": { title: "App Frame", views: { native: ["src/native/AppFrame.ts", "src/native/LargeTitle.ts", "src/native/BarActions.ts"], desktop: ["src/native/desktop/AppFrame.ts"] } },
 	"org-chart": { title: "Org Chart", core: "src/OrgChart.core.ts", views: { native: ["src/native/OrgChart.ts"], desktop: ["src/native/desktop/OrgChart.ts", "src/native/OrgChart.ts"] }, props: "OrgChartProps" },
+	"qr-code": { title: "QR Code", core: "src/QrCode.core.ts", views: { native: ["src/native/QrCode.ts"], desktop: ["src/native/desktop/QrCode.ts", "src/native/QrCode.ts"] } },
+	"thumbnail-tile": { title: "Thumbnail Tile", core: "src/ThumbnailTile.core.ts", views: { native: ["src/native/ThumbnailTile.ts"], desktop: ["src/native/desktop/ThumbnailTile.ts", "src/native/ThumbnailTile.ts"] } },
+	masonry: { title: "Masonry", core: "src/Masonry.core.ts", views: { native: ["src/native/Masonry.ts"], desktop: ["src/native/desktop/Masonry.ts", "src/native/Masonry.ts"] } },
+	carousel: { title: "Carousel", core: "src/Carousel.core.ts", views: { native: ["src/native/Carousel.ts"], desktop: ["src/native/desktop/Carousel.ts", "src/native/Carousel.ts"] } },
+	"feedback-survey": { title: "Feedback Survey", core: "src/FeedbackSurvey.core.ts", props: "FeedbackSurveyProps", views: { native: ["src/native/FeedbackSurvey.ts"], desktop: ["src/native/desktop/FeedbackSurvey.ts", "src/native/FeedbackSurvey.ts"] } },
 	"dashboard-grid": { title: "Dashboard Grid", core: "src/DashboardGrid.core.ts", views: { native: ["src/native/DashboardGrid.ts"], desktop: ["src/native/desktop/DashboardGrid.ts", "src/native/DashboardGrid.ts"] } },
 	"app-shell": { title: "App Shell", views: { native: ["src/native/AppShell.ts"], desktop: ["src/native/desktop/AppShell.ts"], tui: ["src/tui/AppShell.ts"] } },
 	"record-detail": {

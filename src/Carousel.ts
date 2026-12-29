@@ -1,3 +1,4 @@
+import { slideIndex } from "./Carousel.core.ts"
 import { Mount, UiSchema } from "effect/ui"
 import type { View } from "effect/ui"
 import { Html } from "effect/ui/html"
@@ -123,8 +124,8 @@ export const CarouselParts = /* @__PURE__ */ Html.component({
 	update: {
 		Scrolled: ($, { index, atStart, atEnd }) => $.evolve({ index, atStart, atEnd, moving: (m) => m && index !== $.model.target && !(atEnd && $.model.target > index) && !(atStart && $.model.target < index) }),
 		// presses faster than the scroll count from where the last one is headed, so five presses move five slides
-		ClickedPrevious: ($) => $.evolve({ target: Math.max(0, from($.model) - 1), nonce: (n) => n + 1, moving: true }),
-		ClickedNext: ($) => ($.model.atEnd && !$.model.moving ? $.model : $.evolve({ target: Math.min($.props.count - 1, from($.model) + 1), nonce: (n) => n + 1, moving: true })),
+		ClickedPrevious: ($) => $.evolve({ target: slideIndex(from($.model) - 1, $.props.count), nonce: (n) => n + 1, moving: true }),
+		ClickedNext: ($) => ($.model.atEnd && !$.model.moving ? $.model : $.evolve({ target: slideIndex(from($.model) + 1, $.props.count), nonce: (n) => n + 1, moving: true })),
 		ClickedDot: ($, { index }) => $.evolve({ target: index, nonce: (n) => n + 1, moving: true }),
 		PressedKey: ($, { key: pressed }) => {
 			const key = inlineKey(pressed, $.reads.direction)

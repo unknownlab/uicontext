@@ -10746,6 +10746,11 @@
           "target": "~/src/ui/uicontext/components/Locale.ts"
         },
         {
+          "path": "src/QrCode.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/QrCode.core.ts"
+        },
+        {
           "path": "src/QrCode.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/QrCode.ts"
@@ -13612,6 +13617,11 @@
           "target": "~/src/ui/uicontext/components/Sx.ts"
         },
         {
+          "path": "src/ThumbnailTile.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/ThumbnailTile.core.ts"
+        },
+        {
           "path": "src/ThumbnailTile.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/ThumbnailTile.ts"
@@ -13697,6 +13707,11 @@
           "path": "src/Locale.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/Locale.ts"
+        },
+        {
+          "path": "src/Masonry.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/Masonry.core.ts"
         },
         {
           "path": "src/Masonry.ts",
@@ -14175,6 +14190,11 @@
           "target": "~/src/ui/uicontext/components/Emit.ts"
         },
         {
+          "path": "src/FeedbackSurvey.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/FeedbackSurvey.core.ts"
+        },
+        {
           "path": "src/FeedbackSurvey.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/FeedbackSurvey.ts"
@@ -14233,6 +14253,16 @@
           "path": "src/locale/labels.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
         },
         {
           "path": "src/tokens.stylex.ts",
@@ -14454,6 +14484,11 @@
           "path": "registry/app-setup/uicontext-lock.ts",
           "type": "registry:file",
           "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/Carousel.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/Carousel.core.ts"
         },
         {
           "path": "src/Carousel.ts",
@@ -55530,6 +55565,11 @@
           "target": "~/src/ui/uicontext/components/Callout.ts"
         },
         {
+          "path": "src/Carousel.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/Carousel.core.ts"
+        },
+        {
           "path": "src/Carousel.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/Carousel.ts"
@@ -56100,6 +56140,11 @@
           "target": "~/src/ui/uicontext/components/FavoriteButton.ts"
         },
         {
+          "path": "src/FeedbackSurvey.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/FeedbackSurvey.core.ts"
+        },
+        {
           "path": "src/FeedbackSurvey.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/FeedbackSurvey.ts"
@@ -56383,6 +56428,11 @@
           "path": "src/Loop.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/Loop.ts"
+        },
+        {
+          "path": "src/Masonry.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/Masonry.core.ts"
         },
         {
           "path": "src/Masonry.ts",
@@ -56723,6 +56773,11 @@
           "path": "src/PullRequestOverview.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/PullRequestOverview.ts"
+        },
+        {
+          "path": "src/QrCode.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/QrCode.core.ts"
         },
         {
           "path": "src/QrCode.ts",
@@ -57363,6 +57418,11 @@
           "path": "src/ThreadPane.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/ThreadPane.ts"
+        },
+        {
+          "path": "src/ThumbnailTile.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/ThumbnailTile.core.ts"
         },
         {
           "path": "src/ThumbnailTile.ts",
@@ -122014,6 +122074,999 @@
           "path": "src/native/desktop/TextField.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/desktop/TextField.ts"
+        },
+        {
+          "path": "src/native/tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/tokens.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
+        },
+        {
+          "path": "src/variants.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/variants.ts"
+        }
+      ]
+    },
+    {
+      "name": "qr-code-core",
+      "type": "registry:item",
+      "title": "QR Code core",
+      "description": "The qr code's Model, messages and update, with no host: write a view for any host.",
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/QrCode.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/QrCode.core.ts"
+        }
+      ]
+    },
+    {
+      "name": "qr-code-native",
+      "type": "registry:item",
+      "title": "QR Code for Effect UI Native",
+      "description": "The qr code for Effect UI Native: its core and a native view.",
+      "dependencies": [
+        "@effect/ui-native@4.2.2",
+        "effect@4.2.2",
+        "react-native-svg"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/QrCode.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/QrCode.core.ts"
+        },
+        {
+          "path": "src/domain/AiFill.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/AiFill.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/domain/Glyph.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Glyph.ts"
+        },
+        {
+          "path": "src/domain/OptionTone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/OptionTone.ts"
+        },
+        {
+          "path": "src/domain/Record.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Record.ts"
+        },
+        {
+          "path": "src/domain/RecordChartConfig.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/RecordChartConfig.ts"
+        },
+        {
+          "path": "src/icons/agent.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/icons/agent.ts"
+        },
+        {
+          "path": "src/icons/paths.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/icons/paths.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/qrCode.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/qrCode.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/native/Icon.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Icon.ts"
+        },
+        {
+          "path": "src/native/QrCode.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/QrCode.ts"
+        },
+        {
+          "path": "src/native/Theme.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Theme.ts"
+        },
+        {
+          "path": "src/native/tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/tokens.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
+        }
+      ]
+    },
+    {
+      "name": "qr-code-desktop",
+      "type": "registry:item",
+      "title": "QR Code for Effect UI Native on desktop",
+      "description": "The qr code for Effect UI Native on desktop: its core and a desktop view.",
+      "dependencies": [
+        "@effect/ui-native@4.2.2",
+        "effect@4.2.2",
+        "react-native-svg"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/QrCode.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/QrCode.core.ts"
+        },
+        {
+          "path": "src/domain/AiFill.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/AiFill.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/domain/Glyph.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Glyph.ts"
+        },
+        {
+          "path": "src/domain/OptionTone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/OptionTone.ts"
+        },
+        {
+          "path": "src/domain/Record.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Record.ts"
+        },
+        {
+          "path": "src/domain/RecordChartConfig.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/RecordChartConfig.ts"
+        },
+        {
+          "path": "src/icons/agent.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/icons/agent.ts"
+        },
+        {
+          "path": "src/icons/paths.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/icons/paths.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/qrCode.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/qrCode.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/native/Icon.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Icon.ts"
+        },
+        {
+          "path": "src/native/QrCode.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/QrCode.ts"
+        },
+        {
+          "path": "src/native/Theme.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Theme.ts"
+        },
+        {
+          "path": "src/native/desktop/QrCode.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/QrCode.ts"
+        },
+        {
+          "path": "src/native/tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/tokens.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
+        }
+      ]
+    },
+    {
+      "name": "thumbnail-tile-core",
+      "type": "registry:item",
+      "title": "Thumbnail Tile core",
+      "description": "The thumbnail tile's Model, messages and update, with no host: write a view for any host.",
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/ThumbnailTile.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/ThumbnailTile.core.ts"
+        }
+      ]
+    },
+    {
+      "name": "thumbnail-tile-native",
+      "type": "registry:item",
+      "title": "Thumbnail Tile for Effect UI Native",
+      "description": "The thumbnail tile for Effect UI Native: its core and a native view.",
+      "dependencies": [
+        "@effect/ui-native@4.2.2",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/ThumbnailTile.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/ThumbnailTile.core.ts"
+        },
+        {
+          "path": "src/native/AccessibilityState.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/AccessibilityState.ts"
+        },
+        {
+          "path": "src/native/AspectRatio.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/AspectRatio.ts"
+        },
+        {
+          "path": "src/native/Theme.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Theme.ts"
+        },
+        {
+          "path": "src/native/ThumbnailTile.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/ThumbnailTile.ts"
+        },
+        {
+          "path": "src/native/tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/tokens.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
+        }
+      ]
+    },
+    {
+      "name": "thumbnail-tile-desktop",
+      "type": "registry:item",
+      "title": "Thumbnail Tile for Effect UI Native on desktop",
+      "description": "The thumbnail tile for Effect UI Native on desktop: its core and a desktop view.",
+      "dependencies": [
+        "@effect/ui-native@4.2.2",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/ThumbnailTile.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/ThumbnailTile.core.ts"
+        },
+        {
+          "path": "src/native/AccessibilityState.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/AccessibilityState.ts"
+        },
+        {
+          "path": "src/native/AspectRatio.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/AspectRatio.ts"
+        },
+        {
+          "path": "src/native/Theme.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Theme.ts"
+        },
+        {
+          "path": "src/native/ThumbnailTile.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/ThumbnailTile.ts"
+        },
+        {
+          "path": "src/native/desktop/AspectRatio.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/AspectRatio.ts"
+        },
+        {
+          "path": "src/native/desktop/ThumbnailTile.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/ThumbnailTile.ts"
+        },
+        {
+          "path": "src/native/tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/tokens.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
+        }
+      ]
+    },
+    {
+      "name": "masonry-core",
+      "type": "registry:item",
+      "title": "Masonry core",
+      "description": "The masonry's Model, messages and update, with no host: write a view for any host.",
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/Masonry.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/Masonry.core.ts"
+        }
+      ]
+    },
+    {
+      "name": "masonry-native",
+      "type": "registry:item",
+      "title": "Masonry for Effect UI Native",
+      "description": "The masonry for Effect UI Native: its core and a native view.",
+      "dependencies": [
+        "@effect/ui-native@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/Masonry.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/Masonry.core.ts"
+        },
+        {
+          "path": "src/native/Masonry.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Masonry.ts"
+        }
+      ]
+    },
+    {
+      "name": "masonry-desktop",
+      "type": "registry:item",
+      "title": "Masonry for Effect UI Native on desktop",
+      "description": "The masonry for Effect UI Native on desktop: its core and a desktop view.",
+      "dependencies": [
+        "@effect/ui-native@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/Masonry.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/Masonry.core.ts"
+        },
+        {
+          "path": "src/native/Masonry.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Masonry.ts"
+        },
+        {
+          "path": "src/native/desktop/Masonry.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/Masonry.ts"
+        }
+      ]
+    },
+    {
+      "name": "carousel-core",
+      "type": "registry:item",
+      "title": "Carousel core",
+      "description": "The carousel's Model, messages and update, with no host: write a view for any host.",
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/Carousel.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/Carousel.core.ts"
+        }
+      ]
+    },
+    {
+      "name": "carousel-native",
+      "type": "registry:item",
+      "title": "Carousel for Effect UI Native",
+      "description": "The carousel for Effect UI Native: its core and a native view.",
+      "dependencies": [
+        "@effect/ui-native@4.2.2",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/Carousel.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/Carousel.core.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/locale/en/carousel.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/carousel.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/native/AccessibilityState.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/AccessibilityState.ts"
+        },
+        {
+          "path": "src/native/Button.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Button.ts"
+        },
+        {
+          "path": "src/native/Carousel.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Carousel.ts"
+        },
+        {
+          "path": "src/native/Theme.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Theme.ts"
+        },
+        {
+          "path": "src/native/tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/tokens.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
+        },
+        {
+          "path": "src/variants.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/variants.ts"
+        }
+      ]
+    },
+    {
+      "name": "carousel-desktop",
+      "type": "registry:item",
+      "title": "Carousel for Effect UI Native on desktop",
+      "description": "The carousel for Effect UI Native on desktop: its core and a desktop view.",
+      "dependencies": [
+        "@effect/ui-native@4.2.2",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/Carousel.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/Carousel.core.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/locale/en/carousel.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/carousel.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/native/AccessibilityState.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/AccessibilityState.ts"
+        },
+        {
+          "path": "src/native/Button.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Button.ts"
+        },
+        {
+          "path": "src/native/Carousel.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Carousel.ts"
+        },
+        {
+          "path": "src/native/Theme.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Theme.ts"
+        },
+        {
+          "path": "src/native/desktop/Button.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/Button.ts"
+        },
+        {
+          "path": "src/native/desktop/Carousel.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/Carousel.ts"
+        },
+        {
+          "path": "src/native/tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/tokens.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
+        },
+        {
+          "path": "src/variants.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/variants.ts"
+        }
+      ]
+    },
+    {
+      "name": "feedback-survey-core",
+      "type": "registry:item",
+      "title": "Feedback Survey core",
+      "description": "The feedback survey's Model, messages and update, with no host: write a view for any host.",
+      "dependencies": [
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/FeedbackSurvey.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/FeedbackSurvey.core.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
+        }
+      ]
+    },
+    {
+      "name": "feedback-survey-native",
+      "type": "registry:item",
+      "title": "Feedback Survey for Effect UI Native",
+      "description": "The feedback survey for Effect UI Native: its core and a native view.",
+      "dependencies": [
+        "@effect/ui-native@4.2.2",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/FeedbackSurvey.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/FeedbackSurvey.core.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/feedbackSurvey.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/feedbackSurvey.ts"
+        },
+        {
+          "path": "src/locale/en/formControls.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/formControls.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/native/AccessibilityState.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/AccessibilityState.ts"
+        },
+        {
+          "path": "src/native/Button.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Button.ts"
+        },
+        {
+          "path": "src/native/FeedbackSurvey.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FeedbackSurvey.ts"
+        },
+        {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
+        },
+        {
+          "path": "src/native/TextField.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/TextField.ts"
+        },
+        {
+          "path": "src/native/Theme.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Theme.ts"
+        },
+        {
+          "path": "src/native/tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/tokens.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
+        },
+        {
+          "path": "src/variants.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/variants.ts"
+        }
+      ]
+    },
+    {
+      "name": "feedback-survey-desktop",
+      "type": "registry:item",
+      "title": "Feedback Survey for Effect UI Native on desktop",
+      "description": "The feedback survey for Effect UI Native on desktop: its core and a desktop view.",
+      "dependencies": [
+        "@effect/ui-native@4.2.2",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/FeedbackSurvey.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/FeedbackSurvey.core.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/feedbackSurvey.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/feedbackSurvey.ts"
+        },
+        {
+          "path": "src/locale/en/formControls.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/formControls.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/native/AccessibilityState.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/AccessibilityState.ts"
+        },
+        {
+          "path": "src/native/Button.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Button.ts"
+        },
+        {
+          "path": "src/native/FeedbackSurvey.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FeedbackSurvey.ts"
+        },
+        {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
+        },
+        {
+          "path": "src/native/TextField.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/TextField.ts"
+        },
+        {
+          "path": "src/native/Theme.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Theme.ts"
+        },
+        {
+          "path": "src/native/desktop/Button.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/Button.ts"
+        },
+        {
+          "path": "src/native/desktop/FeedbackSurvey.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/FeedbackSurvey.ts"
         },
         {
           "path": "src/native/tokens.ts",

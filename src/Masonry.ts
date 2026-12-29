@@ -16,43 +16,8 @@ import { type Style, sx } from "./Sx.ts"
 // server as it will look: 1 column under 280px of its own width, 2 to 560, 3 to 880, then 4 (or
 // `maxColumns`). Items should fill the box they're given.
 
-export interface MasonryItem {
-	readonly key: string
-	/** height ÷ width of the item's picture: 1.5 for a portrait 2:3 photo, 0 for none */
-	readonly ratio: number
-	/** px under the picture that don't grow with the width: a caption, a footer */
-	readonly extra?: number | undefined
-}
-
-/** Where an item goes with `columns` columns: its column, and what's above it there. */
-export interface MasonryPlace {
-	readonly column: number
-	/** the ratios of the items above it, summed */
-	readonly ratios: number
-	/** their extra px, summed */
-	readonly extras: number
-	/** how many are above it */
-	readonly above: number
-}
-
-const GAP = 12
-// a column's width while choosing the shortest: the order picked holds within a few px either way
-const NOMINAL = 240
-
-/** Puts each item, in order, in the shortest column so far. */
-export const masonryLayout = (items: ReadonlyArray<MasonryItem>, columns: number) => {
-	const heights = Array.from({ length: columns }, () => ({ ratios: 0, extras: 0, above: 0 }))
-	const places = items.map((item): MasonryPlace => {
-		let column = 0
-		const height = (c: { ratios: number; extras: number; above: number }) => c.ratios * NOMINAL + c.extras + c.above * GAP
-		for (let c = 1; c < columns; c++) if (height(heights[c]!) < height(heights[column]!) - 0.5) column = c
-		const at = heights[column]!
-		const place = { column, ...at }
-		heights[column] = { ratios: at.ratios + Math.max(0, item.ratio), extras: at.extras + Math.max(0, item.extra ?? 0), above: at.above + 1 }
-		return place
-	})
-	return { places, heights }
-}
+import { GAP, masonryLayout, type MasonryItem } from "./Masonry.core.ts"
+export { masonryLayout, type MasonryItem, type MasonryPlace } from "./Masonry.core.ts"
 
 // the width of a column in a wall `n` columns across, as CSS
 const columnWidth = (n: number) => `((100cqi - ${(n - 1) * GAP}px) / ${n})`
