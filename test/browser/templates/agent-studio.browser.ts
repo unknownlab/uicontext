@@ -24,6 +24,18 @@ const start = (route?: StudioRoute, width = 1440, outage = false) => {
 const text = (root: HTMLElement) => root.textContent ?? ""
 const heading = (root: HTMLElement) => root.querySelector("main h1")?.textContent ?? ""
 
+// The driver can take longer to send a key than a sample round trip. Keep just the request
+// under test pending until the browser has actually exercised the busy form.
+const holdRequest = (request: "create" | "repos") => {
+	const { promise, resolve } = Promise.withResolvers<void>()
+	const wait = Effect.promise(() => promise)
+	const backend = Layer.effect(Workspaces, Effect.map(Effect.service(Workspaces), (ws) => Workspaces.of(request === "create"
+		? { ...ws, create: (input) => Effect.andThen(wait, () => ws.create(input)) }
+		: { ...ws, repos: Effect.andThen(wait, ws.repos) },
+	))).pipe(Layer.provide(Workspaces.sample))
+	return { layer: Layer.succeed(WorkspacesBackend, backend), release: resolve }
+}
+
 /** The New workspace agent picker's button text: the model, its effort and fast mode. */
 const agentPickerText = (root: ParentNode) =>
 	[...root.querySelectorAll<HTMLButtonElement>('form[aria-label="New workspace"] button[aria-haspopup]')].map((b) => b.textContent?.trim() ?? "").find((t) => t.startsWith("Quill")) ?? null
@@ -74,7 +86,8 @@ describe("agent studio template", () => {
 	})
 
 	it("keeps the task's field focused while it creates, so a key typed meanwhile starts nothing", async () => {
-		const mounted = mount(AgentStudio, {}, { width: 1440, height: 900, layer: Layer.mergeAll(Layer.succeed(SampleLatency, 400), Layer.succeed(SampleOutage, false)) })
+		const create = holdRequest("create")
+		const mounted = mount(AgentStudio, {}, { width: 1440, height: 900, layer: Layer.mergeAll(create.layer, Layer.succeed(SampleLatency, 0), Layer.succeed(SampleOutage, false)) })
 		dispose = mounted.dispose
 		const root = mounted.root
 		const task = await find<HTMLTextAreaElement>(root, 'textarea[aria-label="What should the agent work on?"]')
@@ -85,7 +98,10 @@ describe("agent studio template", () => {
 		// "n" would open New workspace, were the field to lose focus
 		await userEvent.keyboard("n")
 		expect(document.querySelector('[role="dialog"] textarea')).toBeNull()
+		expect(document.activeElement).toBe(task)
+		expect(task.readOnly).toBe(true)
 		expect(task.value).toBe("Add a health check for the queue")
+		create.release()
 		await until(() => heading(root) === "Add a health check for the queue", "the new workspace opens")
 	})
 
@@ -492,8 +508,8 @@ describe("agent studio template: inside an app", () => {
 	})
 
 	it("holds a Create pressed while the repositories load, then sends it", async () => {
-		const slow = Layer.effect(Workspaces, Effect.map(Effect.service(Workspaces), (ws) => Workspaces.of({ ...ws, repos: Effect.delay(ws.repos, "1500 millis") }))).pipe(Layer.provide(Workspaces.sample))
-		const root = mountWith({}, Layer.succeed(WorkspacesBackend, slow))
+		const repos = holdRequest("repos")
+		const root = mountWith({}, repos.layer)
 		const task = await find<HTMLTextAreaElement>(root, 'form[aria-label="New workspace"] textarea')
 		await userEvent.type(task, "Add a health check for the queue")
 		await userEvent.keyboard("{Enter}")
@@ -501,6 +517,7 @@ describe("agent studio template: inside an app", () => {
 		// the repositories aren't in yet: the click is held and says so, not dropped
 		expect(create()?.closest("form")?.querySelector('[role="status"]')?.textContent).toBe("Loading repositories…")
 		expect(create()?.getAttribute("aria-disabled")).toBe("true")
+		repos.release()
 		await until(() => heading(root) === "Add a health check for the queue", "the workspace starts once the repositories load")
 	})
 
