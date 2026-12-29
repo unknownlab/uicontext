@@ -210,7 +210,7 @@ describe("native parity", () => {
 				: _name === "avatar-upload" && source.includes("avatarTransfer(props, draft)") ? ["output"]
 				: _name === "csv-import" && source.includes("importControls(h, props)") ? ["noun", "nouns", "fields", "preview", "maxSize", "sample", "locale"]
 				: _name === "recurrence-editor" && source.includes("scheduleControls(h, props, model)") ? ["value", "from", "timeZone", "cron", "weekStart", "preview", "locale"]
-				: _name === "inline-edit" && source.includes("Native.component(InlineEditLogic)") ? ["allowEmpty", "maxLength"]
+				: _name === "inline-edit" && source.includes("Native.component(InlineEditLogic, {") ? ["allowEmpty", "maxLength"]
 				: _name === "org-chart" && source.includes("Native.component(OrgChartLogic)") ? ["depth"]
 				: _name === "tree-select" && source.includes("selectRows(props, model)") ? ["nodes", "leavesOnly"]
 				: _name === "file-field" && source.includes("fileFieldPrompt(h, props)") ? ["accept", "label", "locale", "multiple", "placeholder"]

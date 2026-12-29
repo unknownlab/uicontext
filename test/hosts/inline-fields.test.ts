@@ -17,13 +17,27 @@ const props = { label: "Project", value: "Old" }
 it.each([InlineEdit, DesktopInlineEdit])("requests focus in the newly opened inline field only", (component) => {
 	const session = Story.start(component, props)
 	session.send(Edit.ClickedText())
+	if (component === InlineEdit) {
+		expect(session.current.pending).toEqual([])
+		session.send({ _tag: "LaidOutDraft" })
+	}
 	expect(session.current.pending).toMatchObject([{ command: { name: "NativeForm.Focus", args: { form: "inline", path: "draft" } } }])
 	session.keepPending(focusField("inline", "draft")).send(Edit.UpdatedDraft({ value: "Discard me" }))
+	session.send({ _tag: "LaidOutDraft" })
+	expect(session.current.pending).toHaveLength(1)
 	session.send(Edit.PressedKey({ key: "Escape" }))
-	expect(session.model).toEqual(idleEdit)
+	expect(session.model).toMatchObject({ ...idleEdit, pendingFocus: false })
 	const locked = Story.start(component, { ...props, disabled: true })
 	locked.send(Edit.ClickedText())
 	expect(locked.current.pending).toEqual([])
+})
+
+it("ignores a layout arriving after cancellation and waits for the next editor", () => {
+	const session = Story.start(InlineEdit, props)
+	session.send(Edit.ClickedText()).send(Edit.PressedKey({ key: "Escape" })).send({ _tag: "LaidOutDraft" })
+	expect(session.current.pending).toEqual([])
+	session.send(Edit.ClickedText()).send({ _tag: "LaidOutDraft" })
+	expect(session.current.pending).toHaveLength(1)
 })
 
 const start = editStep(props, idleEdit, Edit.ClickedText()).state
