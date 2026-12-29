@@ -20,6 +20,13 @@ export const goesToPage = (event: HeldKey, mod: boolean, own: ReadonlySet<string
 /** The Mod keys used after a second Escape (nothing chosen, no caret): Mod+A chooses every block. A plain key does nothing there. */
 export const RESTING_KEYS: ReadonlySet<string> = new Set(["a"])
 
+/** Tab leaves, undo and redo work, and a modifier waits for its key. Don't swallow page shortcuts. */
+export const restingRoute = (event: HeldKey, mod: boolean) => {
+	const key = event.key
+	if (key === "Tab" || key === "Shift" || key === "Alt" || key === "Meta" || key === "Control" || (mod && (key === "z" || key === "Z" || key === "y"))) return "editor"
+	return goesToPage(event, mod, RESTING_KEYS) ? "page" : "blocks"
+}
+
 /** The Mod keys a table cell uses (`cellKey`): undo, redo (Mod+Shift+Z, and Mod+Y), and the cell's menu. */
 export const CELL_KEYS: ReadonlySet<string> = new Set(["z", "y", "/"])
 

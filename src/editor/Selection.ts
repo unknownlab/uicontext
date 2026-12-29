@@ -6,6 +6,25 @@ import { isElement, isText } from "./Dom.ts"
 // (`blockElementOf`), and where a caret goes when its block can no longer hold it (`caretBeside`).
 // `EditorMount.ts` reads the browser's selection through these and puts one back.
 
+/** Whole blocks chosen from the keyboard or the gutter, not a text selection. */
+export const markBlocks = (nodes: ReadonlyMap<string, { readonly el: HTMLElement }>, ids: ReadonlyArray<string>) => {
+	const chosen = new Set(ids)
+	for (const [id, entry] of nodes) {
+		if (chosen.has(id)) entry.el.dataset.selected = ""
+		else delete entry.el.dataset.selected
+	}
+}
+
+/** Chromium can recreate a collapsed caret at the start of a focused editable after removeAllRanges.
+ * A real press ends rest on mousedown, before this selectionchange arrives. */
+export const parked = (root: HTMLElement, selection: Selection | null) => {
+	if (selection === null || !selection.isCollapsed || selection.anchorOffset !== 0) return false
+	const node = selection.anchorNode
+	if (node === root || node === null) return true
+	const first = root.querySelector("[data-text]")
+	return node === first || node === first?.firstChild
+}
+
 /** The table cell a node is in, if any. */
 export const cellOf = (node: Node | null): HTMLElement | null =>
 	node === null ? null : ((isElement(node) ? node : node.parentElement)?.closest<HTMLElement>("[data-cell]") ?? null)

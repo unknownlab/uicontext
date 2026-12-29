@@ -19,6 +19,8 @@ afterEach(async () => {
 const Scatter = Html.component({ name: "ScatterPage", model: Schema.Struct({}), message: Schema.Never }).make({ init: () => ({}), update: ($) => $.model, view: (h) => AccountsBySize(h as never) as never })
 
 it("reads the scatter's dots left to right with the arrows, and a hidden group leaves the count", async () => {
+	// A dot drawn under a stationary pointer also becomes active on pointerenter.
+	await commands.parkPointer()
 	const m = mount(Scatter, {}, { width: 700 })
 	mounted.push(m)
 	const plot = await find(m.root, "[aria-roledescription='scatter chart']")

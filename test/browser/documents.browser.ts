@@ -110,6 +110,24 @@ describe("block handles from the keyboard", () => {
 		await until(() => editor.querySelectorAll("[data-selected]").length === 3, "every block is chosen")
 	})
 
+	it("ignores a caret restored by the browser after the second Escape but respects an explicit click", async () => {
+		const { editor, caretIn } = await setupDoc()
+		caretIn("three")
+		await userEvent.keyboard("{Escape}")
+		await find(editor, '[data-block="three"][data-selected]')
+		await userEvent.keyboard("{Escape}")
+		await until(() => editor.querySelector("[data-selected]") === null, "nothing is chosen")
+		const first = await find(editor, '[data-block="one"] [data-text]')
+		document.getSelection()!.collapse(first.firstChild, 0)
+		await userEvent.keyboard("z{ArrowUp}")
+		await find(editor, '[data-block="three"][data-selected]')
+		expect(first.textContent).toBe("One")
+		await userEvent.keyboard("{Escape}")
+		await userEvent.click(first)
+		await userEvent.keyboard("{Home}z")
+		await until(() => first.textContent === "zOne", "typing at the start after a click works")
+	})
+
 	it("reaches the handle with Escape and Tab, and its menu duplicates the block", async () => {
 		const { root, held, caretIn } = await setupDoc()
 		caretIn("one")

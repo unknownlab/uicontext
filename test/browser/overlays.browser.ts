@@ -164,14 +164,16 @@ describe("Toast in the browser", () => {
 				toast.contains(document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2))
 		}, "the new toast is stationary and receives pointer events")
 		// Move directly: locator.hover can refocus the window while waiting for stability.
-		await commands.pointTo('[role="region"][aria-label="Notifications"] [role="dialog"]', 1)
+		// A lone toast fills the viewport. Aim at the persistent viewport, not a transient dialog.
+		await commands.pointTo('[role="region"][aria-label="Notifications"]', 1)
 		await until(() => region.hasAttribute("data-expanded"), "hovering pauses the stack")
 		window.dispatchEvent(new FocusEvent("focus"))
 		// longer than the toast's 2.5s timeout, so it stays only because the hover paused it
 		await new Promise((resolve) => setTimeout(resolve, 3000))
 		expect(region.textContent).toContain("Changes saved")
-		await userEvent.unhover(region.querySelector<HTMLElement>('[role="dialog"]')!)
-		await userEvent.hover(mounted.root.querySelector<HTMLElement>("#archive")!)
+		// Leave in one real move. Don't ask the driver to locate a toast as it starts to exit.
+		await commands.pointTo("#archive", 1)
+		await until(() => !region.hasAttribute("data-expanded"), "leaving resumes the stack")
 		await until(() => !region.textContent?.includes("Changes saved"), "it closes once the pointer leaves")
 	})
 })

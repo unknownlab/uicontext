@@ -82,9 +82,9 @@ import { blockStyles, classOf } from "./EditorBlocks.ts"
 import { EARLY_INPUT, type EarlyInput } from "./EditorEarly.ts"
 import { replayEarly } from "./EditorEarly.core.ts"
 import { documentChange, historyOnArrival, type Snapshot } from "./editor/History.ts"
-import { goesToPage, isMac, RESTING_KEYS, stopsAtTable, typeByDigit } from "./editor/Keys.ts"
+import { isMac, restingRoute, stopsAtTable, typeByDigit } from "./editor/Keys.ts"
 import { clipLeft, clipRight, firstLineMiddle, openPart, position, toolbarSide } from "./editor/Floating.ts"
-import { blockElementOf, caretBeside, cellOf, domPointIn, offsetInContainer, onEdgeLine, precedes, unitsOf } from "./editor/Selection.ts"
+import { blockElementOf, caretBeside, cellOf, domPointIn, markBlocks, offsetInContainer, onEdgeLine, parked, precedes, unitsOf } from "./editor/Selection.ts"
 import { adopt, blockChildren, readAll, readInline } from "./editor/Read.ts"
 import { drawBlock, drawnKey, readsIn, typePlaceholder } from "./editor/Draw.ts"
 import { paintUpload, storedPictures, swapPictures } from "./editor/Files.ts"
@@ -583,14 +583,14 @@ const createSession = (root: HTMLElement, first: EditorArgs, report: (r: EditorR
 			return node !== undefined && node.isConnected && node.offsetParent !== null ? [{ block, el: node }] : []
 		})
 
+	const endRest = () => {
+		if (resting.length === 0) return
+		resting = []
+		root.style.removeProperty("caret-color")
+	}
 	const markSelected = () => {
-		const chosen = new Set(blockSel)
-		for (const [id, entry] of nodes) {
-			if (chosen.has(id)) entry.el.dataset.selected = ""
-			else delete entry.el.dataset.selected
-		}
-		// whole blocks chosen: no caret blinks in the text
-		if (blockSel.length > 0) root.style.setProperty("caret-color", "transparent")
+		markBlocks(nodes, blockSel)
+		if (blockSel.length > 0 || resting.length > 0) root.style.setProperty("caret-color", "transparent")
 		else root.style.removeProperty("caret-color")
 	}
 
@@ -869,7 +869,7 @@ const createSession = (root: HTMLElement, first: EditorArgs, report: (r: EditorR
 
 	const read = (): Range | null => {
 		const sel = document.getSelection()
-		if (sel === null || sel.rangeCount === 0) return null
+		if (sel === null || sel.rangeCount === 0 || (resting.length > 0 && parked(root, sel))) return null
 		// a table's cells keep their own caret (see "tables" below)
 		if (cellOf(sel.anchorNode) !== null || cellOf(sel.focusNode) !== null) return null
 		const anchor = toPoint(sel.anchorNode, sel.anchorOffset)
@@ -1815,13 +1815,11 @@ const createSession = (root: HTMLElement, first: EditorArgs, report: (r: EditorR
 	const restingKey = (event: KeyboardEvent, mod: boolean): boolean => {
 		const key = event.key
 		const was = resting.filter((id) => byId.has(id))
-		// Tab leaves; undo and redo work; a modifier alone waits for its key
-		if (key === "Tab" || key === "Shift" || key === "Alt" || key === "Meta" || key === "Control" || (mod && (key === "z" || key === "Z" || key === "y"))) return false
-		// handled by leaving it alone: the page's and the browser's keys work here too
-		if (goesToPage(event, mod, RESTING_KEYS)) return true
+		const route = restingRoute(event, mod)
+		if (route !== "blocks") return route === "page"
 		event.preventDefault()
 		if (was.length === 0) {
-			resting = []
+			endRest()
 			return true
 		}
 		if ((key === "ArrowUp" || key === "ArrowDown") && !mod) {
@@ -1832,7 +1830,7 @@ const createSession = (root: HTMLElement, first: EditorArgs, report: (r: EditorR
 			selectBlocks(visible, visible[0] ?? null, visible.at(-1) ?? null)
 		} else if (key === "Enter" && !mod) {
 			const last = byId.get(was.at(-1)!)!
-			resting = []
+			endRest()
 			const at = { block: last.id, offset: isTextBlock(last) ? contentLength(last.content) : 0 }
 			write({ anchor: at, focus: at })
 		}
@@ -1851,6 +1849,7 @@ const createSession = (root: HTMLElement, first: EditorArgs, report: (r: EditorR
 		if (key === "Escape") {
 			resting = chosen
 			clearBlocks()
+			document.getSelection()?.removeAllRanges()
 			tabOut = true
 			report({ _tag: "PressedShortcut", shortcut: "escape" })
 			return stop()
@@ -2270,7 +2269,7 @@ const createSession = (root: HTMLElement, first: EditorArgs, report: (r: EditorR
 	})
 
 	on<MouseEvent>(root, "mousedown", (event) => {
-		resting = []
+		endRest()
 		if (!args.handles || event.button !== 0) return
 		if (blockSel.length > 0 && event.shiftKey) {
 			// Shift+click adds the blocks up to the one clicked; with Mod (Alt off a Mac), it adds or drops just that one
@@ -3033,7 +3032,7 @@ const createSession = (root: HTMLElement, first: EditorArgs, report: (r: EditorR
 	})
 	on(root, "blur", () => {
 		focused = false
-		resting = []
+		endRest()
 		pendingMarks = null
 		placeholders()
 	})
@@ -3064,8 +3063,9 @@ const createSession = (root: HTMLElement, first: EditorArgs, report: (r: EditorR
 	}
 	on(document, "selectionchange", () => {
 		// a caret put in the text (by a click, a tap or a script) ends the rest after a second Escape
-		const range = resting.length > 0 && (document.getSelection()?.rangeCount ?? 0) > 0 ? document.getSelection()!.getRangeAt(0) : null
-		if (range !== null && root.contains(range.startContainer)) resting = []
+		const caret = document.getSelection()
+		if (resting.length > 0 && parked(root, caret)) return
+		if (caret !== null && root.contains(caret.anchorNode)) endRest()
 		if (frame !== 0) return
 		frame = requestAnimationFrame(() => {
 			frame = 0

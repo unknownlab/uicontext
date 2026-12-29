@@ -40,8 +40,12 @@ const typing = async (count: number) => {
 	// is idle, or the long discussion's clock starts with that work still running
 	await new Promise<void>((resolve) => requestIdleCallback(() => resolve()))
 	await userEvent.click(last)
+	// Clicking scrolls the last editor into view. Finish that layout before measuring keystrokes,
+	// and don't ask the driver to locate and focus the editor a second time inside the clock.
+	await until(() => document.activeElement === last, "the new comment has focus")
+	await new Promise<void>((resolve) => requestIdleCallback(() => resolve()))
 	const started = performance.now()
-	await userEvent.type(last, "abcdefghijklmnopqrst")
+	await userEvent.keyboard("abcdefghijklmnopqrst")
 	await until(() => last.isConnected && last.textContent === "abcdefghijklmnopqrst", "the letters are in")
 	const took = performance.now() - started
 	await mounted.dispose()
