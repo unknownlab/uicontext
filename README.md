@@ -156,7 +156,7 @@ These preliminary ranges are cumulative engineering effort, not deadlines. Do no
 <details>
 <summary>131 user tasks, host constraints and test evidence</summary>
 
-Initial snapshot: `61e2a780c`, 966 registry items. The registry now has 1,057 items, including searchable choices, form navigation, feedback controls and keyboard overlays. The full catalog has 239 Native, 85 Desktop and 64 TUI views; the baseline above is historical. This is the first pass for [phases 01–04](#multiplatform-roadmap), not a release checklist. The 131 tasks include file controls from the Forms catalog; implementation of those belongs to phase 05.
+Initial snapshot: `61e2a780c`, 966 registry items. The registry now has 1,070 items, including searchable choices, form navigation, feedback controls, keyboard overlays and application shells. The full catalog has 241 Native, 89 Desktop and 70 TUI views; the baseline above is historical. This is the first pass for [phases 01–04](#multiplatform-roadmap), not a release checklist. The 131 tasks include file controls from the Forms catalog; implementation of those belongs to phase 05.
 
 ### Start with the form journey
 
@@ -203,7 +203,7 @@ These are selected passing cases, not a complete test index. Browser references 
 | Task key | User task | W | N | D | T | Gap or next check |
 | --- | --- | --- | --- | --- | --- | --- |
 | `app-setup` | Build and start an app | P | E | M | M | Check a clean host install, not just imports. Native uses Metro; Desktop needs a GPUI entry, TUI a renderer and teardown. |
-| `app-bootstrap` | Gate routes on sign-in | P | M | M | M | Restore the requested page and focus after authentication; the host owns deep links. |
+| `app-bootstrap` | Gate routes on sign-in | P | P | P | P | Restore the requested page and focus after authentication; the host owns deep links. |
 | `themes` | Change scheme and scale | P | P N | E | M | Check nested overrides, contrast and large text. TUI tone.ts is a palette, not a provider. |
 | `locale` | Change language and direction | P | P L | M | M | Refresh mounted controls, formatters and navigation order. locale-core alone does not wire a renderer. |
 | `german-labels` | Use German control names | P | P L | M | M | Check compound labels at narrow widths and spoken names. |
@@ -330,13 +330,13 @@ These are selected passing cases, not a complete test index. Browser references 
 
 | Task key | User task | W | N | D | T | Gap or next check |
 | --- | --- | --- | --- | --- | --- | --- |
-| `app-shell` | Navigate between panes | P | P | M | M | Preserve active content and focus as the side panel collapses. |
-| `app-frame` | Use a shared page frame | P | P | M | M | Keep page actions reachable when a sidebar becomes a drawer. |
+| `app-shell` | Navigate between panes | P | P | P | P | Preserve active content and focus as the side panel collapses. |
+| `app-frame` | Use a shared page frame | P | P | P | M | Keep page actions reachable when a sidebar becomes a drawer. |
 | `tab-strip` | Reorder or close documents | P | P | P B | P | Protect pinned tabs and retain the active document after refused close. |
-| `sidebar` | Follow a section link | P | P | P B | M | Restore folds after filtering. sidebar-desktop exports DesktopNav. |
+| `sidebar` | Follow a section link | P | P | P B | P | Restore folds after filtering. sidebar-desktop exports DesktopNav. |
 | `tree-view` | Explore nested items | P | P | P B | P | Preserve focus independently of selection when collapsing branches. |
 | `org-chart` | Explore reporting lines | P | M | M | M | Provide a linear path to managers and reports at small widths. |
-| `page-header` | Return to the previous screen | P | P | M | M | Keep Back named and actions reachable beside long titles. |
+| `page-header` | Return to the previous screen | P | P | P | P | Keep Back named and actions reachable beside long titles. |
 | `tabs` | Switch panels | P | P | P | P T | Separate focus from activation and retain drafts in hidden panels. |
 | `route-tabs` | Follow a tab route | P | M | M | M | Synchronize history and active tab without resetting page state. |
 | `account-menu` | Switch account or sign out | P | P | P | P | Confirm the current account and restore focus after cancellation. |
@@ -346,8 +346,8 @@ These are selected passing cases, not a complete test index. Browser references 
 | `show-more` | Reveal additional rows | P | P | P | P T | Prevent duplicate requests and keep the first new row reachable. |
 | `stepper` | Find the current setup step | P | P | P | P | Distinguish current, failed and complete without relying on color. |
 | `navigation-menu` | Follow grouped links | P | M | P | M | Check nested dismissal and the current destination in RTL. |
-| `split-view` | Read list and detail together | P | P | P | M | Return to the selected row when panes stack. |
-| `resizable-panels` | Resize adjacent panes | P | M | P B | M | Clamp sizes and keep editors mounted during fold and restore. |
+| `split-view` | Read list and detail together | P | P | P | P | Return to the selected row when panes stack. |
+| `resizable-panels` | Resize adjacent panes | P | P | P B | P | Clamp sizes and keep editors mounted during fold and restore. |
 | `breadcrumbs` | Return to an ancestor | P | P | P | V T | Expose collapsed ancestors and distinguish the current page. |
 | `table-of-contents` | Jump to a heading | P | M | M | M | Synchronize the current section after reflow and move reading focus. |
 | `dashboard-grid` | Arrange dashboard panels | P | M | M | M | Preserve logical order and reachable controls after narrow reflow. |
