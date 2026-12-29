@@ -5,6 +5,7 @@ import { Locator, Scene } from "effect/ui/testing"
 import { describe, expect, it } from "vitest"
 import { AspectImage, aspectValue, type AspectImageOptions } from "../../src/native/AspectRatio.ts"
 import type { AspectImageOptions as WebImage } from "../../src/AspectRatio.ts"
+import { ThumbnailTile } from "../../src/native/ThumbnailTile.ts"
 import { Banner, type BannerOptions } from "../../src/native/Banner.ts"
 import type { BannerOptions as WebBanner } from "../../src/Banner.ts"
 import { DateDivider, dayLabel, groupByDay, type DateDividerOptions } from "../../src/native/DateDivider.ts"
@@ -63,6 +64,7 @@ const Sample = Native.component({
 		PersonLabel(h, { person: { id: "a", name: "Ada", presence: "active" }, meta: "Editor", onPress: act("person") }),
 		DateDivider(h, { label: "Yesterday", align: "start" }),
 		AspectImage(h, { ratio: "16 / 9", alt: "Missing photo" }),
+		ThumbnailTile(h, { name: "Quarterly report.pdf", meta: "2.5 MB", onPress: act("report") }),
 		Rating(h, { label: "Score", value: 2, clearable: true, words: ["Poor", "Fair"], onChange: (value) => act(`score:${value}`) }),
 		RatingDisplay(h, { value: 4.5, count: 1284, locale: "en-US" }),
 		SwatchPicker(h, { label: "Accent", value: "#123", swatches: [{ value: "#123", name: "Ink" }, { value: "#fff", name: "Snow" }], none: "No color", onChange: (value) => act(`ink:${value}`) }),
@@ -75,6 +77,12 @@ const Sample = Native.component({
 })
 
 const start = () => Scene.start(Sample, { shown: 10, loading: false })
+
+it("names the thumbnail with its visible type, intact filename and metadata in reading order", () => {
+	const s = start()
+	s.expect(role("button", { name: "pdf Quarterly report.pdf 2.5 MB" })).toExist()
+	s.expect(Locator.text("Quarterly report.pdf")).toExist()
+})
 describe("native catalog actions", () => {
 	it.each([
 		["button", "Retry", "retry"], ["button", "Dismiss", "hide"], ["button", "Create", "create"], ["button", "Feedback, 2", "expand"],
