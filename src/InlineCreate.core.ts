@@ -114,31 +114,44 @@ const InlineCreateDefinition = /* @__PURE__ */ Component.define({
 	reads: { locale: localeSource, theme: themeSource },
 })
 
-/** Inline create with no view: hosts finish it with `Html.component(...)` or `Native.component(...)`. */
+export const initialCreate = (): InlineCreateModel => ({ open: false, title: "", description: "", picked: {}, seq: 0, sent: [], dismissed: [] })
+
+/** A menu or terminal action can outlive the option it was built for. */
+export const pickField = (fields: readonly Property[] | undefined, picked: InlineCreateModel["picked"], key: string, value: string) => {
+	const field = fields?.find((item) => item.key === key)
+	if (!field || !choicesOf(field).some((option) => option.value === value)) return picked
+	return { ...picked, [key]: value === NONE ? null : value }
+}
+
+/** Keep one model per parent. Requests may be answered in a different order than they were sent. */
+export const createStep = (props: InlineCreateProps, model: InlineCreateModel, message: InlineCreateMessage): { model: InlineCreateModel; event?: InlineCreateEvents } => {
+	const change = (patch: Partial<InlineCreateModel>) => ({ model: { ...model, ...patch } })
+	if (message._tag === "ClickedAdd") return change({ open: true })
+	if (message._tag === "ClickedEditAgain") {
+		const { request } = message
+		const sent = model.sent.find((s) => s.request === request)
+		if (!sent || refusal(props, model)?.request !== request) return { model }
+		return change({ open: true, title: sent.title, description: sent.description, dismissed: [...model.dismissed.slice(-9), request] })
+	}
+	if (!isOpen(props, model)) return { model }
+	if (message._tag === "ClickedCancel") return change({ open: false })
+	if (message._tag === "ChangedTitle") return change({ title: message.title })
+	if (message._tag === "ChangedDescription") return change({ description: message.description })
+	if (message._tag === "PickedValue") return change({ picked: pickField(props.fields, model.picked, message.key, message.value) })
+	const title = model.title.trim()
+	if (!title) return message.close ? change({ open: false }) : { model }
+	const request = `${props.id}:create:${model.seq + 1}`
+	const description = model.description.trim()
+	return {
+		...change({ open: !message.close, title: "", description: "", seq: model.seq + 1, sent: [...model.sent.slice(-9), { request, title, description }] }),
+		event: InlineCreateEvents.RequestedCreate({ request, title, description, values: valuesOf(props, model) }),
+	}
+}
+
 export const InlineCreateLogic = InlineCreateDefinition.logic({
-	init: () => ({ open: false, title: "", description: "", picked: {}, seq: 0, sent: [], dismissed: [] }),
+	init: initialCreate,
 	update: ($, message) => {
-		const { props, model } = $
-		return InlineCreateMessage.match(message, {
-			ClickedAdd: () => $.evolve({ open: true }),
-			ChangedTitle: ({ title }) => $.evolve({ title }),
-			ChangedDescription: ({ description }) => $.evolve({ description }),
-			PickedValue: ({ key, value }) => $.evolve({ picked: { ...model.picked, [key]: value === NONE ? null : value } }),
-			Submitted: ({ close }) => {
-				const title = model.title.trim()
-				if (title === "") return close ? $.evolve({ open: false }) : $.model
-				const request = `${props.id}:create:${model.seq + 1}`
-				const description = model.description.trim()
-				// the card clears at once and keeps its chips, so the next one is a title away
-				return $.evolve({ open: !close, title: "", description: "", seq: model.seq + 1, sent: [...model.sent.slice(-9), { request, title, description }] })
-					.emit(InlineCreateEvents.RequestedCreate({ request, title, description, values: valuesOf(props, model) }))
-			},
-			ClickedCancel: () => $.evolve({ open: false }),
-			ClickedEditAgain: ({ request }) => {
-				const sent = model.sent.find((s) => s.request === request)
-				if (sent === undefined) return $.model
-				return $.evolve({ open: true, title: sent.title, description: sent.description, dismissed: [...model.dismissed.slice(-9), request] })
-			},
-		})
+		const { model, event } = createStep($.props, $.model, message)
+		return event ? $.evolve(model).emit(event) : model
 	},
 })

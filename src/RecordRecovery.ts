@@ -1,3 +1,4 @@
+import type { RecordActionRow } from "./RecordActionRow.ts"
 import type { DraftCard } from "./domain/Drafts.ts"
 import { daysLeft, KEEP_DAYS, restorable, type TrashEntry } from "./domain/Trash.ts"
 import { countLabel, type LabelOwner, labels } from "./locale/labels.ts"
@@ -24,20 +25,7 @@ export interface TrashListOptions<M> {
 	readonly onDelete?: ((id: string) => M) | undefined
 }
 
-/** Each action keeps the record ID, never the position after expiry or a live update. */
-export interface RecoveryRow<M> {
-	readonly id: string
-	readonly name: string
-	readonly glyph?: DraftCard["glyph"]
-	readonly detail: string
-	readonly urgent?: boolean
-	readonly actions: readonly {
-		readonly kind: "open" | "discard" | "restore" | "delete"
-		readonly label: string
-		readonly name: string
-		readonly activate: () => M
-	}[]
-}
+export type RecoveryRow<M> = RecordActionRow<M, "open" | "discard" | "restore" | "delete">
 
 export const draftRows = <M>(h: LabelOwner, options: DraftListOptions<M>): readonly RecoveryRow<M>[] =>
 	options.drafts.map(({ id, heading, preview, glyph, meta }) => {

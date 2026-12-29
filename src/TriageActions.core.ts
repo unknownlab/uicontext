@@ -1,7 +1,7 @@
 import { Component, UiSchema } from "effect/ui"
 import { Schema } from "effect"
 import { formatDate, type IsoDate, IsoDateTime } from "./dates/DateMath.ts"
-import { NONE } from "./InlineCreate.core.ts"
+import { pickField } from "./InlineCreate.core.ts"
 import type { MenuEntry } from "./Menu.core.ts"
 import { Property } from "./domain/Record.ts"
 import { localeSource } from "./locale/key.ts"
@@ -135,35 +135,47 @@ export const triageMenu = (props: TriageActionsProps, label: (action: TriageActi
 /** The decision a `triageMenu` pick names, or undefined for another menu's value. */
 export const triagePicked = (value: string): TriageAction | undefined => TriageAction.literals.find((a) => value === `triage:${a}`)
 
-const fresh = { note: "", subscribe: null, snoozeText: "", picked: {} }
+export const initialTriage = (): TriageActionsModel => ({ note: "", subscribe: null, snoozeText: "", picked: {} })
+type Decision = typeof TriageActionsEvents.Type
 
-/** Triage's decisions with no view: hosts finish it with `Html.component(TriageActionsLogic)` or `Native.component(TriageActionsLogic)`. */
+/** The owner follows RequestedPanel. Keep a decision and its close request ordered, including
+ * when a host runs the transition in a pane with its own single keyboard subscription. */
+export const triageStep = (props: TriageActionsProps, model: TriageActionsModel, message: typeof TriageActionsMessage.Type): {
+	model: TriageActionsModel; events: readonly Decision[]
+} => {
+	const stay = { model, events: [] }
+	const close = TriageActionsEvents.RequestedPanel({ panel: null })
+	const finish = (decision: Decision) => ({ model: initialTriage(), events: [decision, close] })
+	if (message._tag === "ChangedOpen") return message.open || props.open == null ? stay : { model, events: [close] }
+	if (props.busy) return stay
+	if (message._tag === "PressedAction") {
+		if (!triageActions(props).includes(message.action)) return stay
+		if (message.action === "duplicate") return { model, events: [TriageActionsEvents.RequestedDuplicate()] }
+		return { model: initialTriage(), events: [TriageActionsEvents.RequestedPanel({ panel: message.action })] }
+	}
+	if (props.open === "duplicate" && message._tag === "PressedConfirm" && !props.noDuplicate && props.duplicateOf) {
+		return finish(TriageActionsEvents.MarkedDuplicate({ of: props.duplicateOf.id }))
+	}
+	if (props.open === "snooze" && props.now !== undefined) {
+		if (message._tag === "TypedSnooze") return { model: { ...model, snoozeText: message.text }, events: [] }
+		if (message._tag === "PickedSnooze" && message.until > props.now) return finish(TriageActionsEvents.Snoozed({ until: message.until }))
+		if (message._tag === "PressedUnsnooze" && props.snoozedUntil != null) return finish(TriageActionsEvents.Unsnoozed())
+	}
+	if (props.open !== "accept" && props.open !== "decline") return stay
+	if (message._tag === "EditedNote") return { model: { ...model, note: message.text.slice(0, NOTE_MAX) }, events: [] }
+	if (message._tag === "ToggledSubscribe") return { model: { ...model, subscribe: message.on }, events: [] }
+	if (message._tag === "PickedValue" && props.open === "accept") {
+		return { model: { ...model, picked: pickField(props.fields, model.picked, message.key, message.value) }, events: [] }
+	}
+	if (message._tag !== "PressedConfirm") return stay
+	const words = { note: model.note.trim(), subscribe: model.subscribe ?? props.subscribe ?? true }
+	return finish(props.open === "accept" ? TriageActionsEvents.Accepted({ ...words, values: acceptValues(props, model) }) : TriageActionsEvents.Declined(words))
+}
+
 export const TriageActionsLogic = /* @__PURE__ */ TriageActionsDefinition.logic({
-	init: () => fresh,
+	init: initialTriage,
 	update: ($, message) => {
-		const busy = $.props.busy === true
-		const subscribe = $.model.subscribe ?? $.props.subscribe ?? true
-		return TriageActionsMessage.match(message, {
-			PressedAction: ({ action }) =>
-				busy || !triageActions($.props).includes(action) ? $.model
-					: action === "duplicate" ? $.emit(TriageActionsEvents.RequestedDuplicate())
-					: $.evolve(fresh).emit(TriageActionsEvents.RequestedPanel({ panel: action })),
-			ChangedOpen: ({ open }) => (open || $.props.open == null ? $.model : $.emit(TriageActionsEvents.RequestedPanel({ panel: null }))),
-			EditedNote: ({ text }) => $.evolve({ note: text.slice(0, NOTE_MAX) }),
-			ToggledSubscribe: ({ on }) => $.evolve({ subscribe: on }),
-			PressedConfirm: () => {
-				if (busy) return $.model
-				const note = $.model.note.trim()
-				const original = $.props.duplicateOf ?? null
-				return $.props.open === "accept" ? $.evolve(fresh).emit(TriageActionsEvents.Accepted({ note, subscribe, values: acceptValues($.props, $.model) }), TriageActionsEvents.RequestedPanel({ panel: null }))
-					: $.props.open === "duplicate" ? (original === null ? $.model : $.evolve(fresh).emit(TriageActionsEvents.MarkedDuplicate({ of: original.id }), TriageActionsEvents.RequestedPanel({ panel: null })))
-					: $.props.open === "decline" ? $.evolve(fresh).emit(TriageActionsEvents.Declined({ note, subscribe }), TriageActionsEvents.RequestedPanel({ panel: null }))
-					: $.model
-			},
-			TypedSnooze: ({ text }) => $.evolve({ snoozeText: text }),
-			PickedSnooze: ({ until }) => (busy ? $.model : $.evolve(fresh).emit(TriageActionsEvents.Snoozed({ until }), TriageActionsEvents.RequestedPanel({ panel: null }))),
-			PressedUnsnooze: () => (busy ? $.model : $.evolve(fresh).emit(TriageActionsEvents.Unsnoozed(), TriageActionsEvents.RequestedPanel({ panel: null }))),
-			PickedValue: ({ key, value }) => $.evolve({ picked: { ...$.model.picked, [key]: value === NONE ? null : value } }),
-		})
+		const { model, events } = triageStep($.props, $.model, message)
+		return events.length ? $.evolve(model).emit(...events) : model
 	},
 })

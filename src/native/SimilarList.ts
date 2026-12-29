@@ -2,6 +2,7 @@ import { Pressable } from "@effect/ui-native/kit/Pressable"
 import type * as Native from "@effect/ui-native/Native"
 import { labels } from "../locale/labels.ts"
 import { similarListLabels } from "../locale/en/similarList.ts"
+import { similarityNote, type SimilarListOptions as SimilarOptions } from "../SimilarRecords.ts"
 import { Button } from "./Button.ts"
 import { pressFeedback, themed, themeOf } from "./Theme.ts"
 
@@ -13,22 +14,8 @@ const { t: say } = labels(similarListLabels)
 //
 //   SimilarList(h, { items, onOpen: (id) => Msg.Opened({ id }), onMark: (id) => Msg.Marked({ id }) })
 
-export interface SimilarItem {
-	readonly id: string
-	/** the short key shown before the title: "WEB-12" */
-	readonly key: string
-	readonly title: string
-	/** 0 to 1 */
-	readonly score: number
-	readonly closed?: boolean | undefined
-}
-
-export interface SimilarListOptions<M> {
-	readonly items: ReadonlyArray<SimilarItem>
-	/** "Similar issues" by default */
-	readonly heading?: string | undefined
-	readonly onOpen: (id: string) => M
-	readonly onMark?: ((id: string) => M) | undefined
+export type { SimilarItem } from "../SimilarRecords.ts"
+export interface SimilarListOptions<M> extends SimilarOptions<M> {
 	readonly testID?: string | undefined
 }
 
@@ -52,7 +39,7 @@ export const SimilarList = <M>(h: Native.H<M>, options: SimilarListOptions<M>) =
 	return h.view.style(s.root).prop("testID", options.testID).children(
 		h.text.style(s.heading).prop("role", "heading").children(heading),
 		...options.items.map((item) => {
-			const note = say(h, item.closed === true ? "similarList.alikeClosed" : "similarList.alike", { percent: Math.round(item.score * 100) })
+			const note = similarityNote(h, item)
 			return h.view.key(item.id).style(s.row).children(
 				Pressable(h, { onPress: options.onOpen(item.id), props: { ...pressFeedback(s.pressed) } })
 					.style(s.open).prop("role", "link").prop("accessibilityLabel", `${item.key} ${item.title}, ${note}`)

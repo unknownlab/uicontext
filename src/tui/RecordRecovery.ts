@@ -1,10 +1,10 @@
 import type { OpenTui } from "@effect/ui-opentui"
-import type { RecoveryRow } from "../RecordRecovery.ts"
+import type { RecordActionRow } from "../RecordActionRow.ts"
 import { type Action, actionRow, type Cursor } from "./Actions.ts"
 import { tone, windowAround } from "./tone.ts"
 
 /** Up/down keeps the action column. Left/right changes action without changing records. */
-export const recoveryItems = <M>(label: string, rows: readonly RecoveryRow<M>[]) => {
+export const recoveryItems = <M>(label: string, rows: readonly RecordActionRow<M>[]) => {
 	const grid = rows.map((row, y) => row.actions.map(({ kind, activate, name, label }, x) => ({
 		id: `${kind}:${row.id}`, x, y, label: name, short: label, activate,
 	} satisfies Action<M> & { short: string })))

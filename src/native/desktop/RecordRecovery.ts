@@ -1,11 +1,11 @@
 import type * as Native from "@effect/ui-native/Native"
-import type { RecoveryRow } from "../../RecordRecovery.ts"
+import type { RecordActionRow } from "../../RecordActionRow.ts"
 import { GlyphView } from "../Glyph.ts"
 import { themeOf } from "../Theme.ts"
 import { DesktopButton } from "./Button.ts"
 
 /** Keep the row's destructive command a separate tab stop, not part of the title target. */
-export const recoveryList = <M>(h: Native.H<M>, label: string, rows: readonly RecoveryRow<M>[]) => {
+export const recoveryList = <M>(h: Native.H<M>, label: string, rows: readonly RecordActionRow<M>[]) => {
 	const { color, type, space, stroke } = themeOf(h)
 	return h.view.prop("role", "list").prop("accessibilityLabel", label).style({ minWidth: 0 }).children(
 		rows.map((row) => {
