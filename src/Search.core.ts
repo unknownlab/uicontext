@@ -6,6 +6,9 @@ import { allows, Can } from "./domain/Permission.ts"
 import { RunStatus } from "./domain/Run.ts"
 import { localeSource } from "./locale/key.ts"
 import { themeSource } from "./theme/key.ts"
+import { type LabelOwner, labels, countLabel } from "./locale/labels.ts"
+import { searchLabels } from "./locale/en/search.ts"
+import { runsLabels } from "./locale/en/runs.ts"
 
 // A search's props, results, query, events and rules, with no host. The browser's view is
 // Search.ts, the phone's native/Search.ts.
@@ -177,6 +180,39 @@ export const SearchMessage = /* @__PURE__ */ UiSchema.TaggedEnum({
 	ClickedScope: { token: Schema.String },
 	ClickedScopeValue: { value: Schema.String },
 })
+
+const { t } = labels({ ...searchLabels, ...runsLabels })
+
+/** A keyboard command always refers to the current query. Never offer stale results while a
+ * replacement request is pending, including when a scope token hasn't been submitted yet. */
+export const searchCommands = (h: LabelOwner, props: SearchProps, draft: string) => {
+	const commands: Array<{ value: string; label: string; description?: string | undefined; message: typeof SearchMessage.Type; selected?: boolean }> = []
+	const scopes = props.scopes ?? []
+	const typing = scopeAtEnd(draft, scopes)
+	if (typing) {
+		for (const item of typing.scope.values) if ([item.value, item.label].some((word) => word.toLowerCase().includes(typing.typed))) {
+			commands.push({ value: `value:${item.value}`, label: `${typing.scope.label}: ${item.label}`, message: SearchMessage.ClickedScopeValue({ value: item.value }) })
+		}
+	}
+	const selected = props.selected ?? []
+	const fresh = props.query.trim() !== "" && draft.trim() === props.query.trim()
+	const ready = fresh && props.status === "ready"
+	const answer = fresh ? props.answer : undefined
+	if (answer?.status === "streaming") commands.push({ value: "stop", label: t(h, "search.stop"), message: SearchMessage.ClickedStop() })
+	for (const query of recentOf(props, draft)) commands.push({ value: `recent:${query}`, label: query, description: t(h, "search.recentSearches"), message: SearchMessage.ClickedRecent({ query }) })
+	if (ready) for (const result of props.results) commands.push({ value: `result:${result.id}`, label: result.title,
+		description: [result.source, result.path, result.snippet, result.meta].filter(Boolean).join(" · "), message: SearchMessage.OpenedResult({ id: result.id }) })
+	if (fresh && allows(props.can, "ask") && (!answer || answer.status === "failed" || answer.status === "succeeded")) commands.push({ value: "ask",
+		label: answer ? t(h, "search.askAgain") : t(h, "search.askAiAboutQuery", { query: props.query }), message: SearchMessage.ClickedAsk() })
+	if (props.sources?.length) for (const source of [{ id: ALL, label: t(h, "runs.all"), count: undefined }, ...props.sources]) commands.push({
+		value: `source:${source.id}`, label: source.label, selected: source.id === ALL ? selected.length === 0 : selected.includes(source.id),
+		description: source.count === undefined ? undefined : String(source.count), message: SearchMessage.ToggledSource({ id: source.id }) })
+	if (!typing) for (const scope of scopes) commands.push({ value: `scope:${scope.token}`, label: scope.token, description: scope.label,
+		message: SearchMessage.ClickedScope({ token: scope.token }) })
+	const status = ready ? props.results.length ? countLabel(h, props.total ?? props.results.length, "result", props.locale)
+		: t(h, "search.noResultsForQuery", { query: props.query }) : props.status === "loading" ? t(h, "search.searching") : props.hint
+	return { commands, answer, status, label: props.label ?? t(h, "search.search"), placeholder: props.placeholder ?? t(h, "search.search") }
+}
 
 const SearchDefinition = /* @__PURE__ */ Component.define({
 	name: "Search",

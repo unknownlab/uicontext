@@ -156,7 +156,7 @@ These preliminary ranges are cumulative engineering effort, not deadlines. Do no
 <details>
 <summary>131 user tasks, host constraints and test evidence</summary>
 
-Initial snapshot: `61e2a780c`, 966 registry items. The registry now has 1,070 items, including searchable choices, form navigation, feedback controls, keyboard overlays and application shells. The full catalog has 241 Native, 89 Desktop and 70 TUI views; the baseline above is historical. This is the first pass for [phases 01–04](#multiplatform-roadmap), not a release checklist. The 131 tasks include file controls from the Forms catalog; implementation of those belongs to phase 05.
+Initial snapshot: `61e2a780c`, 966 registry items. The registry now has 1,092 items, including searchable choices, form navigation, feedback controls, keyboard overlays, application shells and ordered collections. The full catalog has 246 Native, 96 Desktop and 75 TUI views; the baseline above is historical. This is the first pass for [phases 01–04](#multiplatform-roadmap), not a release checklist. The 131 tasks include file controls from the Forms catalog; implementation of those belongs to phase 05.
 
 ### Start with the form journey
 
@@ -335,13 +335,13 @@ These are selected passing cases, not a complete test index. Browser references 
 | `tab-strip` | Reorder or close documents | P | P | P B | P | Protect pinned tabs and retain the active document after refused close. |
 | `sidebar` | Follow a section link | P | P | P B | P | Restore folds after filtering. sidebar-desktop exports DesktopNav. |
 | `tree-view` | Explore nested items | P | P | P B | P | Preserve focus independently of selection when collapsing branches. |
-| `org-chart` | Explore reporting lines | P | M | M | M | Provide a linear path to managers and reports at small widths. |
+| `org-chart` | Explore reporting lines | P | P | P | M | Provide a linear path to managers and reports at small widths. |
 | `page-header` | Return to the previous screen | P | P | P | P | Keep Back named and actions reachable beside long titles. |
 | `tabs` | Switch panels | P | P | P | P T | Separate focus from activation and retain drafts in hidden panels. |
 | `route-tabs` | Follow a tab route | P | M | M | M | Synchronize history and active tab without resetting page state. |
 | `account-menu` | Switch account or sign out | P | P | P | P | Confirm the current account and restore focus after cancellation. |
-| `sidebar-customizer` | Arrange navigation links | P | P | M | M | Offer non-drag ordering and preserve a route back to hidden links. |
-| `search` | Reopen a recent result | P | P | M | M | Clear stale suggestions and keep history scoped to the current account. |
+| `sidebar-customizer` | Arrange navigation links | P | P | P | P | Offer non-drag ordering and preserve a route back to hidden links. |
+| `search` | Reopen a recent result | P | P | P | P | Clear stale suggestions and keep history scoped to the current account. |
 | `pagination` | Move between result pages | P | P | P | V T | Handle unknown totals and focus after the last page disappears. |
 | `show-more` | Reveal additional rows | P | P | P | P T | Prevent duplicate requests and keep the first new row reachable. |
 | `stepper` | Find the current setup step | P | P | P | P | Distinguish current, failed and complete without relying on color. |
@@ -349,9 +349,9 @@ These are selected passing cases, not a complete test index. Browser references 
 | `split-view` | Read list and detail together | P | P | P | P | Return to the selected row when panes stack. |
 | `resizable-panels` | Resize adjacent panes | P | P | P B | P | Clamp sizes and keep editors mounted during fold and restore. |
 | `breadcrumbs` | Return to an ancestor | P | P | P | V T | Expose collapsed ancestors and distinguish the current page. |
-| `table-of-contents` | Jump to a heading | P | M | M | M | Synchronize the current section after reflow and move reading focus. |
-| `dashboard-grid` | Arrange dashboard panels | P | M | M | M | Preserve logical order and reachable controls after narrow reflow. |
-| `sortable-list` | Reorder items | P | M | M | M | Offer keyboard moves, announce position and allow cancellation. |
-| `status-timeline` | Inspect event history | P | M | M | M | Distinguish pending and failed steps and localize timestamps. |
+| `table-of-contents` | Jump to a heading | P | P | P | P | Synchronize the current section after reflow and move reading focus. |
+| `dashboard-grid` | Arrange dashboard panels | P | P | P | M | Preserve logical order and reachable controls after narrow reflow. |
+| `sortable-list` | Reorder items | P | P | P | P | Offer keyboard moves, announce position and allow cancellation. |
+| `status-timeline` | Inspect event history | P | P | P | P | Distinguish pending and failed steps and localize timestamps. |
 
 </details>

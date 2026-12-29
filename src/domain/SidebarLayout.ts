@@ -72,6 +72,16 @@ export const withMove = <L extends Link>(layout: SidebarLayout, section: Section
 	return { ...layout, order: { ...layout.order, [sectionKey(section, index)]: ids } }
 }
 
+/** Include hidden links here: the customizer must always offer a way to restore them. */
+export const sidebarControls = <L extends Link & { readonly label: string }>(sections: readonly Section<L>[], layout: SidebarLayout) => sections.map((section, index) => {
+	const links = orderedLinks(section, index, layout)
+	return { key: sectionKey(section, index), label: section.label, links: links.map((link, at) => ({
+		link, show: showOf(layout, link.id), choose: (show: LinkShow) => withShow(layout, link.id, show),
+		up: at > 0 ? () => withMove(layout, section, index, at, at - 1) : undefined,
+		down: at + 1 < links.length ? () => withMove(layout, section, index, at, at + 1) : undefined,
+	})) }
+})
+
 /** The layout after a frame's drag: `item` dropped before `before` (or last) in the section with id `section`. */
 export const withDrop = <L extends Link>(layout: SidebarLayout, sections: ReadonlyArray<Section<L>>, move: { readonly section: string; readonly item: string; readonly before: string | null }): SidebarLayout => {
 	const index = sections.findIndex((s) => s.id === move.section)

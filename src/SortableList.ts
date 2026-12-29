@@ -31,12 +31,7 @@ export interface SortableItem<M> {
 }
 
 /** `items` with the one at `from` moved to `to`. */
-export const moveItem = <A>(items: ReadonlyArray<A>, from: number, to: number): ReadonlyArray<A> => {
-	if (from === to || from < 0 || from >= items.length) return items
-	const next = [...items]
-	next.splice(Math.max(0, Math.min(next.length - 1, to)), 0, ...next.splice(from, 1))
-	return next
-}
+export { moveItem } from "./SortableList.core.ts"
 
 const styles = stylex.create({
 	list: { display: "grid", gap: space.xs, margin: 0, padding: 0, listStyle: "none", counterReset: "sortable" },

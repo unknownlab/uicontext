@@ -1,3 +1,4 @@
+import { headingLevel } from "./TableOfContents.core.ts"
 import { Mount } from "effect/ui"
 import type { Html } from "effect/ui/html"
 import * as stylex from "@stylexjs/stylex"
@@ -143,7 +144,7 @@ export interface TableOfContentsOptions {
 
 export const TableOfContents = <M>(h: Html.H<M>, options: TableOfContentsOptions) => {
 	const title = options.title ?? t(h, "tableOfContents.title")
-	const biggest = Math.min(...options.items.map((item) => item.level ?? 2))
+	const biggest = headingLevel(options.items)
 	return h.nav.attrs({ "aria-label": title, ...sx(styles.root, options.style) }).children(
 		h.h2.attrs(sx(styles.title)).children(title),
 		h.ul.attrs(sx(styles.list)).onMount(MarkCurrent({})).children(

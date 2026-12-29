@@ -16,7 +16,8 @@ import { color, corner, font, leading, motion, space, stroke, weight } from "./t
 // "Failed"), so the dots aren't the only way to tell. Times are text the app formats in the reader's
 // zone; give `datetime` for a machine-readable <time>.
 
-export type TimelineState = "done" | "current" | "upcoming" | "failed"
+import type { TimelineState } from "./StatusTimeline.core.ts"
+export type { TimelineState } from "./StatusTimeline.core.ts"
 
 export interface TimelineStep<M> {
 	readonly title: string

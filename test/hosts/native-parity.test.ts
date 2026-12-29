@@ -205,6 +205,7 @@ describe("native parity", () => {
 			// These views pass a whole object to a projection. Require both the call on native and a
 			// field read in the corresponding core, not a blanket exemption for future props.
 			const projection = _name === "locale" && source.includes("localeValue(props)") ? ["locale", "direction", "currency", "timeZone", "labels"]
+				: _name === "org-chart" && source.includes("Native.component(OrgChartLogic)") ? ["depth"]
 				: _name === "tree-select" && source.includes("selectRows(props, model)") ? ["nodes", "leavesOnly"]
 				: _name === "phone-input" && source.includes("shownOf(props, model)") && source.includes("offered(props)") ? ["country", "countries", "value"]
 				: _name === "date-time-picker" && source.includes("dateTimeFields(h, props, model)") ? ["value", "timeZone", "now", "localZone", "locale", "step", "hour12", "min", "max", "unavailable", "error", "id", "disabled", "readOnly"] : []
