@@ -2,8 +2,10 @@ import { Command, UiSchema } from "effect/ui"
 import { Html } from "effect/ui/html"
 import * as stylex from "@stylexjs/stylex"
 import { Effect, Schema } from "effect"
-import { type ParsedCsv, parseCsv } from "./domain/Csv.ts"
-import { formatCount, formatNumber } from "./domain/Format.ts"
+import { parseCsv } from "./domain/Csv.ts"
+import { CsvImportEvents, CsvImportProps, checkValue, guessMapping, importRows, skipSummary } from "./CsvImport.core.ts"
+export * from "./CsvImport.core.ts"
+import { formatCount } from "./domain/Format.ts"
 import { Select } from "./FormControls.ts"
 import { sx } from "./Sx.ts"
 import { tint } from "./tints.stylex.ts"
@@ -29,115 +31,6 @@ const { t } = labels(csvImportLabels)
 // The rows go to the app as plain records of strings, keyed by field; the app saves them. Parsing,
 // matching and checking are exported too (`parseCsv`, `guessMapping`, `importRows`), for an import
 // that runs on the server.
-
-export const ImportField = /* @__PURE__ */ Schema.Struct({
-	key: Schema.String,
-	label: Schema.String,
-	/** A row without it is skipped. */
-	required: Schema.optional(Schema.Boolean),
-	/** What its value must be; `text` takes anything. */
-	kind: Schema.optional(Schema.Literals(["text", "email", "number", "date"])),
-	/** Other names a column might have: ["E-mail", "Mail"]. */
-	aliases: Schema.optional(Schema.Array(Schema.String)),
-})
-export type ImportField = typeof ImportField.Type
-
-export { detectDelimiter, type ParsedCsv, parseCsv } from "./domain/Csv.ts"
-
-const normal = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]/g, "")
-
-/** Each field's column, guessed from the headers: an exact name first, then a name that contains it; -1 for none. */
-export const guessMapping = (fields: ReadonlyArray<ImportField>, headers: ReadonlyArray<string>): Record<string, number> => {
-	const taken = new Set<number>()
-	const names = headers.map(normal)
-	const out: Record<string, number> = {}
-	const pass = (match: (header: string, name: string) => boolean) => {
-		for (const field of fields) {
-			if (out[field.key] !== undefined && out[field.key] !== -1) continue
-			const wanted = [field.key, field.label, ...(field.aliases ?? [])].map(normal).filter((n) => n !== "")
-			const at = names.findIndex((header, i) => !taken.has(i) && header !== "" && wanted.some((name) => match(header, name)))
-			out[field.key] = at
-			if (at !== -1) taken.add(at)
-		}
-	}
-	pass((header, name) => header === name)
-	pass((header, name) => header.includes(name) || name.includes(header))
-	return out
-}
-
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-
-/** Why a value doesn't fit its field, or null when it does. */
-export const checkValue = (field: ImportField, value: string): string | null => {
-	const v = value.trim()
-	if (v === "") return field.required === true ? `no ${field.label}` : null
-	switch (field.kind) {
-		case "email":
-			return EMAIL.test(v) ? null : `${field.label} isn't an email`
-		case "number":
-			return Number.isFinite(Number(v.replace(/[\s,]/g, ""))) ? null : `${field.label} isn't a number`
-		case "date":
-			return Number.isNaN(Date.parse(v)) ? `${field.label} isn't a date` : null
-		default:
-			return null
-	}
-}
-
-export interface ImportResult {
-	readonly rows: ReadonlyArray<Record<string, string>>
-	/** The skipped rows, by their line in the file (the header is line 1), with why. */
-	readonly skipped: ReadonlyArray<{ readonly line: number; readonly reason: string }>
-}
-
-/** The rows as records of the mapped fields, and the rows skipped with their reasons. */
-export const importRows = (csv: ParsedCsv, fields: ReadonlyArray<ImportField>, mapping: Record<string, number>): ImportResult => {
-	const rows: Array<Record<string, string>> = []
-	const skipped: Array<{ line: number; reason: string }> = []
-	csv.rows.forEach((cells, i) => {
-		const record: Record<string, string> = {}
-		let reason: string | null = null
-		for (const field of fields) {
-			const at = mapping[field.key] ?? -1
-			const value = at === -1 ? "" : (cells[at] ?? "").trim()
-			reason ??= checkValue(field, value)
-			if (at !== -1) record[field.key] = value
-		}
-		if (reason === null) rows.push(record)
-		else skipped.push({ line: i + 2, reason })
-	})
-	return { rows, skipped }
-}
-
-/** "12 with no Email, 2 where Amount isn't a number": the reasons, most common first. */
-export const skipSummary = (skipped: ImportResult["skipped"]): string => {
-	const counts = new Map<string, number>()
-	for (const s of skipped) counts.set(s.reason, (counts.get(s.reason) ?? 0) + 1)
-	return [...counts].sort((a, b) => b[1] - a[1]).map(([reason, n]) => `${formatNumber(n)} ${reason.startsWith("no ") ? "with" : "where"} ${reason}`).join(", ")
-}
-
-export const CsvImportProps = /* @__PURE__ */ Schema.Struct({
-	/** What a row becomes, singular: "contact". The plural adds an s; give `nouns` otherwise. */
-	noun: Schema.String,
-	nouns: Schema.optional(Schema.String),
-	/** The app's fields, in the order they're matched and shown. */
-	fields: Schema.Array(ImportField),
-	/** How many rows the preview shows; 5 by default. */
-	preview: Schema.optional(Schema.Number),
-	/** The largest file taken, in bytes; 20 MB by default. */
-	maxSize: Schema.optional(Schema.Number),
-	/** A file to try it with, offered under the drop zone: a template with the app's columns. */
-	sample: Schema.optional(Schema.Struct({ name: Schema.String, text: Schema.String })),
-	/** Starts the ids inside it, unique on the page; "csv" by default. */
-	id: Schema.optional(Schema.String),
-	/** For the counts; the browser's by default. */
-	locale: Schema.optional(Schema.String),
-})
-export type CsvImportProps = typeof CsvImportProps.Type
-
-export const CsvImportEvents = /* @__PURE__ */ UiSchema.TaggedEnum({
-	/** Import was pressed: the rows that passed, keyed by field, and how many were skipped. */
-	RequestedImport: { rows: Schema.Array(Schema.Record(Schema.String, Schema.String)), skipped: Schema.Number },
-})
 
 const CsvImportMessage = /* @__PURE__ */ UiSchema.TaggedEnum({
 	PickedFiles: { files: Schema.Array(Schema.instanceOf(File)) },
