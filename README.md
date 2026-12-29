@@ -156,7 +156,7 @@ These preliminary ranges are cumulative engineering effort, not deadlines. Do no
 <details>
 <summary>131 user tasks, host constraints and test evidence</summary>
 
-Initial snapshot: `61e2a780c`, 966 registry items. The registry now has 1,186 items, including searchable choices, form navigation, feedback controls, keyboard overlays, application shells, ordered collections, date entry and file controls. The full catalog has 261 Native, 123 Desktop and 94 TUI component views. Issue workspace, automation runs, dashboard, agent workspace, assistant panel and notification settings also install with `-native`, `-desktop` or `-tui`. The SaaS dashboard has keyboard entries at `desktop/main.ts` and `tui/main.ts` over the same account service as the browser and phone. The baseline above is historical. This is the first pass for [phases 01–04](#multiplatform-roadmap), not a release checklist. The 131 tasks include file controls from the Forms catalog; implementation of those belongs to phase 05.
+Initial snapshot: `61e2a780c`, 966 registry items. The registry now has 1,186 items, including searchable choices, form navigation, feedback controls, keyboard overlays, application shells, ordered collections, date entry and file controls. The full catalog has 261 Native, 123 Desktop and 94 TUI component views. Issue workspace, automation runs, dashboard, agent workspace, assistant panel and notification settings also install with `-native`, `-desktop` or `-tui`. The SaaS dashboard has keyboard entries at `desktop/main.ts` and `tui/main.ts` over the same account service as the browser and phone. The baseline above is historical. This is the first pass for [phases 01–04](#multiplatform-roadmap), not a release checklist. The 131 tasks include file controls from the Forms catalog; live transfer and export checks belong to phase 05.
 
 ### Start with the form journey
 
@@ -171,7 +171,7 @@ Start with focus and labels (01), then busy and disabled actions and scroll reve
 
 ### Reading the tables
 
-**Task key** is the exact Web registry name. Append `-native`, `-desktop` or `-tui` for N, D or T when a view exists. W means Web. A core is not a view. Counts of named views are 131 / 98 / 51 / 35. The last column is an outstanding check or known constraint, not a list of reproduced defects.
+**Task key** is the exact Web registry name. Append `-native`, `-desktop` or `-tui` for N, D or T when a view exists. W means Web. A core is not a view. Counts of named views in this audit are 131 / 121 / 119 / 85. The last column is an outstanding check or known constraint, not a list of reproduced defects.
 
 - **P** partial: named source, but the task lacks full interaction evidence here. Without a reference the only evidence credited is the `registry.json` source listing, not a passing test.
 - **M** missing: no matching installable view or established substitute. The task itself is the gap. This does not rule out application-specific compositions.

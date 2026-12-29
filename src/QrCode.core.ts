@@ -1,3 +1,5 @@
+import { encodeUtf8 } from "./domain/Utf8.ts"
+
 export type QrLevel = "L" | "M" | "Q" | "H"
 
 export interface QrMatrix {
@@ -64,7 +66,7 @@ const encodeSegment = (text: string): { mode: Mode; count: number; bits: Readonl
 		if (text.length % 2 === 1) push(ALNUM.indexOf(text[text.length - 1]!), 6)
 		return { mode: "alnum", count: text.length, bits }
 	}
-	const bytes = new TextEncoder().encode(text)
+	const bytes = encodeUtf8(text)
 	bytes.forEach((b) => push(b, 8))
 	return { mode: "byte", count: bytes.length, bits }
 }

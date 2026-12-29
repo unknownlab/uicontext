@@ -10771,6 +10771,11 @@
           "target": "~/src/ui/uicontext/components/domain/Format.ts"
         },
         {
+          "path": "src/domain/Utf8.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Utf8.ts"
+        },
+        {
           "path": "src/locale/defaults.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/locale/defaults.ts"
@@ -125311,6 +125316,11 @@
           "path": "src/QrCode.core.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/QrCode.core.ts"
+        },
+        {
+          "path": "src/domain/Utf8.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Utf8.ts"
         }
       ]
     },
@@ -125369,6 +125379,11 @@
           "path": "src/domain/RecordChartConfig.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/RecordChartConfig.ts"
+        },
+        {
+          "path": "src/domain/Utf8.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Utf8.ts"
         },
         {
           "path": "src/icons/agent.ts",
@@ -125487,6 +125502,11 @@
           "path": "src/domain/RecordChartConfig.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/RecordChartConfig.ts"
+        },
+        {
+          "path": "src/domain/Utf8.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Utf8.ts"
         },
         {
           "path": "src/icons/agent.ts",
