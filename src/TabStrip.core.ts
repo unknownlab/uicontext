@@ -36,6 +36,16 @@ export const TabStripEvents = /* @__PURE__ */ UiSchema.TaggedEnum({
 	RequestedNew: {},
 })
 
+/** Validate against the latest document set, not a stale focus index. */
+export const tabRequest = (props: TabStripProps, event: typeof TabStripEvents.Type): boolean => {
+	if (event._tag === "RequestedNew") return !!props.addLabel
+	const tab = props.tabs.find((item) => item.id === event.id)
+	if (!tab) return false
+	if (event._tag === "RequestedClose") return tab.closable !== false
+	if (event._tag === "RequestedMove") return Number.isInteger(event.index) && event.index >= 0 && event.index < props.tabs.length
+	return true
+}
+
 /** The tabs with `id` closed, and the one to show: its neighbour after it, else before it, when it was shown. */
 export const closeTab = <T extends { readonly id: string }>(tabs: ReadonlyArray<T>, id: string, current: string | null) => {
 	const at = tabs.findIndex((tab) => tab.id === id)

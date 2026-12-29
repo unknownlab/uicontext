@@ -156,7 +156,7 @@ These preliminary ranges are cumulative engineering effort, not deadlines. Do no
 <details>
 <summary>131 user tasks, host constraints and test evidence</summary>
 
-Initial snapshot: `61e2a780c`, 966 registry items. With `form-tui`, grouped choices, feedback controls, Transfer List, key hints, searchable choices, trees, form navigation, feedback, numeric controls and reminders, the registry has 1,049 items. The full catalog now has 238 Native, 83 Desktop and 60 TUI views; the baseline above is historical. This is the first pass for [phases 01–04](#multiplatform-roadmap), not a release checklist. The 131 tasks include file controls from the Forms catalog; implementation of those belongs to phase 05.
+Initial snapshot: `61e2a780c`, 966 registry items. The registry now has 1,057 items, including searchable choices, form navigation, feedback controls and keyboard overlays. The full catalog has 239 Native, 85 Desktop and 64 TUI views; the baseline above is historical. This is the first pass for [phases 01–04](#multiplatform-roadmap), not a release checklist. The 131 tasks include file controls from the Forms catalog; implementation of those belongs to phase 05.
 
 ### Start with the form journey
 
@@ -312,11 +312,11 @@ These are selected passing cases, not a complete test index. Browser references 
 
 | Task key | User task | W | N | D | T | Gap or next check |
 | --- | --- | --- | --- | --- | --- | --- |
-| `dialog` | Complete a modal action | V C | P | P | M | Check nested Escape and return to a surviving opener. Desktop is pane-local. |
+| `dialog` | Complete a modal action | V C | P | P | P | Check nested Escape and return to a surviving opener. Desktop is pane-local. |
 | `menu` | Run a menu item | P | P | P | P T | Skip disabled entries and exit submenus in reading order. |
 | `context-menu` | Act on a specific target | P | P | P | M | Offer a keyboard route alongside secondary click or long press. |
 | `sheet` | Edit in a temporary panel | P | P | M | M | Prevent background activation and retain drafts during keyboard resize. |
-| `toast` | Notice and undo a change | P | P | M | M | Check announcement order, expiry and access to Undo without pointer hover. |
+| `toast` | Notice and undo a change | P | P | P | P | Check announcement order, expiry and access to Undo without pointer hover. |
 | `popover` | Open contextual controls | P | P | P O | M | Reposition on resize and return focus after outside press or Escape. |
 | `hover-card` | Preview linked information | P | M | P | M | Offer explicit open on touch and keyboard; hover alone is insufficient. |
 | `combobox` | Choose a filtered value | P | P | P K | P | Separate query from committed selection on Escape or refusal. |
@@ -332,14 +332,14 @@ These are selected passing cases, not a complete test index. Browser references 
 | --- | --- | --- | --- | --- | --- | --- |
 | `app-shell` | Navigate between panes | P | P | M | M | Preserve active content and focus as the side panel collapses. |
 | `app-frame` | Use a shared page frame | P | P | M | M | Keep page actions reachable when a sidebar becomes a drawer. |
-| `tab-strip` | Reorder or close documents | P | M | P B | M | Protect pinned tabs and retain the active document after refused close. |
+| `tab-strip` | Reorder or close documents | P | P | P B | P | Protect pinned tabs and retain the active document after refused close. |
 | `sidebar` | Follow a section link | P | P | P B | M | Restore folds after filtering. sidebar-desktop exports DesktopNav. |
 | `tree-view` | Explore nested items | P | P | P B | P | Preserve focus independently of selection when collapsing branches. |
 | `org-chart` | Explore reporting lines | P | M | M | M | Provide a linear path to managers and reports at small widths. |
 | `page-header` | Return to the previous screen | P | P | M | M | Keep Back named and actions reachable beside long titles. |
 | `tabs` | Switch panels | P | P | P | P T | Separate focus from activation and retain drafts in hidden panels. |
 | `route-tabs` | Follow a tab route | P | M | M | M | Synchronize history and active tab without resetting page state. |
-| `account-menu` | Switch account or sign out | P | P | M | M | Confirm the current account and restore focus after cancellation. |
+| `account-menu` | Switch account or sign out | P | P | P | P | Confirm the current account and restore focus after cancellation. |
 | `sidebar-customizer` | Arrange navigation links | P | P | M | M | Offer non-drag ordering and preserve a route back to hidden links. |
 | `search` | Reopen a recent result | P | P | M | M | Clear stale suggestions and keep history scoped to the current account. |
 | `pagination` | Move between result pages | P | P | P | V T | Handle unknown totals and focus after the last page disappears. |

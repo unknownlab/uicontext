@@ -57320,6 +57320,11 @@
           "target": "~/src/ui/uicontext/components/Toast.ts"
         },
         {
+          "path": "src/ToastQueue.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/ToastQueue.ts"
+        },
+        {
           "path": "src/Toggle.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/Toggle.ts"
@@ -62660,6 +62665,282 @@
           "path": "src/variants.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/variants.ts"
+        }
+      ]
+    },
+    {
+      "name": "account-menu-desktop",
+      "type": "registry:item",
+      "title": "Account Menu for Effect UI Native on desktop",
+      "description": "The account menu for Effect UI Native on desktop: its core and a desktop view.",
+      "dependencies": [
+        "@effect/ui-native@4.2.2",
+        "effect@4.2.2",
+        "react-native-svg"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/AccountMenu.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/AccountMenu.core.ts"
+        },
+        {
+          "path": "src/Menu.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/Menu.core.ts"
+        },
+        {
+          "path": "src/MenuRows.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/MenuRows.ts"
+        },
+        {
+          "path": "src/direction/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/direction/key.ts"
+        },
+        {
+          "path": "src/domain/Actor.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Actor.ts"
+        },
+        {
+          "path": "src/domain/AiFill.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/AiFill.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/domain/Glyph.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Glyph.ts"
+        },
+        {
+          "path": "src/domain/OptionTone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/OptionTone.ts"
+        },
+        {
+          "path": "src/domain/Record.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Record.ts"
+        },
+        {
+          "path": "src/domain/RecordChartConfig.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/RecordChartConfig.ts"
+        },
+        {
+          "path": "src/icons/agent.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/icons/agent.ts"
+        },
+        {
+          "path": "src/icons/paths.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/icons/paths.ts"
+        },
+        {
+          "path": "src/locale/en/accountMenu.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/accountMenu.ts"
+        },
+        {
+          "path": "src/locale/en/commandMenu.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/commandMenu.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/native/AccessibilityState.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/AccessibilityState.ts"
+        },
+        {
+          "path": "src/native/Button.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Button.ts"
+        },
+        {
+          "path": "src/native/Glyph.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Glyph.ts"
+        },
+        {
+          "path": "src/native/Icon.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Icon.ts"
+        },
+        {
+          "path": "src/native/Theme.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Theme.ts"
+        },
+        {
+          "path": "src/native/desktop/AccountMenu.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/AccountMenu.ts"
+        },
+        {
+          "path": "src/native/desktop/Button.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/Button.ts"
+        },
+        {
+          "path": "src/native/desktop/MenuPanel.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/MenuPanel.ts"
+        },
+        {
+          "path": "src/native/desktop/Reveal.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/Reveal.ts"
+        },
+        {
+          "path": "src/native/desktop/TextField.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/TextField.ts"
+        },
+        {
+          "path": "src/native/tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/tokens.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
+        },
+        {
+          "path": "src/variants.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/variants.ts"
+        }
+      ]
+    },
+    {
+      "name": "account-menu-tui",
+      "type": "registry:item",
+      "title": "Account Menu in the terminal",
+      "description": "The account menu in the terminal: its core and a terminal view.",
+      "dependencies": [
+        "@effect/ui-opentui@4.2.2",
+        "@opentui/core@0.9.12",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/AccountMenu.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/AccountMenu.core.ts"
+        },
+        {
+          "path": "src/domain/Actor.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Actor.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/domain/Glyph.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Glyph.ts"
+        },
+        {
+          "path": "src/layout/Focus.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/layout/Focus.ts"
+        },
+        {
+          "path": "src/locale/en/accountMenu.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/accountMenu.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
+        },
+        {
+          "path": "src/tui/AccountMenu.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/AccountMenu.ts"
+        },
+        {
+          "path": "src/tui/Actions.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Actions.ts"
+        },
+        {
+          "path": "src/tui/tone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/tone.ts"
         }
       ]
     },
@@ -80677,6 +80958,103 @@
       ]
     },
     {
+      "name": "tab-strip-native",
+      "type": "registry:item",
+      "title": "Tab Strip for Effect UI Native",
+      "description": "The tab strip for Effect UI Native: its core and a native view.",
+      "dependencies": [
+        "@effect/ui-native@4.2.2",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/TabStrip.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/TabStrip.core.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/lineItems.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/lineItems.ts"
+        },
+        {
+          "path": "src/locale/en/tabStrip.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/tabStrip.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/native/AccessibilityState.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/AccessibilityState.ts"
+        },
+        {
+          "path": "src/native/Button.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Button.ts"
+        },
+        {
+          "path": "src/native/TabStrip.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/TabStrip.ts"
+        },
+        {
+          "path": "src/native/Theme.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Theme.ts"
+        },
+        {
+          "path": "src/native/tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/tokens.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
+        },
+        {
+          "path": "src/variants.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/variants.ts"
+        }
+      ]
+    },
+    {
       "name": "tab-strip-desktop",
       "type": "registry:item",
       "title": "Tab Strip for Effect UI Native on desktop",
@@ -80785,6 +81163,84 @@
           "path": "src/variants.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/variants.ts"
+        }
+      ]
+    },
+    {
+      "name": "tab-strip-tui",
+      "type": "registry:item",
+      "title": "Tab Strip in the terminal",
+      "description": "The tab strip in the terminal: its core and a terminal view.",
+      "dependencies": [
+        "@effect/ui-opentui@4.2.2",
+        "@opentui/core@0.9.12",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/TabStrip.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/TabStrip.core.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/layout/Focus.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/layout/Focus.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/lineItems.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/lineItems.ts"
+        },
+        {
+          "path": "src/locale/en/tabStrip.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/tabStrip.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/tui/Actions.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Actions.ts"
+        },
+        {
+          "path": "src/tui/TabStrip.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/TabStrip.ts"
+        },
+        {
+          "path": "src/tui/tone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/tone.ts"
         }
       ]
     },
@@ -98707,6 +99163,74 @@
       ]
     },
     {
+      "name": "dialog-tui",
+      "type": "registry:item",
+      "title": "Dialog in the terminal",
+      "description": "The dialog in the terminal: the terminal view, in the browser's options and tokens.",
+      "dependencies": [
+        "@effect/ui-opentui@4.2.2",
+        "@opentui/core@0.9.12",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/layout/Focus.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/layout/Focus.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/dialog.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/dialog.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/tui/Actions.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Actions.ts"
+        },
+        {
+          "path": "src/tui/Dialog.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Dialog.ts"
+        },
+        {
+          "path": "src/tui/tone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/tone.ts"
+        }
+      ]
+    },
+    {
       "name": "menu-core",
       "type": "registry:item",
       "title": "Menu core",
@@ -99787,10 +100311,36 @@
       ]
     },
     {
+      "name": "toast-core",
+      "type": "registry:item",
+      "title": "Toast core",
+      "description": "The toast's Model, messages and update, with no host: write a view for any host.",
+      "dependencies": [
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/Toast.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/Toast.core.ts"
+        }
+      ]
+    },
+    {
       "name": "toast-native",
       "type": "registry:item",
       "title": "Toast for Effect UI Native",
-      "description": "The toast for Effect UI Native: the native view, in the browser's options and tokens.",
+      "description": "The toast for Effect UI Native: its core and a native view.",
       "dependencies": [
         "@effect/ui-native@4.2.2",
         "effect@4.2.2",
@@ -99901,6 +100451,196 @@
           "path": "src/theme/key.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/theme/key.ts"
+        }
+      ]
+    },
+    {
+      "name": "toast-desktop",
+      "type": "registry:item",
+      "title": "Toast for Effect UI Native on desktop",
+      "description": "The toast for Effect UI Native on desktop: its core and a desktop view.",
+      "dependencies": [
+        "@effect/ui-native@4.2.2",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/Toast.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/Toast.core.ts"
+        },
+        {
+          "path": "src/ToastQueue.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/ToastQueue.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/toast.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/toast.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/native/AccessibilityState.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/AccessibilityState.ts"
+        },
+        {
+          "path": "src/native/Button.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Button.ts"
+        },
+        {
+          "path": "src/native/Theme.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Theme.ts"
+        },
+        {
+          "path": "src/native/desktop/Button.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/Button.ts"
+        },
+        {
+          "path": "src/native/desktop/Toast.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/Toast.ts"
+        },
+        {
+          "path": "src/native/tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/tokens.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
+        },
+        {
+          "path": "src/variants.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/variants.ts"
+        }
+      ]
+    },
+    {
+      "name": "toast-tui",
+      "type": "registry:item",
+      "title": "Toast in the terminal",
+      "description": "The toast in the terminal: its core and a terminal view.",
+      "dependencies": [
+        "@effect/ui-opentui@4.2.2",
+        "@opentui/core@0.9.12",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/Toast.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/Toast.core.ts"
+        },
+        {
+          "path": "src/ToastQueue.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/ToastQueue.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/layout/Focus.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/layout/Focus.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/toast.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/toast.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/tui/Actions.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Actions.ts"
+        },
+        {
+          "path": "src/tui/Badge.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Badge.ts"
+        },
+        {
+          "path": "src/tui/Status.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Status.ts"
+        },
+        {
+          "path": "src/tui/Toast.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Toast.ts"
+        },
+        {
+          "path": "src/tui/tone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/tone.ts"
         }
       ]
     },

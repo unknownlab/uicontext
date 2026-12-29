@@ -1,7 +1,7 @@
 import * as Native from "@effect/ui-native/Native"
 import { Schema } from "effect"
 import { UiSchema } from "effect/ui"
-import { TabStripProps, TabStripEvents } from "../../TabStrip.core.ts"
+import { TabStripProps, TabStripEvents, tabRequest } from "../../TabStrip.core.ts"
 import { directionSource, inlineKey, readingDirection } from "../../direction/key.ts"
 import { localeSource } from "../../locale/key.ts"
 import { labels } from "../../locale/labels.ts"
@@ -30,8 +30,14 @@ export const DesktopTabStrip = Native.component({
 			const next = $.set($.model).run(focusEditor.make({}))
 			return id === $.props.current ? next : next.emit(TabStripEvents.RequestedSelect({ id }))
 		},
-		Close: ($, { id }) => $.props.tabs.some((tab) => tab.id === id && tab.closable !== false) ? $.emit(TabStripEvents.RequestedClose({ id })) : $.model,
-		Move: ($, { id, index }) => index < 0 || index >= $.props.tabs.length ? $.model : $.emit(TabStripEvents.RequestedMove({ id, index })),
+		Close: ($, { id }) => {
+			const request = TabStripEvents.RequestedClose({ id })
+			return tabRequest($.props, request) ? $.emit(request) : $.model
+		},
+		Move: ($, { id, index }) => {
+			const request = TabStripEvents.RequestedMove({ id, index })
+			return tabRequest($.props, request) ? $.emit(request) : $.model
+		},
 		New: ($) => $.props.addLabel ? $.emit(TabStripEvents.RequestedNew()) : $.model,
 	},
 	view: (h, model) => {

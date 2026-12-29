@@ -113,6 +113,16 @@ const AccountMenuDefinition = /* @__PURE__ */ Component.define({
 const hasItem = (props: AccountMenuProps, id: string) => (props.items ?? []).some((i) => i.id === id)
 const hasWorkspace = (props: AccountMenuProps, id: string) => (props.workspaces ?? []).some((w) => w.id === id)
 
+/** A stale workspace or item cannot be selected after permissions change. */
+export const accountRequest = (props: AccountMenuProps, value: string) => {
+	if (value === SIGN_OUT) return props.signOut === false ? undefined : AccountMenuEvents.RequestedSignOut()
+	if (value.startsWith(WORKSPACE)) {
+		const id = value.slice(WORKSPACE.length)
+		return hasWorkspace(props, id) ? AccountMenuEvents.RequestedWorkspace({ id }) : undefined
+	}
+	return hasItem(props, value) ? AccountMenuEvents.RequestedItem({ id: value }) : undefined
+}
+
 /** The account menu with no view; hosts finish it with their own. */
 export const AccountMenuLogic = AccountMenuDefinition.logic({
 	init: () => ({ open: false }),
@@ -121,13 +131,8 @@ export const AccountMenuLogic = AccountMenuDefinition.logic({
 			RequestedOpenMenu: () => ($.model.open ? $.model : $.evolve({ open: true })),
 			RequestedCloseMenu: () => ($.model.open ? $.evolve({ open: false }) : $.model),
 			PickedMenuEntry: ({ value }) => {
-				if (value === SIGN_OUT) return $.props.signOut === false ? $.model : $.evolve({ open: false }).emit(AccountMenuEvents.RequestedSignOut())
-				if (value.startsWith(WORKSPACE)) {
-					const id = value.slice(WORKSPACE.length)
-					return hasWorkspace($.props, id) ? $.evolve({ open: false }).emit(AccountMenuEvents.RequestedWorkspace({ id })) : $.model
-				}
-				// a link navigates on its own; the app still hears which item it was
-				return hasItem($.props, value) ? $.evolve({ open: false }).emit(AccountMenuEvents.RequestedItem({ id: value })) : $.model
+				const event = accountRequest($.props, value)
+				return event ? $.evolve({ open: false }).emit(event) : $.model
 			},
 			ClickedItem: ({ id }) => (hasItem($.props, id) ? $.evolve({ open: false }).emit(AccountMenuEvents.RequestedItem({ id })) : $.model),
 			ClickedWorkspace: ({ id }) => (hasWorkspace($.props, id) ? $.evolve({ open: false }).emit(AccountMenuEvents.RequestedWorkspace({ id })) : $.model),

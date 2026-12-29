@@ -98,7 +98,7 @@ export const multiHost: Readonly<Record<string, MultiHostPiece>> = {
 	"account-menu": {
 		title: "Account Menu",
 		core: "src/AccountMenu.core.ts",
-		views: { native: ["src/native/AccountMenu.ts"] },
+		views: { native: ["src/native/AccountMenu.ts"], desktop: ["src/native/desktop/AccountMenu.ts"], tui: ["src/tui/AccountMenu.ts"] },
 		props: "AccountMenuProps",
 		skips: { native: {
 			side: "the menu opens as a sheet from the bottom",
@@ -227,7 +227,8 @@ export const multiHost: Readonly<Record<string, MultiHostPiece>> = {
 	pagination: { title: "Pagination", core: "src/Pagination.core.ts",
 		views: { native: ["src/native/Pagination.ts"], desktop: ["src/native/desktop/Pagination.ts"], tui: ["src/tui/Pagination.ts"] } },
 	table: { title: "Table", views: { native: ["src/native/Table.ts"], desktop: ["src/native/desktop/Table.ts"], tui: ["src/tui/Table.ts"] } },
-	"tab-strip": { title: "Tab Strip", core: "src/TabStrip.core.ts", views: { desktop: ["src/native/desktop/TabStrip.ts"] } },
+	"tab-strip": { title: "Tab Strip", core: "src/TabStrip.core.ts", views: { native: ["src/native/TabStrip.ts"], desktop: ["src/native/desktop/TabStrip.ts"], tui: ["src/tui/TabStrip.ts"] }, props: "TabStripProps",
+		skips: { native: { agentId: "the browser exposes agent contracts; touch uses explicit move actions" } } },
 	"navigation-menu": { title: "Navigation Menu", core: "src/NavigationMenu.core.ts", views: { desktop: ["src/native/desktop/NavigationMenu.ts"] } },
 	"resizable-panels": { title: "Resizable Panels", core: "src/Resizable.core.ts", views: { desktop: ["src/native/desktop/Resizable.ts"] } },
 	"split-view": { title: "Split View", views: { native: ["src/native/SplitView.ts"], desktop: ["src/native/desktop/SplitView.ts"] } },
@@ -343,7 +344,7 @@ export const multiHost: Readonly<Record<string, MultiHostPiece>> = {
 	"query-view": { title: "Query View", core: "src/QueryView.core.ts", views: { native: ["src/native/QueryView.ts"], desktop: ["src/native/desktop/QueryView.ts"], tui: ["src/tui/QueryView.ts"] } },
 	tooltip: { title: "Tooltip", views: { desktop: ["src/native/desktop/Tip.ts"] } },
 	"hover-card": { title: "Hover Card", views: { desktop: ["src/native/desktop/HoverCard.ts"] } },
-	dialog: { title: "Dialog", views: { native: ["src/native/Dialog.ts"], desktop: ["src/native/desktop/Dialog.ts"] } },
+	dialog: { title: "Dialog", views: { native: ["src/native/Dialog.ts"], desktop: ["src/native/desktop/Dialog.ts"], tui: ["src/tui/Dialog.ts"] } },
 	menu: {
 		title: "Menu",
 		core: "src/Menu.core.ts",
@@ -359,7 +360,7 @@ export const multiHost: Readonly<Record<string, MultiHostPiece>> = {
 	},
 	"context-menu": { title: "Context Menu", views: { native: ["src/native/ContextMenu.ts"], desktop: ["src/native/desktop/ContextMenu.ts"] } },
 	menubar: { title: "Menubar", core: "src/Menubar.core.ts", views: { desktop: ["src/native/desktop/Menubar.ts"] } },
-	toast: { title: "Toast", views: { native: ["src/native/Toast.ts"] } },
+	toast: { title: "Toast", core: "src/Toast.core.ts", views: { native: ["src/native/Toast.ts"], desktop: ["src/native/desktop/Toast.ts"], tui: ["src/tui/Toast.ts"] } },
 	popover: { title: "Popover", views: { native: ["src/native/Popover.ts"], desktop: ["src/native/desktop/Popover.ts"] } },
 	glyphs: { title: "Glyphs", views: { native: ["src/native/Glyph.ts"], desktop: ["src/native/desktop/Glyph.ts", "src/native/Glyph.ts"] } },
 	combobox: {
