@@ -1,11 +1,12 @@
 import type { View } from "effect/ui"
 import type { Html } from "effect/ui/html"
 import * as stylex from "@stylexjs/stylex"
-import { Option } from "effect"
+import type { Option } from "effect"
 import { AsyncResult } from "effect/reactivity"
 import { Button, ButtonLabel } from "./Button.ts"
 import { SkeletonList } from "./Skeleton.ts"
-import { EmptyState, type RejectionCopy, rejectionTag } from "./States.ts"
+import { EmptyState, type RejectionCopy } from "./States.ts"
+import { queryRecovery } from "./QueryView.core.ts"
 import { sx } from "./Sx.ts"
 import { space } from "./tokens.stylex.ts"
 import { labels, localeSource } from "./Locale.ts"
@@ -61,11 +62,7 @@ export const QueryView = <M, A, E, R = never>(h: Html.H<M>, result: AsyncResult.
 	if (AsyncResult.isFailure(result)) {
 		const error = AsyncResult.error(result)
 		if (options.failure !== undefined) return options.failure(error)
-		const tag = rejectionTag(Option.getOrUndefined(error))
-		const found = tag !== undefined && options.copy !== undefined && Object.hasOwn(options.copy, tag) ? options.copy[tag] : undefined
-		const copy = typeof found === "string" ? { sentence: found } : found
-		// a failure trying again can't fix (the thing is gone) sends its own way out instead
-		const press = tag !== undefined && options.recover !== undefined && Object.hasOwn(options.recover, tag) ? options.recover[tag] : options.retry
+		const { copy, press } = queryRecovery(error, options)
 		return h.div.attrs({ role: "alert", ...sx(options.fill && styles.fill) }).children(EmptyState(h, {
 			title: copy?.sentence ?? t(h, "queryView.couldnTLoadThis"),
 			hint: copy?.nextStep ?? t(h, "queryView.checkYourConnectionThen"),

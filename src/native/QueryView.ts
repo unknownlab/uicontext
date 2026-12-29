@@ -1,7 +1,8 @@
 import type * as Native from "@effect/ui-native/Native"
-import { Option } from "effect"
+import type { Option } from "effect"
 import { AsyncResult } from "effect/reactivity"
-import { type RejectionCopy, rejectionTag } from "../domain/Rejection.ts"
+import type { RejectionCopy } from "../domain/Rejection.ts"
+import { queryRecovery } from "../QueryView.core.ts"
 import { labels } from "../locale/labels.ts"
 import { queryViewLabels } from "../locale/en/queryView.ts"
 import { Button } from "./Button.ts"
@@ -60,11 +61,7 @@ export const QueryView = <M, A, E, R = never>(h: Native.H<M>, result: AsyncResul
 	if (AsyncResult.isFailure(result)) {
 		const error = AsyncResult.error(result)
 		if (options.failure !== undefined) return options.failure(error)
-		const tag = rejectionTag(Option.getOrUndefined(error))
-		const found = tag !== undefined && options.copy !== undefined && Object.hasOwn(options.copy, tag) ? options.copy[tag] : undefined
-		const copy = typeof found === "string" ? { sentence: found } : found
-		// a failure trying again can't fix (the thing is gone) sends its own way out instead
-		const press = tag !== undefined && options.recover !== undefined && Object.hasOwn(options.recover, tag) ? options.recover[tag] : options.retry
+		const { copy, press } = queryRecovery(error, options)
 		return h.view
 			.style(options.fill === true ? styles(themeOf(h)).fill : {})
 			.prop("role", "alert")

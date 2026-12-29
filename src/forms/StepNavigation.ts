@@ -1,5 +1,5 @@
 import { type Step, stepStatus } from "../Stepper.core.ts"
-import { labels } from "../locale/labels.ts"
+import { type LabelOwner, labels } from "../locale/labels.ts"
 import { stepperLabels } from "../locale/en/stepper.ts"
 import { wizardLabels } from "../locale/en/wizard.ts"
 import { indexIn, type WizardState } from "./Wizard.core.ts"
@@ -22,8 +22,8 @@ export const stepLinks = <M>(options: StepNavigation<M>) => {
 		const reachable = !active && (status === "complete" || status === "error")
 		const mark = (active ? "› " : "") + (status === "error" ? "! " : status === "complete" ? "✓ " : "")
 		return { step, active, status, index, request: reachable ? options.onCurrentChange?.(step.id) : undefined,
-			label: (h: object) => `${mark}${index + 1}. ${step.title}${step.optional ? t(h, "stepper.optional") : ""}`,
-			position: (h: object) => t(h, "stepper.stepNOfTotal", { n: index + 1, total: options.steps.length }) }
+			label: (h: LabelOwner) => `${mark}${index + 1}. ${step.title}${step.optional ? t(h, "stepper.optional") : ""}`,
+			position: (h: LabelOwner) => t(h, "stepper.stepNOfTotal", { n: index + 1, total: options.steps.length }) }
 	})
 }
 
@@ -48,9 +48,9 @@ export const wizardNavigation = <M>(options: WizardNavigation<M>) => {
 	if (!step) return undefined
 	const navigation: StepNavigation<M> = { steps, current: at.step, completed: at.done, errors: options.errors, onCurrentChange: busy ? undefined : options.onStep }
 	const buttons = [
-		...(index > 0 ? [{ id: "back", label: (h: object) => t(h, "wizard.back"), message: options.onBack }] : []),
-		...(step.optional && options.onSkip !== undefined && index < steps.length - 1 ? [{ id: "skip", label: (h: object) => t(h, "wizard.skipForNow"), message: options.onSkip }] : []),
-		{ id: "next", label: (h: object) => options.nextLabel ?? t(h, "wizard.continue"), message: options.onSubmit },
+		...(index > 0 ? [{ id: "back", label: (h: LabelOwner) => t(h, "wizard.back"), message: options.onBack }] : []),
+		...(step.optional && options.onSkip !== undefined && index < steps.length - 1 ? [{ id: "skip", label: (h: LabelOwner) => t(h, "wizard.skipForNow"), message: options.onSkip }] : []),
+		{ id: "next", label: (h: LabelOwner) => options.nextLabel ?? t(h, "wizard.continue"), message: options.onSubmit },
 	]
-	return { step, navigation, buttons, description: options.lead ?? step.description, label: (h: object) => t(h, "wizard.setupSteps") }
+	return { step, navigation, buttons, description: options.lead ?? step.description, label: (h: LabelOwner) => t(h, "wizard.setupSteps") }
 }

@@ -156,7 +156,7 @@ These preliminary ranges are cumulative engineering effort, not deadlines. Do no
 <details>
 <summary>131 user tasks, host constraints and test evidence</summary>
 
-Initial snapshot: `61e2a780c`, 966 registry items. With `form-tui`, grouped choices, feedback controls, Transfer List, key hints, searchable choices, trees and form navigation, the registry has 1,011 items. The full catalog now has 238 Native, 60 Desktop and 51 TUI views; the baseline above is historical. This is the first pass for [phases 01–04](#multiplatform-roadmap), not a release checklist. The 131 tasks include file controls from the Forms catalog; implementation of those belongs to phase 05.
+Initial snapshot: `61e2a780c`, 966 registry items. With `form-tui`, grouped choices, feedback controls, Transfer List, key hints, searchable choices, trees, form navigation and feedback, the registry has 1,036 items. The full catalog now has 238 Native, 80 Desktop and 55 TUI views; the baseline above is historical. This is the first pass for [phases 01–04](#multiplatform-roadmap), not a release checklist. The 131 tasks include file controls from the Forms catalog; implementation of those belongs to phase 05.
 
 ### Start with the form journey
 
@@ -226,15 +226,15 @@ These are selected passing cases, not a complete test index. Browser references 
 | `handoff` | Send context to another agent | P | P | M | M | Retain instructions when changing destination or cancelling. |
 | `toggle-group` | Select one or several modes | P | P N | P | P T | TUI skips locked choices across a resize. Use a segmented control when one choice must stay selected. |
 | `input` | Edit a draft | P | P | P | V T | Check caret after resize and picker exit; IME composition needs separate input tests. |
-| `status` | Identify a record state | P | P | M | M | Keep the state readable without hue or icons. |
-| `glyphs` | Distinguish compact markers | P | P | M | M | Provide text alternatives and check missing glyph fallback. |
+| `status` | Identify a record state | P | P | P | P | Keep the state readable without hue or icons. |
+| `glyphs` | Distinguish compact markers | P | P | P | M | Provide text alternatives and check missing glyph fallback. |
 | `action-toolbar` | Reach related commands | P | P | P | P T | Skip unavailable commands and keep overflow reachable after resize. |
-| `alert` | Understand a warning | P | P | M | M | Expose severity and recovery without moving focus unexpectedly. |
+| `alert` | Understand a warning | P | P | P | P | Expose severity and recovery without moving focus unexpectedly. |
 | `banner` | Dismiss a page message | P | P | P G | P T | Keep actions reachable when text wraps and restore focus on close. |
-| `empty-state` | Start from an empty collection | P | P | M | M | Distinguish no data from no matches and offer the right action. |
-| `query-view` | Recover a failed query | P | P | M | M | Retain results on paging failure and prevent duplicate retries. |
-| `empty-note` | Act on an empty section | P | P | M | M | Preserve the single action in a narrow pane. |
-| `inline-notice` | Read a save result | P | P | M | P T | Check repeated announcements; a terminal line is not a live region. |
+| `empty-state` | Start from an empty collection | P | P | P | P | Distinguish no data from no matches and offer the right action. |
+| `query-view` | Recover a failed query | P | P | P | P | Retain results on paging failure and prevent duplicate retries. |
+| `empty-note` | Act on an empty section | P | P | P | M | Preserve the single action in a narrow pane. |
+| `inline-notice` | Read a save result | P | P | P | P T | Check repeated announcements; a terminal line is not a live region. |
 | `copy-button` | Copy one value | P | P | M | M | Handle denial without reporting success; host supplies clipboard access. |
 | `copy-actions` | Choose a copy format | P | P | M | M | Retain selection and report a failed write for the right format. |
 | `qr-code` | Scan a value | P | M | M | M | Check quiet zone and physical readability; offer plain text in small terminals. |
@@ -245,10 +245,10 @@ These are selected passing cases, not a complete test index. Browser references 
 | `kbd` | Read a key combination | P | P H | P H | P H | The caller supplies the modifier convention. Check spoken keys with a tablet keyboard. |
 | `page-keys` | Invoke a page shortcut | P | M | M | M | Scope chords to the active pane; do not steal editor or modal keys. |
 | `key-hints` | Discover active shortcuts | P | P H | P H | P H | Display only. The owner tracks supported actions and sets `touch` for an external keyboard on Native. |
-| `badge` | Read a compact label | P | P | M | P T | Preserve text under truncation and low contrast. |
-| `sla-badge` | Spot a deadline breach | P | P | M | M | Check expiry boundaries, time zone and non-color urgency. |
-| `count-badge` | Read a total | P | P | M | M | Announce exact counts even when the visible value is capped. |
-| `color-dot` | Identify a color | P | P | M | M | Supply a name for indistinguishable or unsupported colors. |
+| `badge` | Read a compact label | P | P | P | P T | Preserve text under truncation and low contrast. |
+| `sla-badge` | Spot a deadline breach | P | P | P | M | Check expiry boundaries, time zone and non-color urgency. |
+| `count-badge` | Read a total | P | P | P | M | Announce exact counts even when the visible value is capped. |
+| `color-dot` | Identify a color | P | P | P | M | Supply a name for indistinguishable or unsupported colors. |
 | `swatch-picker` | Choose a color | P | P | P | M | Separate preview from commit and name the current swatch. |
 | `chip` | Remove a filter | P | P | M | M | Name the remove action and move focus to a surviving chip. |
 | `tag-input` | Enter multiple tags | P | P N | M | M | Handle paste, duplicates, limits and IME delimiters. |
@@ -259,13 +259,13 @@ These are selected passing cases, not a complete test index. Browser references 
 | `code-input` | Correct a short code snippet | P | M | M | M | Expose line errors and avoid stealing indentation keys. |
 | `password-input` | Enter and reveal a secret | P | P L | P K | M | Keep selection on reveal and keep secrets out of logs and terminal scrollback. |
 | `one-time-code` | Paste a verification code | P | P N | M | M | Normalize separators and emit completion once after a full paste. |
-| `avatar` | Recognize a person | P | P | M | M | Check failed-image initials and duplicate announcements. TUI can use initials. |
-| `avatar-group` | Inspect a group of people | P | P | M | M | Expose hidden members behind the overflow count. |
-| `person-label` | Identify a person in a row | P | P | M | M | Retain a disambiguating detail when the name truncates. |
-| `aspect-ratio` | Reserve proportional media space | P | P | M | M | Check resize before loading; terminal cells need a physical ratio assumption. |
+| `avatar` | Recognize a person | P | P | P | M | Check failed-image initials and duplicate announcements. TUI can use initials. |
+| `avatar-group` | Inspect a group of people | P | P | P | M | Expose hidden members behind the overflow count. |
+| `person-label` | Identify a person in a row | P | P | P | M | Retain a disambiguating detail when the name truncates. |
+| `aspect-ratio` | Reserve proportional media space | P | P | P | M | Check resize before loading; terminal cells need a physical ratio assumption. |
 | `thumbnail-tile` | Open a media preview | P | M | M | M | Keep title and action available on image failure; offer text in TUI. |
 | `masonry` | Browse uneven tiles | P | M | M | M | Preserve reading order and scroll position on reflow. |
-| `skeleton` | Recognize loading content | P | P | M | M | Avoid announcing placeholders; provide static reduced-motion feedback. |
+| `skeleton` | Recognize loading content | P | P | P | M | Avoid announcing placeholders; provide static reduced-motion feedback. |
 | `slider` | Adjust a bounded value | P | P N | P | M | Check direction, commit versus preview and access to both range thumbs. |
 | `rating` | Set or clear a score | P | P | P | P T | Expose selected value separately from hover and focus. |
 | `review-summary` | Interpret a rating distribution | P | P | M | M | Provide counts for each bucket including zero reviews. |
@@ -273,13 +273,13 @@ These are selected passing cases, not a complete test index. Browser references 
 | `accordion` | Reveal a section | P | P | M | M | Restore header focus when collapsing a focused child. |
 | `tooltip` | Read a short hint | P | M | P | M | Support focus and dismissal; touch needs an explicit help action. |
 | `carousel` | Browse slides | P | M | M | M | Offer previous and next without swiping and stop automatic motion on focus. |
-| `progress` | Track work | P | P | M | P T | Distinguish unknown progress from zero and completion. |
-| `meter` | Compare a reading to a limit | P | P | M | P T | Keep the out-of-range meaning when the bar is clamped. |
+| `progress` | Track work | P | P | P | P T | Distinguish unknown progress from zero and completion. |
+| `meter` | Compare a reading to a limit | P | P | P | P T | Keep the out-of-range meaning when the bar is clamped. |
 | `scroll-area` | Reach offscreen content | P | P | P B | M | Reveal a focused child after keyboard appearance or pane resize. |
 | `inline-edit` | Correct a value in place | P | M | M | M | Cancel without committing on blur and keep rejected text editable. |
 | `checkbox-group` | Choose several items | P G | P N | P G | P T | Locked choices count toward the cap. Check focus when a live update disables the current choice. |
-| `separator` | Distinguish sections | P | P | M | P T | Avoid extra focus stops and check narrow cell rendering. |
-| `date-divider` | Find a day boundary | P | P | M | P T | Check local midnight and reading order across time zones. |
+| `separator` | Distinguish sections | P | P | P | P T | Avoid extra focus stops and check narrow cell rendering. |
+| `date-divider` | Find a day boundary | P | P | P | P T | Check local midnight and reading order across time zones. |
 | `autocomplete` | Accept or ignore a suggestion | P | P | P K | V T | Do not replace free text on highlight or accept stale matches. |
 | `search-list` | Filter and choose in place | P | P | P | P | Keep the current result visible and recover from zero matches. |
 

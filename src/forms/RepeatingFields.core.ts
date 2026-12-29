@@ -1,5 +1,5 @@
 import { formatCount } from "../domain/Format.ts"
-import { labels, localeRead } from "../locale/labels.ts"
+import { type LabelOwner, labels, localeRead } from "../locale/labels.ts"
 import { lineItemsLabels } from "../locale/en/lineItems.ts"
 import { repeatingFieldsLabels } from "../locale/en/repeatingFields.ts"
 
@@ -27,7 +27,7 @@ export const rowLimits = (options: { readonly rows: readonly unknown[]; readonly
 		move: (to: number) => !options.disabled && Number.isInteger(to) && to >= 0 && to < count }
 }
 
-export const rowWords = (h: object, noun: string, count: number, max?: number) => ({
+export const rowWords = (h: LabelOwner, noun: string, count: number, max?: number) => ({
 	status: max === undefined ? formatCount(count, noun, undefined, localeRead(h)?.locale) : t(h, "repeatingFields.countOfMax", { count, max }),
 	add: t(h, "repeatingFields.addNoun", { noun }),
 	remove: (i: number) => t(h, "repeatingFields.removePosition", { position: `${noun} ${i + 1}` }),
