@@ -729,11 +729,19 @@ export const multiHost: Readonly<Record<string, MultiHostPiece>> = {
 		skips: { native: { agentId: "agents reach the browser's sidebar; a phone has no WebMCP, and a relay over NativeHttpClient needs a server the kit doesn't ship" } },
 	},
 	"log-viewer": { title: "Log Viewer", core: "src/LogViewer.core.ts", views: { tui: ["src/tui/LogViewer.ts"] } },
-	"data-grid": { title: "Data Grid", core: "src/DataGrid.core.ts", views: {} },
+	"data-grid": { title: "Data Grid", core: "src/DataGrid.core.ts", props: "DataGridProps",
+		views: { native: ["src/native/DataGrid.ts", "src/RecordControls.ts"], desktop: ["src/native/desktop/DataGrid.ts", "src/native/DataGrid.ts"], tui: ["src/tui/DataGrid.ts"] },
+		skips: { native: {
+			agentId: "WebMCP browser targeting does not apply to a phone",
+			peek: "open a record on its own screen instead of a hover preview",
+			shortcuts: "the phone uses visible cell controls instead of hardware shortcuts",
+			title: "gridLayout creates the title column and lockedReason checks its edit policy",
+		} },
+	},
 	"record-list": {
 		title: "Record List",
 		core: "src/RecordList.core.ts",
-		views: { native: ["src/native/RecordList.ts"] },
+		views: { native: ["src/native/RecordList.ts"], desktop: ["src/native/desktop/RecordList.ts", "src/RecordControls.ts"], tui: ["src/tui/RecordList.ts", "src/RecordControls.ts"] },
 		props: "RecordListProps",
 		skips: {
 			native: {

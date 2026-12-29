@@ -1,5 +1,5 @@
 import type { Property, Sort, Value } from "../domain/Record.ts"
-import { type ItemAction, formatValue, parseInput, valueKind } from "../Property.ts"
+import { type ItemAction, formatValue, parseInput, valueKind } from "../domain/RecordQuery.ts"
 
 // What a Data Grid column does with a value, as plain functions for its update and view: what a
 // header's click sorts by, what a value copies as and pastes back as, what a field takes, whether its
