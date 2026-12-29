@@ -156,7 +156,7 @@ These preliminary ranges are cumulative engineering effort, not deadlines. Do no
 <details>
 <summary>131 user tasks, host constraints and test evidence</summary>
 
-Initial snapshot: `61e2a780c`, 966 registry items. The registry now has 1,110 items, including searchable choices, form navigation, feedback controls, keyboard overlays, application shells and ordered collections. The full catalog has 249 Native, 104 Desktop and 81 TUI views; the baseline above is historical. This is the first pass for [phases 01–04](#multiplatform-roadmap), not a release checklist. The 131 tasks include file controls from the Forms catalog; implementation of those belongs to phase 05.
+Initial snapshot: `61e2a780c`, 966 registry items. The registry now has 1,118 items, including searchable choices, form navigation, feedback controls, keyboard overlays, application shells and ordered collections. The full catalog has 249 Native, 108 Desktop and 84 TUI views; the baseline above is historical. This is the first pass for [phases 01–04](#multiplatform-roadmap), not a release checklist. The 131 tasks include file controls from the Forms catalog; implementation of those belongs to phase 05.
 
 ### Start with the form journey
 
@@ -223,7 +223,7 @@ These are selected passing cases, not a complete test index. Browser references 
 | `toggle` | Flip a pressed state | P | P N | P | P T | Expose selection without color and respect owner refusal. |
 | `favorite-button` | Bookmark an item | P | P | P G | P T | Undo a rejected change and update the action name. |
 | `thumbs` | Rate an AI result | P | P | P G | P T | Change and clear work locally. Check pending and rejected writes. |
-| `handoff` | Send context to another agent | P | P | M | M | Retain instructions when changing destination or cancelling. |
+| `handoff` | Send context to another agent | P | P | P | P | Retain instructions when changing destination or cancelling. |
 | `toggle-group` | Select one or several modes | P | P N | P | P T | TUI skips locked choices across a resize. Use a segmented control when one choice must stay selected. |
 | `input` | Edit a draft | P | P | P | V T | Check caret after resize and picker exit; IME composition needs separate input tests. |
 | `status` | Identify a record state | P | P | P | P | Keep the state readable without hue or icons. |
@@ -235,15 +235,15 @@ These are selected passing cases, not a complete test index. Browser references 
 | `query-view` | Recover a failed query | P | P | P | P | Retain results on paging failure and prevent duplicate retries. |
 | `empty-note` | Act on an empty section | P | P | P | M | Preserve the single action in a narrow pane. |
 | `inline-notice` | Read a save result | P | P | P | P T | Check repeated announcements; a terminal line is not a live region. |
-| `copy-button` | Copy one value | P | P | M | M | Handle denial without reporting success; host supplies clipboard access. |
-| `copy-actions` | Choose a copy format | P | P | M | M | Retain selection and report a failed write for the right format. |
+| `copy-button` | Copy one value | P | P | P | P | Handle denial without reporting success; host supplies clipboard access. |
+| `copy-actions` | Choose a copy format | P | P | P | M | Retain selection and report a failed write for the right format. |
 | `qr-code` | Scan a value | P | M | M | M | Check quiet zone and physical readability; offer plain text in small terminals. |
 | `checkbox` | Mark a choice | P | P N | P | P T | Distinguish mixed, checked and disabled without color. |
 | `switch` | Enable a preference | P | P | P | P T | Keep the name stable and roll back rejected changes. |
 | `radio-group` | Pick exactly one option | P | P N | P | P T | Skip disabled rows and expose the group name and current choice. |
 | `segmented-control` | Switch between modes | P | P N | P | P T | Keep long labels and counts distinct at narrow widths. |
 | `kbd` | Read a key combination | P | P H | P H | P H | The caller supplies the modifier convention. Check spoken keys with a tablet keyboard. |
-| `page-keys` | Invoke a page shortcut | P | M | M | M | Scope chords to the active pane; do not steal editor or modal keys. |
+| `page-keys` | Invoke a page shortcut | P | M | P | P | Scope chords to the active pane; do not steal editor or modal keys. |
 | `key-hints` | Discover active shortcuts | P | P H | P H | P H | Display only. The owner tracks supported actions and sets `touch` for an external keyboard on Native. |
 | `badge` | Read a compact label | P | P | P | P T | Preserve text under truncation and low contrast. |
 | `sla-badge` | Spot a deadline breach | P | P | P | M | Check expiry boundaries, time zone and non-color urgency. |

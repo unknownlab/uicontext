@@ -22,7 +22,8 @@ export interface ActionBlock<M> extends Block {
 
 /** Subscribe once at the owner of the layout. Editing arrows, modifiers and unhandled
  * keys pass through; no global bindings per button, list or field. */
-export const actionKeys = <M>(layout: readonly ActionBlock<M>[], focus: Focus, move: (next: Focus) => M, back?: M) =>
+export const actionKeys = <M>(layout: readonly ActionBlock<M>[], focus: Focus, move: (next: Focus) => M, back?: M,
+	page?: (event: OpenTui.KeyPayload, editing: boolean) => M | undefined) =>
 	OpenTuiSubscription.onKeyPress<M>((event) => {
 		if (event.defaultPrevented) return
 		if (focus.level === "control" && event.key !== "escape" && event.key !== "return") {
@@ -30,6 +31,8 @@ export const actionKeys = <M>(layout: readonly ActionBlock<M>[], focus: Focus, m
 			const item = block?.items.find((item) => item.id === focus.last[focus.block] && item.control && !item.disabled)
 			if (item?.onControlKey) return item.onControlKey(event)
 		}
+		const shortcut = page?.(event, focus.level === "control")
+		if (shortcut !== undefined) return shortcut
 		if (event.meta || event.ctrl || event.option || event.shift) return
 		const key = event.key
 		if (key !== "up" && key !== "down" && key !== "left" && key !== "right" && key !== "return" && key !== "escape") return

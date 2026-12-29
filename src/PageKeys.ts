@@ -16,17 +16,8 @@ import { HtmlCommand, HtmlSubscription } from "effect/ui/html"
 // Keys with Ctrl, Cmd or Alt aren't page keys unless a row asks for one with `mod: true`.
 
 /** One page shortcut: a key, or keys pressed in turn ("g" then "i"), and what it asks for. */
-export type PageKey<M> = {
-	readonly message: M
-	/** when set, the key matches only with Shift down (true) or up (false); unset, either */
-	readonly shift?: boolean | undefined
-	/** whether a held key repeats it; off by default */
-	readonly repeat?: boolean | undefined
-	/** Ctrl on Windows and Linux, Cmd on a Mac, such as Mod+Z for undo */
-	readonly mod?: boolean | undefined
-	/** whether it also answers in a field, as Mod+. does; off by default */
-	readonly whileTyping?: boolean | undefined
-} & ({ readonly key: string; readonly keys?: never } | { readonly keys: readonly [string, ...Array<string>]; readonly key?: never })
+import type { PageKey } from "./PageKeys.core.ts"
+export type { PageKey } from "./PageKeys.core.ts"
 
 const textInputs = new Set(["", "text", "search", "email", "url", "tel", "password", "number", "date", "datetime-local", "month", "time", "week"])
 

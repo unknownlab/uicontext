@@ -21,7 +21,7 @@ const styles = themed((t) => ({
 	problem: { ...t.type.meta, color: t.color.danger },
 } as const))
 
-export const Handoff = Native.component(HandoffLogic).make({
+export const handoffForm = (radio: typeof RadioGroup, input: typeof TextField, button: typeof Button) => Native.component(HandoffLogic).make({
 	view: (h, model) => {
 		const props = h.props
 		const s = styles(themeOf(h))
@@ -41,10 +41,10 @@ export const Handoff = Native.component(HandoffLogic).make({
 		if (options.length === 0)
 			return h.view.style(s.root).children(h.text.style(s.note).prop("role", "status").children(t(h, "handoff.none")), ...notes)
 		return h.view.style(s.root).prop("testID", `handoff-${props.id}`).children(
-			RadioGroup(h, { key: "agent", label: t(h, "handoff.agents"), value: model.picked, options, disabled: busy, onChange: (value) => HandoffMessage.PickedAgent({ value }) }),
+			radio(h, { key: "agent", label: t(h, "handoff.agents"), value: model.picked, options, disabled: busy, onChange: (value) => HandoffMessage.PickedAgent({ value }) }),
 			...notes,
 			found !== undefined && coding && repositories.length > 0 &&
-				RadioGroup(h, {
+				radio(h, {
 					key: "repository",
 					label: t(h, "handoff.repository"),
 					value: model.repository,
@@ -53,11 +53,11 @@ export const Handoff = Native.component(HandoffLogic).make({
 					onChange: (value) => HandoffMessage.EditedField({ field: "repository", value }),
 				}),
 			found !== undefined && coding &&
-				TextField(h, { key: "branch", testID: `handoff-${props.id}-branch`, label: t(h, "handoff.branch"), value: model.branch, autoCapitalize: "none", disabled: busy, onChange: (value) => HandoffMessage.EditedField({ field: "branch", value }) }),
+				input(h, { key: "branch", testID: `handoff-${props.id}-branch`, label: t(h, "handoff.branch"), value: model.branch, autoCapitalize: "none", disabled: busy, onChange: (value) => HandoffMessage.EditedField({ field: "branch", value }) }),
 			found !== undefined && coding &&
-				TextField(h, { key: "base", testID: `handoff-${props.id}-base`, label: t(h, "handoff.base"), value: model.base, autoCapitalize: "none", disabled: busy, onChange: (value) => HandoffMessage.EditedField({ field: "base", value }) }),
+				input(h, { key: "base", testID: `handoff-${props.id}-base`, label: t(h, "handoff.base"), value: model.base, autoCapitalize: "none", disabled: busy, onChange: (value) => HandoffMessage.EditedField({ field: "base", value }) }),
 			found !== undefined &&
-				TextField(h, {
+				input(h, {
 					key: "instructions",
 					testID: `handoff-${props.id}-instructions`,
 					label: t(h, coding ? "handoff.know" : "handoff.do"),
@@ -70,7 +70,7 @@ export const Handoff = Native.component(HandoffLogic).make({
 				}),
 			problem === "pick" && h.text.style(s.problem).prop("role", "alert").children(t(h, "handoff.pick")),
 			refusal !== null && h.text.style(s.problem).prop("role", "alert").children(refusal),
-			Button(h, {
+			button(h, {
 				label: found === undefined ? t(h, "handoff.handNone") : t(h, "handoff.hand", { agent: found.agent.name }),
 				tone: "primary",
 				busy,
@@ -81,3 +81,5 @@ export const Handoff = Native.component(HandoffLogic).make({
 		)
 	},
 })
+
+export const Handoff = handoffForm(RadioGroup, TextField, Button)

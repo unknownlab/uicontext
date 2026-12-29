@@ -195,6 +195,7 @@ export const multiHost: Readonly<Record<string, MultiHostPiece>> = {
 	"phone-input": { title: "Phone Input", core: "src/PhoneInput.core.ts", views: { native: ["src/native/PhoneInput.ts"], desktop: ["src/native/desktop/PhoneInput.ts", "src/native/PhoneInput.ts"], tui: ["src/tui/PhoneInput.ts"] }, props: "PhoneInputProps" },
 	"address-input": { title: "Address Input", core: "src/AddressInput.core.ts", views: { native: ["src/native/AddressInput.ts"], desktop: ["src/native/desktop/AddressInput.ts", "src/native/AddressInput.ts"], tui: ["src/tui/AddressInput.ts"] }, props: "AddressInputProps" },
 	kbd: { title: "Kbd", core: "src/Kbd.core.ts", views: { native: ["src/native/Kbd.ts"], desktop: ["src/native/desktop/Kbd.ts", "src/native/Kbd.ts"], tui: ["src/tui/Kbd.ts"] } },
+	"page-keys": { title: "Page Keys", core: "src/PageKeys.core.ts", views: { desktop: ["src/native/desktop/PageKeys.ts"], tui: ["src/tui/PageKeys.ts"] } },
 	"key-hints": { title: "Key Hints", core: "src/KeyHints.core.ts", views: { native: ["src/native/KeyHints.ts"], desktop: ["src/native/desktop/KeyHints.ts", "src/native/KeyHints.ts"], tui: ["src/tui/KeyHints.ts"] } },
 	"transfer-list": { title: "Transfer List", core: "src/TransferList.core.ts", views: { native: ["src/native/TransferList.ts", "src/native/TransferPanels.ts"], desktop: ["src/native/desktop/TransferList.ts", "src/native/TransferPanels.ts"], tui: ["src/tui/TransferList.ts"] }, props: "TransferListProps" },
 	"multi-select": { title: "Multi-Select", core: "src/MultiSelect.core.ts", views: { native: ["src/native/MultiSelect.ts"], desktop: ["src/native/desktop/MultiSelect.ts"], tui: ["src/tui/MultiSelect.ts"] }, props: "MultiSelectProps",
@@ -269,7 +270,7 @@ export const multiHost: Readonly<Record<string, MultiHostPiece>> = {
 	"team-pace": { title: "Team Pace", views: { native: ["src/native/TeamPace.ts"] } },
 	"period-digest": { title: "Period Digest", views: { native: ["src/native/PeriodDigest.ts"] } },
 	thumbs: { title: "Thumbs", views: { native: ["src/native/Thumbs.ts"], desktop: ["src/native/desktop/Thumbs.ts"], tui: ["src/tui/Thumbs.ts"] } },
-	handoff: { title: "Handoff", core: "src/Handoff.core.ts", views: { native: ["src/native/Handoff.ts"] }, props: "HandoffProps", skips: { native: { outcome: "read through the core's handing and handRefusal" } } },
+	handoff: { title: "Handoff", core: "src/Handoff.core.ts", views: { native: ["src/native/Handoff.ts"], desktop: ["src/native/desktop/Handoff.ts", "src/native/Handoff.ts"], tui: ["src/tui/Handoff.ts"] }, props: "HandoffProps", skips: { native: { outcome: "read through the core's handing and handRefusal" } } },
 	"similar-list": { title: "Similar List", views: { native: ["src/native/SimilarList.ts"] } },
 	"audit-log": { title: "Audit Log", views: { native: ["src/native/AuditLog.ts"] } },
 	toggle: { title: "Toggle", views: { native: ["src/native/Toggle.ts"], desktop: ["src/native/desktop/Toggle.ts"], tui: ["src/tui/Toggle.ts"] } },
@@ -292,8 +293,8 @@ export const multiHost: Readonly<Record<string, MultiHostPiece>> = {
 	avatar: { title: "Avatar", views: { native: ["src/native/Avatar.ts"], desktop: ["src/native/desktop/Avatar.ts", "src/native/Avatar.ts"] } },
 	"persona-avatar": { title: "Persona Avatar", views: { native: ["src/native/Persona.ts"] } },
 	"code-block": { title: "Code Block", core: "src/CodeBlock.core.ts", views: { native: ["src/native/CodeBlock.ts"] }, props: "CodeBlockProps", skips: { native: { code: "read through the core's shownCode", tab: "read through the core's shownCode" } } },
-	"copy-button": { title: "Copy Button", core: "src/CopyButton.core.ts", views: { native: ["src/native/CopyButton.ts"] }, props: "CopyButtonProps", skips: { native: { value: "the core copies it; the button never shows it" } } },
-	"copy-actions": { title: "Copy Actions", core: "src/CopyActions.core.ts", views: { native: ["src/native/CopyActions.ts"] }, props: "CopyActionsProps" },
+	"copy-button": { title: "Copy Button", core: "src/CopyButton.core.ts", views: { native: ["src/native/CopyButton.ts"], desktop: ["src/native/desktop/CopyButton.ts"], tui: ["src/tui/CopyButton.ts"] }, props: "CopyButtonProps", skips: { native: { value: "the core copies it; the button never shows it" } } },
+	"copy-actions": { title: "Copy Actions", core: "src/CopyActions.core.ts", views: { native: ["src/native/CopyActions.ts"], desktop: ["src/native/desktop/CopyActions.ts"] }, props: "CopyActionsProps" },
 	"date-range-picker": { title: "Date Range Picker", core: "src/DateRangePicker.core.ts", views: { native: ["src/native/DateRangePicker.ts"], desktop: ["src/native/desktop/DateRangePicker.ts"] }, props: "DateRangePickerProps", skips: { native: { id: "the browser's element id; a phone names it by its label" } } },
 	"activity-feed": { title: "Activity Feed", core: "src/Activity.core.ts", views: { native: ["src/native/Activity.ts"] }, props: "ActivityProps", skips: { native: { agentId: "agents reach the browser's feed; a phone has no WebMCP" } } },
 	call: {
@@ -959,7 +960,6 @@ export const nativeShared = ["src/native/desktop/ContactField.ts", "src/native/A
 export const webOnly: Readonly<Record<string, string>> = {
 	"app-setup": "the browser's build setup; native-setup is the phone's",
 	"cookie-consent": "an app asks for tracking through the platform, not a banner",
-	"page-keys": "a phone has no hardware keyboard to map",
 	"shortcut-editor": "a phone has no hardware keyboard to map",
 }
 
