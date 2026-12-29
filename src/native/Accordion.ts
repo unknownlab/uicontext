@@ -1,3 +1,5 @@
+import { toggled } from "../Accordion.core.ts"
+export { toggled } from "../Accordion.core.ts"
 import { Pressable } from "@effect/ui-native/kit/Pressable"
 import type * as Native from "@effect/ui-native/Native"
 import { PathIcon } from "./Icon.ts"
@@ -59,9 +61,6 @@ export interface AccordionOptions<M, I extends AccordionItemData, R = never> {
 	readonly testID?: string | undefined
 }
 
-/** What `open` becomes when `value` is tapped. */
-export const toggled = (open: ReadonlyArray<string>, value: string, multiple: boolean): ReadonlyArray<string> =>
-	open.includes(value) ? open.filter((v) => v !== value) : multiple ? [...open, value] : [value]
 
 export const Accordion = <M, I extends AccordionItemData, R = never>(h: Native.H<M>, options: AccordionOptions<M, I, R>) => {
 	const theme = themeOf(h)

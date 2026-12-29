@@ -14059,6 +14059,11 @@
           "target": "~/src/ui/uicontext/components/Locale.ts"
         },
         {
+          "path": "src/ReviewSummary.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/ReviewSummary.core.ts"
+        },
+        {
           "path": "src/ReviewSummary.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/ReviewSummary.ts"
@@ -55110,6 +55115,11 @@
           "target": "~/src/ui/uicontext/components/AccessRequest.ts"
         },
         {
+          "path": "src/Accordion.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/Accordion.core.ts"
+        },
+        {
           "path": "src/Accordion.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/Accordion.ts"
@@ -56420,6 +56430,11 @@
           "target": "~/src/ui/uicontext/components/Notifications.ts"
         },
         {
+          "path": "src/NumberInput.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/NumberInput.core.ts"
+        },
+        {
           "path": "src/NumberInput.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/NumberInput.ts"
@@ -56755,6 +56770,11 @@
           "target": "~/src/ui/uicontext/components/ReviewQueue.ts"
         },
         {
+          "path": "src/ReviewSummary.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/ReviewSummary.core.ts"
+        },
+        {
           "path": "src/ReviewSummary.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/ReviewSummary.ts"
@@ -57013,6 +57033,11 @@
           "path": "src/SlaBadge.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/SlaBadge.ts"
+        },
+        {
+          "path": "src/Slider.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/Slider.core.ts"
         },
         {
           "path": "src/Slider.ts",
@@ -84554,10 +84579,71 @@
       ]
     },
     {
+      "name": "snooze-picker-core",
+      "type": "registry:item",
+      "title": "Snooze Picker core",
+      "description": "The snooze picker's Model, messages and update, with no host: write a view for any host.",
+      "dependencies": [
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/SnoozePicker.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/SnoozePicker.core.ts"
+        },
+        {
+          "path": "src/dates/DateMath.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/dates/DateMath.ts"
+        },
+        {
+          "path": "src/dates/Snooze.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/dates/Snooze.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/snoozePicker.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/snoozePicker.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        }
+      ]
+    },
+    {
       "name": "snooze-picker-native",
       "type": "registry:item",
       "title": "Snooze Picker for Effect UI Native",
-      "description": "The snooze picker for Effect UI Native: the native view, in the browser's options and tokens.",
+      "description": "The snooze picker for Effect UI Native: its core and a native view.",
       "dependencies": [
         "@effect/ui-native@4.2.2",
         "effect@4.2.2"
@@ -84662,6 +84748,252 @@
           "path": "src/theme/key.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/theme/key.ts"
+        }
+      ]
+    },
+    {
+      "name": "snooze-picker-desktop",
+      "type": "registry:item",
+      "title": "Snooze Picker for Effect UI Native on desktop",
+      "description": "The snooze picker for Effect UI Native on desktop: its core and a desktop view.",
+      "dependencies": [
+        "@effect/ui-native@4.2.2",
+        "effect@4.2.2",
+        "react-native-svg"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/MultiSelect.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/MultiSelect.core.ts"
+        },
+        {
+          "path": "src/SnoozePicker.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/SnoozePicker.core.ts"
+        },
+        {
+          "path": "src/dates/DateMath.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/dates/DateMath.ts"
+        },
+        {
+          "path": "src/dates/Snooze.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/dates/Snooze.ts"
+        },
+        {
+          "path": "src/domain/AiFill.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/AiFill.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/domain/Glyph.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Glyph.ts"
+        },
+        {
+          "path": "src/domain/OptionTone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/OptionTone.ts"
+        },
+        {
+          "path": "src/domain/Record.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Record.ts"
+        },
+        {
+          "path": "src/domain/RecordChartConfig.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/RecordChartConfig.ts"
+        },
+        {
+          "path": "src/icons/agent.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/icons/agent.ts"
+        },
+        {
+          "path": "src/icons/paths.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/icons/paths.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/snoozePicker.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/snoozePicker.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/native/AccessibilityState.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/AccessibilityState.ts"
+        },
+        {
+          "path": "src/native/Glyph.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Glyph.ts"
+        },
+        {
+          "path": "src/native/Icon.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Icon.ts"
+        },
+        {
+          "path": "src/native/Theme.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Theme.ts"
+        },
+        {
+          "path": "src/native/desktop/Choices.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/Choices.ts"
+        },
+        {
+          "path": "src/native/desktop/Reveal.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/Reveal.ts"
+        },
+        {
+          "path": "src/native/desktop/SnoozePicker.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/SnoozePicker.ts"
+        },
+        {
+          "path": "src/native/desktop/TextField.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/TextField.ts"
+        },
+        {
+          "path": "src/native/tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/tokens.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
+        }
+      ]
+    },
+    {
+      "name": "snooze-picker-tui",
+      "type": "registry:item",
+      "title": "Snooze Picker in the terminal",
+      "description": "The snooze picker in the terminal: its core and a terminal view.",
+      "dependencies": [
+        "@effect/ui-opentui@4.2.2",
+        "@opentui/core@0.9.12",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/SnoozePicker.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/SnoozePicker.core.ts"
+        },
+        {
+          "path": "src/dates/DateMath.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/dates/DateMath.ts"
+        },
+        {
+          "path": "src/dates/Snooze.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/dates/Snooze.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/layout/Focus.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/layout/Focus.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/snoozePicker.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/snoozePicker.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/tui/Actions.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Actions.ts"
+        },
+        {
+          "path": "src/tui/SnoozePicker.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/SnoozePicker.ts"
+        },
+        {
+          "path": "src/tui/TextField.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/TextField.ts"
+        },
+        {
+          "path": "src/tui/tone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/tone.ts"
         }
       ]
     },
@@ -88039,10 +88371,33 @@
       ]
     },
     {
+      "name": "number-input-core",
+      "type": "registry:item",
+      "title": "Number Input core",
+      "description": "The number input's Model, messages and update, with no host: write a view for any host.",
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/NumberInput.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/NumberInput.core.ts"
+        }
+      ]
+    },
+    {
       "name": "number-input-native",
       "type": "registry:item",
       "title": "Number Input for Effect UI Native",
-      "description": "The number input for Effect UI Native: the native view, in the browser's options and tokens.",
+      "description": "The number input for Effect UI Native: its core and a native view.",
       "dependencies": [
         "@effect/ui-native@4.2.2",
         "effect@4.2.2",
@@ -88058,6 +88413,11 @@
           "path": "registry/app-setup/uicontext-lock.ts",
           "type": "registry:file",
           "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/NumberInput.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/NumberInput.core.ts"
         },
         {
           "path": "src/domain/AiFill.ts",
@@ -88170,7 +88530,7 @@
       "name": "number-input-desktop",
       "type": "registry:item",
       "title": "Number Input for Effect UI Native on desktop",
-      "description": "The number input for Effect UI Native on desktop: the desktop view, in the browser's options and tokens.",
+      "description": "The number input for Effect UI Native on desktop: its core and a desktop view.",
       "dependencies": [
         "@effect/ui-native@4.2.2",
         "effect@4.2.2",
@@ -88186,6 +88546,11 @@
           "path": "registry/app-setup/uicontext-lock.ts",
           "type": "registry:file",
           "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/NumberInput.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/NumberInput.core.ts"
         },
         {
           "path": "src/domain/AiFill.ts",
@@ -88300,6 +88665,84 @@
       ]
     },
     {
+      "name": "number-input-tui",
+      "type": "registry:item",
+      "title": "Number Input in the terminal",
+      "description": "The number input in the terminal: its core and a terminal view.",
+      "dependencies": [
+        "@effect/ui-opentui@4.2.2",
+        "@opentui/core@0.9.12",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/NumberInput.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/NumberInput.core.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/layout/Focus.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/layout/Focus.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/numberInput.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/numberInput.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/tui/Actions.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Actions.ts"
+        },
+        {
+          "path": "src/tui/NumberInput.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/NumberInput.ts"
+        },
+        {
+          "path": "src/tui/TextField.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/TextField.ts"
+        },
+        {
+          "path": "src/tui/tone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/tone.ts"
+        }
+      ]
+    },
+    {
       "name": "one-time-code-native",
       "type": "registry:item",
       "title": "One-Time Code for Effect UI Native",
@@ -88352,10 +88795,33 @@
       ]
     },
     {
+      "name": "slider-core",
+      "type": "registry:item",
+      "title": "Slider core",
+      "description": "The slider's Model, messages and update, with no host: write a view for any host.",
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/Slider.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/Slider.core.ts"
+        }
+      ]
+    },
+    {
       "name": "slider-native",
       "type": "registry:item",
       "title": "Slider for Effect UI Native",
-      "description": "The slider for Effect UI Native: the native view, in the browser's options and tokens.",
+      "description": "The slider for Effect UI Native: its core and a native view.",
       "dependencies": [
         "@effect/ui-native@4.2.2",
         "effect@4.2.2"
@@ -88370,6 +88836,11 @@
           "path": "registry/app-setup/uicontext-lock.ts",
           "type": "registry:file",
           "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/Slider.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/Slider.core.ts"
         },
         {
           "path": "src/domain/Format.ts",
@@ -88427,7 +88898,7 @@
       "name": "slider-desktop",
       "type": "registry:item",
       "title": "Slider for Effect UI Native on desktop",
-      "description": "The slider for Effect UI Native on desktop: the desktop view, in the browser's options and tokens.",
+      "description": "The slider for Effect UI Native on desktop: its core and a desktop view.",
       "dependencies": [
         "@effect/ui-native@4.2.2",
         "effect@4.2.2",
@@ -88443,6 +88914,16 @@
           "path": "registry/app-setup/uicontext-lock.ts",
           "type": "registry:file",
           "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/NumberInput.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/NumberInput.core.ts"
+        },
+        {
+          "path": "src/Slider.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/Slider.core.ts"
         },
         {
           "path": "src/domain/AiFill.ts",
@@ -88563,6 +89044,59 @@
           "path": "src/theme/key.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/theme/key.ts"
+        }
+      ]
+    },
+    {
+      "name": "slider-tui",
+      "type": "registry:item",
+      "title": "Slider in the terminal",
+      "description": "The slider in the terminal: its core and a terminal view.",
+      "dependencies": [
+        "@effect/ui-opentui@4.2.2",
+        "@opentui/core@0.9.12",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/Slider.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/Slider.core.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/layout/Focus.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/layout/Focus.ts"
+        },
+        {
+          "path": "src/tui/Actions.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Actions.ts"
+        },
+        {
+          "path": "src/tui/Slider.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Slider.ts"
+        },
+        {
+          "path": "src/tui/tone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/tone.ts"
         }
       ]
     },
@@ -91742,10 +92276,33 @@
       ]
     },
     {
+      "name": "accordion-core",
+      "type": "registry:item",
+      "title": "Accordion core",
+      "description": "The accordion's Model, messages and update, with no host: write a view for any host.",
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/Accordion.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/Accordion.core.ts"
+        }
+      ]
+    },
+    {
       "name": "accordion-native",
       "type": "registry:item",
       "title": "Accordion for Effect UI Native",
-      "description": "The accordion for Effect UI Native: the native view, in the browser's options and tokens.",
+      "description": "The accordion for Effect UI Native: its core and a native view.",
       "dependencies": [
         "@effect/ui-native@4.2.2",
         "effect@4.2.2",
@@ -91761,6 +92318,11 @@
           "path": "registry/app-setup/uicontext-lock.ts",
           "type": "registry:file",
           "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/Accordion.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/Accordion.core.ts"
         },
         {
           "path": "src/domain/AiFill.ts",
@@ -91835,10 +92397,10 @@
       ]
     },
     {
-      "name": "review-summary-native",
+      "name": "accordion-desktop",
       "type": "registry:item",
-      "title": "Review Summary for Effect UI Native",
-      "description": "The review summary for Effect UI Native: the native view, in the browser's options and tokens.",
+      "title": "Accordion for Effect UI Native on desktop",
+      "description": "The accordion for Effect UI Native on desktop: its core and a desktop view.",
       "dependencies": [
         "@effect/ui-native@4.2.2",
         "effect@4.2.2",
@@ -91854,6 +92416,233 @@
           "path": "registry/app-setup/uicontext-lock.ts",
           "type": "registry:file",
           "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/Accordion.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/Accordion.core.ts"
+        },
+        {
+          "path": "src/domain/AiFill.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/AiFill.ts"
+        },
+        {
+          "path": "src/domain/Glyph.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Glyph.ts"
+        },
+        {
+          "path": "src/domain/OptionTone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/OptionTone.ts"
+        },
+        {
+          "path": "src/domain/Record.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Record.ts"
+        },
+        {
+          "path": "src/domain/RecordChartConfig.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/RecordChartConfig.ts"
+        },
+        {
+          "path": "src/icons/agent.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/icons/agent.ts"
+        },
+        {
+          "path": "src/icons/paths.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/icons/paths.ts"
+        },
+        {
+          "path": "src/native/AccessibilityState.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/AccessibilityState.ts"
+        },
+        {
+          "path": "src/native/Accordion.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Accordion.ts"
+        },
+        {
+          "path": "src/native/Button.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Button.ts"
+        },
+        {
+          "path": "src/native/Icon.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Icon.ts"
+        },
+        {
+          "path": "src/native/Theme.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Theme.ts"
+        },
+        {
+          "path": "src/native/desktop/Accordion.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/Accordion.ts"
+        },
+        {
+          "path": "src/native/desktop/Button.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/Button.ts"
+        },
+        {
+          "path": "src/native/tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/tokens.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
+        },
+        {
+          "path": "src/variants.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/variants.ts"
+        }
+      ]
+    },
+    {
+      "name": "accordion-tui",
+      "type": "registry:item",
+      "title": "Accordion in the terminal",
+      "description": "The accordion in the terminal: its core and a terminal view.",
+      "dependencies": [
+        "@effect/ui-opentui@4.2.2",
+        "@opentui/core@0.9.12",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/Accordion.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/Accordion.core.ts"
+        },
+        {
+          "path": "src/layout/Focus.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/layout/Focus.ts"
+        },
+        {
+          "path": "src/tui/Accordion.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Accordion.ts"
+        },
+        {
+          "path": "src/tui/Actions.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Actions.ts"
+        },
+        {
+          "path": "src/tui/tone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/tone.ts"
+        }
+      ]
+    },
+    {
+      "name": "review-summary-core",
+      "type": "registry:item",
+      "title": "Review Summary core",
+      "description": "The review summary's Model, messages and update, with no host: write a view for any host.",
+      "dependencies": [
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/ReviewSummary.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/ReviewSummary.core.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/domain/Review.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Review.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/reviewSummary.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/reviewSummary.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        }
+      ]
+    },
+    {
+      "name": "review-summary-native",
+      "type": "registry:item",
+      "title": "Review Summary for Effect UI Native",
+      "description": "The review summary for Effect UI Native: its core and a native view.",
+      "dependencies": [
+        "@effect/ui-native@4.2.2",
+        "effect@4.2.2",
+        "react-native-svg"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/ReviewSummary.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/ReviewSummary.core.ts"
         },
         {
           "path": "src/domain/AiFill.ts",
@@ -91964,6 +92753,232 @@
           "path": "src/variants.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/variants.ts"
+        }
+      ]
+    },
+    {
+      "name": "review-summary-desktop",
+      "type": "registry:item",
+      "title": "Review Summary for Effect UI Native on desktop",
+      "description": "The review summary for Effect UI Native on desktop: its core and a desktop view.",
+      "dependencies": [
+        "@effect/ui-native@4.2.2",
+        "effect@4.2.2",
+        "react-native-svg"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/ReviewSummary.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/ReviewSummary.core.ts"
+        },
+        {
+          "path": "src/domain/AiFill.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/AiFill.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/domain/Glyph.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Glyph.ts"
+        },
+        {
+          "path": "src/domain/OptionTone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/OptionTone.ts"
+        },
+        {
+          "path": "src/domain/Record.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Record.ts"
+        },
+        {
+          "path": "src/domain/RecordChartConfig.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/RecordChartConfig.ts"
+        },
+        {
+          "path": "src/domain/Review.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Review.ts"
+        },
+        {
+          "path": "src/icons/agent.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/icons/agent.ts"
+        },
+        {
+          "path": "src/icons/paths.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/icons/paths.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/reviewSummary.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/reviewSummary.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/native/AccessibilityState.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/AccessibilityState.ts"
+        },
+        {
+          "path": "src/native/Button.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Button.ts"
+        },
+        {
+          "path": "src/native/Icon.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Icon.ts"
+        },
+        {
+          "path": "src/native/ReviewSummary.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/ReviewSummary.ts"
+        },
+        {
+          "path": "src/native/Theme.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Theme.ts"
+        },
+        {
+          "path": "src/native/desktop/Button.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/Button.ts"
+        },
+        {
+          "path": "src/native/desktop/ReviewSummary.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/ReviewSummary.ts"
+        },
+        {
+          "path": "src/native/tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/tokens.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
+        },
+        {
+          "path": "src/variants.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/variants.ts"
+        }
+      ]
+    },
+    {
+      "name": "review-summary-tui",
+      "type": "registry:item",
+      "title": "Review Summary in the terminal",
+      "description": "The review summary in the terminal: its core and a terminal view.",
+      "dependencies": [
+        "@effect/ui-opentui@4.2.2",
+        "@opentui/core@0.9.12",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/ReviewSummary.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/ReviewSummary.core.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/domain/Review.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Review.ts"
+        },
+        {
+          "path": "src/layout/Focus.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/layout/Focus.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/reviewSummary.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/reviewSummary.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/tui/Actions.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Actions.ts"
+        },
+        {
+          "path": "src/tui/ReviewSummary.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/ReviewSummary.ts"
+        },
+        {
+          "path": "src/tui/tone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/tone.ts"
         }
       ]
     },
@@ -124516,6 +125531,11 @@
           "target": "~/scripts/uicontext-lock.ts"
         },
         {
+          "path": "src/NumberInput.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/NumberInput.core.ts"
+        },
+        {
           "path": "src/canvas/Camera.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/canvas/Camera.ts"
@@ -141833,6 +142853,11 @@
           "target": "~/scripts/uicontext-lock.ts"
         },
         {
+          "path": "src/Accordion.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/Accordion.core.ts"
+        },
+        {
           "path": "src/AccountMenu.core.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/AccountMenu.core.ts"
@@ -143283,6 +144308,11 @@
           "path": "src/NotificationMatrix.core.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/NotificationMatrix.core.ts"
+        },
+        {
+          "path": "src/NumberInput.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/NumberInput.core.ts"
         },
         {
           "path": "src/Picker.core.ts",
@@ -151717,6 +152747,11 @@
           "target": "~/scripts/uicontext-lock.ts"
         },
         {
+          "path": "src/Accordion.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/Accordion.core.ts"
+        },
+        {
           "path": "src/AccountMenu.core.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/AccountMenu.core.ts"
@@ -156683,6 +157718,11 @@
           "path": "src/Meter.core.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/Meter.core.ts"
+        },
+        {
+          "path": "src/NumberInput.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/NumberInput.core.ts"
         },
         {
           "path": "src/QueryView.core.ts",

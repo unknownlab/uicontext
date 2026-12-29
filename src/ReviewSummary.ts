@@ -2,7 +2,8 @@ import type { Html } from "effect/ui/html"
 import * as stylex from "@stylexjs/stylex"
 import { Button } from "./Button.ts"
 import { formatNumber } from "./domain/Format.ts"
-import { averageOf, type Review, reviewCounts, reviewDate } from "./domain/Review.ts"
+import { reviewPage } from "./ReviewSummary.core.ts"
+import { type Review, reviewDate } from "./domain/Review.ts"
 import { RatingDisplay } from "./Rating.ts"
 import { liveRegion, type Style, sx, visuallyHidden } from "./Sx.ts"
 import { color, corner, density, font, leading, motion, space, stroke, tracking, weight } from "./tokens.stylex.ts"
@@ -153,16 +154,9 @@ export interface ReviewSummaryOptions<M> {
 export const ReviewSummary = <M>(h: Html.H<M>, options: ReviewSummaryOptions<M>) => {
 	const max = options.max ?? 5
 	const locale = localeOf(h, options.locale)
-	const counts = options.counts ?? reviewCounts(options.reviews, max)
-	const total = counts.reduce((a, b) => a + b, 0)
-	const average = averageOf(counts)
+	const { counts, total, average, filtered, shown, matching, left } = reviewPage(options)
 	const base = options.id ?? "reviews"
 	if (total === 0 || average === null) return h.p.attrs(sx(styles.empty, options.style)).children(t(h, "reviewSummary.noReviews"))
-	const filtered = options.stars === null ? options.reviews : options.reviews.filter((r) => Math.round(r.rating) === options.stars)
-	const shown = Math.min(filtered.length, options.shown ?? filtered.length)
-	// what's left counts the whole filter when the reviews are a page of them
-	const matching = options.stars === null ? total : (counts[options.stars - 1] ?? 0)
-	const left = Math.max(0, matching - shown)
 	const score = formatNumber(average, locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 })
 	const highest = Math.max(...counts)
 	return h.div.attrs(sx(styles.root, options.style)).children(

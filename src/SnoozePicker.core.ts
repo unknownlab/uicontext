@@ -1,12 +1,33 @@
 import { type IsoDateTime } from "./dates/DateMath.ts"
 import { defaultSnoozePresets, formatSnooze, parseSnooze, presetUntil, type SnoozeContext, type SnoozePreset } from "./dates/Snooze.ts"
-import type { snoozePickerLabels } from "./locale/en/snoozePicker.ts"
+import { snoozePickerLabels } from "./locale/en/snoozePicker.ts"
+import { type LabelOwner, labels, localeRead } from "./locale/labels.ts"
 
 // Snooze Picker's core, on any host: the choices a snooze offers. What was typed comes first when it
 // reads as a time, then the quick picks, each with the moment it stands for. The browser
 // (./SnoozePicker.ts) and a phone (./native/SnoozePicker.ts) draw them.
 
 export { type SnoozePreset } from "./dates/Snooze.ts"
+
+export interface SnoozeOptions<M> {
+	readonly now: IsoDateTime
+	readonly text: string
+	readonly onText: (text: string) => M
+	readonly onChange: (until: IsoDateTime) => M
+	readonly presets?: readonly SnoozePreset[] | undefined
+	readonly subject?: string | undefined
+	readonly morning?: string | undefined
+	readonly firstDayOfWeek?: number | undefined
+	readonly locale?: string | undefined
+}
+
+const { t } = labels(snoozePickerLabels)
+export const snoozeChoices = <M>(owner: LabelOwner, options: SnoozeOptions<M>) => {
+	const rows = snoozeRows({ ...options, firstDay: options.firstDayOfWeek, locale: options.locale ?? localeRead(owner)?.locale }, (key) => t(owner, key))
+	const pick = enterPick(rows, options.text)
+	return { rows, pick, label: t(owner, "snoozePicker.label"), placeholder: t(owner, "snoozePicker.placeholder"),
+		error: options.text.trim() && pick === null ? t(owner, "snoozePicker.unread") : undefined }
+}
 
 type Say = (key: keyof typeof snoozePickerLabels) => string
 

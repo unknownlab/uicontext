@@ -156,7 +156,7 @@ These preliminary ranges are cumulative engineering effort, not deadlines. Do no
 <details>
 <summary>131 user tasks, host constraints and test evidence</summary>
 
-Initial snapshot: `61e2a780c`, 966 registry items. With `form-tui`, grouped choices, feedback controls, Transfer List, key hints, searchable choices, trees, form navigation and feedback, the registry has 1,036 items. The full catalog now has 238 Native, 80 Desktop and 55 TUI views; the baseline above is historical. This is the first pass for [phases 01–04](#multiplatform-roadmap), not a release checklist. The 131 tasks include file controls from the Forms catalog; implementation of those belongs to phase 05.
+Initial snapshot: `61e2a780c`, 966 registry items. With `form-tui`, grouped choices, feedback controls, Transfer List, key hints, searchable choices, trees, form navigation, feedback, numeric controls and reminders, the registry has 1,049 items. The full catalog now has 238 Native, 83 Desktop and 60 TUI views; the baseline above is historical. This is the first pass for [phases 01–04](#multiplatform-roadmap), not a release checklist. The 131 tasks include file controls from the Forms catalog; implementation of those belongs to phase 05.
 
 ### Start with the form journey
 
@@ -254,7 +254,7 @@ These are selected passing cases, not a complete test index. Browser references 
 | `tag-input` | Enter multiple tags | P | P N | M | M | Handle paste, duplicates, limits and IME delimiters. |
 | `phone-input` | Enter a phone number | P | P L | M | M | Preserve the draft during country changes and formatting on blur. |
 | `address-input` | Choose a suggested address | P | P | M | M | Reject stale results and preserve manual corrections. |
-| `number-input` | Type or step a number | P | P N | P | M | Keep partial decimals until commit; test localized separators and bounds. |
+| `number-input` | Type or step a number | P | P N | P | P | Keep partial decimals until commit; test localized separators and bounds. |
 | `input-group` | Use a field with an adjacent action | P | M | M | M | Keep prefix units readable and focus distinct from the embedded action. |
 | `code-input` | Correct a short code snippet | P | M | M | M | Expose line errors and avoid stealing indentation keys. |
 | `password-input` | Enter and reveal a secret | P | P L | P K | M | Keep selection on reveal and keep secrets out of logs and terminal scrollback. |
@@ -266,11 +266,11 @@ These are selected passing cases, not a complete test index. Browser references 
 | `thumbnail-tile` | Open a media preview | P | M | M | M | Keep title and action available on image failure; offer text in TUI. |
 | `masonry` | Browse uneven tiles | P | M | M | M | Preserve reading order and scroll position on reflow. |
 | `skeleton` | Recognize loading content | P | P | P | M | Avoid announcing placeholders; provide static reduced-motion feedback. |
-| `slider` | Adjust a bounded value | P | P N | P | M | Check direction, commit versus preview and access to both range thumbs. |
+| `slider` | Adjust a bounded value | P | P N | P | P | Check direction, commit versus preview and access to both range thumbs. |
 | `rating` | Set or clear a score | P | P | P | P T | Expose selected value separately from hover and focus. |
-| `review-summary` | Interpret a rating distribution | P | P | M | M | Provide counts for each bucket including zero reviews. |
+| `review-summary` | Interpret a rating distribution | P | P | P | P | Provide counts for each bucket including zero reviews. |
 | `feedback-survey` | Score and explain feedback | P | M | M | M | Keep comments through a failed submission and retry. |
-| `accordion` | Reveal a section | P | P | M | M | Restore header focus when collapsing a focused child. |
+| `accordion` | Reveal a section | P | P | P | P | Restore header focus when collapsing a focused child. |
 | `tooltip` | Read a short hint | P | M | P | M | Support focus and dismissal; touch needs an explicit help action. |
 | `carousel` | Browse slides | P | M | M | M | Offer previous and next without swiping and stop automatic motion on focus. |
 | `progress` | Track work | P | P | P | P T | Distinguish unknown progress from zero and completion. |
@@ -294,7 +294,7 @@ These are selected passing cases, not a complete test index. Browser references 
 | `date-field` | Type a calendar day | V D | P | P | P R | Distinguish invalid from clear. Fabric uses text drafts rather than DOM segments. |
 | `date-picker` | Choose a calendar day | V D | P N | P R | M | Cancel typed search without overwriting the field. TUI date-field-tui is entry only. |
 | `recurrence-editor` | Schedule repeating events | P | M | M | M | Check end conditions and month boundaries through a clock change. |
-| `snooze-picker` | Choose a reminder time | P | P | M | M | Resolve relative words against local time and reject past suggestions. |
+| `snooze-picker` | Choose a reminder time | P | P | P | P | Resolve relative words against local time and reject past suggestions. |
 | `date-range-picker` | Apply a period | V D | P N | P R | M | Check reversed endpoints and cancel a partially chosen range. |
 | `time-picker` | Enter an exact time | V D | P N | P K | P T | Respect bounds without rounding valid off-grid minutes. |
 | `date-time-picker` | Combine day and time | P | P | P R | M | Preserve half-filled drafts and distinguish DST gaps from repeated times. |

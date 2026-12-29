@@ -1,7 +1,8 @@
 import { Pressable } from "@effect/ui-native/kit/Pressable"
 import type * as Native from "@effect/ui-native/Native"
 import { formatNumber } from "../domain/Format.ts"
-import { averageOf, type Review, reviewCounts, reviewDate } from "../domain/Review.ts"
+import { reviewPage } from "../ReviewSummary.core.ts"
+import { type Review, reviewDate } from "../domain/Review.ts"
 import { countLabel, labels, localeRead } from "../locale/labels.ts"
 import { reviewSummaryLabels } from "../locale/en/reviewSummary.ts"
 import { iconPaths, PathIcon } from "./Icon.ts"
@@ -116,15 +117,8 @@ export const ReviewSummary = <M>(h: Native.H<M>, options: ReviewSummaryOptions<M
 	const max = options.max ?? 5
 	const locale = options.locale ?? localeRead(h)?.locale
 	const base = options.id ?? "reviews"
-	const counts = options.counts ?? reviewCounts(options.reviews, max)
-	const total = counts.reduce((a, b) => a + b, 0)
-	const average = averageOf(counts)
+	const { counts, total, average, filtered, shown, matching, left } = reviewPage(options)
 	if (total === 0 || average === null) return h.view.key(base).children(h.text.style(s.empty).children(t(h, "reviewSummary.noReviews")))
-	const filtered = options.stars === null ? options.reviews : options.reviews.filter((r) => Math.round(r.rating) === options.stars)
-	const shown = Math.min(filtered.length, options.shown ?? filtered.length)
-	// what's left counts the whole filter when the reviews are a page of them
-	const matching = options.stars === null ? total : (counts[options.stars - 1] ?? 0)
-	const left = Math.max(0, matching - shown)
 	const score = formatNumber(average, locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 })
 	// bars are drawn against the most common score, so the shape reads at a glance
 	const highest = Math.max(...counts)
