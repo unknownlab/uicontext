@@ -245,12 +245,9 @@ export const recordControls = (source: RecordSource, state: RecordState) => {
 		if ("children" in nested && nested.children) add(`fold:${id}`, `${nested.folded ? "▸" : "▾"} ${item.title} (${nested.children})`, { type: "fold", id: `r:${id}` })
 		if (props.selectable !== false) controls.push({ row: id, width: 58, id: `select:${id}`, label: selected.includes(id) ? "☑" : "☐", action: { type: "select", id } })
 		if (source.kind === "list" || source.props.openable) controls.push({ row: id, width: grid ? 76 : 220, id: `open:${id}`, label: grid ? "Open" : item.title, action: { type: "open", id } })
-		if (source.kind === "list" && source.props.reorderable && !view.sort.length && list) {
-			const at = list.rows.indexOf(id)
-			const previous = list.rows[at - 1]
-			if (previous) add(`up:${id}`, `↑ ${item.title}`, { type: "reorder", id, before: previous })
-			if (at + 1 < list.rows.length) add(`down:${id}`, `↓ ${item.title}`, { type: "reorder", id, before: list.rows[at + 2] ?? null })
-		}
+		// Keep all cells contiguous. An intervening action would split one keyed Fabric
+		// row in two and move the following fields to another keyboard row.
+		const refusals: RecordControl[] = []
 		for (const field of properties) {
 			const key = field.key
 			const shown = shownEdit(state.pending, props.outcomes, item, key)
@@ -262,7 +259,14 @@ export const recordControls = (source: RecordSource, state: RecordState) => {
 			const base = { row: id, width: size, id: cell }
 			if (locked !== undefined || shown._tag === "Pending" || editorOf(field) === "none") controls.push({ ...base, label: locked && key !== TITLE ? `${label} · ${locked}` : label })
 			else controls.push({ ...base, label, action: { type: "edit", item: id, key } })
-			if (shown._tag === "Refused") add(`refused:${shown.request}`, `${shown.message} · Dismiss`, { type: "dismiss", id: shown.request })
+			if (shown._tag === "Refused") refusals.push({ id: `refused:${shown.request}`, label: `${shown.message} · Dismiss`, action: { type: "dismiss", id: shown.request } })
+		}
+		controls.push(...refusals)
+		if (source.kind === "list" && source.props.reorderable && !view.sort.length && list) {
+			const at = list.rows.indexOf(id)
+			const previous = list.rows[at - 1]
+			if (previous) add(`up:${id}`, `↑ ${item.title}`, { type: "reorder", id, before: previous })
+			if (at + 1 < list.rows.length) add(`down:${id}`, `↓ ${item.title}`, { type: "reorder", id, before: list.rows[at + 2] ?? null })
 		}
 	}
 	if (source.kind === "list" && asksMore(source.props, state.askedAt)) add("more", "Show more", { type: "more" })

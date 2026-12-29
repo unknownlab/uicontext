@@ -130253,6 +130253,11 @@
           "target": "~/src/ui/uicontext/components/domain/RecordTree.ts"
         },
         {
+          "path": "src/forms/Form.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/forms/Form.core.ts"
+        },
+        {
           "path": "src/grid/Columns.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/grid/Columns.ts"
@@ -130296,6 +130301,11 @@
           "path": "src/native/FieldName.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/FieldName.ts"
+        },
+        {
+          "path": "src/native/Form.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Form.ts"
         },
         {
           "path": "src/native/TextField.ts",
@@ -130440,6 +130450,11 @@
           "target": "~/src/ui/uicontext/components/domain/RecordTree.ts"
         },
         {
+          "path": "src/forms/Form.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/forms/Form.core.ts"
+        },
+        {
           "path": "src/grid/Columns.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/grid/Columns.ts"
@@ -130483,6 +130498,11 @@
           "path": "src/native/FieldName.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/FieldName.ts"
+        },
+        {
+          "path": "src/native/Form.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Form.ts"
         },
         {
           "path": "src/native/TextField.ts",
@@ -131169,6 +131189,11 @@
           "target": "~/src/ui/uicontext/components/domain/RecordTree.ts"
         },
         {
+          "path": "src/forms/Form.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/forms/Form.core.ts"
+        },
+        {
           "path": "src/grid/Columns.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/grid/Columns.ts"
@@ -131212,6 +131237,11 @@
           "path": "src/native/FieldName.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/FieldName.ts"
+        },
+        {
+          "path": "src/native/Form.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Form.ts"
         },
         {
           "path": "src/native/TextField.ts",

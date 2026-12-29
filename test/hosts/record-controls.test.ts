@@ -35,6 +35,24 @@ it("never includes folded or removed records in a selection action", () => {
 	expect(recordStep(grouped, folded, { type: "action", id: "archive" }, "g").event).toBeUndefined()
 	expect(recordStep(source, all, { type: "open", id: "gone" }, "g").event).toBeUndefined()
 })
+it("does not split a data row with a refused edit or a move command", () => {
+	const editing = recordStep(source, initial, { type: "edit", ...cell }, "g").state
+	const typed = recordStep(source, editing, { type: "type", ...cell, text: "42" }, "g").state
+	const result = recordStep(source, typed, { type: "commit", ...cell }, "g")
+	const refused = [{ _tag: "Refused" as const, request: "g:1", reason: "Offline" }]
+	const grid = gridItems({ ...props, outcomes: refused }, result.state, (a) => a)
+	const list = listItems({ ...props, reorderable: true }, initial, (a) => a)
+	for (const items of [grid.items, list.items]) {
+		const row = items.find((item) => item.id === "select:a")
+		const field = items.find((item) => item.id === 'cell:["a","done"]')
+		expect(field).toBeDefined()
+		expect(row).toBeDefined()
+		expect(field?.y).toBe(row?.y)
+	}
+	expect(grid.items.find((item) => item.id === "refused:g:1")?.activate?.()).toEqual({ type: "dismiss", id: "g:1" })
+	expect(list.items.find((item) => item.id === "down:a")?.activate?.()).toEqual({ type: "reorder", id: "a", before: "c" })
+})
+
 it("keeps cells on one keyboard row and asks for each next page once", () => {
 	const cells = gridItems(props, initial, (a) => a).items.filter((i) => i.id.startsWith('cell:["b"'))
 	expect(cells.map((c) => c.x)).toEqual([1, 2, 3])
