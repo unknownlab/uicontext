@@ -26158,6 +26158,11 @@
           "target": "~/src/ui/uicontext/components/domain/RecordChartConfig.ts"
         },
         {
+          "path": "src/domain/WebLink.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/WebLink.ts"
+        },
+        {
           "path": "src/icons/agent.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/icons/agent.ts"
@@ -36763,6 +36768,11 @@
           "target": "~/src/ui/uicontext/components/domain/Question.ts"
         },
         {
+          "path": "src/domain/WebLink.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/WebLink.ts"
+        },
+        {
           "path": "src/locale/defaults.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/locale/defaults.ts"
@@ -37288,6 +37298,11 @@
           "path": "src/domain/Upload.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/Upload.ts"
+        },
+        {
+          "path": "src/domain/WebLink.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/WebLink.ts"
         },
         {
           "path": "src/locale/defaults.ts",
@@ -39626,6 +39641,11 @@
           "target": "~/src/ui/uicontext/components/domain/Time.ts"
         },
         {
+          "path": "src/domain/WebLink.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/WebLink.ts"
+        },
+        {
           "path": "src/icons/agent.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/icons/agent.ts"
@@ -39998,6 +40018,11 @@
           "path": "src/domain/Time.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/Time.ts"
+        },
+        {
+          "path": "src/domain/WebLink.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/WebLink.ts"
         },
         {
           "path": "src/locale/defaults.ts",
@@ -40443,6 +40468,11 @@
           "target": "~/src/ui/uicontext/components/domain/Time.ts"
         },
         {
+          "path": "src/domain/WebLink.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/WebLink.ts"
+        },
+        {
           "path": "src/locale/defaults.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/locale/defaults.ts"
@@ -40626,6 +40656,11 @@
           "path": "src/domain/Time.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/Time.ts"
+        },
+        {
+          "path": "src/domain/WebLink.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/WebLink.ts"
         },
         {
           "path": "src/locale/defaults.ts",
@@ -55168,6 +55203,11 @@
           "target": "~/src/ui/uicontext/components/domain/Viewers.ts"
         },
         {
+          "path": "src/domain/WebLink.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/WebLink.ts"
+        },
+        {
           "path": "src/domain/WeeklyHours.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/WeeklyHours.ts"
@@ -56900,6 +56940,11 @@
           "target": "~/src/ui/uicontext/components/RecordControls.ts"
         },
         {
+          "path": "src/RecordFileControls.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/RecordFileControls.ts"
+        },
+        {
           "path": "src/RecordFiles.core.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/RecordFiles.core.ts"
@@ -56938,6 +56983,11 @@
           "path": "src/RecordMenu.core.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/RecordMenu.core.ts"
+        },
+        {
+          "path": "src/RecordRecovery.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/RecordRecovery.ts"
         },
         {
           "path": "src/RecurrenceControls.ts",
@@ -58948,6 +58998,11 @@
           "path": "src/domain/Viewers.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/Viewers.ts"
+        },
+        {
+          "path": "src/domain/WebLink.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/WebLink.ts"
         },
         {
           "path": "src/domain/WeeklyHours.ts",
@@ -65314,6 +65369,11 @@
           "target": "~/src/ui/uicontext/components/domain/Time.ts"
         },
         {
+          "path": "src/domain/WebLink.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/WebLink.ts"
+        },
+        {
           "path": "src/variants.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/variants.ts"
@@ -65482,6 +65542,11 @@
           "path": "src/domain/Upload.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/Upload.ts"
+        },
+        {
+          "path": "src/domain/WebLink.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/WebLink.ts"
         },
         {
           "path": "src/editor/InlineMarkdown.ts",
@@ -86092,6 +86157,287 @@
       ]
     },
     {
+      "name": "draft-list-desktop",
+      "type": "registry:item",
+      "title": "Draft List for Effect UI Native on desktop",
+      "description": "The draft list for Effect UI Native on desktop: the desktop view, in the browser's options and tokens.",
+      "dependencies": [
+        "@effect/ui-native@4.2.2",
+        "effect@4.2.2",
+        "react-native-svg"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/RecordRecovery.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/RecordRecovery.ts"
+        },
+        {
+          "path": "src/domain/AiFill.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/AiFill.ts"
+        },
+        {
+          "path": "src/domain/Drafts.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Drafts.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/domain/Glyph.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Glyph.ts"
+        },
+        {
+          "path": "src/domain/OptionTone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/OptionTone.ts"
+        },
+        {
+          "path": "src/domain/Record.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Record.ts"
+        },
+        {
+          "path": "src/domain/RecordChartConfig.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/RecordChartConfig.ts"
+        },
+        {
+          "path": "src/domain/Trash.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Trash.ts"
+        },
+        {
+          "path": "src/icons/agent.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/icons/agent.ts"
+        },
+        {
+          "path": "src/icons/paths.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/icons/paths.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/draftList.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/draftList.ts"
+        },
+        {
+          "path": "src/locale/en/trashList.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/trashList.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/native/AccessibilityState.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/AccessibilityState.ts"
+        },
+        {
+          "path": "src/native/Button.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Button.ts"
+        },
+        {
+          "path": "src/native/Glyph.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Glyph.ts"
+        },
+        {
+          "path": "src/native/Icon.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Icon.ts"
+        },
+        {
+          "path": "src/native/Theme.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Theme.ts"
+        },
+        {
+          "path": "src/native/desktop/Button.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/Button.ts"
+        },
+        {
+          "path": "src/native/desktop/DraftList.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/DraftList.ts"
+        },
+        {
+          "path": "src/native/desktop/RecordRecovery.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/RecordRecovery.ts"
+        },
+        {
+          "path": "src/native/tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/tokens.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
+        },
+        {
+          "path": "src/variants.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/variants.ts"
+        }
+      ]
+    },
+    {
+      "name": "draft-list-tui",
+      "type": "registry:item",
+      "title": "Draft List in the terminal",
+      "description": "The draft list in the terminal: the terminal view, in the browser's options and tokens.",
+      "dependencies": [
+        "@effect/ui-opentui@4.2.2",
+        "@opentui/core@0.9.12",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/RecordRecovery.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/RecordRecovery.ts"
+        },
+        {
+          "path": "src/domain/AiFill.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/AiFill.ts"
+        },
+        {
+          "path": "src/domain/Drafts.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Drafts.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/domain/Glyph.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Glyph.ts"
+        },
+        {
+          "path": "src/domain/OptionTone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/OptionTone.ts"
+        },
+        {
+          "path": "src/domain/Record.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Record.ts"
+        },
+        {
+          "path": "src/domain/RecordChartConfig.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/RecordChartConfig.ts"
+        },
+        {
+          "path": "src/domain/Trash.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Trash.ts"
+        },
+        {
+          "path": "src/layout/Focus.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/layout/Focus.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/draftList.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/draftList.ts"
+        },
+        {
+          "path": "src/locale/en/trashList.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/trashList.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/tui/Actions.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Actions.ts"
+        },
+        {
+          "path": "src/tui/DraftList.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/DraftList.ts"
+        },
+        {
+          "path": "src/tui/RecordRecovery.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/RecordRecovery.ts"
+        },
+        {
+          "path": "src/tui/tone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/tone.ts"
+        }
+      ]
+    },
+    {
       "name": "trash-list-native",
       "type": "registry:item",
       "title": "Trash List for Effect UI Native",
@@ -86231,6 +86577,287 @@
           "path": "src/variants.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/variants.ts"
+        }
+      ]
+    },
+    {
+      "name": "trash-list-desktop",
+      "type": "registry:item",
+      "title": "Trash List for Effect UI Native on desktop",
+      "description": "The trash list for Effect UI Native on desktop: the desktop view, in the browser's options and tokens.",
+      "dependencies": [
+        "@effect/ui-native@4.2.2",
+        "effect@4.2.2",
+        "react-native-svg"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/RecordRecovery.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/RecordRecovery.ts"
+        },
+        {
+          "path": "src/domain/AiFill.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/AiFill.ts"
+        },
+        {
+          "path": "src/domain/Drafts.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Drafts.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/domain/Glyph.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Glyph.ts"
+        },
+        {
+          "path": "src/domain/OptionTone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/OptionTone.ts"
+        },
+        {
+          "path": "src/domain/Record.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Record.ts"
+        },
+        {
+          "path": "src/domain/RecordChartConfig.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/RecordChartConfig.ts"
+        },
+        {
+          "path": "src/domain/Trash.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Trash.ts"
+        },
+        {
+          "path": "src/icons/agent.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/icons/agent.ts"
+        },
+        {
+          "path": "src/icons/paths.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/icons/paths.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/draftList.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/draftList.ts"
+        },
+        {
+          "path": "src/locale/en/trashList.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/trashList.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/native/AccessibilityState.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/AccessibilityState.ts"
+        },
+        {
+          "path": "src/native/Button.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Button.ts"
+        },
+        {
+          "path": "src/native/Glyph.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Glyph.ts"
+        },
+        {
+          "path": "src/native/Icon.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Icon.ts"
+        },
+        {
+          "path": "src/native/Theme.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Theme.ts"
+        },
+        {
+          "path": "src/native/desktop/Button.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/Button.ts"
+        },
+        {
+          "path": "src/native/desktop/RecordRecovery.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/RecordRecovery.ts"
+        },
+        {
+          "path": "src/native/desktop/TrashList.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/TrashList.ts"
+        },
+        {
+          "path": "src/native/tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/tokens.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
+        },
+        {
+          "path": "src/variants.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/variants.ts"
+        }
+      ]
+    },
+    {
+      "name": "trash-list-tui",
+      "type": "registry:item",
+      "title": "Trash List in the terminal",
+      "description": "The trash list in the terminal: the terminal view, in the browser's options and tokens.",
+      "dependencies": [
+        "@effect/ui-opentui@4.2.2",
+        "@opentui/core@0.9.12",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/RecordRecovery.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/RecordRecovery.ts"
+        },
+        {
+          "path": "src/domain/AiFill.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/AiFill.ts"
+        },
+        {
+          "path": "src/domain/Drafts.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Drafts.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/domain/Glyph.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Glyph.ts"
+        },
+        {
+          "path": "src/domain/OptionTone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/OptionTone.ts"
+        },
+        {
+          "path": "src/domain/Record.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Record.ts"
+        },
+        {
+          "path": "src/domain/RecordChartConfig.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/RecordChartConfig.ts"
+        },
+        {
+          "path": "src/domain/Trash.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Trash.ts"
+        },
+        {
+          "path": "src/layout/Focus.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/layout/Focus.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/draftList.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/draftList.ts"
+        },
+        {
+          "path": "src/locale/en/trashList.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/trashList.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/tui/Actions.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Actions.ts"
+        },
+        {
+          "path": "src/tui/RecordRecovery.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/RecordRecovery.ts"
+        },
+        {
+          "path": "src/tui/TrashList.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/TrashList.ts"
+        },
+        {
+          "path": "src/tui/tone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/tone.ts"
         }
       ]
     },
@@ -95975,6 +96602,11 @@
           "target": "~/src/ui/uicontext/components/domain/Time.ts"
         },
         {
+          "path": "src/domain/WebLink.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/WebLink.ts"
+        },
+        {
           "path": "src/variants.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/variants.ts"
@@ -96107,6 +96739,11 @@
           "path": "src/domain/Time.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/Time.ts"
+        },
+        {
+          "path": "src/domain/WebLink.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/WebLink.ts"
         },
         {
           "path": "src/icons/agent.ts",
@@ -116948,6 +117585,11 @@
           "target": "~/src/ui/uicontext/components/domain/Question.ts"
         },
         {
+          "path": "src/domain/WebLink.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/WebLink.ts"
+        },
+        {
           "path": "src/locale/key.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/locale/key.ts"
@@ -117039,6 +117681,11 @@
           "path": "src/domain/RecordChartConfig.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/RecordChartConfig.ts"
+        },
+        {
+          "path": "src/domain/WebLink.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/WebLink.ts"
         },
         {
           "path": "src/icons/agent.ts",
@@ -117172,6 +117819,11 @@
           "target": "~/src/ui/uicontext/components/domain/Permission.ts"
         },
         {
+          "path": "src/domain/WebLink.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/WebLink.ts"
+        },
+        {
           "path": "src/locale/key.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/locale/key.ts"
@@ -117258,6 +117910,11 @@
           "path": "src/domain/RecordChartConfig.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/RecordChartConfig.ts"
+        },
+        {
+          "path": "src/domain/WebLink.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/WebLink.ts"
         },
         {
           "path": "src/icons/agent.ts",
@@ -117382,6 +118039,236 @@
       ]
     },
     {
+      "name": "record-links-desktop",
+      "type": "registry:item",
+      "title": "Record Links for Effect UI Native on desktop",
+      "description": "The record links for Effect UI Native on desktop: its core and a desktop view.",
+      "dependencies": [
+        "@effect/ui-native@4.2.2",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/RecordLinks.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/RecordLinks.core.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/domain/Outcome.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Outcome.ts"
+        },
+        {
+          "path": "src/domain/Permission.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Permission.ts"
+        },
+        {
+          "path": "src/domain/WebLink.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/WebLink.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/recordLinks.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/recordLinks.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/native/AccessibilityState.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/AccessibilityState.ts"
+        },
+        {
+          "path": "src/native/Button.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Button.ts"
+        },
+        {
+          "path": "src/native/Theme.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Theme.ts"
+        },
+        {
+          "path": "src/native/desktop/Button.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/Button.ts"
+        },
+        {
+          "path": "src/native/desktop/RecordLinks.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/RecordLinks.ts"
+        },
+        {
+          "path": "src/native/desktop/Reveal.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/Reveal.ts"
+        },
+        {
+          "path": "src/native/desktop/TextField.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/TextField.ts"
+        },
+        {
+          "path": "src/native/tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/tokens.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
+        },
+        {
+          "path": "src/variants.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/variants.ts"
+        }
+      ]
+    },
+    {
+      "name": "record-links-tui",
+      "type": "registry:item",
+      "title": "Record Links in the terminal",
+      "description": "The record links in the terminal: its core and a terminal view.",
+      "dependencies": [
+        "@effect/ui-opentui@4.2.2",
+        "@opentui/core@0.9.12",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/RecordLinks.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/RecordLinks.core.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/domain/Outcome.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Outcome.ts"
+        },
+        {
+          "path": "src/domain/Permission.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Permission.ts"
+        },
+        {
+          "path": "src/domain/WebLink.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/WebLink.ts"
+        },
+        {
+          "path": "src/layout/Focus.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/layout/Focus.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/recordLinks.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/recordLinks.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
+        },
+        {
+          "path": "src/tui/Actions.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Actions.ts"
+        },
+        {
+          "path": "src/tui/Contact.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Contact.ts"
+        },
+        {
+          "path": "src/tui/RecordLinks.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/RecordLinks.ts"
+        },
+        {
+          "path": "src/tui/TextField.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/TextField.ts"
+        },
+        {
+          "path": "src/tui/tone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/tone.ts"
+        }
+      ]
+    },
+    {
       "name": "record-files-core",
       "type": "registry:item",
       "title": "Record Files core",
@@ -117409,6 +118296,11 @@
           "path": "src/RecordFiles.core.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/RecordFiles.core.ts"
+        },
+        {
+          "path": "src/domain/AiInput.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/AiInput.ts"
         },
         {
           "path": "src/domain/Format.ts",
@@ -117507,6 +118399,11 @@
           "path": "src/domain/AiFill.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/AiFill.ts"
+        },
+        {
+          "path": "src/domain/AiInput.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/AiInput.ts"
         },
         {
           "path": "src/domain/Format.ts",
@@ -117682,6 +118579,301 @@
           "path": "src/variants.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/variants.ts"
+        }
+      ]
+    },
+    {
+      "name": "record-files-desktop",
+      "type": "registry:item",
+      "title": "Record Files for Effect UI Native on desktop",
+      "description": "The record files for Effect UI Native on desktop: its core and a desktop view.",
+      "dependencies": [
+        "@effect/ui-native@4.2.2",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/FilePicker.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/FilePicker.core.ts"
+        },
+        {
+          "path": "src/RecordFileControls.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/RecordFileControls.ts"
+        },
+        {
+          "path": "src/RecordFiles.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/RecordFiles.core.ts"
+        },
+        {
+          "path": "src/ThumbnailTile.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/ThumbnailTile.core.ts"
+        },
+        {
+          "path": "src/domain/AiInput.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/AiInput.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/domain/Outcome.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Outcome.ts"
+        },
+        {
+          "path": "src/domain/Permission.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Permission.ts"
+        },
+        {
+          "path": "src/domain/Upload.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Upload.ts"
+        },
+        {
+          "path": "src/domain/Utf8.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Utf8.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/filePicker.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/filePicker.ts"
+        },
+        {
+          "path": "src/locale/en/recordFiles.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/recordFiles.ts"
+        },
+        {
+          "path": "src/locale/en/upload.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/upload.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/native/AccessibilityState.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/AccessibilityState.ts"
+        },
+        {
+          "path": "src/native/AspectRatio.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/AspectRatio.ts"
+        },
+        {
+          "path": "src/native/Button.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Button.ts"
+        },
+        {
+          "path": "src/native/Theme.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Theme.ts"
+        },
+        {
+          "path": "src/native/ThumbnailTile.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/ThumbnailTile.ts"
+        },
+        {
+          "path": "src/native/desktop/AspectRatio.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/AspectRatio.ts"
+        },
+        {
+          "path": "src/native/desktop/Button.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/Button.ts"
+        },
+        {
+          "path": "src/native/desktop/RecordFiles.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/RecordFiles.ts"
+        },
+        {
+          "path": "src/native/desktop/ThumbnailTile.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/ThumbnailTile.ts"
+        },
+        {
+          "path": "src/native/tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/tokens.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
+        },
+        {
+          "path": "src/variants.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/variants.ts"
+        }
+      ]
+    },
+    {
+      "name": "record-files-tui",
+      "type": "registry:item",
+      "title": "Record Files in the terminal",
+      "description": "The record files in the terminal: its core and a terminal view.",
+      "dependencies": [
+        "@effect/ui-opentui@4.2.2",
+        "@opentui/core@0.9.12",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/FilePicker.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/FilePicker.core.ts"
+        },
+        {
+          "path": "src/RecordFileControls.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/RecordFileControls.ts"
+        },
+        {
+          "path": "src/RecordFiles.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/RecordFiles.core.ts"
+        },
+        {
+          "path": "src/domain/AiInput.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/AiInput.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/domain/Outcome.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Outcome.ts"
+        },
+        {
+          "path": "src/domain/Permission.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Permission.ts"
+        },
+        {
+          "path": "src/domain/Upload.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Upload.ts"
+        },
+        {
+          "path": "src/domain/Utf8.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Utf8.ts"
+        },
+        {
+          "path": "src/layout/Focus.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/layout/Focus.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/filePicker.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/filePicker.ts"
+        },
+        {
+          "path": "src/locale/en/recordFiles.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/recordFiles.ts"
+        },
+        {
+          "path": "src/locale/en/upload.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/upload.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
+        },
+        {
+          "path": "src/tui/Actions.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Actions.ts"
+        },
+        {
+          "path": "src/tui/RecordFiles.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/RecordFiles.ts"
+        },
+        {
+          "path": "src/tui/tone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/tone.ts"
         }
       ]
     },
@@ -121934,6 +123126,11 @@
           "target": "~/src/ui/uicontext/components/locale/en/count.ts"
         },
         {
+          "path": "src/locale/en/fileField.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/fileField.ts"
+        },
+        {
           "path": "src/locale/en/upload.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/locale/en/upload.ts"
@@ -121967,7 +123164,8 @@
       "description": "The file field for Effect UI Native: its core and a native view.",
       "dependencies": [
         "@effect/ui-native@4.2.2",
-        "effect@4.2.2"
+        "effect@4.2.2",
+        "react-native-svg"
       ],
       "files": [
         {
@@ -121981,9 +123179,24 @@
           "target": "~/scripts/uicontext-lock.ts"
         },
         {
+          "path": "src/domain/AiFill.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/AiFill.ts"
+        },
+        {
           "path": "src/domain/Format.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/domain/Glyph.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Glyph.ts"
+        },
+        {
+          "path": "src/domain/OptionTone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/OptionTone.ts"
         },
         {
           "path": "src/domain/Outcome.ts",
@@ -121991,9 +123204,34 @@
           "target": "~/src/ui/uicontext/components/domain/Outcome.ts"
         },
         {
+          "path": "src/domain/Progress.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Progress.ts"
+        },
+        {
+          "path": "src/domain/Record.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Record.ts"
+        },
+        {
+          "path": "src/domain/RecordChartConfig.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/RecordChartConfig.ts"
+        },
+        {
           "path": "src/domain/Upload.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/Upload.ts"
+        },
+        {
+          "path": "src/icons/agent.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/icons/agent.ts"
+        },
+        {
+          "path": "src/icons/paths.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/icons/paths.ts"
         },
         {
           "path": "src/locale/en/count.ts",
@@ -122009,11 +123247,6 @@
           "path": "src/locale/en/upload.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/locale/en/upload.ts"
-        },
-        {
-          "path": "src/locale/en/uploadQueue.ts",
-          "type": "registry:file",
-          "target": "~/src/ui/uicontext/components/locale/en/uploadQueue.ts"
         },
         {
           "path": "src/locale/key.ts",
@@ -122041,6 +123274,21 @@
           "target": "~/src/ui/uicontext/components/native/FileField.ts"
         },
         {
+          "path": "src/native/Icon.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Icon.ts"
+        },
+        {
+          "path": "src/native/Progress.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Progress.ts"
+        },
+        {
+          "path": "src/native/Skeleton.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Skeleton.ts"
+        },
+        {
           "path": "src/native/Theme.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Theme.ts"
@@ -122064,11 +123312,6 @@
           "path": "src/upload/FileField.core.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/upload/FileField.core.ts"
-        },
-        {
-          "path": "src/upload/UploadQueue.core.ts",
-          "type": "registry:file",
-          "target": "~/src/ui/uicontext/components/upload/UploadQueue.core.ts"
         },
         {
           "path": "src/upload/words.ts",
@@ -122089,7 +123332,8 @@
       "description": "The file field for Effect UI Native on desktop: its core and a desktop view.",
       "dependencies": [
         "@effect/ui-native@4.2.2",
-        "effect@4.2.2"
+        "effect@4.2.2",
+        "react-native-svg"
       ],
       "files": [
         {
@@ -122103,9 +123347,24 @@
           "target": "~/scripts/uicontext-lock.ts"
         },
         {
+          "path": "src/domain/AiFill.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/AiFill.ts"
+        },
+        {
           "path": "src/domain/Format.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/domain/Glyph.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Glyph.ts"
+        },
+        {
+          "path": "src/domain/OptionTone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/OptionTone.ts"
         },
         {
           "path": "src/domain/Outcome.ts",
@@ -122113,9 +123372,34 @@
           "target": "~/src/ui/uicontext/components/domain/Outcome.ts"
         },
         {
+          "path": "src/domain/Progress.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Progress.ts"
+        },
+        {
+          "path": "src/domain/Record.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Record.ts"
+        },
+        {
+          "path": "src/domain/RecordChartConfig.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/RecordChartConfig.ts"
+        },
+        {
           "path": "src/domain/Upload.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/Upload.ts"
+        },
+        {
+          "path": "src/icons/agent.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/icons/agent.ts"
+        },
+        {
+          "path": "src/icons/paths.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/icons/paths.ts"
         },
         {
           "path": "src/locale/en/count.ts",
@@ -122131,11 +123415,6 @@
           "path": "src/locale/en/upload.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/locale/en/upload.ts"
-        },
-        {
-          "path": "src/locale/en/uploadQueue.ts",
-          "type": "registry:file",
-          "target": "~/src/ui/uicontext/components/locale/en/uploadQueue.ts"
         },
         {
           "path": "src/locale/key.ts",
@@ -122163,6 +123442,21 @@
           "target": "~/src/ui/uicontext/components/native/FileField.ts"
         },
         {
+          "path": "src/native/Icon.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Icon.ts"
+        },
+        {
+          "path": "src/native/Progress.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Progress.ts"
+        },
+        {
+          "path": "src/native/Skeleton.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Skeleton.ts"
+        },
+        {
           "path": "src/native/Theme.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Theme.ts"
@@ -122176,6 +123470,11 @@
           "path": "src/native/desktop/FileField.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/desktop/FileField.ts"
+        },
+        {
+          "path": "src/native/desktop/Progress.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/Progress.ts"
         },
         {
           "path": "src/native/tokens.ts",
@@ -122196,11 +123495,6 @@
           "path": "src/upload/FileField.core.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/upload/FileField.core.ts"
-        },
-        {
-          "path": "src/upload/UploadQueue.core.ts",
-          "type": "registry:file",
-          "target": "~/src/ui/uicontext/components/upload/UploadQueue.core.ts"
         },
         {
           "path": "src/upload/words.ts",
@@ -122271,11 +123565,6 @@
           "target": "~/src/ui/uicontext/components/locale/en/upload.ts"
         },
         {
-          "path": "src/locale/en/uploadQueue.ts",
-          "type": "registry:file",
-          "target": "~/src/ui/uicontext/components/locale/en/uploadQueue.ts"
-        },
-        {
           "path": "src/locale/key.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/locale/key.ts"
@@ -122284,16 +123573,6 @@
           "path": "src/locale/labels.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/locale/labels.ts"
-        },
-        {
-          "path": "src/theme/custom.ts",
-          "type": "registry:file",
-          "target": "~/src/ui/uicontext/components/theme/custom.ts"
-        },
-        {
-          "path": "src/theme/key.ts",
-          "type": "registry:file",
-          "target": "~/src/ui/uicontext/components/theme/key.ts"
         },
         {
           "path": "src/tui/Actions.ts",
@@ -122314,11 +123593,6 @@
           "path": "src/upload/FileField.core.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/upload/FileField.core.ts"
-        },
-        {
-          "path": "src/upload/UploadQueue.core.ts",
-          "type": "registry:file",
-          "target": "~/src/ui/uicontext/components/upload/UploadQueue.core.ts"
         },
         {
           "path": "src/upload/words.ts",
@@ -150241,6 +151515,7 @@
       "registryDependencies": [
         "checkfu/uicontext/activity-feed",
         "checkfu/uicontext/agent-tools",
+        "checkfu/uicontext/ai-inputs",
         "checkfu/uicontext/ai-summary",
         "checkfu/uicontext/app-bootstrap",
         "checkfu/uicontext/app-frame",
@@ -150686,6 +151961,11 @@
           "path": "src/domain/Viewers.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/Viewers.ts"
+        },
+        {
+          "path": "src/domain/WebLink.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/WebLink.ts"
         },
         {
           "path": "src/domain/Workflow.ts",
@@ -156050,6 +157330,11 @@
           "target": "~/src/ui/uicontext/components/domain/Viewers.ts"
         },
         {
+          "path": "src/domain/WebLink.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/WebLink.ts"
+        },
+        {
           "path": "src/domain/WorkspaceAdmin.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/WorkspaceAdmin.ts"
@@ -156839,6 +158124,11 @@
           "path": "src/domain/Upload.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/Upload.ts"
+        },
+        {
+          "path": "src/domain/WebLink.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/WebLink.ts"
         },
         {
           "path": "src/domain/WorkspaceAdmin.ts",
@@ -160275,6 +161565,11 @@
           "target": "~/src/ui/uicontext/components/domain/AiFill.ts"
         },
         {
+          "path": "src/domain/AiInput.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/AiInput.ts"
+        },
+        {
           "path": "src/domain/Appearance.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/Appearance.ts"
@@ -160493,6 +161788,11 @@
           "path": "src/domain/Viewers.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/Viewers.ts"
+        },
+        {
+          "path": "src/domain/WebLink.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/WebLink.ts"
         },
         {
           "path": "src/domain/Workflow.ts",
@@ -171041,6 +172341,11 @@
           "target": "~/src/ui/uicontext/components/domain/Viewers.ts"
         },
         {
+          "path": "src/domain/WebLink.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/WebLink.ts"
+        },
+        {
           "path": "src/domain/WorkspaceAdmin.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/WorkspaceAdmin.ts"
@@ -172503,6 +173808,11 @@
           "path": "src/domain/Utf8.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/domain/Utf8.ts"
+        },
+        {
+          "path": "src/domain/WebLink.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/WebLink.ts"
         },
         {
           "path": "src/domain/WorkspaceAdmin.ts",

@@ -2,6 +2,7 @@ import { Component, UiSchema } from "effect/ui"
 import { Schema } from "effect"
 import { Outcome, outcomeFor } from "./domain/Outcome.ts"
 import { Can } from "./domain/Permission.ts"
+import { linkAddress } from "./domain/WebLink.ts"
 import { localeSource } from "./locale/key.ts"
 import { themeSource } from "./theme/key.ts"
 
@@ -78,22 +79,12 @@ export const normalizeUrl = (text: string): string | null => {
 	const trimmed = text.trim()
 	if (trimmed === "" || /\s/u.test(trimmed)) return null
 	const withScheme = /^[a-z][a-z0-9+.-]*:/iu.test(trimmed) ? trimmed : `https://${trimmed}`
-	try {
-		const url = new URL(withScheme)
-		return (url.protocol === "https:" || url.protocol === "http:") && url.hostname.includes(".") ? url.href : null
-	} catch {
-		return null
-	}
+	const url = linkAddress(withScheme)
+	return url && (url.protocol === "https:" || url.protocol === "http:") && url.hostname.includes(".") ? url.href : null
 }
 
 /** The site a link is on, without "www.": "code.example". */
-export const siteOf = (url: string) => {
-	try {
-		return new URL(url).hostname.replace(/^www\./u, "")
-	} catch {
-		return url
-	}
-}
+export const siteOf = (url: string) => linkAddress(url)?.hostname.replace(/^www\./u, "") ?? url
 
 /** What a link is called: its title, or its address without the scheme. */
 export const titleOf = (link: Pick<RecordLink, "url" | "title">) =>
@@ -137,40 +128,42 @@ const RecordLinksDefinition = /* @__PURE__ */ Component.define({
 	reads: { locale: localeSource, theme: themeSource },
 })
 
-/**
- * Record links with no view: hosts finish them with `Html.component(RecordLinksLogic)` or
- * `Native.component(RecordLinksLogic)`.
- */
+export const initialLinks = (): RecordLinksModel => ({ adding: false, url: "", title: "", invalid: false, seq: 0, sent: null })
+
+/** A pane with a single keyboard owner can keep the same model and run the same updates. */
+export const linkStep = (props: RecordLinksProps, model: RecordLinksModel, message: RecordLinksMessage): { model: RecordLinksModel; event?: RecordLinksEvents } => {
+	const busy = inFlight(props, model) !== null
+	const attach = props.can.includes("attach") && !busy
+	switch (message._tag) {
+		case "ClickedAdd": return { model: attach ? { ...model, adding: true, invalid: false } : model }
+		case "ChangedUrl": return { model: { ...model, url: message.url, invalid: false } }
+		case "ChangedTitle": return { model: { ...model, title: message.title } }
+		case "SubmittedLink": {
+			if (!attach) return { model }
+			const url = normalizeUrl(model.url)
+			if (url === null) return { model: { ...model, invalid: true } }
+			const request = `${props.id}:attach:${model.seq + 1}`
+			const title = model.title.trim()
+			return { model: { ...initialLinks(), seq: model.seq + 1, sent: { _tag: "Attach", request, url, title } },
+				event: RecordLinksEvents.RequestedAttach({ request, url, title }) }
+		}
+		case "ClickedCancel": return { model: { ...model, adding: false, url: "", title: "", invalid: false } }
+		case "ClickedRemove": {
+			const { link } = message
+			if (!props.can.includes("detach") || busy || !props.links.some((l) => l.id === link)) return { model }
+			const request = `${props.id}:detach:${model.seq + 1}`
+			return { model: { ...model, seq: model.seq + 1, sent: { _tag: "Detach", request, link } }, event: RecordLinksEvents.RequestedDetach({ request, link }) }
+		}
+		case "ClickedEditAgain": return { model: attach && model.sent?._tag === "Attach" && refusal(props, model) !== null
+			? { ...model, adding: true, url: model.sent.url, title: model.sent.title, invalid: false, sent: null } : model }
+		case "PressedLink": return { model, event: RecordLinksEvents.RequestedOpen({ url: message.url }) }
+	}
+}
+
 export const RecordLinksLogic = RecordLinksDefinition.logic({
-	init: () => ({ adding: false, url: "", title: "", invalid: false, seq: 0, sent: null }),
+	init: initialLinks,
 	update: ($, message) => {
-		const { props, model } = $
-		const busy = inFlight(props, model) !== null
-		return RecordLinksMessage.match(message, {
-			ClickedAdd: () => (props.can.includes("attach") ? $.evolve({ adding: true, invalid: false }) : $.model),
-			ChangedUrl: ({ url }) => $.evolve({ url, invalid: false }),
-			ChangedTitle: ({ title }) => $.evolve({ title }),
-			SubmittedLink: () => {
-				if (!props.can.includes("attach") || busy) return $.model
-				const url = normalizeUrl(model.url)
-				if (url === null) return $.evolve({ invalid: true })
-				const request = `${props.id}:attach:${model.seq + 1}`
-				const title = model.title.trim()
-				// the form closes at once; a refusal offers what was typed back
-				return $.evolve({ adding: false, url: "", title: "", invalid: false, seq: model.seq + 1, sent: { _tag: "Attach", request, url, title } })
-					.emit(RecordLinksEvents.RequestedAttach({ request, url, title }))
-			},
-			ClickedCancel: () => $.evolve({ adding: false, url: "", title: "", invalid: false }),
-			ClickedRemove: ({ link }) => {
-				if (!props.can.includes("detach") || busy || !props.links.some((l) => l.id === link)) return $.model
-				const request = `${props.id}:detach:${model.seq + 1}`
-				return $.evolve({ seq: model.seq + 1, sent: { _tag: "Detach", request, link } }).emit(RecordLinksEvents.RequestedDetach({ request, link }))
-			},
-			ClickedEditAgain: () =>
-				model.sent?._tag === "Attach" && refusal(props, model) !== null
-					? $.evolve({ adding: true, url: model.sent.url, title: model.sent.title, sent: null })
-					: $.model,
-			PressedLink: ({ url }) => $.emit(RecordLinksEvents.RequestedOpen({ url })),
-		})
+		const { model, event } = linkStep($.props, $.model, message)
+		return event ? $.evolve(model).emit(event) : model
 	},
 })

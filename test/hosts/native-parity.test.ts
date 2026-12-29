@@ -213,6 +213,7 @@ describe("native parity", () => {
 				: _name === "inline-edit" && source.includes("Native.component(InlineEditLogic)") ? ["allowEmpty", "maxLength"]
 				: _name === "org-chart" && source.includes("Native.component(OrgChartLogic)") ? ["depth"]
 				: _name === "tree-select" && source.includes("selectRows(props, model)") ? ["nodes", "leavesOnly"]
+				: _name === "file-field" && source.includes("fileFieldPrompt(h, props)") ? ["accept", "label", "locale", "multiple", "placeholder"]
 				: _name === "phone-input" && source.includes("shownOf(props, model)") && source.includes("offered(props)") ? ["country", "countries", "value"]
 				: _name === "date-time-picker" && source.includes("dateTimeFields(h, props, model)") ? ["value", "timeZone", "now", "localZone", "locale", "step", "hour12", "min", "max", "unavailable", "error", "id", "disabled", "readOnly"] : []
 			const projected = projection.length === 0 ? "" : readFileSync(join(root, _name === "recurrence-editor" ? "src/RecurrenceControls.ts" : piece.core!), "utf8")

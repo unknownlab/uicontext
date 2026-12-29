@@ -156,7 +156,7 @@ These preliminary ranges are cumulative engineering effort, not deadlines. Do no
 <details>
 <summary>131 user tasks, host constraints and test evidence</summary>
 
-Initial snapshot: `61e2a780c`, 966 registry items. The registry now has 1,186 items, including searchable choices, form navigation, feedback controls, keyboard overlays, application shells, ordered collections, date entry and file controls. The full catalog has 261 Native, 123 Desktop and 94 TUI component views. Issue workspace, automation runs, dashboard, agent workspace, assistant panel and notification settings also install with `-native`, `-desktop` or `-tui`. The SaaS dashboard has keyboard entries at `desktop/main.ts` and `tui/main.ts` over the same account service as the browser and phone. The baseline above is historical. This is the first pass for [phases 01–04](#multiplatform-roadmap), not a release checklist. The 131 tasks include file controls from the Forms catalog; live transfer and export checks belong to phase 05.
+Initial snapshot: `61e2a780c`, 966 registry items. The registry now has 1,194 items, including searchable choices, form navigation, feedback controls, keyboard overlays, application shells, ordered collections, date entry and file controls. The full catalog has 261 Native, 127 Desktop and 98 TUI component views. Issue workspace, automation runs, dashboard, agent workspace, assistant panel and notification settings also install with `-native`, `-desktop` or `-tui`. The SaaS dashboard has keyboard entries at `desktop/main.ts` and `tui/main.ts` over the same account service as the browser and phone. The baseline above is historical. This is the first pass for [phases 01–04](#multiplatform-roadmap), not a release checklist. The 131 tasks include file controls from the Forms catalog; live transfer and export checks belong to phase 05.
 
 ### Start with the form journey
 
@@ -170,6 +170,8 @@ Initial snapshot: `61e2a780c`, 966 registry items. The registry now has 1,186 it
 Start with focus and labels (01), then busy and disabled actions and scroll reveal (02). Use those to test failed saves and draft recovery (03) before nested dismissal and navigation (04). No phase is complete.
 
 ### Reading the tables
+
+Outside Base UI, `draft-list`, `trash-list`, `record-links` and `record-files` also have Desktop and TUI entries. The owner handles opening, persistence and confirmation of destructive actions. `keepDays: null` keeps archived records instead of expiring them. On the terminal, pass `draftItems`, `trashItems`, `recordLinkItems` or `recordFileItems` to the pane's `actionKeys` layout. Use `linkStep` for terminal link edits. For keyboard file views, keep `initialFiles()` per record, apply `recordFileStep`, run its `pick` command with `filePickerLayer` and answer its `event` by request ID. The picker returns URIs, not an uploaded file. The desktop link editor uses the same logic with a scoped Fabric input. On hosts without a working `URL` parser, address fields accept a narrower subset of HTTP(S) links with ASCII DNS names, not credentials or internationalized names. These entries do not establish OS picker, browser launch or transfer support.
 
 **Task key** is the exact Web registry name. Append `-native`, `-desktop` or `-tui` for N, D or T when a view exists. W means Web. A core is not a view. Counts of named views in this audit are 131 / 121 / 119 / 85. The last column is an outstanding check or known constraint, not a list of reproduced defects.
 

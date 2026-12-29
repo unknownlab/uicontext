@@ -4,6 +4,7 @@ import { Actor } from "./domain/Actor.ts"
 import { Outcome } from "./domain/Outcome.ts"
 import { Can } from "./domain/Permission.ts"
 import { AskInput, AskOption } from "./domain/Question.ts"
+import { linkAddress } from "./domain/WebLink.ts"
 import { localeSource } from "./locale/key.ts"
 import { themeSource } from "./theme/key.ts"
 
@@ -94,14 +95,8 @@ export const askProblem = (input: AskInput | undefined, raw: string): string | u
 	}
 	if (kind === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/u.test(text)) return "Enter an email address, like name@example.com."
 	if (kind === "url") {
-		let ok = false
-		try {
-			const url = new URL(text)
-			ok = url.protocol === "https:" || url.protocol === "http:"
-		} catch {
-			ok = false
-		}
-		if (!ok) return "Enter a full link, starting with https://."
+		const url = linkAddress(text)
+		if (url?.protocol !== "https:" && url?.protocol !== "http:") return "Enter a full link, starting with https://."
 	}
 	if (kind === "date") {
 		if (!/^\d{4}-\d{2}-\d{2}$/u.test(text)) return "Pick a date."

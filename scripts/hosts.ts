@@ -248,8 +248,8 @@ export const multiHost: Readonly<Record<string, MultiHostPiece>> = {
 	"count-badge": { title: "Count Badge", views: { native: ["src/native/CountBadge.ts"], desktop: ["src/native/desktop/CountBadge.ts"] } },
 	"sla-badge": { title: "SLA Badge", views: { native: ["src/native/SlaBadge.ts"], desktop: ["src/native/desktop/SlaBadge.ts", "src/native/SlaBadge.ts"] } },
 	"favorite-button": { title: "Favorite Button", views: { native: ["src/native/FavoriteButton.ts"], desktop: ["src/native/desktop/FavoriteButton.ts"], tui: ["src/tui/FavoriteButton.ts"] } },
-	"draft-list": { title: "Draft List", views: { native: ["src/native/DraftList.ts"] } },
-	"trash-list": { title: "Trash List", views: { native: ["src/native/TrashList.ts"] } },
+	"draft-list": { title: "Draft List", views: { native: ["src/native/DraftList.ts"], desktop: ["src/native/desktop/DraftList.ts", "src/native/desktop/RecordRecovery.ts"], tui: ["src/tui/DraftList.ts", "src/tui/RecordRecovery.ts"] } },
+	"trash-list": { title: "Trash List", views: { native: ["src/native/TrashList.ts"], desktop: ["src/native/desktop/TrashList.ts", "src/native/desktop/RecordRecovery.ts"], tui: ["src/tui/TrashList.ts", "src/tui/RecordRecovery.ts"] } },
 	"inline-create": { title: "Inline Create", core: "src/InlineCreate.core.ts", views: { native: ["src/native/InlineCreate.ts"] }, props: "InlineCreateProps", skips: { native: { values: "read through the core's valuesOf", outcomes: "read through the core's refusal", open: "read through the core's isOpen" } } },
 	"save-conflict": { title: "Save Conflict", views: { native: ["src/native/SaveConflict.ts"] } },
 	"triage-actions": {
@@ -618,8 +618,8 @@ export const multiHost: Readonly<Record<string, MultiHostPiece>> = {
 		skips: { native: { value: "the core seeds its boxes from it, and the view draws the core's", cadence: "the core seeds how often from it, and the view draws the core's" } },
 	},
 	question: { title: "Question", core: "src/Ask.core.ts", views: { native: ["src/native/Ask.ts"] }, props: "AskProps" },
-	"record-links": { title: "Record Links", core: "src/RecordLinks.core.ts", views: { native: ["src/native/RecordLinks.ts"] }, props: "RecordLinksProps" },
-	"record-files": { title: "Record Files", core: "src/RecordFiles.core.ts", views: { native: ["src/native/RecordFiles.ts"] }, props: "RecordFilesProps", skips: { native: { accept: "the core checks each file against it", locale: "the core words its refusals in it" } } },
+	"record-links": { title: "Record Links", core: "src/RecordLinks.core.ts", views: { native: ["src/native/RecordLinks.ts"], desktop: ["src/native/desktop/RecordLinks.ts"], tui: ["src/tui/RecordLinks.ts"] }, props: "RecordLinksProps" },
+	"record-files": { title: "Record Files", core: "src/RecordFiles.core.ts", views: { native: ["src/native/RecordFiles.ts"], desktop: ["src/native/desktop/RecordFiles.ts"], tui: ["src/tui/RecordFiles.ts"] }, props: "RecordFilesProps", skips: { native: { accept: "the core checks each file against it", locale: "the core words its refusals in it" } } },
 	"channel-browser": { title: "Channel Browser", core: "src/ChannelBrowser.core.ts", views: { native: ["src/native/ChannelBrowser.ts"] }, props: "ChannelBrowserProps" },
 	delegation: { title: "Delegation", core: "src/Delegation.core.ts", views: { native: ["src/native/Delegation.ts"] }, props: "DelegationProps" },
 	suggestions: {

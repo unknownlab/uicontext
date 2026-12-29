@@ -1,4 +1,5 @@
 import { Schema } from "effect"
+import { linkAddress } from "./WebLink.ts"
 
 // What a message can carry besides its text: a link's preview and an app's card. Kept apart from
 // channels, so a conversation that shows them needs no channel code.
@@ -22,13 +23,7 @@ export const previewLinks = (text: string): ReadonlyArray<string> =>
 	[...new Set(Array.from(text.matchAll(/https?:\/\/[^\s<>()\]]+/gu), (m) => m[0].replace(/[.,;:!?*_]+$/u, "")))].slice(0, 3)
 
 /** A link's site as a placeholder names it while its preview loads: "design.northwind.dev". */
-export const linkHost = (url: string): string => {
-	try {
-		return new URL(url).hostname.replace(/^www\./u, "")
-	} catch {
-		return url
-	}
-}
+export const linkHost = (url: string): string => linkAddress(url)?.hostname.replace(/^www\./u, "") ?? url
 
 export const AppCardTone = /* @__PURE__ */ Schema.Literals(["neutral", "success", "danger", "warning", "info"])
 export type AppCardTone = typeof AppCardTone.Type

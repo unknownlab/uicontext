@@ -2,7 +2,7 @@ import { Mount, UiSchema } from "effect/ui"
 import { Html } from "effect/ui/html"
 import * as stylex from "@stylexjs/stylex"
 import { Schema } from "effect"
-import { acceptAttribute, describeAccept, formatBytes, uploadFraction, type UploadItem, UploadRefusal, uploadStatus } from "../domain/Upload.ts"
+import { acceptAttribute, describeAccept, uploadFraction, type UploadItem, UploadRefusal, uploadStatus } from "../domain/Upload.ts"
 import { FileName } from "../FileList.ts"
 import { KeepFocus } from "../KeepFocus.ts"
 import { sx } from "../Sx.ts"
@@ -42,7 +42,7 @@ export const FileFieldEvents = /* @__PURE__ */ UiSchema.TaggedEnum({
 	RequestedRetry: { id: Schema.String },
 })
 
-import { FileFieldProps, checkFileField } from "./FileField.core.ts"
+import { FileFieldProps, checkFileField, fileFieldMeta } from "./FileField.core.ts"
 export { FileFieldProps } from "./FileField.core.ts"
 
 const FileFieldModel = /* @__PURE__ */ Schema.Struct({ over: Schema.Boolean, refused: Schema.Array(UploadRefusal) })
@@ -161,15 +161,6 @@ const styles = stylex.create({
 const fromReceived = (received: Received): FileFieldMessage =>
 	received._tag === "Over" ? FileFieldMessage.MovedDrag({ over: received.where === "zone" }) : FileFieldMessage.ReceivedFiles({ files: received.files })
 
-const metaOf = (h: Html.H<FileFieldMessage>, item: UploadItem, locale?: string) => {
-	const status = uploadStatus(item)
-	if (status === "failed") return item.outcome?._tag === "Refused" ? item.outcome.reason : uploadWords(h, locale).say("upload.couldntUpload")
-	const progress = { percent: Math.round(uploadFraction(item) * 100), size: formatBytes(item.size, locale) }
-	if (status === "uploading") return t(h, "fileField.percentOf", progress)
-	if (status === "paused") return t(h, "fileField.percentOfPaused", progress)
-	return formatBytes(item.size, locale)
-}
-
 const PaperClip = <M>(h: Html.H<M>) =>
 	h.svg.attrs({ width: "14", height: "14", viewBox: "0 0 16 16", fill: "none", "aria-hidden": "true" }).children(
 		h.path.attrs({ d: "m13.5 7.5-5.3 5.3a3.2 3.2 0 0 1-4.5-4.5l5.6-5.6a2.1 2.1 0 0 1 3 3L6.7 11.3a1 1 0 0 1-1.5-1.5l5-5", stroke: "currentColor", "stroke-width": "1.4", "stroke-linecap": "round", "stroke-linejoin": "round", ...sx(iconStroke.w140) }),
@@ -181,7 +172,7 @@ const Item = (h: Html.H<FileFieldMessage>, item: UploadItem, locale: string | un
 		FileThumb(h, item, 24),
 		h.span.attrs(sx(styles.text)).children(
 			FileName(h, item.name, styles.name),
-			h.span.attrs(sx(styles.meta, status === "failed" && styles.failed)).children(metaOf(h, item, locale)),
+			h.span.attrs(sx(styles.meta, status === "failed" && styles.failed)).children(fileFieldMeta(h, item, locale)),
 			(status === "uploading" || status === "paused") && ProgressTrack(h, uploadFraction(item), { style: styles.track }),
 		),
 	] as const

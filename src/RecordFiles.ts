@@ -2,15 +2,13 @@ import { Component, Mount } from "effect/ui"
 import { Html } from "effect/ui/html"
 import * as stylex from "@stylexjs/stylex"
 import { buttonStyle } from "./Button.ts"
-import { clockOf } from "./domain/AiInput.ts"
-import { formatBytes } from "./domain/Upload.ts"
 import { FileName, KindTile } from "./FileList.ts"
 import { filePickerLayer } from "./FilePicker.core.ts"
 import { iconPaths } from "./icons/paths.ts"
 import { iconStroke } from "./IconStroke.ts"
 import { labels, localeOf } from "./Locale.ts"
 import { recordFilesLabels } from "./locale/en/recordFiles.ts"
-import { inFlight, isPicture, type RecordFile, RecordFilesLogic, RecordFilesMessage, refusal, shownFiles } from "./RecordFiles.core.ts"
+import { fileMeta, inFlight, isPicture, type RecordFile, RecordFilesLogic, RecordFilesMessage, refusal, shownFiles } from "./RecordFiles.core.ts"
 import { liveRegion, sx, visuallyHidden } from "./Sx.ts"
 import { color, corner, density, font, motion, space, stroke, state } from "./tokens.stylex.ts"
 import { type Received, ReceiveFiles } from "./upload/Receive.ts"
@@ -71,9 +69,7 @@ const glyph = <M>(h: Html.H<M>, path: string, size = 15) =>
 	h.svg.attrs({ width: String(size), height: String(size), viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": "1.5", "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true", ...sx(iconStroke.w150) })
 		.children(h.path.attr("d", path))
 
-/** What a row says under the name: a recording's length, else the file's size. */
-export const fileMeta = (file: Pick<RecordFile, "size" | "seconds">, locale?: string) =>
-	file.seconds === undefined ? formatBytes(file.size, locale) : clockOf(file.seconds)
+export { fileMeta } from "./RecordFiles.core.ts"
 
 let made = 0
 const fileOf = (file: File): RecordFile => ({ id: `file-${Date.now().toString(36)}-${++made}`, name: file.name || "Pasted image.png", type: file.type, size: file.size, uri: URL.createObjectURL(file) })
