@@ -205,12 +205,13 @@ describe("native parity", () => {
 			// These views pass a whole object to a projection. Require both the call on native and a
 			// field read in the corresponding core, not a blanket exemption for future props.
 			const projection = _name === "locale" && source.includes("localeValue(props)") ? ["locale", "direction", "currency", "timeZone", "labels"]
+				: _name === "recurrence-editor" && source.includes("scheduleControls(h, props, model)") ? ["value", "from", "timeZone", "cron", "weekStart", "preview", "locale"]
 				: _name === "inline-edit" && source.includes("Native.component(InlineEditLogic)") ? ["allowEmpty", "maxLength"]
 				: _name === "org-chart" && source.includes("Native.component(OrgChartLogic)") ? ["depth"]
 				: _name === "tree-select" && source.includes("selectRows(props, model)") ? ["nodes", "leavesOnly"]
 				: _name === "phone-input" && source.includes("shownOf(props, model)") && source.includes("offered(props)") ? ["country", "countries", "value"]
 				: _name === "date-time-picker" && source.includes("dateTimeFields(h, props, model)") ? ["value", "timeZone", "now", "localZone", "locale", "step", "hour12", "min", "max", "unavailable", "error", "id", "disabled", "readOnly"] : []
-			const projected = projection.length === 0 ? "" : readFileSync(join(root, piece.core!), "utf8")
+			const projected = projection.length === 0 ? "" : readFileSync(join(root, _name === "recurrence-editor" ? "src/RecurrenceControls.ts" : piece.core!), "utf8")
 			const reads = (key: string) => used(key) || (helpers[key]?.test(source) ?? false) || (projection.includes(key) && (
 				new RegExp(`\\b(?:p|props)\\.${key}\\b`, "u").test(projected) || (key === "localZone" && projected.includes("localZoneOf(p)"))
 			))

@@ -202,7 +202,8 @@ export const multiHost: Readonly<Record<string, MultiHostPiece>> = {
 		skips: { native: { name: "only a browser submits named form fields" } } },
 	"time-zone-picker": { title: "Time Zone Picker", core: "src/TimeZonePicker.core.ts", views: { native: ["src/native/TimeZonePicker.ts"], desktop: ["src/native/desktop/TimeZonePicker.ts"], tui: ["src/tui/TimeZonePicker.ts"] }, props: "TimeZonePickerProps",
 		skips: { native: { name: "only a browser submits named form fields" } } },
-	"date-time-picker": { title: "Date and Time Picker", core: "src/DateTimePicker.core.ts", views: { native: ["src/native/DateTimePicker.ts"], desktop: ["src/native/desktop/DateTimePicker.ts"] }, props: "DateTimePickerProps" },
+	"date-time-picker": { title: "Date and Time Picker", core: "src/DateTimePicker.core.ts", views: { native: ["src/native/DateTimePicker.ts"], desktop: ["src/native/desktop/DateTimePicker.ts"], tui: ["src/tui/DateTimePicker.ts"] }, props: "DateTimePickerProps" },
+	"recurrence-editor": { title: "Recurrence Editor", core: "src/RecurrenceEditor.core.ts", props: "RecurrenceEditorProps", views: { native: ["src/native/RecurrenceEditor.ts"], desktop: ["src/native/desktop/RecurrenceEditor.ts", "src/native/RecurrenceEditor.ts"], tui: ["src/tui/RecurrenceEditor.ts"] } },
 	"repeating-fields": { title: "Repeating Fields", core: "src/forms/RepeatingFields.core.ts", views: { native: ["src/native/RepeatingFields.ts"], desktop: ["src/native/desktop/RepeatingFields.ts", "src/native/RepeatingFields.ts"], tui: ["src/tui/RepeatingFields.ts"] } },
 	"password-input": { title: "Password Input", views: { native: ["src/native/PasswordInput.ts"], desktop: ["src/native/desktop/PasswordInput.ts"], tui: ["src/tui/PasswordInput.ts"] } },
 	"swatch-picker": { title: "Swatch Picker", views: { native: ["src/native/SwatchPicker.ts"], desktop: ["src/native/desktop/SwatchPicker.ts"] } },
@@ -295,7 +296,7 @@ export const multiHost: Readonly<Record<string, MultiHostPiece>> = {
 	"code-block": { title: "Code Block", core: "src/CodeBlock.core.ts", views: { native: ["src/native/CodeBlock.ts"] }, props: "CodeBlockProps", skips: { native: { code: "read through the core's shownCode", tab: "read through the core's shownCode" } } },
 	"copy-button": { title: "Copy Button", core: "src/CopyButton.core.ts", views: { native: ["src/native/CopyButton.ts"], desktop: ["src/native/desktop/CopyButton.ts"], tui: ["src/tui/CopyButton.ts"] }, props: "CopyButtonProps", skips: { native: { value: "the core copies it; the button never shows it" } } },
 	"copy-actions": { title: "Copy Actions", core: "src/CopyActions.core.ts", views: { native: ["src/native/CopyActions.ts"], desktop: ["src/native/desktop/CopyActions.ts"] }, props: "CopyActionsProps" },
-	"date-range-picker": { title: "Date Range Picker", core: "src/DateRangePicker.core.ts", views: { native: ["src/native/DateRangePicker.ts"], desktop: ["src/native/desktop/DateRangePicker.ts"] }, props: "DateRangePickerProps", skips: { native: { id: "the browser's element id; a phone names it by its label" } } },
+	"date-range-picker": { title: "Date Range Picker", core: "src/DateRangePicker.core.ts", views: { native: ["src/native/DateRangePicker.ts"], desktop: ["src/native/desktop/DateRangePicker.ts"], tui: ["src/tui/DateRangePicker.ts"] }, props: "DateRangePickerProps", skips: { native: { id: "the browser's element id; a phone names it by its label" } } },
 	"activity-feed": { title: "Activity Feed", core: "src/Activity.core.ts", views: { native: ["src/native/Activity.ts"] }, props: "ActivityProps", skips: { native: { agentId: "agents reach the browser's feed; a phone has no WebMCP" } } },
 	call: {
 		title: "Call",
@@ -852,7 +853,7 @@ export const multiHost: Readonly<Record<string, MultiHostPiece>> = {
 	"date-picker": {
 		title: "Date Picker",
 		core: "src/DatePicker.core.ts",
-		views: { native: ["src/native/DatePicker.ts"], desktop: ["src/native/desktop/DatePicker.ts"] },
+		views: { native: ["src/native/DatePicker.ts"], desktop: ["src/native/desktop/DatePicker.ts"], tui: ["src/tui/DatePicker.ts"] },
 		props: "DatePickerProps",
 		skips: { native: { id: "a form's ids mean nothing on a phone; the label names the field", name: "a phone has no form to submit the day in", months: "a phone has room for one month; the next is a swipe away" } },
 	},

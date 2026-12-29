@@ -156,7 +156,7 @@ These preliminary ranges are cumulative engineering effort, not deadlines. Do no
 <details>
 <summary>131 user tasks, host constraints and test evidence</summary>
 
-Initial snapshot: `61e2a780c`, 966 registry items. The registry now has 1,133 items, including searchable choices, form navigation, feedback controls, keyboard overlays, application shells and ordered collections. The full catalog has 254 Native, 113 Desktop and 84 TUI views; the baseline above is historical. This is the first pass for [phases 01–04](#multiplatform-roadmap), not a release checklist. The 131 tasks include file controls from the Forms catalog; implementation of those belongs to phase 05.
+Initial snapshot: `61e2a780c`, 966 registry items. The registry now has 1,140 items, including searchable choices, form navigation, feedback controls, keyboard overlays, application shells and ordered collections. The full catalog has 255 Native, 114 Desktop and 88 TUI views; the baseline above is historical. This is the first pass for [phases 01–04](#multiplatform-roadmap), not a release checklist. The 131 tasks include file controls from the Forms catalog; implementation of those belongs to phase 05.
 
 ### Start with the form journey
 
@@ -292,12 +292,12 @@ These are selected passing cases, not a complete test index. Browser references 
 | `repeating-fields` | Add and reorder rows | V F | P | P | P | Preserve errors by row identity and transfer focus after removal. |
 | `form-wizard` | Resume a multi-step draft | V F | P A | P | P | Keep an errored step editable and restore skipped steps correctly. |
 | `date-field` | Type a calendar day | V D | P | P | P R | Distinguish invalid from clear. Fabric uses text drafts rather than DOM segments. |
-| `date-picker` | Choose a calendar day | V D | P N | P R | M | Cancel typed search without overwriting the field. TUI date-field-tui is entry only. |
-| `recurrence-editor` | Schedule repeating events | P | M | M | M | Check end conditions and month boundaries through a clock change. |
+| `date-picker` | Choose a calendar day | V D | P N | P R | P | Cancel typed search without overwriting the field. The terminal picker adds month navigation to date entry. |
+| `recurrence-editor` | Schedule repeating events | P | P | P | P | Check end conditions and month boundaries through a clock change. |
 | `snooze-picker` | Choose a reminder time | P | P | P | P | Resolve relative words against local time and reject past suggestions. |
-| `date-range-picker` | Apply a period | V D | P N | P R | M | Check reversed endpoints and cancel a partially chosen range. |
+| `date-range-picker` | Apply a period | V D | P N | P R | P | Check reversed endpoints and cancel a partially chosen range. |
 | `time-picker` | Enter an exact time | V D | P N | P K | P T | Respect bounds without rounding valid off-grid minutes. |
-| `date-time-picker` | Combine day and time | P | P | P R | M | Preserve half-filled drafts and distinguish DST gaps from repeated times. |
+| `date-time-picker` | Combine day and time | P | P | P R | P | Preserve half-filled drafts and distinguish DST gaps from repeated times. |
 | `time-zone-picker` | Find a time zone | P | P L | P K | P | Identify regions with equal offsets and retain the selected zone after filtering. |
 | `dropzone` | Add files | P | M | M | M | Provide a keyboard or picker alternative; do not assume drop events. |
 | `upload-queue` | Retry or cancel transfers | P | P | M | M | Recheck stale actions against owner state; permission and live transport remain untested. |
