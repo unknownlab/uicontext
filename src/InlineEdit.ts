@@ -1,10 +1,11 @@
-import { Component, UiSchema } from "effect/ui"
+import { Component } from "effect/ui"
 import { Html, HtmlCommand } from "effect/ui/html"
 import * as stylex from "@stylexjs/stylex"
-import { Schema } from "effect"
+import { InlineEditLogic, InlineEditMessage as Message } from "./InlineEdit.core.ts"
+export { InlineEditProps, InlineEditEvents } from "./InlineEdit.core.ts"
 import { sx } from "./Sx.ts"
 import { color, corner, density, font, motion, space, stroke, tracking, weight } from "./tokens.stylex.ts"
-import { labels, localeSource } from "./Locale.ts"
+import { labels } from "./Locale.ts"
 import { inlineEditLabels } from "./locale/en/inlineEdit.ts"
 
 const { t } = labels(inlineEditLabels)
@@ -20,33 +21,6 @@ const { t } = labels(inlineEditLabels)
 // The text is a button named "Edit project name", so Tab reaches it and Enter or Space opens it.
 // The caller owns the value: it shows what `value` says, and a refused save simply doesn't change it.
 
-export const InlineEditProps = /* @__PURE__ */ Schema.Struct({
-	value: Schema.String,
-	/** what the text is, for the button and the input: "Project name" */
-	label: Schema.String,
-	/** shown, quieter, while the value is empty: "Untitled" */
-	placeholder: Schema.optional(Schema.String),
-	/** saves empty text too */
-	allowEmpty: Schema.optional(Schema.Boolean),
-	/** the most characters */
-	maxLength: Schema.optional(Schema.Number),
-	/** how big the text reads: a heading or body text; body by default */
-	size: Schema.optional(Schema.Literals(["body", "title"])),
-	disabled: Schema.optional(Schema.Boolean),
-})
-export type InlineEditProps = typeof InlineEditProps.Type
-
-export const InlineEditEvents = /* @__PURE__ */ UiSchema.TaggedEnum({
-	/** the new text, trimmed, when it changed */
-	Committed: { value: Schema.String },
-})
-
-const Message = /* @__PURE__ */ UiSchema.TaggedEnum({
-	ClickedText: {},
-	UpdatedDraft: { value: Schema.String },
-	PressedKey: { key: Schema.String },
-	Blurred: {},
-})
 
 const Field = /* @__PURE__ */ Html.ref("InlineEdit.input", "input")
 const Text = /* @__PURE__ */ Html.ref("InlineEdit.text", "button")
@@ -97,35 +71,10 @@ const styles = stylex.create({
 	wrap: { display: "block", minInlineSize: 0, paddingInline: space.sm },
 })
 
-export const InlineEdit = /* @__PURE__ */ Html.component({
-	name: "InlineEdit",
-	props: InlineEditProps,
-	model: Schema.Struct({ editing: Schema.Boolean, draft: Schema.String }),
-	message: Message,
-	events: InlineEditEvents,
-	reads: { locale: localeSource },
-}).make({
-	init: () => ({ editing: false, draft: "" }),
+export const InlineEdit = /* @__PURE__ */ Html.component(InlineEditLogic).make({
 	update: {
-		ClickedText: ($) =>
-			$.props.disabled === true ? $.model : $.evolve({ editing: true, draft: $.props.value }).run(HtmlCommand.focus(Field, silent)).run(HtmlCommand.select(Field, silent)),
-		UpdatedDraft: ($, { value }) => $.evolve({ draft: value }),
-		PressedKey: ($, { key }) => {
-			if (!$.model.editing) return $.model
-			if (key === "Escape") return $.evolve({ editing: false }).run(HtmlCommand.focus(Text, silent))
-			if (key !== "Enter") return $.model
-			const value = $.model.draft.trim()
-			const keep = value === $.props.value || (value === "" && $.props.allowEmpty !== true)
-			const next = $.evolve({ editing: false }).run(HtmlCommand.focus(Text, silent))
-			return keep ? next : next.emit(InlineEditEvents.Committed({ value }))
-		},
-		Blurred: ($) => {
-			if (!$.model.editing) return $.model
-			const value = $.model.draft.trim()
-			const keep = value === $.props.value || (value === "" && $.props.allowEmpty !== true)
-			const next = $.evolve({ editing: false })
-			return keep ? next : next.emit(InlineEditEvents.Committed({ value }))
-		},
+		ClickedText: ($) => $.props.disabled ? $.model : $.run(HtmlCommand.focus(Field, silent)).run(HtmlCommand.select(Field, silent)),
+		PressedKey: ($, { key }) => key === "Enter" || key === "Escape" ? $.run(HtmlCommand.focus(Text, silent)) : $.model,
 	},
 	view: (h, model) => {
 		const props = h.props

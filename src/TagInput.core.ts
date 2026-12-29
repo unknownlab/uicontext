@@ -1,4 +1,6 @@
-import { UiSchema } from "effect/ui"
+import { Component, UiSchema } from "effect/ui"
+import { themeSource } from "./theme/key.ts"
+import { localeSource } from "./locale/key.ts"
 import { Schema } from "effect"
 import { formatCount } from "./domain/Format.ts"
 
@@ -94,9 +96,48 @@ export const adding = (props: TagInputProps, candidates: ReadonlyArray<string>) 
 
 /** The text up to the last comma, semicolon or new line goes in as tags; typing goes on after it. */
 export const splitTyped = (text: string) => {
-	const parts = text.split(/[,;\n]/u)
+	const parts = text.split(/[,;\n\r\t]/u)
 	return { done: splitTags(parts.slice(0, -1).join(",")), rest: (parts.at(-1) ?? "").trimStart() }
 }
 
 /** A picked row: a suggestion, or the "Add" row for the typed text. */
 export const pickedTag = (value: string) => (value.startsWith(CREATE) ? value.slice(CREATE.length) : value)
+
+export const TagInputMessage = /* @__PURE__ */ UiSchema.TaggedEnum({
+	Typed: { text: Schema.String }, Submitted: {}, Picked: { value: Schema.String }, Removed: { tag: Schema.String },
+})
+const TagState = /* @__PURE__ */ Schema.Struct({ text: Schema.String, error: Schema.NullOr(Schema.String) })
+export type TagState = typeof TagState.Type
+export const emptyTags: TagState = { text: "", error: null }
+export const tagStep = (props: TagInputProps, state: TagState, message: typeof TagInputMessage.Type): {
+	state: TagState; change?: typeof TagInputEvents.Type | undefined
+} => {
+	if (props.disabled) return { state }
+	if (message._tag === "Removed") {
+		if (!props.tags.includes(message.tag)) return { state }
+		return { state: { ...state, error: null }, change: TagInputEvents.RequestedChange({ tags: props.tags.filter((t) => t !== message.tag) }) }
+	}
+	if (message._tag === "Typed") {
+		if (!/[,;\n\r\t]/u.test(message.text)) return { state: { text: message.text, error: message.text === "" ? state.error : null } }
+		const { done, rest } = splitTyped(message.text)
+		const { change, error } = adding(props, done)
+		return { state: { text: rest, error }, change }
+	}
+	const shown = shownOf(props, state.text)
+	if (message._tag === "Picked" && !shown.some((item) => item.value === message.value)) return { state }
+	const text = message._tag === "Picked" ? pickedTag(message.value) : props.suggestionsOnly ? shown[0]?.label ?? state.text : state.text
+	if (!text.trim()) return { state }
+	const { change, error } = adding(props, [text])
+	return { state: { text: change ? "" : state.text, error }, change }
+}
+
+const definition = /* @__PURE__ */ Component.define({ name: "TagInput", props: TagInputProps, model: TagState,
+	message: TagInputMessage, events: TagInputEvents, reads: { theme: themeSource, locale: localeSource } })
+export const TagInputLogic = /* @__PURE__ */ definition.logic({
+	init: () => emptyTags,
+	update: ($, message) => {
+		const { state, change } = tagStep($.props, $.model, message)
+		const next = $.set(state)
+		return change === undefined ? next : next.emit(change)
+	},
+})

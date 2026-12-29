@@ -156,7 +156,7 @@ These preliminary ranges are cumulative engineering effort, not deadlines. Do no
 <details>
 <summary>131 user tasks, host constraints and test evidence</summary>
 
-Initial snapshot: `61e2a780c`, 966 registry items. The registry now has 1,092 items, including searchable choices, form navigation, feedback controls, keyboard overlays, application shells and ordered collections. The full catalog has 246 Native, 96 Desktop and 75 TUI views; the baseline above is historical. This is the first pass for [phases 01–04](#multiplatform-roadmap), not a release checklist. The 131 tasks include file controls from the Forms catalog; implementation of those belongs to phase 05.
+Initial snapshot: `61e2a780c`, 966 registry items. The registry now has 1,101 items, including searchable choices, form navigation, feedback controls, keyboard overlays, application shells and ordered collections. The full catalog has 248 Native, 100 Desktop and 77 TUI views; the baseline above is historical. This is the first pass for [phases 01–04](#multiplatform-roadmap), not a release checklist. The 131 tasks include file controls from the Forms catalog; implementation of those belongs to phase 05.
 
 ### Start with the form journey
 
@@ -250,12 +250,12 @@ These are selected passing cases, not a complete test index. Browser references 
 | `count-badge` | Read a total | P | P | P | M | Announce exact counts even when the visible value is capped. |
 | `color-dot` | Identify a color | P | P | P | M | Supply a name for indistinguishable or unsupported colors. |
 | `swatch-picker` | Choose a color | P | P | P | M | Separate preview from commit and name the current swatch. |
-| `chip` | Remove a filter | P | P | M | M | Name the remove action and move focus to a surviving chip. |
-| `tag-input` | Enter multiple tags | P | P N | M | M | Handle paste, duplicates, limits and IME delimiters. |
+| `chip` | Remove a filter | P | P | P | M | Name the remove action and move focus to a surviving chip. |
+| `tag-input` | Enter multiple tags | P | P N | P | P | Handle paste, duplicates, limits and IME delimiters. |
 | `phone-input` | Enter a phone number | P | P L | M | M | Preserve the draft during country changes and formatting on blur. |
 | `address-input` | Choose a suggested address | P | P | M | M | Reject stale results and preserve manual corrections. |
 | `number-input` | Type or step a number | P | P N | P | P | Keep partial decimals until commit; test localized separators and bounds. |
-| `input-group` | Use a field with an adjacent action | P | M | M | M | Keep prefix units readable and focus distinct from the embedded action. |
+| `input-group` | Use a field with an adjacent action | P | P | P | M | Keep prefix units readable and focus distinct from the embedded action. |
 | `code-input` | Correct a short code snippet | P | M | M | M | Expose line errors and avoid stealing indentation keys. |
 | `password-input` | Enter and reveal a secret | P | P L | P K | M | Keep selection on reveal and keep secrets out of logs and terminal scrollback. |
 | `one-time-code` | Paste a verification code | P | P N | M | M | Normalize separators and emit completion once after a full paste. |
@@ -276,7 +276,7 @@ These are selected passing cases, not a complete test index. Browser references 
 | `progress` | Track work | P | P | P | P T | Distinguish unknown progress from zero and completion. |
 | `meter` | Compare a reading to a limit | P | P | P | P T | Keep the out-of-range meaning when the bar is clamped. |
 | `scroll-area` | Reach offscreen content | P | P | P B | M | Reveal a focused child after keyboard appearance or pane resize. |
-| `inline-edit` | Correct a value in place | P | M | M | M | Cancel without committing on blur and keep rejected text editable. |
+| `inline-edit` | Correct a value in place | P | P | P | P | Cancel without committing on blur and keep rejected text editable. |
 | `checkbox-group` | Choose several items | P G | P N | P G | P T | Locked choices count toward the cap. Check focus when a live update disables the current choice. |
 | `separator` | Distinguish sections | P | P | P | P T | Avoid extra focus stops and check narrow cell rendering. |
 | `date-divider` | Find a day boundary | P | P | P | P T | Check local midnight and reading order across time zones. |

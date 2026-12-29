@@ -1,13 +1,10 @@
 import { Pressable } from "@effect/ui-native/kit/Pressable"
 import * as Native from "@effect/ui-native/Native"
-import { UiSchema } from "effect/ui"
-import { Schema } from "effect"
-import { localeSource } from "../locale/key.ts"
 import { labels } from "../locale/labels.ts"
 import { tagInputLabels } from "../locale/en/tagInput.ts"
-import { adding, CREATE, pickedTag, shownOf, splitTyped, TagInputEvents, TagInputProps } from "../TagInput.core.ts"
+import { CREATE, shownOf, TagInputLogic, TagInputMessage } from "../TagInput.core.ts"
 import { Icon } from "./Icon.ts"
-import { themed, themeOf, themeSource, pressFeedback } from "./Theme.ts"
+import { themed, themeOf, pressFeedback } from "./Theme.ts"
 
 const { t } = labels(tagInputLabels)
 
@@ -19,12 +16,7 @@ const { t } = labels(tagInputLabels)
 //   TagInput(h, { props: { label: "Labels", tags: model.labels, suggestions: allLabels },
 //     onEmit: { RequestedChange: ({ tags }) => Msg.RequestedLabels({ tags }) } })
 
-const TagInputMessage = UiSchema.TaggedEnum({
-	Typed: { text: Schema.String },
-	Submitted: {},
-	Picked: { value: Schema.String },
-	Removed: { tag: Schema.String },
-})
+
 
 const styles = themed((t) => ({
 	root: { gap: t.space.xs },
@@ -63,35 +55,7 @@ const styles = themed((t) => ({
 /** The most suggestions shown under the field; typing narrows them. */
 const SHOWN = 6
 
-export const TagInput = Native.component({
-	name: "TagInput",
-	props: TagInputProps,
-	model: Schema.Struct({ text: Schema.String, error: Schema.NullOr(Schema.String) }),
-	message: TagInputMessage,
-	events: TagInputEvents,
-	reads: { theme: themeSource, locale: localeSource },
-}).make({
-	init: () => ({ text: "", error: null }),
-	update: {
-		Typed: ($, { text }) => {
-			// a comma or a paste of several adds what's before it, and keeps typing after it
-			if (!/[,;\n]/u.test(text)) return $.set({ text, error: text === "" ? $.model.error : null })
-			const { done, rest } = splitTyped(text)
-			const { change, error } = adding($.props, done)
-			const out = $.set({ text: rest, error })
-			return change === undefined ? out : out.emit(change)
-		},
-		Submitted: ($) => {
-			if ($.model.text.trim() === "") return $.model
-			const { change, error } = adding($.props, [$.model.text])
-			return change === undefined ? $.set({ ...$.model, error }) : $.set({ text: "", error }).emit(change)
-		},
-		Picked: ($, { value }) => {
-			const { change, error } = adding($.props, [pickedTag(value)])
-			return change === undefined ? $.set({ ...$.model, error }) : $.set({ text: "", error }).emit(change)
-		},
-		Removed: ($, { tag }) => $.set({ ...$.model, error: null }).emit(TagInputEvents.RequestedChange({ tags: $.props.tags.filter((t) => t !== tag) })),
-	},
+export const TagInput = Native.component(TagInputLogic).make({
 	view: (h, model) => {
 		const props = h.props
 		const theme = themeOf(h)
