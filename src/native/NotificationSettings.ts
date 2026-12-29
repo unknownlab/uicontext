@@ -1,8 +1,8 @@
 import * as Native from "@effect/ui-native/Native"
 import { NotificationSettingsLogic, NotificationSettingsMessage as Msg, cellKey, channelState, emailEnabled, lockedOf } from "../blocks/saas/NotificationSettings.core.ts"
-import { Checkbox } from "./Checkbox.ts"
+import { Checkbox as NativeCheckbox } from "./Checkbox.ts"
 import { InlineNotice } from "./InlineNotice.ts"
-import { RadioGroup } from "./RadioGroup.ts"
+import { RadioGroup as NativeRadios } from "./RadioGroup.ts"
 import { SettingsBody, SettingsSection } from "./Settings.ts"
 import { themeOf } from "./Theme.ts"
 
@@ -10,7 +10,7 @@ export { NotificationSettingsProps, NotificationSettingsEvents, NotificationChan
 
 /** A whole channel, then each event with its switches. Required channels do not count towards
  * mixed state and cannot be changed through either the individual or bulk path. */
-export const NotificationSettings = Native.component(NotificationSettingsLogic).make({
+export const notificationEditor = (Checkbox: typeof NativeCheckbox, RadioGroup: typeof NativeRadios) => Native.component(NotificationSettingsLogic).make({
 	view: (h) => {
 		const props = h.props
 		const theme = themeOf(h)
@@ -47,3 +47,4 @@ export const NotificationSettings = Native.component(NotificationSettingsLogic).
 		})
 	},
 })
+export const NotificationSettings = notificationEditor(NativeCheckbox, NativeRadios)

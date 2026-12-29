@@ -3,7 +3,7 @@ import { Html } from "effect/ui/html"
 import * as stylex from "@stylexjs/stylex"
 import { Schema } from "effect"
 import { Chart } from "../charts/Chart.ts"
-import { ChartDatum, ChartFormat, ChartSeries, ChartStatus } from "../charts/Data.ts"
+import { DashboardEvents, DashboardProps, DashboardRange, ranges } from "./Dashboard.core.ts"
 import { PieChart } from "../charts/PieChart.ts"
 import { Stat } from "../charts/Stat.ts"
 import { SegmentedControl } from "../SegmentedControl.ts"
@@ -16,33 +16,7 @@ import { localeOf, localeSource } from "../Locale.ts"
 // One range control above everything scopes every card, so the numbers always agree. The app owns
 // the range and the data; while new data loads, each card keeps the last one, dimmed.
 
-export const DashboardRange = /* @__PURE__ */ Schema.Literals(["quarter", "half", "year"])
-export type DashboardRange = typeof DashboardRange.Type
-
-export const DashboardKpi = /* @__PURE__ */ Schema.Struct({
-	id: Schema.String,
-	label: Schema.String,
-	value: Schema.NullOr(Schema.Number),
-	format: Schema.optional(ChartFormat),
-	/** the change as a fraction, against `period` */
-	change: Schema.optional(Schema.Number),
-	period: Schema.optional(Schema.String),
-	good: Schema.optional(Schema.Literals(["up", "down", "neither"])),
-	trend: Schema.optional(Schema.Array(Schema.NullOr(Schema.Number))),
-})
-export type DashboardKpi = typeof DashboardKpi.Type
-
-export const DashboardProps = /* @__PURE__ */ Schema.Struct({
-	title: Schema.String,
-	range: DashboardRange,
-	kpis: Schema.Array(DashboardKpi),
-	revenue: Schema.Array(ChartSeries),
-	plans: Schema.Array(ChartDatum),
-	tickets: Schema.Array(ChartSeries),
-	status: Schema.optional(ChartStatus),
-	locale: Schema.optional(Schema.String),
-})
-export type DashboardProps = typeof DashboardProps.Type
+export { DashboardEvents, DashboardKpi, DashboardProps, DashboardRange } from "./Dashboard.core.ts"
 
 const DashboardMessage = /* @__PURE__ */ UiSchema.TaggedEnum({
 	PickedRange: { range: DashboardRange },
@@ -50,22 +24,6 @@ const DashboardMessage = /* @__PURE__ */ UiSchema.TaggedEnum({
 	SelectedRevenueMonth: { x: Schema.Union([Schema.String, Schema.Number]) },
 	SelectedPlan: { id: Schema.String },
 })
-
-export const DashboardEvents = /* @__PURE__ */ UiSchema.TaggedEnum({
-	RequestedRange: { range: DashboardRange },
-	RequestedRetry: {},
-	/** a month on the revenue chart was clicked: open its report */
-	RequestedSelectMonth: { x: Schema.Union([Schema.String, Schema.Number]) },
-	/** a plan on the donut was clicked: filter customers by it */
-	RequestedSelectPlan: { id: Schema.String },
-})
-export type DashboardEvents = typeof DashboardEvents.Type
-
-const ranges: ReadonlyArray<{ readonly value: DashboardRange; readonly label: string }> = [
-	{ value: "quarter", label: "Quarter" },
-	{ value: "half", label: "Half year" },
-	{ value: "year", label: "Year" },
-]
 
 const styles = stylex.create({
 	root: {

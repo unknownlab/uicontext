@@ -3,10 +3,10 @@ import * as Native from "@effect/ui-native/Native"
 import { AssistantPanelLogic, AssistantPanelMessage, busyWith, canApply, inFlight, isValueChange, modeOptions, proposalWords, proposed, refusalFor } from "../blocks/AssistantPanel.core.ts"
 import type { ProposedChange } from "../domain/Proposal.ts"
 import { only } from "../Emit.ts"
-import { Button } from "./Button.ts"
+import { Button as NativeButton } from "./Button.ts"
 import { Composer } from "./Composer.ts"
 import { ConversationView } from "./Conversation.ts"
-import { SegmentedControl } from "./SegmentedControl.ts"
+import { SegmentedControl as NativeSegments, type SegmentedControlOptions } from "./SegmentedControl.ts"
 import { alpha, themed, themeOf, pressFeedback } from "./Theme.ts"
 
 export { AssistantPanelEvents, AssistantPanelLogic, AssistantPanelProps } from "../blocks/AssistantPanel.core.ts"
@@ -52,7 +52,7 @@ const styles = themed((t) => ({
 	composer: { paddingHorizontal: t.space.md, paddingVertical: t.space.sm, borderTopWidth: t.stroke.hairline, borderColor: t.color.line },
 } as const))
 
-export const AssistantPanel = Native.component(AssistantPanelLogic).make({
+export const assistantEditor = (Button: typeof NativeButton, SegmentedControl: <M>(h: Native.H<M>, options: SegmentedControlOptions<M>) => Native.NoTextInput<M> | ReturnType<typeof NativeSegments<M>>) => Native.component(AssistantPanelLogic).make({
 	view: (h, model) => {
 		const props = h.props
 		const s = styles(themeOf(h))
@@ -156,3 +156,4 @@ export const AssistantPanel = Native.component(AssistantPanelLogic).make({
 		)
 	},
 })
+export const AssistantPanel = assistantEditor(NativeButton, NativeSegments)

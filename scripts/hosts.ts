@@ -953,6 +953,10 @@ export const nativeOnly: Readonly<Record<string, { readonly title: string; reado
 
 /** Blocks with a phone counterpart, keyed by the block's name: each installs as `<block>-native`. */
 export const blockNative: Readonly<Record<string, { readonly views: readonly string[] }>> = {
+	"issue-workspace": { views: ["src/native/IssueWorkspace.ts"] },
+	"automation-runs": { views: ["src/native/AutomationRuns.ts"] },
+	dashboard: { views: ["src/native/Dashboard.ts"] },
+	"agent-workspace": { views: ["src/native/AgentWorkspace.ts"] },
 	"sign-in": { views: ["src/native/SignIn.ts"] },
 	"sign-up": { views: ["src/native/SignUp.ts"] },
 	"reset-password": { views: ["src/native/ResetPassword.ts"] },
@@ -970,8 +974,18 @@ export const blockNative: Readonly<Record<string, { readonly views: readonly str
 	"api-keys": { views: ["src/blocks/saas/ApiKeys.core.ts", "src/native/ApiKeys.ts"] },
 }
 
+/** The keyboard entry is the public import; the registry follows its shared core and renderer. */
+export const blockKeyboard: Readonly<Record<string, { readonly desktop: string; readonly tui: string }>> = {
+	"issue-workspace": { desktop: "src/native/desktop/IssueWorkspace.ts", tui: "src/tui/IssueWorkspace.ts" },
+	"automation-runs": { desktop: "src/native/desktop/AutomationRuns.ts", tui: "src/tui/AutomationRuns.ts" },
+	dashboard: { desktop: "src/native/desktop/Dashboard.ts", tui: "src/tui/Dashboard.ts" },
+	"agent-workspace": { desktop: "src/native/desktop/AgentWorkspace.ts", tui: "src/tui/AgentWorkspace.ts" },
+	"assistant-panel": { desktop: "src/native/desktop/AssistantPanel.ts", tui: "src/tui/AssistantPanel.ts" },
+	"notification-settings": { desktop: "src/native/desktop/NotificationSettings.ts", tui: "src/tui/NotificationSettings.ts" },
+}
+
 /** Files native pieces draw with, installed with each that imports them: the theme, its generated values, the icons, the layout and reading direction, and the Intl polyfills an app entry loads first. */
-export const nativeShared = ["src/native/desktop/ContactField.ts", "src/native/AuthFrame.ts", "src/native/desktop/Keys.ts", "src/native/desktop/Overlay.ts", "src/native/desktop/CommandKeys.ts", "src/native/desktop/Choices.ts", "src/native/desktop/MenuPanel.ts", "src/native/desktop/Reveal.ts", "src/native/desktop/Pointer.ts", "src/native/StablePanes.ts", "src/native/Theme.ts", "src/native/tokens.ts", "src/native/Icon.ts", "src/native/Layout.ts", "src/native/Direction.ts", "src/native/TileRow.ts", "src/native/AccessibilityState.ts", "src/native/FieldName.ts", "src/native/polyfills.ts", "src/native/TextLink.ts", "src/native/LargeTitle.ts", "src/native/BarActions.ts", "src/native/EdgeFade.ts", "src/native/Clipboard.ts", "src/native/canvas/Pdf.ts", "src/native/Video.ts", "src/native/Camera.ts"]
+export const nativeShared = ["src/native/WorkspaceRows.ts", "src/native/desktop/WorkspaceRows.ts", "src/native/desktop/ContactField.ts", "src/native/AuthFrame.ts", "src/native/desktop/Keys.ts", "src/native/desktop/Overlay.ts", "src/native/desktop/CommandKeys.ts", "src/native/desktop/Choices.ts", "src/native/desktop/MenuPanel.ts", "src/native/desktop/Reveal.ts", "src/native/desktop/Pointer.ts", "src/native/StablePanes.ts", "src/native/Theme.ts", "src/native/tokens.ts", "src/native/Icon.ts", "src/native/Layout.ts", "src/native/Direction.ts", "src/native/TileRow.ts", "src/native/AccessibilityState.ts", "src/native/FieldName.ts", "src/native/polyfills.ts", "src/native/TextLink.ts", "src/native/LargeTitle.ts", "src/native/BarActions.ts", "src/native/EdgeFade.ts", "src/native/Clipboard.ts", "src/native/canvas/Pdf.ts", "src/native/Video.ts", "src/native/Camera.ts"]
 
 /**
  * Pieces that only mean something in a browser, with why. Every other catalog piece gets a native

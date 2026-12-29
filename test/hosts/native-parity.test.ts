@@ -6,7 +6,7 @@ import "effect"
 import "effect/ui"
 import { catalog } from "../../scripts/catalog.ts"
 import { blocks } from "../../scripts/blocks.ts"
-import { blockNative, multiHost, nativeOnly, nativeShared, webOnly } from "../../scripts/hosts.ts"
+import { blockKeyboard, blockNative, multiHost, nativeOnly, nativeShared, webOnly } from "../../scripts/hosts.ts"
 
 // Native views stay in step with the browser's. Every file in src/native is a piece's view the
 // manifest (scripts/hosts.ts) names, or the theme they share; a piece is native, web-only or still to
@@ -25,7 +25,7 @@ const importsOf = (source: string) => [...source.matchAll(/(?:from|import)\s*\(?
 
 describe("native parity", () => {
 	it("names every native file in the manifest", () => {
-		const named = new Set([...nativeViews.map(([, file]) => file), ...Object.values(nativeOnly).flatMap((piece) => piece.views), ...Object.values(blockNative).flatMap((block) => block.views), ...nativeShared, "src/native/Starter.ts"])
+		const named = new Set([...nativeViews.map(([, file]) => file), ...Object.values(nativeOnly).flatMap((piece) => piece.views), ...Object.values(blockNative).flatMap((block) => block.views), ...Object.values(blockKeyboard).map((block) => block.desktop), ...nativeShared, "src/native/Starter.ts"])
 		expect(nativeFiles.filter((file) => !named.has(file))).toEqual([])
 	})
 
@@ -36,6 +36,7 @@ describe("native parity", () => {
 		// a piece only a phone has takes a name no browser piece uses
 		expect(Object.keys(nativeOnly).filter((name) => catalogNames.has(name) || name in multiHost)).toEqual([])
 		// a block's phone counterpart is keyed by the block, and by nothing a piece uses
+		expect(Object.keys(blockKeyboard).filter((name) => !(name in blocks) || catalogNames.has(name))).toEqual([])
 		expect(Object.keys(blockNative).filter((name) => !(name in blocks) || catalogNames.has(name) || name in nativeOnly)).toEqual([])
 	})
 

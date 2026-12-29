@@ -4,15 +4,13 @@ import * as stylex from "@stylexjs/stylex"
 import { Schema } from "effect"
 import { Select } from "../FormControls.ts"
 import { sx } from "../Sx.ts"
-import { RunDetail, RunHistory, RunHistoryEvents, RunStep, RunSummary } from "../Runs.ts"
+import { RunDetail, RunHistory, RunHistoryEvents } from "../Runs.ts"
+import { AutomationRunsProps, Filters, runsOf } from "./AutomationRuns.core.ts"
 import { color, font, leading, space, stroke, tracking, weight } from "../tokens.stylex.ts"
 import { WorkspaceFrame, workspace } from "./WorkspaceFrame.ts"
 import { only } from "../Emit.ts"
 import { localeSource } from "../Locale.ts"
 
-const Filters = [
-	["", "All runs"], ["failed", "Failed"], ["running", "Running"], ["succeeded", "Succeeded"],
-] as const
 const Message = /* @__PURE__ */ UiSchema.TaggedEnum({
 	Filtered: { status: Schema.String },
 	Opened: { id: Schema.String },
@@ -36,12 +34,7 @@ const styles = stylex.create({
 /** A run history and inspector. Handle replay, stop, and delete requests in the app and pass updated runs back as props. */
 export const AutomationRuns = /* @__PURE__ */ Html.component({
 	name: "AutomationRuns",
-	props: Schema.Struct({
-		workspace: Schema.String,
-		runs: Schema.Array(RunSummary),
-		steps: Schema.Record(Schema.String, Schema.Array(RunStep)),
-		timeZone: Schema.String,
-	}),
+	props: AutomationRunsProps,
 	model: Schema.Struct({ status: Schema.String, selected: Schema.NullOr(Schema.String) }),
 	message: Message,
 	events: RunHistoryEvents,
@@ -57,8 +50,7 @@ export const AutomationRuns = /* @__PURE__ */ Html.component({
 	},
 	view: (h, model) => {
 		const { runs, steps, timeZone } = h.props
-		const visible = model.status === "" ? runs : runs.filter(({ status }) => status === model.status)
-		const selected = visible.find(({ id }) => id === model.selected) ?? visible[0]
+		const { visible, selected } = runsOf(h.props, model)
 		const counts = [
 			["Total runs", runs.length],
 			["Succeeded", runs.filter(({ status }) => status === "succeeded").length],

@@ -2,13 +2,12 @@ import { UiSchema } from "effect/ui"
 import { Html } from "effect/ui/html"
 import * as stylex from "@stylexjs/stylex"
 import { Schema } from "effect"
-import { Outcome } from "../domain/Outcome.ts"
-import { Item, Property } from "../domain/Record.ts"
+import { IssueWorkspaceProps, issuesOf } from "./IssueWorkspace.core.ts"
 import { Input, Select } from "../FormControls.ts"
 import { sx } from "../Sx.ts"
 import { formatCount } from "../domain/Format.ts"
 import { Detail, DetailEvents } from "../Detail.ts"
-import { Edit, ItemAction, ValueView } from "../Property.ts"
+import { Edit, ValueView } from "../Property.ts"
 import { Prose } from "../Prose.ts"
 import { color, corner, density, elevation, font, motion, space, stroke, family } from "../tokens.stylex.ts"
 import { WorkspaceFrame, workspace } from "./WorkspaceFrame.ts"
@@ -44,17 +43,7 @@ const styles = stylex.create({
 /** An issue list and editor. Apply requested edits to the supplied records or return a refusal in outcomes. */
 export const IssueWorkspace = /* @__PURE__ */ Html.component({
 	name: "IssueWorkspace",
-	props: Schema.Struct({
-		workspace: Schema.String,
-		issues: Schema.Array(Item),
-		fields: Schema.Array(Property),
-		/** Key of the select field to show in the list and use for filtering. */
-		statusKey: Schema.optional(Schema.String),
-		descriptions: Schema.optional(Schema.Record(Schema.String, Schema.String)),
-		outcomes: Schema.optional(Schema.Array(Outcome)),
-		actions: Schema.optional(Schema.Array(ItemAction)),
-		readOnly: Schema.optional(Schema.String),
-	}),
+	props: IssueWorkspaceProps,
 	model: Schema.Struct({ query: Schema.String, status: Schema.String, selected: Schema.NullOr(Schema.String) }),
 	message: Message,
 	events: DetailEvents,
@@ -69,17 +58,8 @@ export const IssueWorkspace = /* @__PURE__ */ Html.component({
 		Acted: ($, { action, items }) => $.emit(DetailEvents.RequestedAction({ action, items })),
 	},
 	view: (h, model) => {
-		const { issues, fields, descriptions, outcomes, readOnly } = h.props
-		const statusKey = h.props.statusKey ?? "status"
-		const status = fields.find(({ key }) => key === statusKey)
-		const options = status?.options
-		const filter = options?.some(({ value }) => value === model.status) ? model.status : ""
-		const query = model.query.trim().toLowerCase()
-		const visible = issues.filter((item) =>
-			`${item.prefix ?? ""} ${item.title}`.toLowerCase().includes(query) &&
-			(filter === "" || item.values[statusKey] === filter),
-		)
-		const selected = visible.find(({ id }) => id === model.selected) ?? visible[0]
+		const { fields, descriptions, outcomes, readOnly } = h.props
+		const { status, options, filter, visible, selected } = issuesOf(h.props, model)
 		return WorkspaceFrame(h, h.props.workspace, "Issues", h.div.attrs(sx(workspace.columns)).children(
 			h.div.attrs(sx(workspace.pane)).children(
 				h.div.attrs(sx(styles.filters, options !== undefined && styles.withStatus)).children(
@@ -98,7 +78,7 @@ export const IssueWorkspace = /* @__PURE__ */ Html.component({
 							h.button.attrs({ type: "button", "aria-pressed": `${selected?.id === item.id}`, ...sx(styles.row, selected?.id === item.id && styles.selected) })
 								.on("click", Message.Opened({ id: item.id })).children(
 									h.span.attrs(sx(styles.name)).children(item.prefix && h.span.attrs(sx(styles.key)).children(item.prefix), item.title),
-									status !== undefined && ValueView(h, { property: status, value: item.values[statusKey] ?? null }),
+									status !== undefined && ValueView(h, { property: status, value: item.values[status.key] ?? null }),
 								),
 						),
 					)),

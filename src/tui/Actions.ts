@@ -81,7 +81,7 @@ export const actionStrip = <M, A extends Action<M>>(h: OpenTui.H<M>, at: Cursor<
 	const { start, end } = windowAround(items.length, index, Math.max(1, visible))
 	const vertical = items.some((item) => item.y > 0)
 	return h.box.style({ flexDirection: vertical ? "column" : "row", minWidth: 0 }).children(
-		...items.slice(start, end).map((item) => h.box.key(item.id).style(vertical ? { height: 1 } : { flexGrow: 1, flexBasis: 0, minWidth: 0 }).children(draw(item))),
+		...items.slice(start, end).map((item) => h.box.key(item.id).style(vertical ? item.control ? { flexShrink: 0 } : { height: 1 } : { flexGrow: 1, flexBasis: 0, minWidth: 0 }).children(draw(item))),
 	)
 }
 

@@ -9,7 +9,7 @@ import tableSource from "../../verification/registry-consumer/cases/contracts/sr
 import type { ApiEntry, ApiRow } from "../../scripts/api-reference.ts"
 import { blockCategories, blocks } from "../../scripts/blocks.ts"
 import { whenInstead } from "../../scripts/catalog.ts"
-import { blockNative, multiHost } from "../../scripts/hosts.ts"
+import { blockKeyboard, blockNative, multiHost } from "../../scripts/hosts.ts"
 import { starters, templateSource, webTemplateFile } from "../../scripts/starters.ts"
 import { keysOf } from "../../src/Kbd.ts"
 import { type ThemeName, themeNames, themeValues } from "../../src/themeValues.ts"
@@ -291,6 +291,7 @@ const blockTwin = async (slug: keyof typeof blocks) => {
 		"## Installation",
 		install(slug),
 		blockNative[slug] === undefined ? null : ["For Effect UI Native:", install(`${slug}-native`)],
+		blockKeyboard[slug] === undefined ? null : ["For Desktop:", install(`${slug}-desktop`), "For OpenTUI:", install(`${slug}-tui`)],
 		["## Components used", (block.uses as ReadonlyArray<string>).map(itemLine).join("\n")],
 		usage !== undefined && ["## Usage", "The preview's own code: the block with sample data, answering what it asks the way an app does.", fence(usage)],
 		["## Source", files.length === 1 ? "As written in the repository:" : `As written in the repository. ${code(block.source)} is the screen; the other files are pieces it imports.`, ...sources],

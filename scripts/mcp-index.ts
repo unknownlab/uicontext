@@ -14,7 +14,7 @@ import { buildApi, type ApiRow } from "./api-reference.ts"
 import { blockCategories, blocks } from "./blocks.ts"
 import { catalog, itemUrl, renamed, whenInstead } from "./catalog.ts"
 import { componentHref } from "../www/src/components.ts"
-import { blockNative, multiHost, nativeOnly } from "./hosts.ts"
+import { blockKeyboard, blockNative, multiHost, nativeOnly } from "./hosts.ts"
 import { starters, webTemplateFile } from "./starters.ts"
 import { buildItems } from "./registry-items.ts"
 
@@ -158,7 +158,9 @@ export const buildIndex = (): McpIndex => {
 			return { ...base, files, kind: "app", category: "App templates", url: `${site}/blocks/${parent}`, uses: [], apps: [], api: [], example: null, examples: [] }
 		}
 		if (parent !== undefined && Object.hasOwn(blockEntries, parent)) {
-			const files = targets.filter((file) => blockNative[parent]?.views.includes(file.path)).map((file) => file.target.replace(/^~\//u, ""))
+			const keyboard = blockKeyboard[parent]
+			const entry = item.name.endsWith("-tui") ? keyboard?.tui : item.name.endsWith("-desktop") ? keyboard?.desktop : undefined
+			const files = targets.filter((file) => entry === undefined ? blockNative[parent]?.views.includes(file.path) : file.path === entry).map((file) => file.target.replace(/^~\//u, ""))
 			return { ...base, files, kind: "block", category: `Blocks: ${blockCategories[blockEntries[parent]!.category].title}`, url: `${site}/blocks/${parent}`, uses: [], apps: [], api: [], example: null, examples: [] }
 		}
 		// a piece's native view or host-free core: the same docs page as the piece, which installs both

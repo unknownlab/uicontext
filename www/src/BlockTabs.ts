@@ -6,7 +6,7 @@ import { Tabs } from "../../src/Tabs.ts"
 import { blockHref, blocksHref, type BlockEntry } from "./BlockCatalog.ts"
 import { installCommand } from "./components.ts"
 import { CommandBlock, NativeLabel } from "./Docs.ts"
-import { blockNative } from "../../scripts/hosts.ts"
+import { blockKeyboard, blockNative } from "../../scripts/hosts.ts"
 import { Icon } from "./icons.ts"
 import { WithNative } from "./Phone.ts"
 import { PageActions } from "./PageActions.ts"
@@ -77,6 +77,10 @@ export const PreviewBack = <M>(h: Html.H<M>, href: string, label: string) =>
 export const HeaderInstall = <M>(h: Html.H<M>, slug: string, title: string, phone: boolean) =>
 	h.div.attrs(sx(heading.installs)).children(
 		CommandBlock(h, installCommand(slug), `Copy install command for ${title}`, heading.command),
+		Object.hasOwn(blockKeyboard, slug) && (["desktop", "tui"] as const).map((host) => h.div.key(host).attrs(sx(heading.native)).children(
+			h.span.children(host === "desktop" ? "Desktop" : "OpenTUI"),
+			CommandBlock(h, installCommand(`${slug}-${host}`), `Copy ${host} install command for ${title}`, heading.command),
+		)),
 		phone && h.div.attrs(sx(heading.native)).children(
 			NativeLabel(h),
 			CommandBlock(h, installCommand(`${slug}-native`), `Copy native install command for ${title}`, heading.command),

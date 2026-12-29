@@ -1,34 +1,20 @@
-import { UiSchema } from "effect/ui"
+import { AgentWorkspaceEvents, AgentWorkspaceProps } from "./AgentWorkspace.core.ts"
 import { Html } from "effect/ui/html"
 import { Schema } from "effect"
 import { sx } from "../Sx.ts"
 import { Approval } from "../Approval.ts"
 import { Composer } from "../Composer.ts"
-import { ConversationMessage, ConversationView } from "../Conversation.ts"
+import { ConversationView } from "../Conversation.ts"
 import { WorkspaceFrame, workspace } from "./WorkspaceFrame.ts"
 import { only } from "../Emit.ts"
 import { localeSource } from "../Locale.ts"
 
-export const AgentWorkspaceEvents = /* @__PURE__ */ UiSchema.TaggedEnum({
-	RequestedSend: { text: Schema.String, queued: Schema.Boolean },
-	RequestedMessageAction: { message: Schema.String, action: Schema.String },
-	RequestedAnswer: { id: Schema.String, digest: Schema.String, choice: Schema.String },
-})
+export { AgentWorkspaceEvents } from "./AgentWorkspace.core.ts"
 
 /** An agent conversation with a review pane. The app owns messages, sending, and approval outcomes. */
 export const AgentWorkspace = /* @__PURE__ */ Html.component({
 	name: "AgentWorkspace",
-	props: Schema.Struct({
-		workspace: Schema.String,
-		title: Schema.String,
-		messages: Schema.Array(ConversationMessage),
-		me: Schema.String,
-		busy: Schema.optional(Schema.Boolean),
-		approval: Schema.optional(Approval.props),
-		/** formats the messages' ISO times; the reader's own when left out */
-		locale: Schema.optional(Schema.String),
-		timeZone: Schema.optional(Schema.String),
-	}),
+	props: AgentWorkspaceProps,
 	model: Schema.Struct({}),
 	message: AgentWorkspaceEvents,
 	events: AgentWorkspaceEvents,

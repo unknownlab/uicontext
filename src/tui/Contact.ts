@@ -26,6 +26,6 @@ export const Contact = <M>(h: OpenTui.H<M>, at: Cursor<M>, list: { label: string
 	const visible = Math.max(1, Math.max(Math.floor((height - 2) / 4), height - 2 - 3 * fields))
 	return h.box.style({ flexDirection: "column", minHeight: 0 }).children(
 		h.text.style({ fg: tone.muted, wrapMode: "none", truncate: true }).children(list.label),
-		actionStrip(h, at, list.items, (item) => "onChange" in item ? TextField(h, at, item) : actionRow(h, at, item, item.label), visible),
+		list.items.length === 1 && list.items[0] && "onChange" in list.items[0] ? TextField(h, at, list.items[0]) : actionStrip(h, at, list.items, (item) => "onChange" in item ? TextField(h, at, item) : actionRow(h, at, item, item.label), visible),
 		!!list.preview && h.text.style({ fg: tone.muted, wrapMode: "none", truncate: true }).children(list.preview))
 }
