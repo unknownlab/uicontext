@@ -366,6 +366,7 @@ export const ImageCrop = /* @__PURE__ */ Html.component({
 				})
 				.onMount(TrackGestures({ disabled }).pipe(Mount.map(fromGesture)))
 				.on("keydown", ({ key, shift }) =>
+					// physical arrows: cropKey moves image pixels in the direction of the key.
 					["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "+", "=", "-", "_", "0"].includes(key) ? CropMessage.PressedKey({ key, shift }) : undefined, { preventDefault: true })
 				.children(
 					h.img

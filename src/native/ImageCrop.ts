@@ -33,6 +33,7 @@ export const cropEditor = (button: typeof Button) => <M>(h: Native.H<M>, props: 
 			Image(h, { source: props.src }).style({ position: "absolute", width: width * place.width / 100, height: height * place.height / 100,
 				left: width * place.left / 100, top: height * place.top / 100, resizeMode: "cover" })),
 		h.view.style({ flexDirection: "row", flexWrap: "wrap", gap: theme.space.xs }).children(
+			// physical arrows: the image moves in screen coordinates, not in reading order.
 			control("ArrowLeft", "←"), control("ArrowUp", "↑"), control("ArrowDown", "↓"), control("ArrowRight", "→"),
 			control("-", t(h, "imageCrop.zoomOut")), control("+", t(h, "imageCrop.zoomIn")), control("0", "Reset")))
 }
