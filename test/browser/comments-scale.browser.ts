@@ -44,10 +44,25 @@ const typing = async (count: number) => {
 	// and don't ask the driver to locate and focus the editor a second time inside the clock.
 	await until(() => document.activeElement === last, "the new comment has focus")
 	await new Promise<void>((resolve) => requestIdleCallback(() => resolve()))
-	const started = performance.now()
-	await userEvent.keyboard("abcdefghijklmnopqrst")
-	await until(() => last.isConnected && last.textContent === "abcdefghijklmnopqrst", "the letters are in")
-	const took = performance.now() - started
+	// Keep the clock in Chromium. The driver's round trips before the first key and after
+	// the last can stall independently of the page. Include delivery and processing of all
+	// twenty keys, including any gaps between them and a delayed final DOM update.
+	const letters = "abcdefghijklmnopqrst"
+	const keys: string[] = []
+	let started = 0
+	let finished = 0
+	last.addEventListener("keydown", (event) => {
+		if (keys.length === 0) started = event.timeStamp
+		keys.push(event.key)
+	})
+	last.addEventListener("keyup", () => {
+		if (keys.length === letters.length && last.textContent === letters) finished = performance.now()
+	})
+	await userEvent.keyboard(letters)
+	await until(() => last.isConnected && last.textContent === letters, "the letters are in")
+	const took = (finished || performance.now()) - started
+	expect(keys.join("")).toBe(letters)
+	expect(took).toBeGreaterThan(0)
 	await mounted.dispose()
 	dispose = async () => {}
 	return took

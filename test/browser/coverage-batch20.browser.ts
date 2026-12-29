@@ -1,5 +1,5 @@
 import { afterEach, expect, it } from "vitest"
-import { userEvent } from "vitest/browser"
+import { commands, userEvent } from "vitest/browser"
 import { VideoPlayer } from "../../src/VideoPlayer.ts"
 import { PriceFilter } from "../../www/src/examples/histogram/price-filter.ts"
 import { ImageCompare } from "../../src/ImageCompare.ts"
@@ -16,6 +16,8 @@ afterEach(async () => {
 const button = (root: ParentNode, text: string) => [...root.querySelectorAll<HTMLButtonElement>("button")].find((b) => b.textContent?.trim() === text)!
 
 it("reads bins by key, picks a bar's span, and filters on letting go", async () => {
+	// A resized bin entering a stationary pointer would replace the keyboard readout.
+	await commands.parkPointer()
 	const m = mount(PriceFilter, {}, { width: 700 })
 	mounted.push(m)
 	const plot = await find<HTMLElement>(m.root, "[aria-roledescription=histogram]")
