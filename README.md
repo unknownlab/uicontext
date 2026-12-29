@@ -156,7 +156,7 @@ These preliminary ranges are cumulative engineering effort, not deadlines. Do no
 <details>
 <summary>131 user tasks, host constraints and test evidence</summary>
 
-Initial snapshot: `61e2a780c`, 966 registry items. The registry now has 1,153 items, including searchable choices, form navigation, feedback controls, keyboard overlays, application shells and ordered collections. The full catalog has 257 Native, 118 Desktop and 92 TUI views; the baseline above is historical. This is the first pass for [phases 01–04](#multiplatform-roadmap), not a release checklist. The 131 tasks include file controls from the Forms catalog; implementation of those belongs to phase 05.
+Initial snapshot: `61e2a780c`, 966 registry items. The registry now has 1,156 items, including searchable choices, form navigation, feedback controls, keyboard overlays, application shells and ordered collections. The full catalog has 258 Native, 119 Desktop and 92 TUI views; the baseline above is historical. This is the first pass for [phases 01–04](#multiplatform-roadmap), not a release checklist. The 131 tasks include file controls from the Forms catalog; implementation of those belongs to phase 05.
 
 ### Start with the form journey
 
@@ -306,7 +306,7 @@ These are selected passing cases, not a complete test index. Browser references 
 | `avatar-upload` | Replace a profile image | P | M | M | M | Retain the previous image after permission denial or upload failure. |
 | `csv-import` | Preview and import rows | P | P | P | P | Report malformed rows and cancel before owner writes. |
 | `file-field` | Attach a file to a form | P | P | P | P | Preserve the prior value on picker cancel. The owner supplies handles to `checkFileField`; only accepted picks replace the value. |
-| `signature-pad` | Draw a signature | P | M | M | X | Check clear and undo; terminal text confirmation is not handwriting. |
+| `signature-pad` | Draw a signature | P | P | P | X | Check clear and undo; terminal text confirmation is not handwriting. |
 
 ### 04 Overlays
 

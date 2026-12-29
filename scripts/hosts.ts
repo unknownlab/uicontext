@@ -680,6 +680,7 @@ export const multiHost: Readonly<Record<string, MultiHostPiece>> = {
 	},
 	"upload-queue": { title: "Upload Queue", core: "src/upload/UploadQueue.core.ts", props: "UploadQueueProps", views: { native: ["src/native/UploadQueue.ts"], desktop: ["src/native/desktop/UploadQueue.ts", "src/native/UploadQueue.ts"], tui: ["src/tui/UploadQueue.ts"] } },
 	dropzone: { title: "Dropzone", core: "src/upload/Dropzone.core.ts", views: { desktop: ["src/native/desktop/Dropzone.ts"] } },
+	"signature-pad": { title: "Signature Pad", core: "src/SignaturePad.core.ts", props: "SignaturePadProps", views: { native: ["src/native/SignaturePad.ts"], desktop: ["src/native/desktop/SignaturePad.ts", "src/native/SignaturePad.ts"] } },
 	"csv-import": { title: "CSV Import", core: "src/CsvImport.core.ts", props: "CsvImportProps", views: { native: ["src/native/CsvImport.ts"], desktop: ["src/native/desktop/CsvImport.ts", "src/native/CsvImport.ts"], tui: ["src/tui/CsvImport.ts"] } },
 	"file-field": { title: "File Field", core: "src/upload/FileField.core.ts", props: "FileFieldProps", views: { native: ["src/native/FileField.ts"], desktop: ["src/native/desktop/FileField.ts", "src/native/FileField.ts"], tui: ["src/tui/FileField.ts"] } },
 	"file-browser": { title: "File Browser", core: "src/FileBrowser.core.ts", props: "FileBrowserProps",

@@ -1,10 +1,12 @@
-import { Mount, UiSchema } from "effect/ui"
+import { Mount } from "effect/ui"
+import { Message, type PadEvent, signaturePath, SignaturePadLogic } from "./SignaturePad.core.ts"
+export { Stroke, signaturePath, SignaturePadProps, SignaturePadEvents } from "./SignaturePad.core.ts"
 import { Html } from "effect/ui/html"
 import * as stylex from "@stylexjs/stylex"
-import { Effect, Queue, Schema, Stream } from "effect"
+import { Effect, Queue, Stream } from "effect"
 import { sx } from "./Sx.ts"
 import { color, corner, density, font, motion, space, stroke, weight, family, state } from "./tokens.stylex.ts"
-import { countLabel, labels, localeSource } from "./Locale.ts"
+import { countLabel, labels } from "./Locale.ts"
 import { signaturePadLabels } from "./locale/en/signaturePad.ts"
 
 const { t } = labels(signaturePadLabels)
@@ -21,34 +23,6 @@ const { t } = labels(signaturePadLabels)
 
 const W = 600
 const H = 200
-
-export const Stroke = /* @__PURE__ */ Schema.Array(Schema.Tuple([Schema.Number, Schema.Number]))
-export type Stroke = typeof Stroke.Type
-
-/** An SVG path through every stroke, in the pad's 600 by 200 box: smooth curves through the midpoints. */
-export const signaturePath = (strokes: ReadonlyArray<Stroke>): string =>
-	strokes
-		.map((s) => {
-			const [first] = s
-			if (first === undefined) return ""
-			if (s.length === 1) return `M${first[0]} ${first[1]}l0.1 0`
-			let d = `M${first[0]} ${first[1]}`
-			for (let i = 1; i < s.length - 1; i++) {
-				const [x, y] = s[i]!
-				const [nx, ny] = s[i + 1]!
-				d += `Q${x} ${y} ${Math.round(((x + nx) / 2) * 10) / 10} ${Math.round(((y + ny) / 2) * 10) / 10}`
-			}
-			const last = s.at(-1)!
-			return `${d}L${last[0]} ${last[1]}`
-		})
-		.join("")
-
-const PadEvent = /* @__PURE__ */ Schema.Union([
-	Schema.TaggedStruct("Began", { x: Schema.Number, y: Schema.Number }),
-	Schema.TaggedStruct("Moved", { x: Schema.Number, y: Schema.Number }),
-	Schema.TaggedStruct("Ended", {}),
-])
-type PadEvent = typeof PadEvent.Type
 
 /** Follow a pointer pressed on the pad, in the pad's own 600 by 200 units. */
 const TrackPen = /* @__PURE__ */ Mount.makeStream("SignaturePad.TrackPen", { args: {} }, (node: SVGSVGElement) =>
@@ -99,34 +73,6 @@ const TrackPen = /* @__PURE__ */ Mount.makeStream("SignaturePad.TrackPen", { arg
 		)
 	})),
 )
-
-export const SignaturePadProps = /* @__PURE__ */ Schema.Struct({
-	/** names the pad's parts on the page; "signature" by default */
-	id: Schema.optional(Schema.String),
-	/** what's being signed for, above the pad: "Signature" */
-	label: Schema.String,
-	/** under the pad: "By signing you agree to the terms above." */
-	hint: Schema.optional(Schema.String),
-	/** the signer's name, shown on the line and offered when typing */
-	name: Schema.optional(Schema.String),
-	disabled: Schema.optional(Schema.Boolean),
-	/** says the pad must be signed */
-	invalid: Schema.optional(Schema.Boolean),
-})
-export type SignaturePadProps = typeof SignaturePadProps.Type
-
-export const SignaturePadEvents = /* @__PURE__ */ UiSchema.TaggedEnum({
-	/** the signature now: drawn strokes as a path in a 600 by 200 box, or a typed name; both empty when cleared */
-	Changed: { mode: Schema.Literals(["draw", "type"]), path: Schema.String, text: Schema.String },
-})
-
-const Message = /* @__PURE__ */ UiSchema.TaggedEnum({
-	Pen: { event: PadEvent },
-	ClickedUndo: {},
-	ClickedClear: {},
-	PickedMode: { mode: Schema.Literals(["draw", "type"]) },
-	Typed: { text: Schema.String },
-})
 
 const styles = stylex.create({
 	root: { display: "grid", gap: space.sm, minInlineSize: 0, margin: 0, padding: 0, borderWidth: 0 },
@@ -207,38 +153,7 @@ const styles = stylex.create({
 	},
 })
 
-export const SignaturePad = /* @__PURE__ */ Html.component({
-	name: "SignaturePad",
-	props: SignaturePadProps,
-	model: Schema.Struct({ mode: Schema.Literals(["draw", "type"]), strokes: Schema.Array(Stroke), drawing: Schema.Boolean, text: Schema.String }),
-	message: Message,
-	events: SignaturePadEvents,
-	reads: { locale: localeSource },
-}).make({
-	init: () => ({ mode: "draw" as const, strokes: [], drawing: false, text: "" }),
-	update: {
-		Pen: ($, { event }) => {
-			if ($.props.disabled === true || $.model.mode !== "draw") return $.model
-			if (event._tag === "Began") return $.evolve({ drawing: true, strokes: (s) => [...s, [[event.x, event.y]]] })
-			if (event._tag === "Moved") {
-				if (!$.model.drawing) return $.model
-				return $.evolve({ strokes: (s) => s.map((stroke, i) => (i === s.length - 1 ? [...stroke, [event.x, event.y] as const] : stroke)) })
-			}
-			if (!$.model.drawing) return $.model
-			return $.evolve({ drawing: false }).emit(SignaturePadEvents.Changed({ mode: "draw", path: signaturePath($.model.strokes), text: "" }))
-		},
-		ClickedUndo: ($) => {
-			const strokes = $.model.strokes.slice(0, -1)
-			return $.evolve({ strokes }).emit(SignaturePadEvents.Changed({ mode: "draw", path: signaturePath(strokes), text: "" }))
-		},
-		ClickedClear: ($) => $.evolve({ strokes: [], text: "" }).emit(SignaturePadEvents.Changed({ mode: $.model.mode, path: "", text: "" })),
-		PickedMode: ($, { mode }) => {
-			if (mode === $.model.mode) return $.model
-			const text = mode === "type" && $.model.text === "" ? ($.props.name ?? "") : $.model.text
-			return $.evolve({ mode, text }).emit(SignaturePadEvents.Changed({ mode, path: mode === "draw" ? signaturePath($.model.strokes) : "", text: mode === "type" ? text : "" }))
-		},
-		Typed: ($, { text }) => $.evolve({ text }).emit(SignaturePadEvents.Changed({ mode: "type", path: "", text: text.trim() })),
-	},
+export const SignaturePad = /* @__PURE__ */ Html.component(SignaturePadLogic).make({
 	view: (h, model) => {
 		const props = h.props
 		const disabled = props.disabled === true
