@@ -1,5 +1,5 @@
 import type * as Native from "@effect/ui-native/Native"
-import type { FormError } from "../forms/Form.core.ts"
+import { type ErrorOptions, type LeaveOptions, leavePrompt, type SaveOptions, saveActions } from "../forms/FormLayout.core.ts"
 import { labels } from "../locale/labels.ts"
 import { formLayoutLabels } from "../locale/en/formLayout.ts"
 import { Button } from "./Button.ts"
@@ -23,11 +23,7 @@ export const FormSection = <M, R = never>(h: Native.H<M>, options: FormSectionOp
 		options.description !== undefined && h.text.style({ ...theme.type.body, color: theme.color.muted }).children(options.description), options.children)
 }
 
-export const ErrorSummary = <M>(h: Native.H<M>, options: {
-	readonly errors: ReadonlyArray<FormError>
-	readonly formError?: string | undefined
-	readonly onField: (path: string) => M
-}) => {
+export const ErrorSummary = <M>(h: Native.H<M>, options: ErrorOptions<M>) => {
 	if (!options.errors.length && !options.formError) return null
 	const theme = themeOf(h)
 	return h.view.prop("accessibilityLiveRegion", "polite").style({ gap: theme.space.xs }).children(
@@ -37,20 +33,13 @@ export const ErrorSummary = <M>(h: Native.H<M>, options: {
 	)
 }
 
-export const SaveBar = <M>(h: Native.H<M>, options: {
-	readonly state: "dirty" | "saving" | "saved" | "failed" | "clean"
-	readonly error?: string | undefined
-	readonly onDiscard: M
-	readonly onSave: M
-	readonly saveLabel?: string | undefined
-}) => {
-	if (options.state === "clean" || options.state === "saved") return null
+export const SaveBar = <M>(h: Native.H<M>, options: SaveOptions<M>) => {
+	const { visible, busy, failed, status } = saveActions(options)
+	if (!visible) return null
 	const theme = themeOf(h)
-	const busy = options.state === "saving"
-	const failed = options.state === "failed"
 	return h.view.style({ padding: theme.space.md, gap: theme.space.sm, backgroundColor: theme.color.panel }).children(
 		h.text.prop("accessibilityLiveRegion", "polite").style({ ...theme.type.control, color: failed ? theme.color.danger : theme.color.fg })
-			.children(options.error ?? t(h, busy ? "formLayout.saving" : "formLayout.unsavedChanges")),
+			.children(status(h)),
 		h.view.style({ flexDirection: "row", flexWrap: "wrap", justifyContent: "flex-end", gap: theme.space.sm }).children(
 			Button(h, { label: t(h, "formLayout.discard"), disabled: busy, onPress: options.onDiscard }),
 			Button(h, { label: failed ? t(h, "formLayout.tryAgain") : options.saveLabel ?? t(h, "formLayout.saveChanges"), tone: "primary",
@@ -59,6 +48,4 @@ export const SaveBar = <M>(h: Native.H<M>, options: {
 }
 
 /** The router owns the pending destination. Only continue after explicit consent. */
-export const LeaveDialog = <M>(h: Native.H<M>, options: { readonly open: boolean; readonly subject?: string | undefined; readonly onStay: M; readonly onLeave: M }) =>
-	ConfirmDialog(h, { open: options.open, title: t(h, "formLayout.discardUnsavedChanges"), description: options.subject ?? t(h, "formLayout.unsavedChanges"),
-		confirmLabel: t(h, "formLayout.discardAndLeave"), onCancel: options.onStay, onConfirm: options.onLeave })
+export const LeaveDialog = <M>(h: Native.H<M>, options: LeaveOptions<M>) => ConfirmDialog(h, leavePrompt(h, options))

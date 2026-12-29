@@ -27,7 +27,7 @@ it("recovers after an empty search and skips disabled results on desktop", () =>
 	expect(p.root.model()?.selected).toBe("b")
 })))
 
-const actions = { query: "release", onQuery: (q: string) => q, onPick: (value: string) => value }
+const actions = { query: "release", onQuery: (q: string) => q, onSelect: (value: string) => value }
 it("separates server filtering, local detail matches and read-only terminal inspection", () => {
 	const props = { label: "Ticket", items }
 	expect(searchItems(props, actions).rows.map((r) => r.activate?.())).toEqual(["b"])

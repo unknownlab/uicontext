@@ -121764,6 +121764,11 @@
           "target": "~/src/ui/uicontext/components/forms/Form.core.ts"
         },
         {
+          "path": "src/forms/FormLayout.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/forms/FormLayout.core.ts"
+        },
+        {
           "path": "src/forms/Wizard.core.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/forms/Wizard.core.ts"
@@ -126765,6 +126770,11 @@
           "path": "src/forms/Form.core.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/forms/Form.core.ts"
+        },
+        {
+          "path": "src/forms/FormLayout.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/forms/FormLayout.core.ts"
         },
         {
           "path": "src/forms/Wizard.core.ts",

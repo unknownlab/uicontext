@@ -10,7 +10,7 @@ const { t } = labels(searchLabels)
 export interface SearchActions<M> {
 	readonly query: string
 	readonly onQuery: (query: string) => M
-	readonly onPick: (value: string) => M
+	readonly onSelect: (value: string) => M
 	readonly disabled?: boolean | undefined
 }
 
@@ -20,7 +20,7 @@ export const searchItems = <M>(props: SearchListProps, actions: SearchActions<M>
 		disabled: !!actions.disabled, placeholder: props.placeholder, onChange: actions.onQuery }
 	const rows = shownOf(actions, props).map((item, i): Action<M> => ({ id: `result:${item.value}`, x: 0, y: i + 1,
 		label: (props.selected === item.value ? "✓ " : "") + [item.key, item.label, item.detail].filter(Boolean).join(" · "),
-		disabled: !!actions.disabled || !!item.disabled, activate: () => actions.onPick(item.value) }))
+		disabled: !!actions.disabled || !!item.disabled, activate: () => actions.onSelect(item.value) }))
 	return { field, rows, props, items: [field, ...rows] }
 }
 
