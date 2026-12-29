@@ -8,7 +8,7 @@ import { tone } from "./tone.ts"
 export const searchCommandsFor = <M>(h: LabelOwner, props: SearchProps, draft: string, send: (message: typeof SearchMessage.Type) => M) => {
 	const { commands, label, placeholder, status, answer } = searchCommands(h, props, draft)
 	const field: TextFieldOptions<M> = { id: "query", control: true, x: 0, y: 0, value: draft, label, placeholder,
-		onChange: (query) => send(SearchMessage.UpdatedQuery({ query })), activate: () => send(SearchMessage.SubmittedQuery({ query: draft })) }
+		onChange: (query) => send(SearchMessage.UpdatedQuery({ query })), onSubmit: send(SearchMessage.SubmittedQuery({ query: draft })) }
 	const rows = commands.map((command, i): Action<M> => ({ id: command.value, x: 0, y: i + 1,
 		label: (command.selected ? "✓ " : "") + [command.label, command.description].filter(Boolean).join(" · "), activate: () => send(command.message) }))
 	return { field, rows, status, answer, items: [field, ...rows] }
