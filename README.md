@@ -156,7 +156,7 @@ These preliminary ranges are cumulative engineering effort, not deadlines. Do no
 <details>
 <summary>131 user tasks, host constraints and test evidence</summary>
 
-Initial snapshot: `61e2a780c`, 966 registry items. The registry now has 1,101 items, including searchable choices, form navigation, feedback controls, keyboard overlays, application shells and ordered collections. The full catalog has 248 Native, 100 Desktop and 77 TUI views; the baseline above is historical. This is the first pass for [phases 01–04](#multiplatform-roadmap), not a release checklist. The 131 tasks include file controls from the Forms catalog; implementation of those belongs to phase 05.
+Initial snapshot: `61e2a780c`, 966 registry items. The registry now has 1,110 items, including searchable choices, form navigation, feedback controls, keyboard overlays, application shells and ordered collections. The full catalog has 249 Native, 104 Desktop and 81 TUI views; the baseline above is historical. This is the first pass for [phases 01–04](#multiplatform-roadmap), not a release checklist. The 131 tasks include file controls from the Forms catalog; implementation of those belongs to phase 05.
 
 ### Start with the form journey
 
@@ -252,13 +252,13 @@ These are selected passing cases, not a complete test index. Browser references 
 | `swatch-picker` | Choose a color | P | P | P | M | Separate preview from commit and name the current swatch. |
 | `chip` | Remove a filter | P | P | P | M | Name the remove action and move focus to a surviving chip. |
 | `tag-input` | Enter multiple tags | P | P N | P | P | Handle paste, duplicates, limits and IME delimiters. |
-| `phone-input` | Enter a phone number | P | P L | M | M | Preserve the draft during country changes and formatting on blur. |
-| `address-input` | Choose a suggested address | P | P | M | M | Reject stale results and preserve manual corrections. |
+| `phone-input` | Enter a phone number | P | P L | P | P | Preserve the draft during country changes and formatting on blur. |
+| `address-input` | Choose a suggested address | P | P | P | P | Reject stale results and preserve manual corrections. |
 | `number-input` | Type or step a number | P | P N | P | P | Keep partial decimals until commit; test localized separators and bounds. |
 | `input-group` | Use a field with an adjacent action | P | P | P | M | Keep prefix units readable and focus distinct from the embedded action. |
-| `code-input` | Correct a short code snippet | P | M | M | M | Expose line errors and avoid stealing indentation keys. |
-| `password-input` | Enter and reveal a secret | P | P L | P K | M | Keep selection on reveal and keep secrets out of logs and terminal scrollback. |
-| `one-time-code` | Paste a verification code | P | P N | M | M | Normalize separators and emit completion once after a full paste. |
+| `code-input` | Correct a short code snippet | P | P | P | P | Expose line errors and avoid stealing indentation keys. |
+| `password-input` | Enter and reveal a secret | P | P L | P K | P | Keep selection on reveal and keep secrets out of logs and terminal scrollback. |
+| `one-time-code` | Paste a verification code | P | P N | P | M | Normalize separators and emit completion once after a full paste. |
 | `avatar` | Recognize a person | P | P | P | M | Check failed-image initials and duplicate announcements. TUI can use initials. |
 | `avatar-group` | Inspect a group of people | P | P | P | M | Expose hidden members behind the overflow count. |
 | `person-label` | Identify a person in a row | P | P | P | M | Retain a disambiguating detail when the name truncates. |

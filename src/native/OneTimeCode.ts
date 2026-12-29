@@ -130,7 +130,7 @@ const CodeInput = Native.component({
 	},
 })
 
-export const OneTimeCode = <M>(h: Native.H<M>, options: OneTimeCodeOptions<M>) => {
+export const verificationSlots = (edge?: number) => <M>(h: Native.H<M>, options: OneTimeCodeOptions<M>) => {
 	const s = styles(themeOf(h))
 	const length = options.length ?? 6
 	const kind = options.kind ?? "numeric"
@@ -151,7 +151,7 @@ export const OneTimeCode = <M>(h: Native.H<M>, options: OneTimeCodeOptions<M>) =
 						group > 0 && index > 0 && index % group === 0 ? h.view.key(`dash-${index}`).style(s.dash) : null,
 						h.view
 							.key(String(index))
-							.style({ ...s.slot, ...(invalid ? s.invalid : !locked && index === code.length ? s.next : {}) })
+							.style({ ...s.slot, ...(edge === undefined ? {} : { width: edge, height: edge + 4 }), ...(invalid ? s.invalid : !locked && index === code.length ? s.next : {}) })
 							.children(index < code.length && h.text.style(s.char).children(options.mask === true ? "•" : code[index]!)),
 					]).flat(),
 				),
@@ -179,3 +179,5 @@ export const OneTimeCode = <M>(h: Native.H<M>, options: OneTimeCodeOptions<M>) =
 	)
 	return options.key === undefined ? field : field.key(options.key)
 }
+
+export const OneTimeCode = verificationSlots()

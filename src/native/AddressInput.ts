@@ -14,7 +14,7 @@ const { t } = labels(addressInputLabels)
 const option = (value: string, label: string, text = "") => ({ value, label, glyph: { _tag: "Text" as const, text } })
 
 /** Country-specific field order, lookup supplied by the app, and a preview of the postal label. */
-export const AddressInput = Native.component(AddressInputLogic).make({
+export const addressEditor = (picker: typeof Combobox, input: typeof TextField, button: typeof Button) => Native.component(AddressInputLogic).make({
 	view: (h, model) => {
 		const props = h.props
 		const a = props.value
@@ -29,13 +29,13 @@ export const AddressInput = Native.component(AddressInputLogic).make({
 			if (key === "line1") {
 				const matches = props.suggestions ?? []
 				return h.view.key(key).style({ gap: theme.space.xs }).children(
-					TextField(h, {
+					input(h, {
 						testID: `${id}-${key}`, value: a.line1, label: t(h, "addressInput.address"),
 						placeholder: a.country === "JP" ? t(h, "addressInput.blockAndBuilding") : t(h, "addressInput.streetAndNumber"),
 						onChange: (text) => Msg.ChangedLine1({ text }),
 					}),
 					props.looking ? h.text.prop("role", "status").prop("accessibilityLiveRegion", "polite").style({ ...theme.type.meta, color: theme.color.muted }).children("Looking up addresses…")
-						: matches.map(({ label, id }) => Button(h, { label, size: "sm", emphasis: "soft", onPress: Msg.PickedSuggestion({ id }) }).key(id)),
+						: matches.map(({ label, id }) => button(h, { label, size: "sm", emphasis: "soft", onPress: Msg.PickedSuggestion({ id }) }).key(id)),
 					!props.looking && props.suggestions !== undefined && !matches.length && a.line1.trim().length >= 3 &&
 						h.text.prop("accessibilityLiveRegion", "polite").style({ ...theme.type.meta, color: theme.color.muted }).children(t(h, "addressInput.noAddressesFoundKeep")),
 				)
@@ -44,7 +44,7 @@ export const AddressInput = Native.component(AddressInputLogic).make({
 			if (label === null) return null
 			if (key === "region" && format.regions) {
 				const empty = option("", t(h, "addressInput.chooseAText", { text: label.toLocaleLowerCase() }))
-				return Combobox(h, {
+				return picker(h, {
 					key: `${key}-${a.country}`,
 					props: { name: label, options: [empty, ...format.regions.map(([code, name]) => option(code, name))], selected: a.region, empty },
 					onEmit: { RequestedChange: ({ value }) => Msg.UpdatedField({ field: key, text: value }) },
@@ -52,7 +52,7 @@ export const AddressInput = Native.component(AddressInputLogic).make({
 			}
 			const postal = key === "postal"
 			const error = !model.left.includes(key) ? undefined : postal ? postalProblem(a) ?? undefined : key === "city" && !a.city.trim() ? `Enter a ${label.toLocaleLowerCase()}.` : undefined
-			return TextField(h, {
+			return input(h, {
 				key, label, testID: `${id}-${key}`, value: a[key], error, optional: key === "line2",
 				placeholder: postal ? format.example : undefined, autoCorrect: !postal,
 				autoCapitalize: postal ? format.upper ? "characters" : "none" : "words",
@@ -62,7 +62,7 @@ export const AddressInput = Native.component(AddressInputLogic).make({
 		}
 		return h.view.prop("testID", id).style({ gap: theme.space.md }).children(
 			h.text.style({ ...theme.type.section, color: theme.color.fg }).prop("role", "heading").children(props.label),
-			Combobox(h, {
+			picker(h, {
 				key: "country",
 				props: { name: "Country or region", selected: a.country, empty: option("", "Choose a country"), options: countries.map((code) => option(code, countryName(code, locale), flagOf(code))) },
 				onEmit: { RequestedChange: ({ value }) => Msg.PickedCountry({ country: value }) },
@@ -75,3 +75,5 @@ export const AddressInput = Native.component(AddressInputLogic).make({
 		)
 	},
 })
+
+export const AddressInput = addressEditor(Combobox, TextField, Button)

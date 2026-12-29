@@ -192,8 +192,8 @@ export const multiHost: Readonly<Record<string, MultiHostPiece>> = {
 	"spanish-labels": { title: "Spanish Labels", views: { native: ["src/locale/es.ts", "src/native/Locale.ts"] } },
 	"japanese-labels": { title: "Japanese Labels", views: { native: ["src/locale/ja.ts", "src/native/Locale.ts"] } },
 	"arabic-labels": { title: "Arabic Labels", views: { native: ["src/locale/ar.ts", "src/native/Locale.ts"] } },
-	"phone-input": { title: "Phone Input", core: "src/PhoneInput.core.ts", views: { native: ["src/native/PhoneInput.ts"] }, props: "PhoneInputProps" },
-	"address-input": { title: "Address Input", core: "src/AddressInput.core.ts", views: { native: ["src/native/AddressInput.ts"] }, props: "AddressInputProps" },
+	"phone-input": { title: "Phone Input", core: "src/PhoneInput.core.ts", views: { native: ["src/native/PhoneInput.ts"], desktop: ["src/native/desktop/PhoneInput.ts", "src/native/PhoneInput.ts"], tui: ["src/tui/PhoneInput.ts"] }, props: "PhoneInputProps" },
+	"address-input": { title: "Address Input", core: "src/AddressInput.core.ts", views: { native: ["src/native/AddressInput.ts"], desktop: ["src/native/desktop/AddressInput.ts", "src/native/AddressInput.ts"], tui: ["src/tui/AddressInput.ts"] }, props: "AddressInputProps" },
 	kbd: { title: "Kbd", core: "src/Kbd.core.ts", views: { native: ["src/native/Kbd.ts"], desktop: ["src/native/desktop/Kbd.ts", "src/native/Kbd.ts"], tui: ["src/tui/Kbd.ts"] } },
 	"key-hints": { title: "Key Hints", core: "src/KeyHints.core.ts", views: { native: ["src/native/KeyHints.ts"], desktop: ["src/native/desktop/KeyHints.ts", "src/native/KeyHints.ts"], tui: ["src/tui/KeyHints.ts"] } },
 	"transfer-list": { title: "Transfer List", core: "src/TransferList.core.ts", views: { native: ["src/native/TransferList.ts", "src/native/TransferPanels.ts"], desktop: ["src/native/desktop/TransferList.ts", "src/native/TransferPanels.ts"], tui: ["src/tui/TransferList.ts"] }, props: "TransferListProps" },
@@ -203,7 +203,7 @@ export const multiHost: Readonly<Record<string, MultiHostPiece>> = {
 		skips: { native: { name: "only a browser submits named form fields" } } },
 	"date-time-picker": { title: "Date and Time Picker", core: "src/DateTimePicker.core.ts", views: { native: ["src/native/DateTimePicker.ts"], desktop: ["src/native/desktop/DateTimePicker.ts"] }, props: "DateTimePickerProps" },
 	"repeating-fields": { title: "Repeating Fields", core: "src/forms/RepeatingFields.core.ts", views: { native: ["src/native/RepeatingFields.ts"], desktop: ["src/native/desktop/RepeatingFields.ts", "src/native/RepeatingFields.ts"], tui: ["src/tui/RepeatingFields.ts"] } },
-	"password-input": { title: "Password Input", views: { native: ["src/native/PasswordInput.ts"], desktop: ["src/native/desktop/PasswordInput.ts"] } },
+	"password-input": { title: "Password Input", views: { native: ["src/native/PasswordInput.ts"], desktop: ["src/native/desktop/PasswordInput.ts"], tui: ["src/tui/PasswordInput.ts"] } },
 	"swatch-picker": { title: "Swatch Picker", views: { native: ["src/native/SwatchPicker.ts"], desktop: ["src/native/desktop/SwatchPicker.ts"] } },
 	"date-divider": { title: "Date Divider", views: { native: ["src/native/DateDivider.ts"], desktop: ["src/native/desktop/DateDivider.ts", "src/native/DateDivider.ts"], tui: ["src/tui/DateDivider.ts"] } },
 	"empty-note": { title: "Empty Note", views: { native: ["src/native/EmptyNote.ts"], desktop: ["src/native/desktop/EmptyNote.ts"] } },
@@ -279,7 +279,8 @@ export const multiHost: Readonly<Record<string, MultiHostPiece>> = {
 	checkbox: { title: "Checkbox", views: { native: ["src/native/Checkbox.ts"], desktop: ["src/native/desktop/Checkbox.ts"], tui: ["src/tui/Checkbox.ts"] } },
 	"checkbox-group": { title: "Checkbox Group", views: { native: ["src/native/CheckboxGroup.ts"], desktop: ["src/native/desktop/CheckboxGroup.ts"], tui: ["src/tui/CheckboxGroup.ts"] } },
 	"number-input": { title: "Number Input", core: "src/NumberInput.core.ts", views: { native: ["src/native/NumberInput.ts"], desktop: ["src/native/desktop/NumberInput.ts", "src/native/NumberInput.ts"], tui: ["src/tui/NumberInput.ts"] } },
-	"one-time-code": { title: "One-Time Code", views: { native: ["src/native/OneTimeCode.ts"] } },
+	"one-time-code": { title: "One-Time Code", views: { native: ["src/native/OneTimeCode.ts"], desktop: ["src/native/desktop/OneTimeCode.ts", "src/native/OneTimeCode.ts"] } },
+	"code-input": { title: "Code Input", core: "src/CodeInput.core.ts", views: { native: ["src/native/CodeInput.ts"], desktop: ["src/native/desktop/CodeInput.ts", "src/native/CodeInput.ts"], tui: ["src/tui/CodeInput.ts"] } },
 	slider: { title: "Slider", core: "src/Slider.core.ts", views: { native: ["src/native/Slider.ts"], desktop: ["src/native/desktop/Slider.ts", "src/native/Slider.ts"], tui: ["src/tui/Slider.ts"] } },
 	"tag-input": {
 		title: "Tag Input",
@@ -949,7 +950,7 @@ export const blockNative: Readonly<Record<string, { readonly views: readonly str
 }
 
 /** Files native pieces draw with, installed with each that imports them: the theme, its generated values, the icons, the layout and reading direction, and the Intl polyfills an app entry loads first. */
-export const nativeShared = ["src/native/AuthFrame.ts", "src/native/desktop/Keys.ts", "src/native/desktop/Overlay.ts", "src/native/desktop/CommandKeys.ts", "src/native/desktop/Choices.ts", "src/native/desktop/MenuPanel.ts", "src/native/desktop/Reveal.ts", "src/native/desktop/Pointer.ts", "src/native/StablePanes.ts", "src/native/Theme.ts", "src/native/tokens.ts", "src/native/Icon.ts", "src/native/Layout.ts", "src/native/Direction.ts", "src/native/TileRow.ts", "src/native/AccessibilityState.ts", "src/native/FieldName.ts", "src/native/polyfills.ts", "src/native/TextLink.ts", "src/native/LargeTitle.ts", "src/native/BarActions.ts", "src/native/EdgeFade.ts", "src/native/Clipboard.ts", "src/native/canvas/Pdf.ts", "src/native/Video.ts", "src/native/Camera.ts"]
+export const nativeShared = ["src/native/desktop/ContactField.ts", "src/native/AuthFrame.ts", "src/native/desktop/Keys.ts", "src/native/desktop/Overlay.ts", "src/native/desktop/CommandKeys.ts", "src/native/desktop/Choices.ts", "src/native/desktop/MenuPanel.ts", "src/native/desktop/Reveal.ts", "src/native/desktop/Pointer.ts", "src/native/StablePanes.ts", "src/native/Theme.ts", "src/native/tokens.ts", "src/native/Icon.ts", "src/native/Layout.ts", "src/native/Direction.ts", "src/native/TileRow.ts", "src/native/AccessibilityState.ts", "src/native/FieldName.ts", "src/native/polyfills.ts", "src/native/TextLink.ts", "src/native/LargeTitle.ts", "src/native/BarActions.ts", "src/native/EdgeFade.ts", "src/native/Clipboard.ts", "src/native/canvas/Pdf.ts", "src/native/Video.ts", "src/native/Camera.ts"]
 
 /**
  * Pieces that only mean something in a browser, with why. Every other catalog piece gets a native

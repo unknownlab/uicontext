@@ -62,3 +62,43 @@ export const breakLine = (text: string, start: number, end: number): TextEdit | 
 	const at = start + 1 + kept.length
 	return kept === "" ? null : { from: start, to: end, text: `\n${kept}`, start: at, end: at }
 }
+
+export interface CodeProblem {
+	readonly line: number
+	readonly message: string
+	readonly tone: "error" | "warning"
+}
+export interface CodeOptions<M> {
+	readonly key?: string | undefined
+	readonly label?: string | undefined
+	readonly name?: string | undefined
+	readonly value: string
+	readonly onInput: (value: string) => M
+	readonly language?: string | undefined
+	readonly problems?: readonly CodeProblem[] | undefined
+	readonly indent?: string | undefined
+	readonly wrap?: boolean | undefined
+	readonly minRows?: number | undefined
+	readonly maxRows?: number | undefined
+	readonly placeholder?: string | undefined
+	readonly invalid?: boolean | undefined
+	readonly readOnly?: boolean | undefined
+	readonly disabled?: boolean | undefined
+}
+
+export const codeFrame = <M>(options: CodeOptions<M>) => {
+	const value = options.value.replace(/\r\n?/gu, "\n")
+	const problems = options.problems ?? []
+	const lines = value.split("\n")
+	const min = Math.max(1, options.minRows ?? 4)
+	const rows = Math.max(min, Math.min(options.maxRows ?? 20, lines.length))
+	return { value, lines, rows, problems, invalid: !!options.invalid || problems.some((p) => p.tone === "error"),
+		locked: !!options.disabled || !!options.readOnly, label: options.label ?? options.name ?? options.language ?? "Code" }
+}
+
+export const changeIndent = (value: string, from: number, to: number, unit: string, remove: boolean) => {
+	const start = Math.max(0, Math.min(from, to, value.length))
+	const end = Math.max(start, Math.min(Math.max(from, to), value.length))
+	const edit = (remove ? outdent : indent)(value, start, end, unit || "  ")
+	return edit && { value: value.slice(0, edit.from) + edit.text + value.slice(edit.to), start: edit.start, end: edit.end }
+}

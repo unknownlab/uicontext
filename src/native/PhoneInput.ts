@@ -12,7 +12,7 @@ const { t } = labels(phoneInputLabels)
 
 /** Search by country or dial code. Typing a prefix and picking a country use the same controlled
  * transition as the web field; a rejected edit must never become the displayed number. */
-export const PhoneInput = Native.component(PhoneInputLogic).make({
+export const phoneEditor = (picker: typeof Combobox, input: typeof TextField) => Native.component(PhoneInputLogic).make({
 	view: (h, model) => {
 		const props = h.props
 		const { country, text } = shownOf(props, model)
@@ -25,12 +25,12 @@ export const PhoneInput = Native.component(PhoneInputLogic).make({
 		}))
 		const name = t(h, "phoneInput.countryCallingCodeName", { name: countryName(country.code, locale), dial: country.dial })
 		return h.view.style({ gap: theme.space.xs }).children(
-			Combobox(h, {
+			picker(h, {
 				key: "country",
 				props: { name, options, selected: country.code, empty: { value: "", label: name, glyph: { _tag: "Text", text: "" } }, disabled: props.disabled },
 				onEmit: { RequestedChange: ({ value }) => PhoneInputMessage.PickedCountry({ code: value }) },
 			}),
-			TextField(h, {
+			input(h, {
 				label, testID: id, value: text, disabled: props.disabled, keyboard: "phone-pad", autoCorrect: false,
 				required: props.field?.["aria-required"] === "true",
 				error: props.field?.["aria-invalid"] === "true" ? `Check ${label.toLowerCase()}.` : undefined,
@@ -40,3 +40,5 @@ export const PhoneInput = Native.component(PhoneInputLogic).make({
 		)
 	},
 })
+
+export const PhoneInput = phoneEditor(Combobox, TextField)
