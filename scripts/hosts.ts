@@ -199,7 +199,7 @@ export const multiHost: Readonly<Record<string, MultiHostPiece>> = {
 	"transfer-list": { title: "Transfer List", core: "src/TransferList.core.ts", views: { native: ["src/native/TransferList.ts", "src/native/TransferPanels.ts"], desktop: ["src/native/desktop/TransferList.ts", "src/native/TransferPanels.ts"], tui: ["src/tui/TransferList.ts"] }, props: "TransferListProps" },
 	"multi-select": { title: "Multi-Select", core: "src/MultiSelect.core.ts", views: { native: ["src/native/MultiSelect.ts"], desktop: ["src/native/desktop/MultiSelect.ts"], tui: ["src/tui/MultiSelect.ts"] }, props: "MultiSelectProps",
 		skips: { native: { name: "only a browser submits named form fields" } } },
-	"time-zone-picker": { title: "Time Zone Picker", core: "src/TimeZonePicker.core.ts", views: { native: ["src/native/TimeZonePicker.ts"], desktop: ["src/native/desktop/TimeZonePicker.ts"] }, props: "TimeZonePickerProps",
+	"time-zone-picker": { title: "Time Zone Picker", core: "src/TimeZonePicker.core.ts", views: { native: ["src/native/TimeZonePicker.ts"], desktop: ["src/native/desktop/TimeZonePicker.ts"], tui: ["src/tui/TimeZonePicker.ts"] }, props: "TimeZonePickerProps",
 		skips: { native: { name: "only a browser submits named form fields" } } },
 	"date-time-picker": { title: "Date and Time Picker", core: "src/DateTimePicker.core.ts", views: { native: ["src/native/DateTimePicker.ts"], desktop: ["src/native/desktop/DateTimePicker.ts"] }, props: "DateTimePickerProps" },
 	"repeating-fields": { title: "Repeating Fields", views: { native: ["src/native/RepeatingFields.ts"] } },
@@ -365,7 +365,7 @@ export const multiHost: Readonly<Record<string, MultiHostPiece>> = {
 	combobox: {
 		title: "Combobox",
 		core: "src/Picker.core.ts",
-		views: { native: ["src/native/Picker.ts"], desktop: ["src/native/desktop/Picker.ts"] },
+		views: { native: ["src/native/Picker.ts"], desktop: ["src/native/desktop/Picker.ts"], tui: ["src/tui/Combobox.ts"] },
 		props: "ComboboxProps",
 		skips: {
 			native: {
@@ -676,7 +676,7 @@ export const multiHost: Readonly<Record<string, MultiHostPiece>> = {
 	"search-list": {
 		title: "Search List",
 		core: "src/SearchList.core.ts",
-		views: { native: ["src/native/SearchList.ts"] },
+		views: { native: ["src/native/SearchList.ts"], desktop: ["src/native/desktop/SearchList.ts"], tui: ["src/tui/SearchList.ts"] },
 		props: "SearchListProps",
 		skips: { native: { agentId: "agents reach the browser's list; a phone has no WebMCP, and a relay over NativeHttpClient needs a server the kit doesn't ship" } },
 	},

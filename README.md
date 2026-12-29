@@ -156,7 +156,7 @@ These preliminary ranges are cumulative engineering effort, not deadlines. Do no
 <details>
 <summary>131 user tasks, host constraints and test evidence</summary>
 
-Initial snapshot: `61e2a780c`, 966 registry items. With `form-tui`, grouped choices, feedback controls, Transfer List and key hints, the registry has 990 items. The full catalog now has 237 Native, 53 Desktop and 42 TUI views; the baseline above is historical. This is the first pass for [phases 01–04](#multiplatform-roadmap), not a release checklist. The 131 tasks include file controls from the Forms catalog; implementation of those belongs to phase 05.
+Initial snapshot: `61e2a780c`, 966 registry items. With `form-tui`, grouped choices, feedback controls, Transfer List, key hints and searchable choices, the registry has 994 items. The full catalog now has 237 Native, 54 Desktop and 45 TUI views; the baseline above is historical. This is the first pass for [phases 01–04](#multiplatform-roadmap), not a release checklist. The 131 tasks include file controls from the Forms catalog; implementation of those belongs to phase 05.
 
 ### Start with the form journey
 
@@ -281,7 +281,7 @@ These are selected passing cases, not a complete test index. Browser references 
 | `separator` | Distinguish sections | P | P | M | P T | Avoid extra focus stops and check narrow cell rendering. |
 | `date-divider` | Find a day boundary | P | P | M | P T | Check local midnight and reading order across time zones. |
 | `autocomplete` | Accept or ignore a suggestion | P | P | P K | V T | Do not replace free text on highlight or accept stale matches. |
-| `search-list` | Filter and choose in place | P | P | M | M | Keep the current result visible and recover from zero matches. |
+| `search-list` | Filter and choose in place | P | P | P | P | Keep the current result visible and recover from zero matches. |
 
 ### 03 Forms
 
@@ -298,7 +298,7 @@ These are selected passing cases, not a complete test index. Browser references 
 | `date-range-picker` | Apply a period | V D | P N | P R | M | Check reversed endpoints and cancel a partially chosen range. |
 | `time-picker` | Enter an exact time | V D | P N | P K | P T | Respect bounds without rounding valid off-grid minutes. |
 | `date-time-picker` | Combine day and time | P | P | P R | M | Preserve half-filled drafts and distinguish DST gaps from repeated times. |
-| `time-zone-picker` | Find a time zone | P | P L | P K | M | Identify regions with equal offsets and retain the selected zone after filtering. |
+| `time-zone-picker` | Find a time zone | P | P L | P K | P | Identify regions with equal offsets and retain the selected zone after filtering. |
 | `dropzone` | Add files | P | M | M | M | Provide a keyboard or picker alternative; do not assume drop events. |
 | `upload-queue` | Retry or cancel transfers | P | P | M | M | Recheck stale actions against owner state; permission and live transport remain untested. |
 | `file-browser` | Find and move files | P | P | P | M | Check stale destinations. Native and Desktop have Move, not browser drag and drop. |
@@ -319,7 +319,7 @@ These are selected passing cases, not a complete test index. Browser references 
 | `toast` | Notice and undo a change | P | P | M | M | Check announcement order, expiry and access to Undo without pointer hover. |
 | `popover` | Open contextual controls | P | P | P O | M | Reposition on resize and return focus after outside press or Escape. |
 | `hover-card` | Preview linked information | P | M | P | M | Offer explicit open on touch and keyboard; hover alone is insufficient. |
-| `combobox` | Choose a filtered value | P | P | P K | M | Separate query from committed selection on Escape or refusal. |
+| `combobox` | Choose a filtered value | P | P | P K | P | Separate query from committed selection on Escape or refusal. |
 | `multi-select` | Choose several matches | P | P L | P K | V T | Recover from a limit error without dropping previous edits. |
 | `transfer-list` | Move choices between lists | P S | P S | P S | P S | Check focus reveal on long lists and software keyboard dismissal. |
 | `tree-select` | Choose a nested value | P | M | M | M | Restore expanded ancestors after filtering and distinguish expansion from selection. |
