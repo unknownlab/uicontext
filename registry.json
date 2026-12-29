@@ -158162,6 +158162,471 @@
       ]
     },
     {
+      "name": "saas-dashboard-desktop",
+      "type": "registry:item",
+      "title": "SaaS dashboard on desktop",
+      "description": "Review revenue, search and sort accounts, add notes, manage notices and confirm billing changes.",
+      "dependencies": [
+        "@effect/ui-native@4.2.2",
+        "@formatjs/intl-getcanonicallocales@4.0.0",
+        "@formatjs/intl-listformat@9.1.3",
+        "@formatjs/intl-locale@5.5.3",
+        "@formatjs/intl-pluralrules@7.2.1",
+        "@formatjs/intl-relativetimeformat@13.0.6",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/Members.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/Members.core.ts"
+        },
+        {
+          "path": "src/blocks/WorkspaceRows.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/blocks/WorkspaceRows.ts"
+        },
+        {
+          "path": "src/dates/DateMath.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/dates/DateMath.ts"
+        },
+        {
+          "path": "src/direction/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/direction/key.ts"
+        },
+        {
+          "path": "src/domain/Actor.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Actor.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/domain/Outcome.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Outcome.ts"
+        },
+        {
+          "path": "src/domain/Saas.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Saas.ts"
+        },
+        {
+          "path": "src/domain/Time.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Time.ts"
+        },
+        {
+          "path": "src/layout/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/layout/key.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/formControls.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/formControls.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/native/AccessibilityState.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/AccessibilityState.ts"
+        },
+        {
+          "path": "src/native/BarActions.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/BarActions.ts"
+        },
+        {
+          "path": "src/native/Button.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Button.ts"
+        },
+        {
+          "path": "src/native/Direction.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Direction.ts"
+        },
+        {
+          "path": "src/native/FieldName.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
+        },
+        {
+          "path": "src/native/Layout.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Layout.ts"
+        },
+        {
+          "path": "src/native/TextField.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/TextField.ts"
+        },
+        {
+          "path": "src/native/Theme.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Theme.ts"
+        },
+        {
+          "path": "src/native/WorkspaceRows.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/WorkspaceRows.ts"
+        },
+        {
+          "path": "src/native/desktop/Button.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/Button.ts"
+        },
+        {
+          "path": "src/native/desktop/TextField.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/TextField.ts"
+        },
+        {
+          "path": "src/native/desktop/WorkspaceRows.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/WorkspaceRows.ts"
+        },
+        {
+          "path": "src/native/polyfills.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/polyfills.ts"
+        },
+        {
+          "path": "src/native/tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/tokens.ts"
+        },
+        {
+          "path": "src/templates/saas-dashboard/components/format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/templates/saas-dashboard/components/format.ts"
+        },
+        {
+          "path": "src/templates/saas-dashboard/desktop/App.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/templates/saas-dashboard/desktop/App.ts"
+        },
+        {
+          "path": "src/templates/saas-dashboard/desktop/main.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/templates/saas-dashboard/desktop/main.ts"
+        },
+        {
+          "path": "src/templates/saas-dashboard/domain/Dashboard.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/templates/saas-dashboard/domain/Dashboard.ts"
+        },
+        {
+          "path": "src/templates/saas-dashboard/keyboard/Console.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/templates/saas-dashboard/keyboard/Console.ts"
+        },
+        {
+          "path": "src/templates/saas-dashboard/queries/GetCustomer.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/templates/saas-dashboard/queries/GetCustomer.ts"
+        },
+        {
+          "path": "src/templates/saas-dashboard/queries/GetOverview.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/templates/saas-dashboard/queries/GetOverview.ts"
+        },
+        {
+          "path": "src/templates/saas-dashboard/queries/GetSettings.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/templates/saas-dashboard/queries/GetSettings.ts"
+        },
+        {
+          "path": "src/templates/saas-dashboard/queries/ListCustomers.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/templates/saas-dashboard/queries/ListCustomers.ts"
+        },
+        {
+          "path": "src/templates/saas-dashboard/queries/ListNotices.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/templates/saas-dashboard/queries/ListNotices.ts"
+        },
+        {
+          "path": "src/templates/saas-dashboard/routes.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/templates/saas-dashboard/routes.ts"
+        },
+        {
+          "path": "src/templates/saas-dashboard/services/Dashboard.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/templates/saas-dashboard/services/Dashboard.ts"
+        },
+        {
+          "path": "src/templates/saas-dashboard/services/seed.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/templates/saas-dashboard/services/seed.ts"
+        },
+        {
+          "path": "src/templates/saas-dashboard/writes.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/templates/saas-dashboard/writes.ts"
+        },
+        {
+          "path": "src/templates/shared/Reload.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/templates/shared/Reload.ts"
+        },
+        {
+          "path": "src/templates/shared/clock.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/templates/shared/clock.ts"
+        },
+        {
+          "path": "src/templates/shared/sample.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/templates/shared/sample.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
+        },
+        {
+          "path": "src/variants.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/variants.ts"
+        }
+      ]
+    },
+    {
+      "name": "saas-dashboard-tui",
+      "type": "registry:item",
+      "title": "SaaS dashboard in the terminal",
+      "description": "Use arrows and Enter to inspect accounts and failed payments, write notes and change notification settings. Escape leaves a field; q quits.",
+      "dependencies": [
+        "@effect/ui-opentui@4.2.2",
+        "@opentui/core@0.9.12",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/Members.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/Members.core.ts"
+        },
+        {
+          "path": "src/blocks/WorkspaceRows.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/blocks/WorkspaceRows.ts"
+        },
+        {
+          "path": "src/dates/DateMath.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/dates/DateMath.ts"
+        },
+        {
+          "path": "src/domain/Actor.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Actor.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/domain/Outcome.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Outcome.ts"
+        },
+        {
+          "path": "src/domain/Saas.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Saas.ts"
+        },
+        {
+          "path": "src/domain/Time.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Time.ts"
+        },
+        {
+          "path": "src/layout/Focus.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/layout/Focus.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/templates/saas-dashboard/components/format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/templates/saas-dashboard/components/format.ts"
+        },
+        {
+          "path": "src/templates/saas-dashboard/domain/Dashboard.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/templates/saas-dashboard/domain/Dashboard.ts"
+        },
+        {
+          "path": "src/templates/saas-dashboard/keyboard/Console.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/templates/saas-dashboard/keyboard/Console.ts"
+        },
+        {
+          "path": "src/templates/saas-dashboard/queries/GetCustomer.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/templates/saas-dashboard/queries/GetCustomer.ts"
+        },
+        {
+          "path": "src/templates/saas-dashboard/queries/GetOverview.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/templates/saas-dashboard/queries/GetOverview.ts"
+        },
+        {
+          "path": "src/templates/saas-dashboard/queries/GetSettings.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/templates/saas-dashboard/queries/GetSettings.ts"
+        },
+        {
+          "path": "src/templates/saas-dashboard/queries/ListCustomers.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/templates/saas-dashboard/queries/ListCustomers.ts"
+        },
+        {
+          "path": "src/templates/saas-dashboard/queries/ListNotices.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/templates/saas-dashboard/queries/ListNotices.ts"
+        },
+        {
+          "path": "src/templates/saas-dashboard/routes.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/templates/saas-dashboard/routes.ts"
+        },
+        {
+          "path": "src/templates/saas-dashboard/services/Dashboard.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/templates/saas-dashboard/services/Dashboard.ts"
+        },
+        {
+          "path": "src/templates/saas-dashboard/services/seed.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/templates/saas-dashboard/services/seed.ts"
+        },
+        {
+          "path": "src/templates/saas-dashboard/tui/App.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/templates/saas-dashboard/tui/App.ts"
+        },
+        {
+          "path": "src/templates/saas-dashboard/tui/main.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/templates/saas-dashboard/tui/main.ts"
+        },
+        {
+          "path": "src/templates/saas-dashboard/writes.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/templates/saas-dashboard/writes.ts"
+        },
+        {
+          "path": "src/templates/shared/Reload.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/templates/shared/Reload.ts"
+        },
+        {
+          "path": "src/templates/shared/clock.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/templates/shared/clock.ts"
+        },
+        {
+          "path": "src/templates/shared/sample.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/templates/shared/sample.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
+        },
+        {
+          "path": "src/tui/Actions.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Actions.ts"
+        },
+        {
+          "path": "src/tui/Contact.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Contact.ts"
+        },
+        {
+          "path": "src/tui/Measure.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Measure.ts"
+        },
+        {
+          "path": "src/tui/TextField.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/TextField.ts"
+        },
+        {
+          "path": "src/tui/WorkspaceRows.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/WorkspaceRows.ts"
+        },
+        {
+          "path": "src/tui/tone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/tone.ts"
+        }
+      ]
+    },
+    {
       "name": "saas-dashboard-native",
       "type": "registry:item",
       "title": "SaaS dashboard for Effect UI Native",

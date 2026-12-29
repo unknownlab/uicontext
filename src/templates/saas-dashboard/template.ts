@@ -7,6 +7,10 @@ export const template = {
 	description: "Run a SaaS business from one screen. See revenue at a glance, and open any customer in a side panel or a tab.",
 	dir: "saas-dashboard",
 	entry: "DashboardTemplate",
+	keyboard: {
+		desktop: "Review revenue, search and sort accounts, add notes, manage notices and confirm billing changes.",
+		tui: "Use arrows and Enter to inspect accounts and failed payments, write notes and change notification settings. Escape leaves a field; q quits.",
+	},
 	screens: [
 		{ path: "/", title: "Overview", description: "Revenue, accounts, churn and retention with their trend, revenue by day, three accounts worth a look, failed payments to retry, and the largest accounts." },
 		{ path: "/customers", title: "Customers", description: "Every account in a grid: search, sort and filter; one opens in the side panel or in a tab." },
