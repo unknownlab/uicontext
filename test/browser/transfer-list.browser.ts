@@ -1,5 +1,9 @@
 import { afterEach, expect, it } from "vitest"
 import { userEvent } from "vitest/browser"
+import { Schema } from "effect"
+import { UiSchema } from "effect/ui"
+import { Html } from "effect/ui/html"
+import { TransferList } from "../../src/TransferList.ts"
 import { RolePermissions } from "../../www/src/examples/transfer-list/demo.ts"
 import { ReportColumns } from "../../www/src/examples/transfer-list/columns.ts"
 import { mount, until } from "./harness.ts"
@@ -45,6 +49,40 @@ it("ticks with the pointer and moves across, then moves back by keyboard", async
 	await until(() => names(m.root, "role-available-list").length === 2, "two match")
 	await userEvent.click(m.root.querySelector("button[aria-label='Move all to Granted to Editors']")!)
 	await until(() => text().includes("Editors can do 4 of 12"), "only the matches moved")
+})
+
+it("rechecks locks on Enter and retains focus and ticks until the owner accepts", async () => {
+	const Msg = UiSchema.TaggedEnum({ Lock: {}, Request: { chosen: Schema.Array(Schema.String) } })
+	const Owner = Html.component({ name: "Permissions", message: Msg, model: Schema.Struct({ locked: Schema.Boolean, requests: Schema.Int, chosen: Schema.Array(Schema.String) }) }).make({
+		init: () => ({ locked: false, requests: 0, chosen: [] }),
+		update: {
+			Lock: ($) => $.evolve({ locked: true }),
+			Request: ($, { chosen }) => $.evolve({ requests: $.model.requests + 1, chosen: $.model.requests ? chosen : [] }),
+		},
+		view: (h, m) => h.div.children(
+			h.button.on("click", Msg.Lock()).children("Lock"), h.span.children(`Requests: ${m.requests}`),
+			TransferList(h, { props: { items: [{ id: "a", label: "Read", disabled: m.locked }, { id: "b", label: "Edit" }, { id: "c", label: "Publish" }], chosen: m.chosen },
+				onEmit: { RequestedChange: Msg.Request } }),
+		),
+	})
+	const m = mount(Owner, {})
+	mounted.push(m)
+	const options = () => [...m.root.querySelectorAll<HTMLElement>("#transfer-available-list [role=option]")]
+	await until(() => options().length === 3, "permissions")
+	await userEvent.click(options()[0]!)
+	await userEvent.click(options()[1]!)
+	await userEvent.click(m.root.querySelector("button")!)
+	await until(() => options()[0]?.getAttribute("aria-disabled") === "true", "lock changed")
+	expect(options()[0]?.getAttribute("aria-selected")).toBe("false")
+	options()[1]?.focus()
+	await userEvent.keyboard("{Enter}")
+	await until(() => m.root.textContent?.includes("Requests: 1") === true, "refusal")
+	expect(document.activeElement).toBe(options()[1])
+	expect(options()[1]?.getAttribute("aria-selected")).toBe("true")
+	expect(m.root.querySelector("[role=status]")?.textContent).toBe("")
+	await userEvent.keyboard("{Enter}")
+	await until(() => document.activeElement?.textContent === "Publish", "next surviving choice")
+	expect(names(m.root, "transfer-chosen-list")).toEqual(["Edit"])
 })
 
 it("double-click moves one, and an item that can't move stays", async () => {

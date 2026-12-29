@@ -156,7 +156,7 @@ These preliminary ranges are cumulative engineering effort, not deadlines. Do no
 <details>
 <summary>131 user tasks, host constraints and test evidence</summary>
 
-Initial snapshot: `61e2a780c`, 966 registry items. With `form-tui`, grouped choices and feedback controls, the registry has 978 items. The full catalog now has 234 Native, 50 Desktop and 39 TUI views; the baseline above is historical. This is the first pass for [phases 01–04](#multiplatform-roadmap), not a release checklist. The 131 tasks include file controls from the Forms catalog; implementation of those belongs to phase 05.
+Initial snapshot: `61e2a780c`, 966 registry items. With `form-tui`, grouped choices, feedback controls and Transfer List, the registry has 982 items. The full catalog now has 235 Native, 51 Desktop and 40 TUI views; the baseline above is historical. This is the first pass for [phases 01–04](#multiplatform-roadmap), not a release checklist. The 131 tasks include file controls from the Forms catalog; implementation of those belongs to phase 05.
 
 ### Start with the form journey
 
@@ -171,7 +171,7 @@ Start with focus and labels (01), then busy and disabled actions and scroll reve
 
 ### Reading the tables
 
-**Task key** is the exact Web registry name. Append `-native`, `-desktop` or `-tui` for N, D or T when a view exists. W means Web. A core is not a view. Counts of named views are 131 / 95 / 48 / 32. The last column is an outstanding check or known constraint, not a list of reproduced defects.
+**Task key** is the exact Web registry name. Append `-native`, `-desktop` or `-tui` for N, D or T when a view exists. W means Web. A core is not a view. Counts of named views are 131 / 96 / 49 / 33. The last column is an outstanding check or known constraint, not a list of reproduced defects.
 
 - **P** partial: named source, but the task lacks full interaction evidence here. Without a reference the only evidence credited is the `registry.json` source listing, not a passing test.
 - **M** missing: no matching installable view or established substitute. The task itself is the gap. This does not rule out application-specific compositions.
@@ -185,6 +185,7 @@ Constraints apply to every row: Web needs DOM focus and keyboard/pointer checks;
 
 These are selected passing cases, not a complete test index. Browser references are under `test/browser/` (`.browser.ts`); host references under `test/hosts/` (`.test.ts`). The focused run passed 19 browser cases and 561 tests including host, registry, API, MCP, locale and import checks.
 
+- **R** `transfer-list`: Chromium checks Enter after a lock change, refusal and focus recovery. Native and Desktop TestHost retain hidden ticks through refusal. `transfer-terminal.ts` filters by description, resizes and moves the visible selection on OpenTUI.
 - **F** `forms`: validation focus, stale checks, repeating rows, unsaved changes and wizard restoration.
 - **C** `choice-picker-focus` and `dialog-menu-escape`: return to the opener and nested Escape order.
 - **D** `date-pickers`: localized segmented input, RTL calendar, range selection and typed time.
@@ -319,7 +320,7 @@ These are selected passing cases, not a complete test index. Browser references 
 | `hover-card` | Preview linked information | P | M | P | M | Offer explicit open on touch and keyboard; hover alone is insufficient. |
 | `combobox` | Choose a filtered value | P | P | P K | M | Separate query from committed selection on Escape or refusal. |
 | `multi-select` | Choose several matches | P | P L | P K | V T | Recover from a limit error without dropping previous edits. |
-| `transfer-list` | Move choices between lists | P | M | M | M | Reject locked rows and keep focus on a surviving choice. |
+| `transfer-list` | Move choices between lists | P R | P R | P R | P R | Check focus reveal on long lists and software keyboard dismissal. |
 | `tree-select` | Choose a nested value | P | M | M | M | Restore expanded ancestors after filtering and distinguish expansion from selection. |
 | `command-menu` | Search and run a command | P | P | P | P | Route keys only to the active palette and restore editor focus on dismissal. |
 | `menubar` | Navigate command groups | P | M | P | M | Check direction and submenu return; Desktop is not an OS menu. |

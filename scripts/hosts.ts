@@ -194,6 +194,7 @@ export const multiHost: Readonly<Record<string, MultiHostPiece>> = {
 	"arabic-labels": { title: "Arabic Labels", views: { native: ["src/locale/ar.ts", "src/native/Locale.ts"] } },
 	"phone-input": { title: "Phone Input", core: "src/PhoneInput.core.ts", views: { native: ["src/native/PhoneInput.ts"] }, props: "PhoneInputProps" },
 	"address-input": { title: "Address Input", core: "src/AddressInput.core.ts", views: { native: ["src/native/AddressInput.ts"] }, props: "AddressInputProps" },
+	"transfer-list": { title: "Transfer List", core: "src/TransferList.core.ts", views: { native: ["src/native/TransferList.ts", "src/native/TransferPanels.ts"], desktop: ["src/native/desktop/TransferList.ts"], tui: ["src/tui/TransferList.ts"] }, props: "TransferListProps" },
 	"multi-select": { title: "Multi-Select", core: "src/MultiSelect.core.ts", views: { native: ["src/native/MultiSelect.ts"], desktop: ["src/native/desktop/MultiSelect.ts"], tui: ["src/tui/MultiSelect.ts"] }, props: "MultiSelectProps",
 		skips: { native: { name: "only a browser submits named form fields" } } },
 	"time-zone-picker": { title: "Time Zone Picker", core: "src/TimeZonePicker.core.ts", views: { native: ["src/native/TimeZonePicker.ts"], desktop: ["src/native/desktop/TimeZonePicker.ts"] }, props: "TimeZonePickerProps",

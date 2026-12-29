@@ -76,6 +76,10 @@ describe("native parity", () => {
 			// a prop counts as used when the view reads it, or hands the props to a core helper that does
 			const used = (key: string) => new RegExp(`props\\.${key}\\b`, "u").test(source)
 			const helpers: Readonly<Record<string, RegExp>> = {
+				items: /\btransferPanel\(props,/u,
+				chosen: /\btransferPanel\(props,/u,
+				titles: /\btransferLabels\(h, props,/u,
+				locale: /\btransferLabels\(h, props,/u,
 				tools: /\bcan(?:Read|Done)\(props\)/u,
 				records: /\b(?:shownRecords\(|(?:layoutOf|rowsOf)\(props\b)/u,
 				links: /\bshownLinks\(props\b/u,
