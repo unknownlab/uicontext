@@ -185,7 +185,8 @@ Constraints apply to every row: Web needs DOM focus and keyboard/pointer checks;
 
 These are selected passing cases, not a complete test index. Browser references are under `test/browser/` (`.browser.ts`); host references under `test/hosts/` (`.test.ts`). The focused run passed 19 browser cases and 561 tests including host, registry, API, MCP, locale and import checks.
 
-- **R** `transfer-list`: Chromium checks Enter after a lock change, refusal and focus recovery. Native and Desktop TestHost retain hidden ticks through refusal. `transfer-terminal.ts` filters by description, resizes and moves the visible selection on OpenTUI.
+- **H** `key-hints`: Native and Desktop TestHost check spoken chord names and alternatives. `choice-terminal.ts` checks displayed modifier names and direction hints across a resize. These controls do not register shortcuts.
+- **S** `transfer-list`: Chromium checks Enter after a lock change, refusal and focus recovery. Native and Desktop TestHost retain hidden ticks through refusal. `transfer-terminal.ts` filters by description, resizes and moves the visible selection on OpenTUI.
 - **F** `forms`: validation focus, stale checks, repeating rows, unsaved changes and wizard restoration.
 - **C** `choice-picker-focus` and `dialog-menu-escape`: return to the opener and nested Escape order.
 - **D** `date-pickers`: localized segmented input, RTL calendar, range selection and typed time.
@@ -195,7 +196,7 @@ These are selected passing cases, not a complete test index. Browser references 
 - **K** `desktop-fields`: filtered choices, exact minutes and secret visibility. **R** `date-entry`: calendar cancellation, range and repeated wall time; terminal date rules only.
 - **O** `desktop-overlays`: popover dismissal. **B** `desktop-navigation`: panel bounds, scroll offsets, tree focus, tab and sidebar rules.
 - **G** `desktop-controls`: pointer targets, rating changes, bookmark action names and banner actions on TestHost. `coverage-batch4` in Chromium also checks that All cannot exceed the checkbox limit.
-- **T** `catalog-terminal` runs `catalog-terminal.ts`, `form-terminal.ts` and `choice-terminal.ts` on OpenTUI. Includes frame assertions as well as action tests; P with T may only mean the output was inspected.
+- **T** `catalog-terminal` runs `catalog-terminal.ts`, `form-terminal.ts`, `transfer-terminal.ts` and `choice-terminal.ts` on OpenTUI. Includes frame assertions as well as action tests; P with T may only mean the output was inspected.
 
 ### 01 Foundations
 
@@ -241,9 +242,9 @@ These are selected passing cases, not a complete test index. Browser references 
 | `switch` | Enable a preference | P | P | P | P T | Keep the name stable and roll back rejected changes. |
 | `radio-group` | Pick exactly one option | P | P N | P | P T | Skip disabled rows and expose the group name and current choice. |
 | `segmented-control` | Switch between modes | P | P N | P | P T | Keep long labels and counts distinct at narrow widths. |
-| `kbd` | Read a key combination | P | P | P | P | The caller supplies the modifier convention. Check spoken keys with a tablet keyboard. |
+| `kbd` | Read a key combination | P | P H | P H | P H | The caller supplies the modifier convention. Check spoken keys with a tablet keyboard. |
 | `page-keys` | Invoke a page shortcut | P | M | M | M | Scope chords to the active pane; do not steal editor or modal keys. |
-| `key-hints` | Discover active shortcuts | P | P | P | P | Display only. The owner tracks supported actions and sets `touch` for an external keyboard on Native. |
+| `key-hints` | Discover active shortcuts | P | P H | P H | P H | Display only. The owner tracks supported actions and sets `touch` for an external keyboard on Native. |
 | `badge` | Read a compact label | P | P | M | P T | Preserve text under truncation and low contrast. |
 | `sla-badge` | Spot a deadline breach | P | P | M | M | Check expiry boundaries, time zone and non-color urgency. |
 | `count-badge` | Read a total | P | P | M | M | Announce exact counts even when the visible value is capped. |
@@ -320,7 +321,7 @@ These are selected passing cases, not a complete test index. Browser references 
 | `hover-card` | Preview linked information | P | M | P | M | Offer explicit open on touch and keyboard; hover alone is insufficient. |
 | `combobox` | Choose a filtered value | P | P | P K | M | Separate query from committed selection on Escape or refusal. |
 | `multi-select` | Choose several matches | P | P L | P K | V T | Recover from a limit error without dropping previous edits. |
-| `transfer-list` | Move choices between lists | P R | P R | P R | P R | Check focus reveal on long lists and software keyboard dismissal. |
+| `transfer-list` | Move choices between lists | P S | P S | P S | P S | Check focus reveal on long lists and software keyboard dismissal. |
 | `tree-select` | Choose a nested value | P | M | M | M | Restore expanded ancestors after filtering and distinguish expansion from selection. |
 | `command-menu` | Search and run a command | P | P | P | P | Route keys only to the active palette and restore editor focus on dismissal. |
 | `menubar` | Navigate command groups | P | M | P | M | Check direction and submenu return; Desktop is not an OS menu. |
