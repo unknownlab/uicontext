@@ -2,7 +2,7 @@ import { Mount, UiSchema } from "effect/ui"
 import { Html } from "effect/ui/html"
 import * as stylex from "@stylexjs/stylex"
 import { Schema } from "effect"
-import { acceptAttribute, checkFiles, describeAccept, UploadAccept, UploadRefusal } from "../domain/Upload.ts"
+import { acceptAttribute, describeAccept, UploadRefusal } from "../domain/Upload.ts"
 import { sx } from "../Sx.ts"
 import { tint } from "../tints.stylex.ts"
 import { color, corner, elevation, font, leading, motion, space, stroke, weight } from "../tokens.stylex.ts"
@@ -47,26 +47,8 @@ const DropzoneModel = /* @__PURE__ */ Schema.Struct({
 })
 type DropzoneModel = typeof DropzoneModel.Type
 
-export const DropzoneProps = /* @__PURE__ */ Schema.Struct({
-	/** what the files are for, as a name for the zone: "Upload receipts" */
-	label: Schema.String,
-	/** the line in the zone; "Drop files here or choose them" by default */
-	prompt: Schema.optional(Schema.String),
-	/** the rules files must pass */
-	accept: Schema.optional(UploadAccept),
-	/** take several files at once; true unless `accept.maxFiles` is 1 */
-	multiple: Schema.optional(Schema.Boolean),
-	/** how many files are already added, for `accept.maxFiles` */
-	count: Schema.optional(Schema.Number),
-	/** take drops and pastes anywhere on the page, and cover it while files are dragged over */
-	page: Schema.optional(Schema.Boolean),
-	/** why files can't be added now ("Uploads are off for guests"); takes nothing while set */
-	disabledReason: Schema.optional(Schema.NullOr(Schema.String)),
-	/** `sm` is a one-line strip for tight spaces: a ticket's reply box, a table's empty state */
-	size: Schema.optional(Schema.Literals(["md", "sm"])),
-	locale: Schema.optional(Schema.String),
-})
-export type DropzoneProps = typeof DropzoneProps.Type
+import { DropzoneProps, checkDropzone } from "./Dropzone.core.ts"
+export { DropzoneProps } from "./Dropzone.core.ts"
 
 const styles = stylex.create({
 	root: { display: "grid", gap: space.md, minWidth: 0, containerType: "inline-size", inlineSize: "100%" },
@@ -201,11 +183,7 @@ const styles = stylex.create({
 const picked = ($: { readonly model: DropzoneModel; readonly props: DropzoneProps }, files: ReadonlyArray<File>) => {
 	const { props } = $
 	if (props.disabledReason != null) return null
-	const single = props.multiple === false || props.accept?.maxFiles === 1
-	// one file at a time: the first one counts, and the rest are left out without a scolding
-	const given = single && props.accept?.maxFiles === undefined ? files.slice(0, 1) : files
-	const locale = localeOf($, props.locale)
-	return checkFiles(given, props.accept, props.count ?? 0, locale, uploadWords($, locale))
+	return checkDropzone($, props, files, localeOf($, props.locale))
 }
 
 const fromReceived = (received: Received): DropzoneMessage =>

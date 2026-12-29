@@ -156,7 +156,7 @@ These preliminary ranges are cumulative engineering effort, not deadlines. Do no
 <details>
 <summary>131 user tasks, host constraints and test evidence</summary>
 
-Initial snapshot: `61e2a780c`, 966 registry items. The registry now has 1,140 items, including searchable choices, form navigation, feedback controls, keyboard overlays, application shells and ordered collections. The full catalog has 255 Native, 114 Desktop and 88 TUI views; the baseline above is historical. This is the first pass for [phases 01–04](#multiplatform-roadmap), not a release checklist. The 131 tasks include file controls from the Forms catalog; implementation of those belongs to phase 05.
+Initial snapshot: `61e2a780c`, 966 registry items. The registry now has 1,149 items, including searchable choices, form navigation, feedback controls, keyboard overlays, application shells and ordered collections. The full catalog has 256 Native, 117 Desktop and 91 TUI views; the baseline above is historical. This is the first pass for [phases 01–04](#multiplatform-roadmap), not a release checklist. The 131 tasks include file controls from the Forms catalog; implementation of those belongs to phase 05.
 
 ### Start with the form journey
 
@@ -299,13 +299,13 @@ These are selected passing cases, not a complete test index. Browser references 
 | `time-picker` | Enter an exact time | V D | P N | P K | P T | Respect bounds without rounding valid off-grid minutes. |
 | `date-time-picker` | Combine day and time | P | P | P R | P | Preserve half-filled drafts and distinguish DST gaps from repeated times. |
 | `time-zone-picker` | Find a time zone | P | P L | P K | P | Identify regions with equal offsets and retain the selected zone after filtering. |
-| `dropzone` | Add files | P | M | M | M | Provide a keyboard or picker alternative; do not assume drop events. |
-| `upload-queue` | Retry or cancel transfers | P | P | M | M | Recheck stale actions against owner state; permission and live transport remain untested. |
-| `file-browser` | Find and move files | P | P | P | M | Check stale destinations. Native and Desktop have Move, not browser drag and drop. |
+| `dropzone` | Add files | P | M | P | M | Provide a keyboard or picker alternative; do not assume drop events. |
+| `upload-queue` | Retry or cancel transfers | P | P | P | P | Recheck stale actions against owner state; permission and live transport remain untested. |
+| `file-browser` | Find and move files | P | P | P | P | Check stale destinations. Native and Desktop have Move, not browser drag and drop. |
 | `image-crop` | Frame an image | P | M | M | M | Offer non-drag adjustment and verify orientation on export. |
 | `avatar-upload` | Replace a profile image | P | M | M | M | Retain the previous image after permission denial or upload failure. |
 | `csv-import` | Preview and import rows | P | M | M | M | Report malformed rows and cancel before owner writes. |
-| `file-field` | Attach a file to a form | P | M | M | M | Preserve the prior value on picker cancel. Native picker services are not a field. |
+| `file-field` | Attach a file to a form | P | P | P | P | Preserve the prior value on picker cancel. The owner supplies handles to `checkFileField`; only accepted picks replace the value. |
 | `signature-pad` | Draw a signature | P | M | M | X | Check clear and undo; terminal text confirmation is not handwriting. |
 
 ### 04 Overlays

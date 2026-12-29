@@ -678,9 +678,11 @@ export const multiHost: Readonly<Record<string, MultiHostPiece>> = {
 		props: "SuggestedEditsProps",
 		skips: { native: { can: "the core's canReview(props) reads it" } },
 	},
-	"upload-queue": { title: "Upload Queue", core: "src/upload/UploadQueue.core.ts", props: "UploadQueueProps", views: { native: ["src/native/UploadQueue.ts"] } },
+	"upload-queue": { title: "Upload Queue", core: "src/upload/UploadQueue.core.ts", props: "UploadQueueProps", views: { native: ["src/native/UploadQueue.ts"], desktop: ["src/native/desktop/UploadQueue.ts", "src/native/UploadQueue.ts"], tui: ["src/tui/UploadQueue.ts"] } },
+	dropzone: { title: "Dropzone", core: "src/upload/Dropzone.core.ts", views: { desktop: ["src/native/desktop/Dropzone.ts"] } },
+	"file-field": { title: "File Field", core: "src/upload/FileField.core.ts", props: "FileFieldProps", views: { native: ["src/native/FileField.ts"], desktop: ["src/native/desktop/FileField.ts", "src/native/FileField.ts"], tui: ["src/tui/FileField.ts"] } },
 	"file-browser": { title: "File Browser", core: "src/FileBrowser.core.ts", props: "FileBrowserProps",
-		views: { native: ["src/native/FileBrowser.ts", "src/native/FileBrowserView.ts"], desktop: ["src/native/desktop/FileBrowser.ts"] } },
+		views: { native: ["src/native/FileBrowser.ts", "src/native/FileBrowserView.ts"], desktop: ["src/native/desktop/FileBrowser.ts"], tui: ["src/tui/FileBrowser.ts"] } },
 	"tree-select": { title: "Tree Select", core: "src/TreeSelect.core.ts", views: { native: ["src/native/TreeSelect.ts"], desktop: ["src/native/desktop/TreeSelect.ts"], tui: ["src/tui/TreeSelect.ts"] }, props: "TreeSelectProps" },
 	"tree-view": { title: "Tree View", core: "src/TreeView.core.ts", views: { native: ["src/native/TreeView.ts"], desktop: ["src/native/desktop/TreeView.ts"], tui: ["src/tui/TreeView.ts"] }, props: "TreeViewProps" },
 	"search-list": {

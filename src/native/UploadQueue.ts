@@ -17,7 +17,7 @@ const { t } = labels(uploadQueueLabels)
 
 /** Pass transfer snapshots, not file contents. The owner maps each id to its picked URI and
  * updates loaded, rate, paused and outcome from its transport, including after cancellation. */
-export const UploadQueue = /* @__PURE__ */ Native.component(UploadQueueLogic).make({
+export const transferQueue = (button: typeof Button, progress: typeof Progress) => Native.component(UploadQueueLogic).make({
 	view: (h) => {
 		const theme = themeOf(h)
 		const files = h.props.files
@@ -29,17 +29,17 @@ export const UploadQueue = /* @__PURE__ */ Native.component(UploadQueueLogic).ma
 		return h.view.prop("role", "list").prop("accessibilityLabel", label).style({ gap: theme.space.md, alignSelf: "stretch" }).children(
 			!h.props.hideSummary && files.length > 0 && h.view.key("summary").style({ gap: theme.space.sm }).children(
 				h.text.style(text).children(totals.summary, totals.failed > 0 && t(h, "uploadQueue.formatnumberFailed", { formatNumber: formatNumber(totals.failed, locale) })),
-				totals.working && Progress(h, { label, hideLabel: true, showValue: false, value: totals.fraction, max: 1 }),
+				totals.working && progress(h, { label, hideLabel: true, showValue: false, value: totals.fraction, max: 1 }),
 				(totals.failed > 1 || totals.done > 0) && h.view.style(row).children(
-					totals.failed > 1 && Button(h, { label: t(h, "uploadQueue.retryAll"), onPress: Msg.ClickedRetryFailed() }),
-					totals.done > 0 && Button(h, { label: t(h, "uploadQueue.clearFinished"), emphasis: "ghost", onPress: Msg.ClickedClearDone() }),
+					totals.failed > 1 && button(h, { label: t(h, "uploadQueue.retryAll"), onPress: Msg.ClickedRetryFailed() }),
+					totals.done > 0 && button(h, { label: t(h, "uploadQueue.clearFinished"), emphasis: "ghost", onPress: Msg.ClickedClearDone() }),
 				),
 			),
 			files.map((item) => {
 				const { id, name } = item
 				const status = uploadStatus(item)
 				const actions = actionsFor(item, h.props.pausable === true)
-				const action = (key: keyof typeof actions, onPress: Msg) => actions[key] && Button(h, {
+				const action = (key: keyof typeof actions, onPress: Msg) => actions[key] && button(h, {
 					label: t(h, `uploadQueue.${key}`), accessibilityLabel: t(h, `uploadQueue.${key}Name`, { name }),
 					emphasis: key === "cancel" || key === "remove" ? "ghost" : "outline", onPress,
 				}).key(key)
@@ -49,7 +49,7 @@ export const UploadQueue = /* @__PURE__ */ Native.component(UploadQueueLogic).ma
 					h.text.prop("accessibilityLiveRegion", status === "failed" ? "polite" : "none")
 						.style({ ...theme.type.meta, color: status === "failed" ? theme.color.danger : theme.color.muted })
 						.children(status === "done" && `${t(h, "uploadQueue.uploaded")} · `, uploadMeta(h, item, locale)),
-					(status === "uploading" || status === "paused") && Progress(h, { label: name, hideLabel: true, value: item.size <= 0 && status === "uploading" ? null : uploadFraction(item), max: 1 }),
+					(status === "uploading" || status === "paused") && progress(h, { label: name, hideLabel: true, value: item.size <= 0 && status === "uploading" ? null : uploadFraction(item), max: 1 }),
 					h.view.style(row).children(action("retry", Msg.ClickedRetry({ id })), action("pause", Msg.ClickedPause({ id })),
 						action("resume", Msg.ClickedResume({ id })), action("cancel", Msg.ClickedCancel({ id })), action("remove", Msg.ClickedRemove({ id }))),
 				)
@@ -57,3 +57,5 @@ export const UploadQueue = /* @__PURE__ */ Native.component(UploadQueueLogic).ma
 		)
 	},
 })
+
+export const UploadQueue = transferQueue(Button, Progress)

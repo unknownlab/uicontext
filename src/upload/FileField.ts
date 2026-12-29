@@ -2,7 +2,7 @@ import { Mount, UiSchema } from "effect/ui"
 import { Html } from "effect/ui/html"
 import * as stylex from "@stylexjs/stylex"
 import { Schema } from "effect"
-import { acceptAttribute, checkFiles, describeAccept, formatBytes, uploadFraction, UploadAccept, UploadItem, UploadRefusal, uploadStatus } from "../domain/Upload.ts"
+import { acceptAttribute, describeAccept, formatBytes, uploadFraction, type UploadItem, UploadRefusal, uploadStatus } from "../domain/Upload.ts"
 import { FileName } from "../FileList.ts"
 import { KeepFocus } from "../KeepFocus.ts"
 import { sx } from "../Sx.ts"
@@ -42,27 +42,8 @@ export const FileFieldEvents = /* @__PURE__ */ UiSchema.TaggedEnum({
 	RequestedRetry: { id: Schema.String },
 })
 
-export const FileFieldProps = /* @__PURE__ */ Schema.Struct({
-	/** the control's name, when no Form Field's label names it */
-	label: Schema.optional(Schema.String),
-	/** the attributes a Form Field hands its control: id, description and error wiring */
-	field: Schema.optional(Schema.Struct({
-		id: Schema.String,
-		"aria-describedby": Schema.UndefinedOr(Schema.String),
-		"aria-invalid": Schema.UndefinedOr(Schema.Literal("true")),
-		"aria-labelledby": Schema.optional(Schema.UndefinedOr(Schema.String)),
-	})),
-	/** the chosen files, with their upload's progress and Outcome when they upload at once */
-	value: Schema.Array(UploadItem),
-	accept: Schema.optional(UploadAccept),
-	/** take several files; one by default */
-	multiple: Schema.optional(Schema.Boolean),
-	/** the text in the empty field; the accepted types and size by default */
-	placeholder: Schema.optional(Schema.String),
-	disabled: Schema.optional(Schema.Boolean),
-	locale: Schema.optional(Schema.String),
-})
-export type FileFieldProps = typeof FileFieldProps.Type
+import { FileFieldProps, checkFileField } from "./FileField.core.ts"
+export { FileFieldProps } from "./FileField.core.ts"
 
 const FileFieldModel = /* @__PURE__ */ Schema.Struct({ over: Schema.Boolean, refused: Schema.Array(UploadRefusal) })
 
@@ -219,9 +200,7 @@ export const FileField = /* @__PURE__ */ Html.component({
 	update: {
 		ReceivedFiles: ($, { files }) => {
 			if ($.props.disabled === true || files.length === 0) return $.evolve({ over: false })
-			const multiple = $.props.multiple === true
-			const locale = localeOf($, $.props.locale)
-			const { accepted, refused } = checkFiles(multiple ? files : files.slice(0, 1), $.props.accept, multiple ? $.props.value.length : 0, locale, uploadWords($, locale))
+			const { accepted, refused } = checkFileField($, $.props, files, localeOf($, $.props.locale))
 			const step = $.evolve({ over: false, refused })
 			const picked = accepted.length > 0 ? step.emit(FileFieldEvents.RequestedPick({ files: accepted })) : step
 			return refused.length > 0 ? picked.emit(FileFieldEvents.Refused({ refused })) : picked
