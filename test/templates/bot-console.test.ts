@@ -26,6 +26,7 @@ import { auditToCsv, filterAudit } from "../../src/Audit.ts"
 import { PolicyPage } from "../../src/templates/bot-console/pages/policy/PolicyPage.ts"
 import { createRefusal, policyChangeOf, policyItems } from "../../src/templates/bot-console/policy.ts"
 import { ConnectionsPage } from "../../src/templates/bot-console/pages/connections/ConnectionsPage.ts"
+import { HtmlServer } from "effect/ui/html"
 import { ssr, textOf } from "../kit-harness.ts"
 import { ChannelsPanelNoDeps } from "../../src/templates/bot-console/components/ChannelsPanel.ts"
 import { seed as botSeed } from "../../src/templates/bot-console/services/seed.ts"
@@ -885,7 +886,9 @@ describe("bots: budgets", () => {
 
 	it("draws the budgets on the usage page", () =>
 		Effect.runPromise(Effect.gen(function* () {
-			const page = textOf(yield* Effect.promise(() => ssr(BudgetsPanel, { bots: [{ id: "wren", name: "Wren" }] })))
+			// Exercise the real query and the default SSR budget without the demo's artificial network sleep.
+			const result = yield* HtmlServer.renderToHtml(BudgetsPanel, { bots: [{ id: "wren", name: "Wren" }] }).pipe(Effect.provideService(SampleLatency, 0))
+			const page = textOf(result.html)
 			expect(page).toContain("Monthly budgets")
 			expect(page).toContain("Near the limit")
 		})))
@@ -1019,7 +1022,8 @@ describe("bots: activity", () => {
 
 	it("draws the policy in the browser", () =>
 		Effect.runPromise(Effect.gen(function* () {
-			const page = textOf(yield* Effect.promise(() => ssr(PolicyPage, { sidebarId: "sidebar" })))
+			const result = yield* HtmlServer.renderToHtml(PolicyPage, { sidebarId: "sidebar" }).pipe(Effect.provideService(SampleLatency, 0))
+			const page = textOf(result.html)
 			expect(page).toContain("Members may create bots")
 			expect(page).toContain("Who may share a bot with the team")
 		})))

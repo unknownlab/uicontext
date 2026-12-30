@@ -16,14 +16,19 @@ const index = buildIndex()
 const registry = { items: buildItems() }
 const names = new Set(index.pieces.map((piece) => piece.name))
 
-/** What a source file exports by name: declarations, and names re-exported in braces. */
+// Use one source snapshot for declarations, re-exports, examples and styling. Keep only the names.
+const namesByFile = new Map<string, { declared: string[]; exported: Set<string> }>()
 const exportsOf = (file: string): Set<string> => {
+	const cached = namesByFile.get(file)
+	if (cached) return cached.exported
 	const source = readFileSync(file, "utf8")
 	const declared = [...source.matchAll(/^export (?:declare )?(?:const|let|function|interface|type|class|enum) (\w+)/gmu)].map((m) => m[1]!)
 	const listed = [...source.matchAll(/^export (?:type )?\{([^}]*)\}/gmu)].flatMap((m) => m[1]!.split(",").map((part) => part.trim().split(/\s+as\s+/u).at(-1)!.replace(/^type\s+/u, "")))
 	// `export * from "./X.core.ts"` passes on everything the core exports
 	const passed = [...source.matchAll(/^export \* from "(\.\/[^"]+)"/gmu)].flatMap((m) => [...exportsOf(join(dirname(file), m[1]!))])
-	return new Set([...declared, ...listed, ...passed].filter((name) => name !== ""))
+	const exported = new Set([...declared, ...listed, ...passed].filter((name) => name !== ""))
+	namesByFile.set(file, { exported, declared: [...source.matchAll(/^(?:export )?(?:const|interface|type) (\w+)/gmu)].map((m) => m[1]!) })
+	return exported
 }
 /** Where an example's import lives in this repository. */
 const sourceOf = (path: string) => path.replace(/^(?:\.\/ui\/uicontext\/components|src\/ui\/uicontext\/components)\//u, "src/")
@@ -123,7 +128,7 @@ describe("the MCP index", () => {
 		// may be the private shape of a prop, described but not imported.
 		const sources = [...new Set(registry.items.flatMap((i) => i.files.map((f) => f.path)))].filter((path) => path.endsWith(".ts"))
 		const exported = new Set(sources.flatMap((path) => [...exportsOf(path)]))
-		const declared = new Set(sources.flatMap((path) => [...readFileSync(path, "utf8").matchAll(/^(?:export )?(?:const|interface|type) (\w+)/gmu)].map((m) => m[1]!)))
+		const declared = new Set(sources.flatMap((path) => namesByFile.get(path)!.declared))
 		for (const piece of index.pieces) {
 			for (const part of piece.api) {
 				if (!(part.kind === "type" ? declared : exported).has(part.name)) stale.push(`${piece.name}: ${part.name} isn't in the source`)
