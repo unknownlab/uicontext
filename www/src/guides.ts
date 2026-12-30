@@ -1,6 +1,7 @@
 // The words of the Introduction, Installation and Updating pages, as data: the pages render it, and
 // their Markdown twins print it, so the two can't drift apart.
 import { agents } from "./agentsGuide.ts"
+import { downloads } from "./downloads.ts"
 import { itemGuidePages } from "./pages.ts"
 import { testing } from "./testingGuide.ts"
 
@@ -700,7 +701,7 @@ export const canvasModel: Guide = {
 	],
 }
 
-export const guides: ReadonlyArray<Guide> = [intro, installation, updating, agents, testing, appGuide, localization, canvasModel]
+export const guides: ReadonlyArray<Guide> = [intro, downloads, installation, updating, agents, testing, appGuide, localization, canvasModel]
 
 /** A guide's table of contents: each section's id and title. */
 export const guideLinks = (guide: Guide) => guide.sections.map(({ id, title }) => [id, title] as const)

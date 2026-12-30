@@ -15,6 +15,7 @@ import {
 } from "./Docs.ts"
 import { AgentSetup, agentSetupLinks, Installation, installationLinks, Intro, introLinks, ItemGuide, itemGuideLinks, Testing, testingLinks, Updating, updatingLinks } from "./Installation.ts"
 import { guides } from "./guides.ts"
+import { downloads } from "./downloads.ts"
 import { Icon } from "./icons.ts"
 import { pageKeys } from "./landing/keys.ts"
 import { absolute, itemGuidePages, ogImage, pageAt, repository, siteDescription, siteName, siteUrl, twinPath } from "./pages.ts"
@@ -309,6 +310,7 @@ const ThemePage = Component.lazy("ThemePage", () => import("./ThemePages.ts").th
 
 export const SiteRoute = Route.union({
 	Home: Route.make("/"),
+	Downloads: Route.make("/downloads"),
 	Docs: Route.make("/docs"),
 	Installation: Route.make("/docs/installation"),
 	Updating: Route.make("/docs/updating"),
@@ -578,6 +580,7 @@ const SiteNoDeps = Html.component({
 		const content = (): View.Content<typeof Message.Type> => {
 			switch (route._tag) {
 				case "Home": return Landing(h, { fallback })
+				case "Downloads": return DocsLayout(h, current, [ItemGuide(h, downloads)], itemGuideLinks(downloads))
 				case "Docs": return DocsLayout(h, "/docs", [Intro(h)], introLinks)
 				case "Installation": return DocsLayout(h, current, [Installation(h)], installationLinks)
 				case "Updating": return DocsLayout(h, current, [Updating(h)], updatingLinks)
@@ -629,7 +632,7 @@ const SiteNoDeps = Html.component({
 				),
 			)
 		}
-		const docsActive = route._tag === "Docs" || route._tag === "Installation" || route._tag === "Updating" || route._tag === "AiInterfaces" || route._tag === "Agents" || route._tag === "Quality"
+		const docsActive = route._tag === "Downloads" || route._tag === "Docs" || route._tag === "Installation" || route._tag === "Updating" || route._tag === "AiInterfaces" || route._tag === "Agents" || route._tag === "Quality"
 		const componentsActive = route._tag === "Components" || route._tag === "Component"
 		const blocksActive = route._tag === "Blocks" || route._tag === "Block" || route._tag === "BlockPreview" || route._tag === "BlockPreviewFixture" || route._tag === "BlockPreviewAt"
 		const themesActive = route._tag === "Themes" || route._tag === "ThemeEditor" || route._tag === "Theme"

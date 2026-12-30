@@ -1,0 +1,5 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": { "incremental": false, "tsBuildInfoFile": null },
+  "include": ["tui.ts", "desktop/main.ts", "android/main.ts", "shared/*.ts"]
+}

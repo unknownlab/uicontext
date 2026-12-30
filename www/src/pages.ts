@@ -7,6 +7,8 @@ import { nativeOnly } from "../../scripts/hosts.ts"
 import { starters } from "../../scripts/starters.ts"
 import { themeNames, themeValues } from "../../src/themeValues.ts"
 
+import { downloads } from "./downloads.ts"
+
 export const siteUrl = "https://uicontext.com"
 export const siteName = "UiContext"
 export const repository = "https://github.com/checkfu/uicontext"
@@ -141,6 +143,8 @@ export const pageAt = (path: string): Page => {
 	switch (segments.join("/")) {
 		case "":
 			return { title: homeTitle, description: siteDescription, path: "/", crumbs: [], kind: "home", index: true }
+		case "downloads":
+			return { title: downloads.title, description: downloads.description, path: downloads.path, crumbs: [{ name: downloads.title, path: downloads.path }], kind: "doc", index: true }
 		case "docs":
 			return {
 				title: "Introduction",
@@ -267,6 +271,7 @@ export const pageAt = (path: string): Page => {
 /** Every page the site serves, for prerendering. */
 export const allPaths: ReadonlyArray<string> = [
 	"/",
+	"/downloads",
 	"/docs",
 	"/docs/installation",
 	"/docs/updating",

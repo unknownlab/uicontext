@@ -84,6 +84,7 @@ const PieceNotes = Component.lazy("PieceNotes", () => import("./PieceNotes.ts").
 const startPages = [
 	{ href: "/docs", label: "Introduction" },
 	{ href: "/docs/installation", label: "Installation" },
+	{ href: "/downloads", label: "Downloads" },
 	{ href: nativeHref, label: "Effect UI Native" },
 	{ href: "/docs/app", label: "Start an app" },
 	{ href: "/docs/localization", label: "Localization" },

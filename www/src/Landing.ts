@@ -720,6 +720,7 @@ export const Landing = Html.component({
 					h.p.attrs(sx(cards.sub)).children(
 						"The model, messages and update live in one core file. The web view draws it in the DOM, responsive from phone to desktop; the native view draws it with native views in Expo or any React Native app.",
 					),
+					h.a.attrs({ href: "/downloads", ...sx(pill.root) }).children("Showcase downloads", Icon(h, "arrow", 15)),
 				),
 				h.div.attrs(sx(core.code)).children(CodeLines(h, { lines: coreLines, lang: "ts", numbers: false, label: "One core with a web and a native view" })),
 			),
