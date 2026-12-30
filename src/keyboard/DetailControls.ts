@@ -4,11 +4,11 @@ import { Schema } from "effect"
 import { Edit, editorOf, formatValue, invalidValue, prunePending, readValue, sameValue, shownEdit, TITLE } from "../domain/RecordQuery.ts"
 import { editProperty, editorPane, openField, propertyState, scoped, type PaneRow, PropertyIntent, type PropertyPane, PropertyState, scopeFields, type Unscoped } from "./PropertyControls.ts"
 
-export const DetailState = Schema.Struct({ ...PropertyState.fields, namespace: Schema.String, pending: Schema.Array(Edit), last: Schema.NullOr(Edit) })
+export const DetailState = /* @__PURE__ */ Schema.Struct({ ...PropertyState.fields, namespace: Schema.String, pending: Schema.Array(Edit), last: Schema.NullOr(Edit) })
 export type DetailState = typeof DetailState.Type
 /** Use a unique namespace per mount; keep a separate state per record. */
 export const detailState = (item: string, namespace: string): DetailState => ({ ...propertyState(item), namespace, pending: [], last: null })
-export const DetailIntent = Schema.Union([
+export const DetailIntent = /* @__PURE__ */ Schema.Union([
 	PropertyIntent,
 	Schema.Struct({ ...scopeFields, type: Schema.Literal("action"), id: Schema.String }),
 	Schema.Struct({ ...scopeFields, type: Schema.Literal("visit"), id: Schema.String }),

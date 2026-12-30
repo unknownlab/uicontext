@@ -6,14 +6,14 @@ import { type Property, PropertyKind, Value } from "../domain/Record.ts"
 import { editorOf, inputText, invalidValue, parseInput, picksMany, sameValue, TITLE } from "../domain/RecordQuery.ts"
 import { foundItems, NONE, pickerItems, pickerName, pickerOf, pickerValue, PropertyPickersEvents, type PropertyPickersProps } from "../PropertyPickers.core.ts"
 
-const PropertyDraft = Schema.Struct({ key: Schema.String, kind: PropertyKind, before: Value, text: Schema.String, month: Schema.NullOr(Schema.String), session: Schema.Int })
+const PropertyDraft = /* @__PURE__ */ Schema.Struct({ key: Schema.String, kind: PropertyKind, before: Value, text: Schema.String, month: Schema.NullOr(Schema.String), session: Schema.Int })
 export type PropertyDraft = typeof PropertyDraft.Type
 /** Stable record or form ID. Replace the state when switching owners. */
-export const PropertyState = Schema.Struct({ owner: Schema.String, serial: Schema.Int, draft: Schema.NullOr(PropertyDraft) })
+export const PropertyState = /* @__PURE__ */ Schema.Struct({ owner: Schema.String, serial: Schema.Int, draft: Schema.NullOr(PropertyDraft) })
 export type PropertyState = typeof PropertyState.Type
 export const propertyState = (owner: string): PropertyState => ({ owner, serial: 0, draft: null })
 export const scopeFields = { owner: Schema.String, serial: Schema.Int }
-export const PropertyIntent = Schema.Union([
+export const PropertyIntent = /* @__PURE__ */ Schema.Union([
 	Schema.Struct({ ...scopeFields, type: Schema.Literal("open"), key: Schema.String, kind: PropertyKind, before: Value }),
 	Schema.Struct({ ...scopeFields, type: Schema.Literals(["cancel", "save"]) }),
 	Schema.Struct({ ...scopeFields, type: Schema.Literal("type"), text: Schema.String }),
