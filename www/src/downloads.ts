@@ -1,4 +1,5 @@
 import type { Guide, GuideBlock } from "./guides.ts"
+import { downloadsMeta, showcaseReleases as releases } from "./pages.ts"
 
 export const targets = [
 	["android", "Android", "native-android-universal.apk", "Universal APK for Android phones and tablets."],
@@ -27,12 +28,10 @@ export interface Release {
 
 // Only populate after downloading and hashing the published files. Remove revoked entries here.
 const reviewed: Release | undefined = undefined
-const releases = "https://github.com/unknownlab/uicontext/releases"
 export function downloadsPage(release?: Release): Guide {
 	const valid = release?.schema === 1 && /^\d+\.\d+\.\d+$/u.test(release.version) && /^[a-f0-9]{40}$/u.test(release.source)
 	return {
-		path: "/downloads", title: "Downloads",
-		description: "Explore UiContext components offline with Showcase. Choose a native app or a keyboard-driven terminal gallery. Only verified public builds are linked here.",
+		...downloadsMeta,
 		trail: [{ label: "Downloads" }],
 		sections: targets.map(([id, title, suffix, requirements]) => {
 			const blocks: GuideBlock[] = [{ words: requirements }]

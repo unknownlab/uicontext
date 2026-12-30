@@ -71,6 +71,44 @@ npx wrangler@4.169.1 pages deploy www/dist --project-name uicontext --branch mai
 
 MIT licensed.
 
+## UiContext Showcase · internal builds
+
+`showcase/shared/catalog.ts` lists the offline demos, not every registry item. Controls includes Switch and Checkbox; Actions includes Button. Search by category, name or fixture text. Back returns to the filtered list; Reset restores the initial value. Picker, form, list and record detail demos are not included yet.
+
+Use Node 24.21, Bun 1.4.2 and Python 3.11+. From the checkout root run `bun install --frozen-lockfile`, `bun x tsc -p showcase --noEmit` and `bun x vitest run test/showcase.test.ts`. Android and desktop have separate lockfiles. Refresh both with `bun install --ignore-scripts` in each directory after an Effect version change.
+
+### Terminal
+
+`python3 showcase/package.py` builds and checks a ZIP in `showcase/dist/` on macOS arm64, Linux x64 glibc or Windows x64. OpenTUI 0.9.12 includes a native library for each. The script reopens the archive, checks CRCs and runs `python3 showcase/smoke.py /absolute/path/to/unpacked/uicontext-showcase` on Unix. On Windows it checks the embedded DLL, not runtime loading. Run `./uicontext-showcase.exe` in Windows Terminal without Bun. A `--windows-probe` cross-build requires isolated win32-x64 dependencies and is not a release build.
+
+Use arrows and Enter to open each demo. Space activates, `r` resets, Escape returns. Resize to 32 columns and back. `/` starts search, Enter applies, Escape clears. Try `zzz`, then `digest`. `t` changes the background, `q` quits outside search. Check cursor and shell restoration.
+
+### macOS desktop
+
+Supply absolute paths to an audited arm64 Fabric host (`GPUI`), matching `JSI` and `HERMES` dylibs and `HERMESC` compiler. The host must load `Contents/Resources/index.bundle`, resolve `@executable_path/../Frameworks` and support smoke and test-driver modes. The JS packages alone do not supply this executable.
+
+```sh
+(cd showcase/desktop && bun install --ignore-scripts --frozen-lockfile)
+bash showcase/desktop/bundle.sh && bash showcase/desktop/mac.sh
+RN_GPUI_TEST_HEADED=1 bash showcase/desktop/smoke.sh
+```
+
+The DMG in `showcase/desktop/dist/` is ad hoc sealed, not Developer ID signed or notarized. The smoke mounts, copies out, ejects, checks the first frame from the embedded resource without a driver, then tests typing, empty results, theme, resize, clicks, reset and back. Without the headed flag the interaction phase is offscreen. Verify focus traversal and Finder launch separately. Do not disable OS security protections.
+
+React Native 0.87.1, GPUI core 0.87.0-alpha.6 (Fabric, prebuilt dependencies 0.0.16), Hermes package 0.87.0-alpha.2 and testing 0.87.0-alpha.4. The current development host is not a pinned redistributable runtime. Windows and Linux x64 have upstream dependency entries, not verified executables. Obtain matching host builds and runtime dependencies on native runners, verify graphics backends, package the EXE plus DLLs or AppImage and exercise on clean systems before enabling those jobs. Do not ship test-driver binaries.
+
+### Android
+
+`bash showcase/android/build.sh` requires JDK 17, `ANDROID_HOME`, SDK 37, build-tools 37.0.0, NDK 27.1.12297006 and CMake. It uses Expo 58.1.5 / React Native 0.88.2 and the locked Expo template in a scratch directory. The release variant embeds Hermes bytecode; no Metro server or Internet permission. Verify ZIP integrity, assets and four ABIs. The internal package `io.unknownlab.uicontext.showcase.internal` targets API 36, minimum 24. Output in `showcase/android/dist/` is unsigned and cannot be installed.
+
+For an authorized test-signed APK, run `apksigner verify --verbose --print-certs "$APK"`, compare the expected fingerprint, then `adb install -r "$APK"` on a disposable emulator. Disconnect networking and stop Metro. Run `adb shell am start -W -n io.unknownlab.uicontext.showcase.internal/.MainActivity`. Check search, TalkBack labels, touch, theme, reset, hardware Back and all controls. Force-stop and relaunch offline. Public upgrades require a separate stable application ID, increasing version codes and an owner-controlled release key with an encrypted offline backup and tested recovery.
+
+### Distribution gates
+
+`.github/workflows/showcase.yml` is manual, read-only and internal only. `python3 showcase/report.py <artifact>` writes `SHA256SUMS`, `manifest.json` and `NOTES.md` beside one internal build. A dirty source, untested target or missing asset URL blocks publication. Before any authorized release require protected `showcase-vX.Y.Z` tags on trusted source, separate signing and protected publishing jobs, verified archives, exact URLs, notices and clean-machine smoke results. Review transitive notices including Bun, GPUI and native third-party dependencies. OpenTUI platform packages include LGPL-2.1-or-later FFmpeg obligations; preserve notices and verify source/relink provisions. Upstream attribution is in LICENSE.
+
+`bun run build` then `bun showcase/check-downloads.ts` exercises the pre-release site from built files with external requests blocked. The `/downloads` guide and Markdown twin use only the reviewed snapshot in `www/src/downloads.ts`. Publish first, independently fetch and verify each URL and hash, then review the snapshot. Never link to internal CI archives. To withdraw, remove affected entries, rebuild and redeploy through the existing packaging overlay after approval. For site rollback restore the previous immutable release symlink, validate nginx, reload and restart the MCP service, then recheck home, downloads, registry and MCP. Do not deploy raw `www/dist`.
+
 ## Multiplatform roadmap
 
 <details>

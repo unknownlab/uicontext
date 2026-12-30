@@ -6,6 +6,8 @@ import { readFileSync, writeFileSync } from "node:fs"
 /** Files that pin effect. registry.json is generated from package.json, so CI keeps it. */
 export const pinFiles = [
 	"package.json",
+	"showcase/android/package.json",
+	"showcase/desktop/package.json",
 	"README.md",
 	"www/src/guides.ts",
 	"verification/registry-consumer/common/package.json",

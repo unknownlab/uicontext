@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 import { activate, catalog, demos, filter } from "../showcase/shared/catalog.ts"
 import { downloadsPage, type Release, targets } from "../www/src/downloads.ts"
-import { pageAt, twinPath } from "../www/src/pages.ts"
+import { pageAt, showcaseReleases, twinPath } from "../www/src/pages.ts"
 
 describe("Showcase", () => {
 	it("rejects duplicate, unknown and wrong-host entries and hides unavailable fixtures", () => {
@@ -23,7 +23,7 @@ describe("Showcase", () => {
 
 	it("links only a verified exact asset for the reviewed version and platform", () => {
 		const asset = {
-			url: "https://github.com/unknownlab/uicontext/releases/download/showcase-v1.2.3/uicontext-showcase-1.2.3-desktop-macos-arm64.dmg",
+			url: `${showcaseReleases}/download/showcase-v1.2.3/uicontext-showcase-1.2.3-desktop-macos-arm64.dmg`,
 			sha256: "a".repeat(64), signing: "Ad hoc", requirements: "macOS 15", bytes: 42, verified: true,
 		}
 		const release: Release = { schema: 1, source: "b".repeat(40), version: "1.2.3", assets: { macos: asset } }

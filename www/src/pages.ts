@@ -7,11 +7,14 @@ import { nativeOnly } from "../../scripts/hosts.ts"
 import { starters } from "../../scripts/starters.ts"
 import { themeNames, themeValues } from "../../src/themeValues.ts"
 
-import { downloads } from "./downloads.ts"
-
 export const siteUrl = "https://uicontext.com"
 export const siteName = "UiContext"
 export const repository = "https://github.com/checkfu/uicontext"
+export const showcaseReleases = "https://github.com/unknownlab/uicontext/releases"
+export const downloadsMeta = {
+	path: "/downloads", title: "Downloads",
+	description: "Explore UiContext components offline with Showcase. Choose a native app or a keyboard-driven terminal gallery. Only verified public builds are linked here.",
+}
 export const homeTitle = "UiContext — Effect UI components and app templates"
 export const siteDescription =
 	"Components and app templates for Effect UI and Effect UI Native, for web, iOS and Android, from a button to a whole app. Install the source with the shadcn CLI."
@@ -144,7 +147,7 @@ export const pageAt = (path: string): Page => {
 		case "":
 			return { title: homeTitle, description: siteDescription, path: "/", crumbs: [], kind: "home", index: true }
 		case "downloads":
-			return { title: downloads.title, description: downloads.description, path: downloads.path, crumbs: [{ name: downloads.title, path: downloads.path }], kind: "doc", index: true }
+			return { ...downloadsMeta, crumbs: [{ name: downloadsMeta.title, path: downloadsMeta.path }], kind: "doc", index: true }
 		case "docs":
 			return {
 				title: "Introduction",

@@ -397,8 +397,8 @@ jobs:
 
   deploy:
     name: Deploy website
-    # main ships every build that comes out, and failed checks are fixed forward
-    if: ${{ !cancelled() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+    # Only upstream deploys to this Cloudflare Pages project. Forks ship separately.
+    if: ${{ !cancelled() && github.repository == 'checkfu/uicontext' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
     needs: site
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -464,7 +464,7 @@ jobs:
   report:
     name: report main
     needs: [typecheck, checks, unit, install, fresh, pieces, site, site-checks, layout-shift, a11y, browser, safari, registry, registry-commit, deploy]
-    if: ${{ !cancelled() && github.event_name == 'push' }}
+    if: ${{ !cancelled() && github.event_name == 'push' && github.event.repository.has_issues }}
     runs-on: ubuntu-24.04
     timeout-minutes: 3
     permissions:
