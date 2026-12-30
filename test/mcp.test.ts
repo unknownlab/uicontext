@@ -101,9 +101,15 @@ describe("the MCP index", () => {
 			["fact-grid", "desktop", "FactGrid", "minWidth"],
 			["description-list", "desktop", "DescriptionList", "clipboardLayer"],
 			["description-list", "tui", "DescriptionList", "descriptionItems"],
+			["record-detail", "desktop", "Detail", "DesktopDetail"],
+			["record-detail", "tui", "Detail", "detailItems"],
+			["property-pickers", "desktop", "PropertyPickers", "DesktopPropertyPickers"],
+			["property-pickers", "tui", "PropertyPickers", "propertyStep"],
 		] as const) {
 			const piece = index.pieces.find((p) => p.name === `${slug}-${host}`)
-			expect(piece?.files).toEqual([`src/ui/uicontext/components/${host === "desktop" ? "native/desktop" : "tui"}/${entry}.ts`])
+			const root = "src/ui/uicontext/components"
+			const core = entry === "Detail" || entry === "PropertyPickers" ? [`${root}/${entry}.core.ts`] : []
+			expect(piece?.files).toEqual([...core, `${root}/${host === "desktop" ? "native/desktop" : "tui"}/${entry}.ts`])
 			expect(piece?.description).toContain(usage)
 			expect(piece?.url).toBe(`https://uicontext.com${componentHref(slug)}`)
 		}

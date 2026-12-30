@@ -727,7 +727,11 @@ export const multiHost: Readonly<Record<string, MultiHostPiece>> = {
 	"record-detail": {
 		title: "Record Detail",
 		core: "src/Detail.core.ts",
-		views: { native: ["src/native/Detail.ts"] },
+		views: { native: ["src/native/Detail.ts"], desktop: ["src/native/desktop/Detail.ts"], tui: ["src/tui/Detail.ts"] },
+		summary: {
+			desktop: "DesktopDetail uses detailState and detailStep for record edits, refusals, retry and navigation",
+			tui: "use detailItems with actionKeys and Detail, then detailStep with the latest record and edit outcomes",
+		},
 		props: "DetailProps",
 		skips: {
 			native: {
@@ -870,7 +874,11 @@ export const multiHost: Readonly<Record<string, MultiHostPiece>> = {
 	"property-pickers": {
 		title: "Property Pickers",
 		core: "src/PropertyPickers.core.ts",
-		views: { native: ["src/native/PropertyPickers.ts"] },
+		views: { native: ["src/native/PropertyPickers.ts"], desktop: ["src/native/desktop/PropertyPickers.ts"], tui: ["src/tui/PropertyPickers.ts"] },
+		summary: {
+			desktop: "DesktopPropertyPickers uses propertyState and propertyStep for searchable choices and calendar dates",
+			tui: "give propertyItems to actionKeys and PropertyPickers; apply propertyStep and store RequestedChange values",
+		},
 		props: "PropertyPickersProps",
 		skips: { native: { shortcuts: "a phone has no keys to open a field with" } },
 	},
@@ -1016,4 +1024,4 @@ export const webOnly: Readonly<Record<string, string>> = {
 }
 
 /** Folders whose files load only on their host: the browser's "all" item leaves them out. */
-export const hostFolders = ["src/tui/", "src/native/"]
+export const hostFolders = ["src/tui/", "src/native/", "src/keyboard/"]
