@@ -55,13 +55,28 @@ try {
 		const linked = await browser.newPage()
 		const root = `http://${host}:${address.port}/blocks/issue-tracker/preview`
 		await linked.route(`${root}/issues/MOB-11`, async (route) => route.fulfill({ response: await linked.request.fetch(root) }))
-		await linked.goto(`${root}/issues/MOB-11`, { waitUntil: "domcontentloaded" })
-		const firstScreen = await linked.evaluate(() => {
-			const child = document.querySelector("[data-preview-at] > *")
-			return child === null ? "none" : getComputedStyle(child).visibility
+		// DOMContentLoaded can already see the replacement screen. Hold the module, not the
+		// inline path check, so the visibility assertion always inspects the server's first screen.
+		const entry = /\/assets\/index-[^/]+\.js$/u
+		const startPreview = Promise.withResolvers<void>()
+		await linked.route(entry, async (route) => {
+			await startPreview.promise
+			await route.continue()
 		})
-		assert.equal(firstScreen, "hidden", "A linked screen's page must not show the preview's first screen.")
+		try {
+			await Promise.all([
+				linked.waitForRequest(entry, { timeout: 10_000 }),
+				linked.goto(`${root}/issues/MOB-11`, { waitUntil: "commit" }),
+			])
+			const firstScreen = linked.locator("[data-preview-at] > :not([data-preview-skeleton])").first()
+			await firstScreen.waitFor({ state: "attached" })
+			assert.equal(await linked.locator("[data-preview-at]").getAttribute("data-preview-at"), new URL(root).pathname)
+			assert.equal(await firstScreen.evaluate((child) => getComputedStyle(child).visibility), "hidden", "A linked screen's page must not show the preview's first screen.")
+		} finally {
+			startPreview.resolve()
+		}
 		await linked.getByText("Remember scroll position in lists").first().waitFor({ state: "visible", timeout: 30_000 })
+		assert.equal(await linked.locator("[data-preview-at]").getAttribute("data-preview-at"), `${new URL(root).pathname}/issues/MOB-11`)
 		console.log("Verified that a link to a screen inside a preview opens that screen directly.")
 	} finally {
 		await browser.close()
