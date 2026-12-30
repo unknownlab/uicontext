@@ -2,6 +2,7 @@ import { Layer } from "effect"
 import { afterEach, describe, expect, it, vi } from "vitest"
 import { DocWorkspace } from "../../../src/templates/doc-workspace/App.ts"
 import { DocWorkspaceRoute } from "../../../src/templates/doc-workspace/routes.ts"
+import { ClockOffset, sampleNow } from "../../../src/templates/shared/clock.ts"
 import { SampleLatency } from "../../../src/templates/shared/sample.ts"
 import { Html } from "effect/ui/html"
 import { Schema } from "effect"
@@ -47,7 +48,7 @@ describe("a database block loading", () => {
 		expect(final).toBeGreaterThan(300)
 		expect(heights.filter((height) => Math.abs(height - final) > 2)).toEqual([])
 		// the page's copy before the editor is live holds the same size
-		expect(blockHeight(collectionsSeed(sampleTimeAt(Date.now())).roadmap!, new Date().toISOString())).toBeCloseTo(final, -0.5)
+		expect(blockHeight(collectionsSeed(sampleTimeAt(Date.parse(sampleNow))).roadmap!, sampleNow)).toBeCloseTo(final, -0.5)
 		await dispose()
 		const copy = mount(Copy, { height: final })
 		dispose = copy.dispose
@@ -55,12 +56,15 @@ describe("a database block loading", () => {
 		expect(Math.round(card.getBoundingClientRect().height)).toBe(final)
 	})
 
-	it("estimates a board's, a calendar's and a form's height before they load", async () => {
-		const mounted = mount(DocWorkspace, { route: DocWorkspaceRoute.Page({ params: { id: "p-spec" } }) }, { width: 1280, height: 800, layer: Layer.succeed(SampleLatency, 0) })
+	// Use the same clock for the workspace and the estimate. The sample tasks open in
+	// December (five weeks), but shifting them by 30 days opens January (six weeks).
+	it.each([sampleNow, "2026-12-30T13:45:00.000Z"])("estimates a board's, a calendar's and a form's height before they load at %s", async (now) => {
+		const layer = Layer.merge(Layer.succeed(SampleLatency, 0), Layer.succeed(ClockOffset, Date.parse(now) - Date.now()))
+		const mounted = mount(DocWorkspace, { route: DocWorkspaceRoute.Page({ params: { id: "p-spec" } }) }, { width: 1280, height: 800, layer })
 		dispose = mounted.dispose
 		const root = mounted.root
 		await vi.waitFor(() => expect(document.querySelector("[data-database-for] table")).not.toBeNull(), { timeout: 30_000 })
-		const tasks = collectionsSeed(sampleTimeAt(Date.now())).tasks!
+		const tasks = collectionsSeed(sampleTimeAt(Date.parse(now))).tasks!
 		const measured: Array<string> = []
 		for (const [view, label] of [["board", "Board"], ["calendar", "Calendar"], ["form", "Request form"]] as const) {
 			const tab = [...root.querySelectorAll<HTMLElement>('[role="tab"]')].find((t) => t.textContent?.trim() === label)!
@@ -68,7 +72,7 @@ describe("a database block loading", () => {
 			await new Promise((settle) => setTimeout(settle, 1500))
 			const block = root.querySelector<HTMLElement>("[data-database]")!
 			const drawn = Math.round(block.getBoundingClientRect().height)
-			const estimate = Math.round(blockHeight({ ...tasks, view }, new Date().toISOString()))
+			const estimate = Math.round(blockHeight({ ...tasks, view }, now))
 			measured.push(`${view}: drawn ${drawn}, estimated ${estimate}`)
 		}
 		// within a few pixels, so nothing below the block moves when the view comes in
