@@ -62,7 +62,7 @@ const { t } = labels({ ...detailLabels, ...dialogLabels, "comments.save": commen
 //   Detail(h, { props: { record, fields, titleEditable: true, outcomes }, onEmit: { RequestedEdit: ..., RequestedAction: ..., RequestedOpen: ... }, slots: { body } })
 
 const DetailMessage = UiSchema.TaggedEnum({
-	PressedProperty: { key: Schema.String },
+	PressedProperty: { key: Schema.String, item: Schema.String },
 	UpdatedDraft: { text: Schema.String },
 	SubmittedDraft: {},
 	ClosedEditor: {},
@@ -70,11 +70,11 @@ const DetailMessage = UiSchema.TaggedEnum({
 	/** a day picked (or cleared) in a date field's calendar */
 	PickedDate: { value: Schema.NullOr(Schema.String) },
 	DismissedRefusal: { request: Schema.String },
-	PressedAction: { action: Schema.String },
+	PressedAction: { action: Schema.String, item: Schema.String },
 	/** an item of the "…" menu */
-	PickedMore: { action: Schema.String },
-	PressedBannerAction: {},
-	PressedStep: { by: Schema.Literals([1, -1]) },
+	PickedMore: { action: Schema.String, item: Schema.String },
+	PressedBannerAction: { action: Schema.String, item: Schema.String },
+	PressedStep: { by: Schema.Literals([1, -1]), to: Schema.String, item: Schema.String },
 })
 
 const DetailModel = Schema.Struct({
@@ -82,10 +82,17 @@ const DetailModel = Schema.Struct({
 	seq: Schema.Number,
 	/** the field being edited, or the title */
 	editing: Schema.NullOr(Schema.String),
+	before: Schema.optional(Value),
+	kind: Schema.optional(Schema.String),
 	draft: Schema.String,
 	pending: Schema.Array(Edit),
 	dismissed: Schema.Array(Schema.String),
 })
+
+const conflicted = (props: DetailProps, model: typeof DetailModel.Type, property: Property) =>
+	model.kind !== property.kind || lockedReason(props, property.key) !== undefined ||
+	(property.key !== TITLE && props.panel !== undefined && !props.panel.includes(property.key)) ||
+	(model.before !== undefined && !sameValue(model.before, shownValue(model, props, property.key)))
 
 const keyboardOf = (property: Property) =>
 	property.kind === "number" ? "decimal-pad" : property.kind === "email" ? "email-address" : property.kind === "phone" ? "phone-pad" : property.kind === "url" || property.kind === "attachment" ? "url" : "default"
@@ -144,9 +151,16 @@ export const Detail = Native.component({
 	restore: (model) => ({ ...model, nonce: makeRequestNonce(), editing: null, draft: "" }),
 }).make({
 	init: () => ({ nonce: makeRequestNonce(), seq: 0, editing: null, draft: "", pending: [], dismissed: [] }),
+	onPropsChange: (p, previous) => p.record.id !== previous.record.id ? DetailMessage.ClosedEditor() : undefined,
 	update: ($, message) => {
 		const props = $.props
 		const model = $.model
+		if ("item" in message && message.item !== props.record.id) return model
+		if (props.loading && message._tag !== "ClosedEditor") return model
+		if (message._tag === "SubmittedDraft" || message._tag === "PickedDate" || message._tag === "PickedOption") {
+			const field = model.editing === null ? undefined : propertyOf(props, model.editing)
+			if (!field || conflicted(props, model, field)) return model
+		}
 		const pending = prunePending(model.pending, [props.record], props.outcomes, model.dismissed)
 		const closed = { editing: null, draft: "" }
 		const commit = (key: string, value: Value, keepOpen = false) => {
@@ -156,7 +170,7 @@ export const Detail = Native.component({
 			if (invalidValue(property, value) !== undefined || sameValue(before, value)) return $.evolve(keepOpen ? {} : closed)
 			const request = `${model.nonce}.${model.seq}`
 			return $.evolve({
-				...(keepOpen ? {} : closed),
+				...(keepOpen ? { before: value } : closed),
 				seq: model.seq + 1,
 				pending: [...pending, { request, item: props.record.id, key, value }],
 			}).emit(DetailEvents.RequestedEdit({ request, item: props.record.id, key, value }))
@@ -167,7 +181,7 @@ export const Detail = Native.component({
 				if (property === undefined || lockedReason(props, key) !== undefined || editorOf(property) === "none") return $.model
 				if (editorOf(property) === "toggle") return commit(key, shownValue(model, props, key) !== true)
 				// a choice field's draft is what's typed to find (or add) a choice
-				return $.evolve({ editing: key, draft: key === TITLE ? String(shownValue(model, props, key) ?? "") : menuKind(property) ? "" : inputText(shownValue(model, props, key)) })
+				return $.evolve({ editing: key, kind: property.kind, before: shownValue(model, props, key), draft: key === TITLE ? String(shownValue(model, props, key) ?? "") : menuKind(property) ? "" : inputText(shownValue(model, props, key)) })
 			},
 			UpdatedDraft: ({ text }) => $.evolve({ draft: text }),
 			SubmittedDraft: () => {
@@ -175,7 +189,7 @@ export const Detail = Native.component({
 				const property = propertyOf(props, model.editing)
 				if (property === undefined) return $.evolve(closed)
 				const value = model.editing === TITLE ? model.draft.trim() : parseInput(property, model.draft)
-				return model.editing === TITLE && value === "" ? $.evolve(closed) : commit(model.editing, value)
+				return (model.editing === TITLE && value === "") || invalidValue(property, value) !== undefined ? model : commit(model.editing, value)
 			},
 			ClosedEditor: () => (model.editing === null ? $.model : $.evolve(closed)),
 			PickedDate: ({ value }) => (model.editing === null ? $.model : commit(model.editing, value)),
@@ -187,9 +201,10 @@ export const Detail = Native.component({
 				if (value === NEW_CHOICE) {
 					// the typed name, as a new choice for this record: the app adds it and gives it to the record
 					const label = model.draft.trim()
-					if (label === "") return $.model
+					if (!newChoiceItem(property, label).length) return $.model
 					return $.evolve(picksMany(property) ? { draft: "" } : closed).emit(DetailEvents.RequestedNewChoice({ key, label, items: [props.record.id] }))
 				}
+				if (!choiceItems(property, shownValue(model, props, key), NONE).some((o) => o.value === value)) return model
 				if (picksMany(property)) {
 					const current = shownValue(model, props, key)
 					const list = Array.isArray(current) ? current : []
@@ -202,11 +217,11 @@ export const Detail = Native.component({
 			PressedAction: ({ action }) =>
 				[...(props.actions ?? []), ...(props.tools ?? [])].some((a) => a.id === action) ? $.emit(DetailEvents.RequestedAction({ action, items: [props.record.id] })) : $.model,
 			PickedMore: ({ action }) => $.emit(DetailEvents.RequestedAction({ action, items: [props.record.id] })),
-			PressedBannerAction: () =>
-				props.banner?.action === undefined ? $.model : $.emit(DetailEvents.RequestedAction({ action: props.banner.action.id, items: [props.record.id] })),
-			PressedStep: ({ by }) => {
+			PressedBannerAction: ({ action }) =>
+				props.banner?.action?.id !== action ? $.model : $.emit(DetailEvents.RequestedAction({ action: props.banner.action.id, items: [props.record.id] })),
+			PressedStep: ({ by, to: target }) => {
 				const to = by === 1 ? props.position?.next : props.position?.previous
-				return to === null || to === undefined ? $.model : $.emit(DetailEvents.RequestedOpen({ item: to }))
+				return to !== target ? $.model : $.emit(DetailEvents.RequestedOpen({ item: to }))
 			},
 		})
 	},
@@ -256,14 +271,14 @@ export const Detail = Native.component({
 					h.view.style({ ...s.field, ...(compact ? s.compactField : {}), ...(busy(property.key) ? s.pending : {}) }).children(
 						h.text.style(s.label).prop("numberOfLines", 1).prop("importantForAccessibility", "no").prop("accessibilityElementsHidden", true).children(property.label),
 						h.view.style(s.toggle).children(
-							Switch(h, { checked: value === true, readOnly: !pressable, ariaLabel: property.label, testID: `detail-${property.key}`, onToggle: () => DetailMessage.PressedProperty({ key: property.key }) }),
+							Switch(h, { checked: value === true, readOnly: !pressable, ariaLabel: property.label, testID: `detail-${property.key}`, onToggle: () => DetailMessage.PressedProperty({ key: property.key, item: item.id }) }),
 						),
 					),
 					refusal(property.key),
 				)
 			}
 			return h.view.key(property.key).children(
-				Pressable(h, pressable ? { onPress: DetailMessage.PressedProperty({ key: property.key }), props: { ...pressFeedback(s.pressed) } } : {})
+				Pressable(h, pressable ? { onPress: DetailMessage.PressedProperty({ key: property.key, item: item.id }), props: { ...pressFeedback(s.pressed) } } : {})
 					.style({ ...s.field, ...(compact ? s.compactField : {}), ...(busy(property.key) ? s.pending : {}) })
 					.prop("role", pressable ? "button" : undefined)
 					.prop("accessibilityLabel", `${property.label}: ${text === "" ? none : text}`)
@@ -371,7 +386,8 @@ export const Detail = Native.component({
 				})
 			}
 			const title = editing.key === TITLE
-			const problem = title ? undefined : model.draft.trim() === "" ? undefined : invalidValue(editing, parseInput(editing, model.draft))
+			const problem = conflicted(props, model, editing) ? t(h, "detail.labelChanged", { label: editing.label })
+				: title || model.draft.trim() === "" ? undefined : invalidValue(editing, parseInput(editing, model.draft))
 			return Sheet(h, {
 				key: "editor",
 				open: true,
@@ -402,17 +418,17 @@ export const Detail = Native.component({
 					position !== undefined &&
 						h.view.style(s.pager).children(
 							h.text.style(s.position).children(t(h, "detail.nOfCount", { n: position.index + 1, count: position.count })),
-							Button(h, { label: t(h, "detail.previousRecord"), iconOnly: true, size: "sm", emphasis: "ghost", icon: Icon(h, "back", { size: 16 }), ...(position.previous === null ? { disabled: true } : { onPress: DetailMessage.PressedStep({ by: -1 }) }) }),
-							Button(h, { label: t(h, "detail.nextRecord"), iconOnly: true, size: "sm", emphasis: "ghost", icon: Icon(h, "forward", { size: 16 }), ...(position.next === null ? { disabled: true } : { onPress: DetailMessage.PressedStep({ by: 1 }) }) }),
+							Button(h, { label: t(h, "detail.previousRecord"), iconOnly: true, size: "sm", emphasis: "ghost", icon: Icon(h, "back", { size: 16 }), ...(position.previous === null ? { disabled: true } : { onPress: DetailMessage.PressedStep({ by: -1, item: item.id, to: position.previous }) }) }),
+							Button(h, { label: t(h, "detail.nextRecord"), iconOnly: true, size: "sm", emphasis: "ghost", icon: Icon(h, "forward", { size: 16 }), ...(position.next === null ? { disabled: true } : { onPress: DetailMessage.PressedStep({ by: 1, item: item.id, to: position.next }) }) }),
 						),
 					// the record's own actions end the row, quiet until pressed, as the browser's header has them
 					((props.actions ?? []).length > 0 || (props.more ?? []).length > 0) &&
 						h.view.style(s.actions).children(
-							(props.actions ?? []).map((a) => Button(h, { label: a.label, size: "sm", emphasis: "outline", tone: a.tone ?? "neutral", onPress: DetailMessage.PressedAction({ action: a.id }) }).key(a.id)),
+							(props.actions ?? []).map((a) => Button(h, { label: a.label, size: "sm", emphasis: "outline", tone: a.tone ?? "neutral", onPress: DetailMessage.PressedAction({ action: a.id, item: item.id }) }).key(a.id)),
 							(props.more ?? []).length > 0 && Menu(h, {
 								key: "more",
 								props: { label: t(h, "detail.moreActions"), iconOnly: true, emphasis: "ghost", size: "sm", entries: props.more ?? [] },
-								onEmit: only({ RequestedPick: ({ value }) => DetailMessage.PickedMore({ action: value }) }),
+								onEmit: only({ RequestedPick: ({ value }) => DetailMessage.PickedMore({ action: value, item: item.id }) }),
 							}),
 						),
 				),
@@ -422,10 +438,10 @@ export const Detail = Native.component({
 					.prop("role", props.banner.tone === "danger" ? "alert" : "status")
 					.children(
 						h.text.style(s.bannerText).children(props.banner.text),
-						props.banner.action !== undefined && Button(h, { label: props.banner.action.label, size: "sm", onPress: DetailMessage.PressedBannerAction() }),
+						props.banner.action !== undefined && Button(h, { label: props.banner.action.label, size: "sm", onPress: DetailMessage.PressedBannerAction({ action: props.banner.action.id, item: item.id }) }),
 					),
 			h.view.children(
-				Pressable(h, titleLocked === undefined ? { onPress: DetailMessage.PressedProperty({ key: TITLE }), props: { ...pressFeedback(s.pressed) } } : {})
+				Pressable(h, titleLocked === undefined ? { onPress: DetailMessage.PressedProperty({ key: TITLE, item: item.id }), props: { ...pressFeedback(s.pressed) } } : {})
 					.style({ ...s.titlePressable, ...(busy(TITLE) ? s.pending : {}) })
 					.prop("role", titleLocked === undefined ? "button" : "heading")
 					.prop("accessibilityLabel", titleLocked === undefined ? t(h, "detail.titleTitletextEdit", { titleText }) : titleText)
@@ -436,7 +452,7 @@ export const Detail = Native.component({
 			(props.tools ?? []).length > 0 &&
 				h.view.style(s.tools).prop("role", "toolbar").prop("accessibilityLabel", t(h, "detail.tools")).children(
 					(props.tools ?? []).map((tool) =>
-						Pressable(h, { onPress: DetailMessage.PressedAction({ action: tool.id }), props: { ...pressFeedback(s.pressed), hitSlop: 4 } })
+						Pressable(h, { onPress: DetailMessage.PressedAction({ action: tool.id, item: item.id }), props: { ...pressFeedback(s.pressed), hitSlop: 4 } })
 							.key(tool.id)
 							.style(s.tool)
 							.prop("role", "button")

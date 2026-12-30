@@ -438,7 +438,7 @@ describe("native lists and records", () => {
 
 	const DetailScreen = Native.component({
 		name: "DetailScreen",
-		props: Schema.Struct({ titleEditable: Schema.Boolean, create: Schema.optional(Schema.String), compact: Schema.optional(Schema.Boolean) }),
+		props: Schema.Struct({ titleEditable: Schema.Boolean, create: Schema.optional(Schema.String), compact: Schema.optional(Schema.Boolean), id: Schema.optional(Schema.String), points: Schema.optional(Schema.Number) }),
 		model: Schema.Struct({ heard: Schema.Array(Schema.String) }),
 		message: UiSchema.TaggedEnum({ Heard: { event: DetailEvents } }),
 		reads: { theme: themeSource },
@@ -449,7 +449,7 @@ describe("native lists and records", () => {
 			h.view.children(
 				h.text.prop("testID", "heard").children(model.heard.join(", ")),
 				Detail(h, {
-					props: { record: task, fields: h.props.create === undefined ? fields : fields.map((f) => (f.key === "labels" ? { ...f, create: h.props.create! } : f)), titleEditable: h.props.titleEditable, position: { index: 2, count: 40, previous: "t0", next: null }, today: "2026-12-10", ...(h.props.compact === true ? { look: "compact" as const, tools: [{ id: "copy-link", label: "Copy link", icon: "link" as const }] } : {}) },
+					props: { record: { ...task, id: h.props.id ?? task.id, values: { ...task.values, points: h.props.points ?? 3 } }, fields: h.props.create === undefined ? fields : fields.map((f) => (f.key === "labels" ? { ...f, create: h.props.create! } : f)), titleEditable: h.props.titleEditable, position: { index: 2, count: 40, previous: "t0", next: null }, today: "2026-12-10", ...(h.props.compact === true ? { look: "compact" as const, tools: [{ id: "copy-link", label: "Copy link", icon: "link" as const }] } : {}) },
 					onEmit: (event) => ({ _tag: "Heard", event }) as const,
 					slots: { body: h.text.children("Users get sent back to sign in.") },
 				}),
@@ -551,6 +551,20 @@ describe("native lists and records", () => {
 				yield* play.expect(dot.pipe(Locator.inside(role("checkbox", { name: "Bug" })))).toExist()
 			}),
 		))
+
+	it("Detail: a changed value blocks submit without losing text and a different record closes the sheet", () => run(Effect.gen(function* () {
+		const play = yield* Play.make(DetailScreen, { titleEditable: false })
+		yield* play.fire(role("button", { name: "Points: 3" }), "press", press)
+		yield* play.fire(Locator.tag("input"), "input", { value: "5" })
+		play.root.setProps({ titleEditable: false, points: 4 })
+		yield* play.expect(Locator.text("Points changed")).toExist()
+		yield* play.fire(Locator.tag("input"), "submit", { value: "5" })
+		expect(play.root.model()?.heard).toEqual([])
+		yield* play.expect(Locator.tag("modal")).toExist()
+		play.root.setProps({ titleEditable: false, id: "t2" })
+		yield* play.expect(Locator.tag("modal")).toBeAbsent()
+		expect(play.root.model()?.heard).toEqual([])
+	})))
 
 	it("Detail: a multi-select stays open between picks; a number field takes what's typed; a locked title is a heading", () =>
 		run(
