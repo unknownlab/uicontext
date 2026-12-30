@@ -104888,6 +104888,272 @@
       ]
     },
     {
+      "name": "fields-desktop",
+      "type": "registry:item",
+      "title": "Fields for Effect UI Native on desktop",
+      "description": "The fields for Effect UI Native on desktop: DesktopFieldRows stacks typed values and cell actions at narrow widths; pass width and check currentFieldAction before dispatch.",
+      "dependencies": [
+        "@effect/ui-native@4.2.2",
+        "effect@4.2.2",
+        "react-native-svg"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/domain/AiFill.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/AiFill.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/domain/Glyph.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Glyph.ts"
+        },
+        {
+          "path": "src/domain/OptionTone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/OptionTone.ts"
+        },
+        {
+          "path": "src/domain/Outcome.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Outcome.ts"
+        },
+        {
+          "path": "src/domain/Record.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Record.ts"
+        },
+        {
+          "path": "src/domain/RecordChartConfig.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/RecordChartConfig.ts"
+        },
+        {
+          "path": "src/domain/RecordQuery.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/RecordQuery.ts"
+        },
+        {
+          "path": "src/icons/agent.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/icons/agent.ts"
+        },
+        {
+          "path": "src/icons/paths.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/icons/paths.ts"
+        },
+        {
+          "path": "src/keyboard/FieldRows.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/keyboard/FieldRows.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/property.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/property.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/native/AccessibilityState.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/AccessibilityState.ts"
+        },
+        {
+          "path": "src/native/Button.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Button.ts"
+        },
+        {
+          "path": "src/native/Fields.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Fields.ts"
+        },
+        {
+          "path": "src/native/Glyph.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Glyph.ts"
+        },
+        {
+          "path": "src/native/Icon.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Icon.ts"
+        },
+        {
+          "path": "src/native/Theme.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Theme.ts"
+        },
+        {
+          "path": "src/native/desktop/Button.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/Button.ts"
+        },
+        {
+          "path": "src/native/desktop/Fields.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/Fields.ts"
+        },
+        {
+          "path": "src/native/tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/tokens.ts"
+        },
+        {
+          "path": "src/theme/custom.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/custom.ts"
+        },
+        {
+          "path": "src/theme/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/theme/key.ts"
+        },
+        {
+          "path": "src/variants.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/variants.ts"
+        }
+      ]
+    },
+    {
+      "name": "fields-tui",
+      "type": "registry:item",
+      "title": "Fields in the terminal",
+      "description": "The fields in the terminal: give fieldItems to actionKeys and FieldRows to inspect values and run separate cell actions; recheck currentFieldAction.",
+      "dependencies": [
+        "@effect/ui-opentui@4.2.2",
+        "@opentui/core@0.9.12",
+        "effect@4.2.2"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/LICENSE"
+        },
+        {
+          "path": "registry/app-setup/uicontext-lock.ts",
+          "type": "registry:file",
+          "target": "~/scripts/uicontext-lock.ts"
+        },
+        {
+          "path": "src/domain/AiFill.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/AiFill.ts"
+        },
+        {
+          "path": "src/domain/Format.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Format.ts"
+        },
+        {
+          "path": "src/domain/Glyph.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Glyph.ts"
+        },
+        {
+          "path": "src/domain/OptionTone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/OptionTone.ts"
+        },
+        {
+          "path": "src/domain/Outcome.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Outcome.ts"
+        },
+        {
+          "path": "src/domain/Record.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/Record.ts"
+        },
+        {
+          "path": "src/domain/RecordChartConfig.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/RecordChartConfig.ts"
+        },
+        {
+          "path": "src/domain/RecordQuery.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/domain/RecordQuery.ts"
+        },
+        {
+          "path": "src/keyboard/FieldRows.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/keyboard/FieldRows.ts"
+        },
+        {
+          "path": "src/layout/Focus.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/layout/Focus.ts"
+        },
+        {
+          "path": "src/locale/en/count.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/count.ts"
+        },
+        {
+          "path": "src/locale/en/property.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/en/property.ts"
+        },
+        {
+          "path": "src/locale/key.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/key.ts"
+        },
+        {
+          "path": "src/locale/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/locale/labels.ts"
+        },
+        {
+          "path": "src/tui/Actions.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Actions.ts"
+        },
+        {
+          "path": "src/tui/Fields.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/Fields.ts"
+        },
+        {
+          "path": "src/tui/tone.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/tui/tone.ts"
+        }
+      ]
+    },
+    {
       "name": "alert-native",
       "type": "registry:item",
       "title": "Alert for Effect UI Native",

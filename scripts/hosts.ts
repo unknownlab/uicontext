@@ -356,7 +356,14 @@ export const multiHost: Readonly<Record<string, MultiHostPiece>> = {
 		views: { native: ["src/native/FactGrid.ts"], desktop: ["src/native/desktop/FactGrid.ts"] },
 		summary: { desktop: "DesktopFactGrid fits text and rich values to the measured pane width, respecting columns and minWidth" },
 	},
-	fields: { title: "Fields", views: { native: ["src/native/Fields.ts"] } },
+	fields: {
+		title: "Fields",
+		views: { native: ["src/native/Fields.ts"], desktop: ["src/native/desktop/Fields.ts"], tui: ["src/tui/Fields.ts"] },
+		summary: {
+			desktop: "DesktopFieldRows stacks typed values and cell actions at narrow widths; pass width and check currentFieldAction before dispatch",
+			tui: "give fieldItems to actionKeys and FieldRows to inspect values and run separate cell actions; recheck currentFieldAction",
+		},
+	},
 	alert: { title: "Alert", views: { native: ["src/native/Callout.ts"], desktop: ["src/native/desktop/Alert.ts", "src/native/Callout.ts"], tui: ["src/tui/Alert.ts"] } },
 	"inline-notice": { title: "Inline Notice", views: { native: ["src/native/InlineNotice.ts"], desktop: ["src/native/desktop/InlineNotice.ts", "src/native/InlineNotice.ts"], tui: ["src/tui/InlineNotice.ts"] } },
 	"empty-state": { title: "Empty State", views: { native: ["src/native/EmptyState.ts"], desktop: ["src/native/desktop/EmptyState.ts", "src/native/EmptyState.ts"], tui: ["src/tui/EmptyState.ts"] } },

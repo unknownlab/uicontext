@@ -105,6 +105,8 @@ describe("the MCP index", () => {
 			["record-detail", "tui", "Detail", "detailItems"],
 			["property-pickers", "desktop", "PropertyPickers", "DesktopPropertyPickers"],
 			["property-pickers", "tui", "PropertyPickers", "propertyStep"],
+			["fields", "desktop", "Fields", "DesktopFieldRows"],
+			["fields", "tui", "Fields", "fieldItems"],
 		] as const) {
 			const piece = index.pieces.find((p) => p.name === `${slug}-${host}`)
 			const root = "src/ui/uicontext/components"
