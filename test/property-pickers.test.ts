@@ -74,6 +74,18 @@ describe("property pickers", () => {
 			),
 		))
 
+	it("closes a live menu on disable and rejects a choice removed during search", () => Effect.runPromise(Effect.scoped(Effect.gen(function* () {
+		const s = yield* Story.make(WebPropertyPickers, base)
+		s.send({ _tag: "OpenedField", key: "labels" })
+		s.props({ ...base, disabled: true })
+		expect(s.model.open).toBeNull()
+		s.props(base)
+		s.send({ _tag: "OpenedField", key: "labels" })
+		s.props({ ...base, fields: fields.map((f) => f.key === "labels" ? { ...f, options: [] } : f) })
+		s.send({ _tag: "PickedChoice", value: "perf" })
+		expect(s.model.open).toBeNull()
+	}))))
+
 	it("draws chips or label-less rows in the browser, each named for its field and value", async () => {
 		const chips = await ssr(WebPropertyPickers, base)
 		expect(chips).toContain('role="group"')

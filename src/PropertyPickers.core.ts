@@ -1,6 +1,6 @@
 import { Component, UiSchema } from "effect/ui"
 import { Schema } from "effect"
-import { choiceItems, NONE } from "./Detail.core.ts"
+import { choiceItems, NONE, pickedValue } from "./Detail.core.ts"
 import { digitPick } from "./ChoicePicker.core.ts"
 import { FieldShortcut, Property, Value } from "./domain/Record.ts"
 import { editorOf, formatValue, isEmpty, optionOf, picksMany } from "./domain/RecordQuery.ts"
@@ -89,6 +89,15 @@ export const pickerName = (props: PropertyPickersProps, field: Property, none: s
 	return words.text === field.label ? `${field.label}: ${empty}` : `${words.text}, ${empty}`
 }
 
+/** Recheck the option at dispatch time: the menu may have changed since the press. */
+export const pickerValue = (field: Property, current: Value, value: string, checked?: boolean): Value | undefined => {
+	if (pickerOf(field) !== "menu" || !pickerItems(field, current).some((item) => item.value === value)) return undefined
+	if (!picksMany(field)) return pickedValue(field, value === NONE ? null : value)
+	const list = Array.isArray(current) ? current : []
+	if (checked ?? !list.includes(value)) return list.includes(value) ? list : [...list, value]
+	return list.filter((v) => v !== value)
+}
+
 const fieldOf = (props: PropertyPickersProps, key: string | null) => (key === null ? undefined : props.fields.find((f) => f.key === key))
 
 const closed = { open: null, query: "" } as const
@@ -105,21 +114,15 @@ const PropertyPickersDefinition = /* @__PURE__ */ Component.define({
 /** The pickers with no view; hosts finish them with their own. */
 export const PropertyPickersLogic = /* @__PURE__ */ PropertyPickersDefinition.logic({
 	init: () => closed,
+	onPropsChange: (p, previous) => p.disabled && !previous.disabled ? PropertyPickersMessage.ClosedMenu() : undefined,
 	update: ($, message) => {
 		const props = $.props
 		const pick = (value: string, checked: boolean | undefined) => {
 			const field = fieldOf(props, $.model.open)
-			if (field === undefined) return $.evolve(closed)
-			const current = props.values[field.key] ?? null
-			if (picksMany(field)) {
-				const list = Array.isArray(current) ? current : []
-				const next = checked === false || (checked === undefined && list.includes(value)) ? list.filter((v) => v !== value) : [...list, value]
-				// a field that holds several stays open to tick another
-				return $.evolve({ query: "" }).emit(PropertyPickersEvents.RequestedChange({ key: field.key, value: next }))
-			}
-			const choice = value === NONE ? null : value
-			const next: Value = field.kind === "relation" ? (choice === null ? [] : [choice]) : choice
-			return $.evolve(closed).emit(PropertyPickersEvents.RequestedChange({ key: field.key, value: next }))
+			if (props.disabled || !field) return $.evolve(closed)
+			const next = pickerValue(field, props.values[field.key] ?? null, value, checked)
+			if (next === undefined) return $.evolve(closed)
+			return $.evolve(picksMany(field) ? { query: "" } : closed).emit(PropertyPickersEvents.RequestedChange({ key: field.key, value: next }))
 		}
 		return PropertyPickersMessage.match(message, {
 			OpenedField: ({ key }) => {
@@ -129,14 +132,16 @@ export const PropertyPickersLogic = /* @__PURE__ */ PropertyPickersDefinition.lo
 			ClosedMenu: () => ($.model.open === null ? $.model : $.evolve(closed)),
 			TypedQuery: ({ query }) => {
 				const field = fieldOf(props, $.model.open)
-				if (field === undefined) return $.model
+				if (props.disabled || !field || pickerOf(field) !== "menu") return $.evolve(closed)
 				// a digit typed into the empty search picks that choice: 1 is the first, 0 the empty one
 				const value = digitPick(pickerItems(field, props.values[field.key] ?? null), NONE, $.model.query, query)
 				return value === undefined ? $.evolve({ query }) : pick(value, undefined)
 			},
 			PickedChoice: ({ value, checked }) => pick(value, checked),
-			PickedDate: ({ key, value }) =>
-				props.disabled === true || (props.values[key] ?? null) === value ? $.model : $.emit(PropertyPickersEvents.RequestedChange({ key, value })),
+			PickedDate: ({ key, value }) => {
+				const field = fieldOf(props, key)
+				return props.disabled || !field || pickerOf(field) !== "date" || (props.values[key] ?? null) === value ? $.model : $.emit(PropertyPickersEvents.RequestedChange({ key, value }))
+			},
 		})
 	},
 })
