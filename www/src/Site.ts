@@ -1,24 +1,25 @@
 import { Command, Component, Head, Mount, Route, Router, UiSchema } from "effect/ui"
 import type { View } from "effect/ui"
 import { Html, HtmlHead } from "effect/ui/html"
+import { FollowLink } from "../../src/app/FollowLink.ts"
 import { Effect, Option, Queue, Schema, Stream } from "effect"
 import { type CommandItem, CommandMenu } from "../../src/CommandMenu.ts"
 import { blocks } from "../../scripts/blocks.ts"
 import { starters } from "../../scripts/starters.ts"
 import { AiInterfaces, aiInterfaceLinks } from "./AiInterfaces.ts"
-import { BlocksCatalog, blockHref, blockOf, blocksHref, Fixture, starterOf } from "./BlockCatalog.ts"
+import { BlocksCatalog, blockHref, blockOf, blocksHref, Fixture, hasNativeBlock, keyboardBlock, starterOf } from "./BlockCatalog.ts"
 import { Catalog } from "./Catalog.ts"
-import { categories, componentHref, componentIndex, componentOf, itemGuides } from "./components.ts"
+import { categories, componentHref, componentIndex, componentOf, itemGuides, searchTerms } from "./components.ts"
 import {
 	ComponentDocument, ComponentReference, DocsLayout, DocsNav, agentsHref, testingHref, aiInterfacesHref, componentLinks, docPages,
-	nativeHref, preloadComponentDocument, qualityLinks,
+	preloadComponentDocument, qualityLinks,
 } from "./Docs.ts"
 import { AgentSetup, agentSetupLinks, Installation, installationLinks, Intro, introLinks, ItemGuide, itemGuideLinks, Testing, testingLinks, Updating, updatingLinks } from "./Installation.ts"
 import { guides } from "./guides.ts"
 import { downloads } from "./downloads.ts"
 import { Icon } from "./icons.ts"
 import { pageKeys } from "./landing/keys.ts"
-import { absolute, itemGuidePages, ogImage, pageAt, repository, siteDescription, siteName, siteUrl, twinPath } from "./pages.ts"
+import { absolute, itemGuidePages, ogImage, pageAt, repository, siteDescription, siteName, siteUrl, twinPath, upstream, workRecordsHref } from "./pages.ts"
 import { themeNames, themeValues } from "../../src/themeValues.ts"
 import { only } from "../../src/Emit.ts"
 import * as stylex from "@stylexjs/stylex"
@@ -440,13 +441,14 @@ const words = (text: string) => text.toLowerCase().split(/\W+/u).filter((word) =
 
 /** Every page the header search finds: the docs, each component by its group, and the blocks. */
 const searchCommands: ReadonlyArray<CommandItem> = [
+	{ id: workRecordsHref, label: "Work records", group: "Components", hint: "Live example", keywords: ["search", "edit", "draft", "save", "retry", "data grid", "property pickers"] },
 	...docPages.map(({ href, label }) => ({ id: href, label, group: "Docs" })),
 	...categories.flatMap(({ title, items }) => items.filter(({ slug }) => itemGuides[slug] === undefined).map(({ slug, title: name, description }) => ({
 		id: componentHref(slug),
 		label: name,
 		group: "Components",
 		hint: title,
-		keywords: [slug, ...words(description)],
+		keywords: [slug, ...words(description), ...searchTerms(slug)],
 	}))),
 	{ id: blocksHref, label: "All blocks and templates", group: "Blocks" },
 	{ id: "/themes", label: "Themes", group: "Docs", keywords: ["theme", "design", "language", "colors", "tokens", "dark"] },
@@ -456,7 +458,7 @@ const searchCommands: ReadonlyArray<CommandItem> = [
 		id: blockHref(slug),
 		label: title,
 		group: "Blocks",
-		keywords: words(description),
+		keywords: [...words(description), ...(hasNativeBlock(slug) ? ["native", "android"] : []), ...(keyboardBlock(slug)?.desktop ? ["desktop", "gpui"] : []), ...(keyboardBlock(slug)?.tui ? ["terminal", "opentui", "tui"] : [])],
 	})),
 ]
 
@@ -559,7 +561,8 @@ const SiteNoDeps = Html.component({
 		PickedSearchResult: ($, { href }) =>
 			Option.match(SiteRoute.parse(href), {
 				onNone: () => $.model,
-				onSome: (route) => $.evolve({ menu: false }).run(Router.push(SiteRoute, route).pipe(Command.asNoop)),
+				// Reprinting a route would drop the fragment of an example or setup section.
+				onSome: () => $.evolve({ menu: false }).run(FollowLink.make({ href }).pipe(Command.asNoop)),
 			}),
 	},
 	head: ({ model: { route } }) => pageHead(route),
@@ -643,8 +646,7 @@ const SiteNoDeps = Html.component({
 				link("docs", "/docs", "Docs", docsActive),
 				link("components", componentIndex, "Components", componentsActive),
 				link("blocks", blocksHref, "Blocks", blocksActive),
-				// how an Effect UI Native app starts, one click from anywhere
-				link("native", nativeHref, "Native", false),
+				link("hosts", "/docs#hosts", "Hosts", false),
 				link("themes", "/themes", "Themes", themesActive),
 			]
 		}
@@ -721,12 +723,14 @@ const SiteNoDeps = Html.component({
 				h.div.attrs(sx(footer.inner)).children(
 					h.div.attrs(sx(footer.brand)).children(
 						Brand(h),
-						h.p.attrs(sx(footer.line)).children("Components and app templates for Effect UI and Effect UI Native."),
+						h.p.attrs(sx(footer.line)).children("Effect UI for Web, Android Native, GPUI Desktop and OpenTUI."),
 					),
 					h.nav.attrs({ "aria-label": "Footer", ...sx(footer.links) }).children(
 						h.div.attrs(sx(footer.group)).children(
 							h.h2.attrs(sx(footer.heading)).children("Project"),
+							h.a.attrs({ href: "/downloads", ...sx(footer.link) }).children("Downloads"),
 							h.a.attrs({ href: github, ...sx(footer.link) }).children("GitHub"),
+							h.a.attrs({ href: upstream, ...sx(footer.link) }).children("Original UiContext"),
 							h.a.attrs({ href: `${github}/blob/main/LICENSE`, ...sx(footer.link) }).children("MIT license"),
 							h.a.attrs({ href: "/llms.txt", ...sx(footer.link) }).children("llms.txt"),
 							h.a.attrs({ href: "/quality", ...sx(footer.link) }).children("Quality"),

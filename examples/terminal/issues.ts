@@ -27,6 +27,7 @@ export interface Issue {
 	readonly assignee: string | null
 	readonly minutesAgo: number
 	readonly read: boolean
+	readonly snoozedUntil?: string | undefined
 	readonly needsYou?: boolean | undefined
 }
 
@@ -54,6 +55,7 @@ export const toItem = (issue: Issue): InboxItem => ({
 	href: `/issues/${issue.key}`,
 	at: minutesBefore(NOW, issue.minutesAgo),
 	read: issue.read,
+	snoozedUntil: issue.snoozedUntil,
 	...(issue.needsYou === true ? { needsYou: true } : {}),
 	...(issue.status === "done" ? { closed: "Done" } : {}),
 })

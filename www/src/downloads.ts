@@ -1,5 +1,5 @@
 import type { Guide, GuideBlock } from "./guides.ts"
-import { downloadsMeta, showcaseReleases as releases } from "./pages.ts"
+import { downloadsMeta, showcaseReleases as releases, workRecordsHref } from "./pages.ts"
 
 export const targets = [
 	["android", "Android", "native-android-universal.apk", "Universal APK for Android phones and tablets."],
@@ -33,7 +33,10 @@ export function downloadsPage(release?: Release): Guide {
 	return {
 		...downloadsMeta,
 		trail: [{ label: "Downloads" }],
-		sections: targets.map(([id, title, suffix, requirements]) => {
+		sections: [{ id: "showcase", title: "Try Showcase", blocks: [
+			{ words: "Explore Work records in the browser without installing anything. Find a record, edit the draft and retry a failed save. The offline gallery also includes Switch, Checkbox, Button, Rating, Radio Group and Segmented Control." },
+			{ links: [{ href: workRecordsHref, label: "Try Work records", primary: true }, { href: "/docs#hosts", label: "Compare hosts" }], pills: true },
+		] }, ...targets.map(([id, title, suffix, requirements]) => {
 			const blocks: GuideBlock[] = [{ words: requirements }]
 			const asset = release?.assets[id]
 			const tag = `showcase-v${release?.version}`
@@ -44,7 +47,7 @@ export function downloadsPage(release?: Release): Guide {
 						{ href: `${releases}/tag/${tag}`, label: "Release notes" }], pills: true })
 			} else blocks.push({ words: "No verified download available yet." })
 			return { id, title, blocks }
-		}),
+		})],
 	}
 }
 export const downloads = downloadsPage(reviewed)

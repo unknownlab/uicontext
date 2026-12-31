@@ -33,4 +33,5 @@ unzip -tq "$apk"
 unzip -Z1 "$apk" > "$work/entries"
 grep -Fxq 'assets/index.android.bundle' "$work/entries"
 for abi in arm64-v8a armeabi-v7a x86 x86_64; do grep -q "^lib/$abi/" "$work/entries"; done
+bun "$out/../check.ts" "$apk"
 cp "$apk" "$out/uicontext-showcase-0.1.0-dev-native-android-universal.apk"

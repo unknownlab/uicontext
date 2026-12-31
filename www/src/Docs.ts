@@ -3,7 +3,8 @@ import type { View } from "effect/ui"
 import type { Html } from "effect/ui/html"
 import { CodeLines } from "./Code.ts"
 import { contractOf } from "./ComponentContracts.ts"
-import { categories, componentHref, componentIndex, componentOf, itemGuides, sourceHref } from "./components.ts"
+import { workRecordsHref } from "./pages.ts"
+import { categories, componentHref, componentIndex, componentOf, hostLabels, itemGuides, sourceHref, workPieces } from "./components.ts"
 import type { CatalogItem } from "./components.ts"
 import { CopyIcon } from "./Copy.ts"
 import { examplesOf } from "./examples/index.ts"
@@ -86,6 +87,8 @@ const startPages = [
 	{ href: "/docs/installation", label: "Installation" },
 	{ href: "/downloads", label: "Downloads" },
 	{ href: nativeHref, label: "Effect UI Native" },
+	{ href: "/docs/installation#desktop", label: "GPUI Desktop" },
+	{ href: "/docs/installation#terminal", label: "OpenTUI terminal" },
 	{ href: "/docs/app", label: "Start an app" },
 	{ href: "/docs/localization", label: "Localization" },
 	{ href: "/docs/updating", label: "Updating" },
@@ -325,15 +328,26 @@ export function ComponentDocument<M>(h: Html.H<M>, item: CatalogItem): View.Cont
 				),
 			] : [
 				Instead(h, item),
+				workPieces.includes(item.slug) && h.p.attrs(sx(prose.instead)).children(
+					h.a.attrs({ href: workRecordsHref, ...sx(prose.insteadLink) }).children("Try Work records"),
+					" — search, edit a draft and retry a failed save. Web uses Data Grid; Showcase uses Record List.",
+				),
 				h.div.attrs({ id: "installation", ...sx(install.row) }).children(
 					ComponentReference(h, { key: `${item.slug}:install`, props: { slug: item.slug, part: "install" }, fallback }),
 					h.a.attrs({ href: sourceHref(item.sources[0] ?? ""), "data-copy-skip": "", ...sx(install.source) }).children("Source", Icon(h, "diagonal", 13)),
 				),
-				// a piece with a React Native view installs it by its own name
-				multiHost[item.slug]?.views.native === undefined ? null : h.div.attrs(sx(install.native)).children(
-					NativeLabel(h),
-					ComponentReference(h, { key: `${item.slug}-native:install`, props: { slug: `${item.slug}-native`, part: "install" }, fallback }),
-				),
+				...(["native", "desktop", "tui"] as const).map((host) => {
+					const path = multiHost[item.slug]?.views[host]?.[0]
+					if (!path) return null
+					const slug = `${item.slug}-${host}`
+					return h.div.key(slug).attrs(sx(install.native)).children(
+						h.div.attrs(sx(install.row)).children(
+							h.a.attrs({ href: `/docs/installation#${host === "tui" ? "terminal" : host}`, ...sx(nativeLabel.root) }).children(hostLabels[host]),
+							h.a.attrs({ href: sourceHref(path), "data-copy-skip": "", ...sx(install.source) }).children("Source", Icon(h, "diagonal", 13)),
+						),
+						ComponentReference(h, { key: `${slug}:install`, props: { slug, part: "install" }, fallback }),
+					)
+				}),
 			],
 		}),
 		h.section.attrs({ id: "preview", "aria-label": `${item.title} example`, ...prerenderedPreviewAttrs, ...sx(prose.section, install.preview) }).children(

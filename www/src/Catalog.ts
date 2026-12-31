@@ -2,9 +2,8 @@ import { UiSchema } from "effect/ui"
 import type { View } from "effect/ui"
 import { Html } from "effect/ui/html"
 import { Schema } from "effect"
-import { multiHost, nativeOnly } from "../../scripts/hosts.ts"
-import { categories, componentHref, componentIndex, itemGuides } from "./components.ts"
-import { NativeMark } from "./Phone.ts"
+import { categories, componentHref, componentIndex, hostLabels, hostsOf, itemGuides, searchTerms } from "./components.ts"
+import { workRecordsHref } from "./pages.ts"
 import { Icon } from "./icons.ts"
 import { PageActions } from "./PageActions.ts"
 import { prose } from "./prose.ts"
@@ -16,10 +15,13 @@ import { color, leading, motion, tracking, weight } from "../../src/tokens.style
 // documented in a guide (setup, locale, themes) stay out: they aren't components.
 
 const listed = categories
-	.map((group) => ({ ...group, items: group.items.filter(({ slug }) => itemGuides[slug] === undefined) }))
+	.map((group) => ({ ...group, items: group.items.filter(({ slug }) => itemGuides[slug] === undefined).map((item) => ({
+		...item, hosts: hostsOf(item.slug), text: [item.title, item.slug, item.description, group.title, ...searchTerms(item.slug)].join(" ").toLowerCase(),
+	})) }))
 	.filter(({ items }) => items.length > 0)
 const total = listed.reduce((sum, { items }) => sum + items.length, 0)
-const hasNative = (slug: string) => multiHost[slug]?.views.native !== undefined || slug in nativeOnly
+const filters = ["native", "desktop", "tui", "web"] as const
+const Host = Schema.Literals(filters)
 
 const HOVER = "@media (hover: hover) and (pointer: fine)"
 // 16px text keeps phones from zooming into a focused field
@@ -74,11 +76,13 @@ const styles = stylex.create({
 		transitionTimingFunction: motion.ease,
 	},
 	name: { display: "flex", alignItems: "center", gap: "0.5rem", color: color.fg, fontSize: "0.875rem", fontWeight: weight.medium },
-	toolsRow: { display: "flex", alignItems: "center", gap: "0.75rem" },
+	toolsRow: { display: "flex", flexWrap: "wrap", alignItems: "center", gap: "0.5rem" },
+	filters: { display: "flex", flexWrap: "wrap", gap: "0.25rem" },
+	hosts: { display: "flex", gap: "0.5rem", flexWrap: "wrap", fontSize: "0.75rem", color: color.muted },
 	native: {
 		flexShrink: 0,
 		height: "2.25rem",
-		paddingInline: "0.75rem",
+		paddingInline: "0.5rem",
 		borderWidth: 1,
 		borderStyle: "solid",
 		borderColor: color.line,
@@ -99,32 +103,32 @@ const styles = stylex.create({
 
 const Message = UiSchema.TaggedEnum({
 	Searched: { query: Schema.String },
-	ToggledNative: {},
+	Filtered: { host: Host },
 })
 
 export const Catalog = Html.component({
 	name: "Catalog",
-	model: Schema.Struct({ query: Schema.String, native: Schema.Boolean }),
+	model: Schema.Struct({ query: Schema.String, host: Schema.NullOr(Host) }),
 	message: Message,
 }).make({
-	init: () => ({ query: "", native: false }),
+	init: () => ({ query: "", host: null }),
 	update: {
 		Searched: ($, { query }) => $.evolve({ query }),
-		ToggledNative: ($) => $.evolve({ native: (native) => !native }),
+		Filtered: ($, { host }) => $.evolve({ host: host === $.model.host ? null : host }),
 	},
-	view: (h, { query, native }): View.Content<typeof Message.Type> => {
+	view: (h, { query, host }): View.Content<typeof Message.Type> => {
 		const terms = query.toLowerCase().trim()
 		const visible = listed
 			.map((group) => ({
 				...group,
-				items: group.items.filter(({ slug, title, description }) => (!native || hasNative(slug)) && `${title} ${slug} ${description} ${group.title}`.toLowerCase().includes(terms)),
+				items: group.items.filter(({ hosts, text }) => (!host || hosts.includes(host)) && terms.split(/\s+/u).every((term) => text.includes(term))),
 			}))
 			.filter(({ items }) => items.length > 0)
 		const count = visible.reduce((total, { items }) => total + items.length, 0)
 		return h.article.attrs({ "data-copy-page": "", ...sx(prose.page, prose.widePage, styles.page) }).children(
 			h.header.attrs(sx(prose.heading, styles.child)).children(
 				h.div.attrs(sx(prose.titleRow)).children(h.h1.attrs(sx(prose.title)).children("Components"), PageActions(h, componentIndex)),
-				h.p.attrs(sx(prose.lede)).children(`${total} components, from buttons to data grids.`),
+				h.p.attrs(sx(prose.lede)).children(`${total} components. Filter by host or try `, h.a.attrs({ href: workRecordsHref, ...sx(prose.insteadLink) }).children("Work records"), "."),
 			),
 			h.div.attrs({ "data-copy-skip": "", ...sx(styles.tools, styles.child, styles.toolsRow) }).children(
 				h.label.attrs(sx(styles.search)).children(
@@ -133,20 +137,24 @@ export const Catalog = Html.component({
 					h.input.attrs({ id: "component-search", type: "search", placeholder: "Filter components…", autocomplete: "off", ...sx(styles.input) })
 						.value(query).on("input", ({ value }) => Message.Searched({ query: value })),
 				),
-				// only the pieces that also have an Effect UI Native view
-				h.button.attrs({ type: "button", "aria-pressed": `${native}`, title: "Only pieces with an Effect UI Native view", ...sx(styles.native, native && styles.nativeOn) })
-					.on("click", Message.ToggledNative()).children("Native"),
+				h.div.attrs({ role: "group", "aria-label": "Filter by host", ...sx(styles.filters) }).children(filters.map((id) =>
+					h.button.key(id).attrs({ type: "button", "aria-pressed": `${id === host}`, title: `Only pieces for ${hostLabels[id]}`, ...sx(styles.native, id === host && styles.nativeOn) })
+						.on("click", Message.Filtered({ host: id })).children(id === "tui" ? "OpenTUI" : id === "desktop" ? "Desktop" : id === "native" ? "Native" : "Web"))),
 			),
 			h.p.attrs({ role: "status", ...sx(visuallyHidden) }).children(`${count} of ${total} components`),
-			count === 0 ? h.p.attrs(sx(styles.empty, styles.child)).children(native ? "No components with a native view match that search." : "No components match that search.") : null,
+			count === 0 ? h.p.attrs(sx(styles.empty, styles.child)).children(host ? `No components for ${hostLabels[host]} match that search.` : "No components match that search.") : null,
 			visible.map(({ id, title, items }) =>
 				h.section.key(id).attrs({ id, "aria-labelledby": `${id}-title`, ...sx(styles.group, styles.child) }).children(
 					h.h2.attrs({ id: `${id}-title`, ...sx(styles.title) }).children(title, h.span.attrs(sx(styles.count)).children(String(items.length))),
 					h.ul.attrs(sx(styles.grid)).children(
 						items.map((item) => h.li.key(item.slug).children(
 							h.a.attrs({ href: componentHref(item.slug), ...sx(styles.card) }).children(
-								h.strong.attrs(sx(styles.name)).children(item.title, hasNative(item.slug) && NativeMark(h)),
+								h.strong.attrs(sx(styles.name)).children(item.title),
 								h.span.attrs(sx(styles.description)).children(item.description),
+								h.span.attrs(sx(styles.hosts)).children(
+									h.span.children(item.nativeOnly ? "Native" : item.hosts.includes("native") ? "Web + Native" : "Web"),
+									item.hosts.filter((id) => id === "desktop" || id === "tui").map((id) => h.span.key(id).children(hostLabels[id])),
+								),
 							),
 						)),
 					),

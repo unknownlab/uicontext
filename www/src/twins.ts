@@ -17,7 +17,7 @@ import { templateThemes } from "../../tokens/source.ts"
 import { patterns } from "./AiInterfaces.ts"
 import { checkedBy, kb, kindLabel, report, summary } from "./Quality.ts"
 import { blockUsage, sourceText, templateFiles } from "./BlockSource.ts"
-import { type CatalogItem, categories, componentHref, componentOf, installCommand, itemGuides, sourceHref } from "./components.ts"
+import { type CatalogItem, categories, componentHref, componentOf, hostLabels, hostsOf, installCommand, itemGuides, sourceHref, workPieces } from "./components.ts"
 import { type ContractSlug, contractOf } from "./ComponentContracts.ts"
 import { examplesOf, loadText } from "./examples/index.ts"
 import { displaySource, splitUsage } from "./exampleText.ts"
@@ -27,7 +27,7 @@ import { type Guide, type GuideBlock, guides } from "./guides.ts"
 import { installCommandFor } from "./Install.ts"
 import { ownBackend, workedExample } from "./ownBackend.ts"
 import { pieceOf } from "./pieces/all.ts"
-import { absolute, itemGuidePages, pageAt, repository, siteDescription, siteName, twinPath, twinPaths } from "./pages.ts"
+import { absolute, itemGuidePages, pageAt, repository, siteDescription, siteName, twinPath, twinPaths, upstream, workRecordsHref } from "./pages.ts"
 import { cssVariables, styleXUsage, tokensJson } from "./theme-editor/exports.ts"
 
 const contractSources: Readonly<Record<ContractSlug, string>> = {
@@ -231,6 +231,7 @@ const componentTwin = async (item: CatalogItem) => {
 		header(item.title, item.description, path),
 		insteadLine(item),
 		"## Installation",
+		workPieces.includes(item.slug) ? `${mdLink("Try Work records", workRecordsHref)}: Web uses Data Grid, while Showcase opens the same workflow from Record List. ${mdLink("Compare hosts", "/docs#hosts")}.` : null,
 		install(item.nativeOnly === undefined ? item.slug : `${item.slug}-native`),
 		files.length === 0 ? null : [`It writes these files:`, files.map((file) => `- ${code(file)}`).join("\n")],
 		dependencies.length === 0 ? null : `And installs the npm packages ${dependencies.map((dependency) => code(dependency)).join(", ")}.`,
@@ -265,14 +266,14 @@ const insteadLine = (item: CatalogItem) => {
 /** A component in a list: its title linking to its twin, its install name, and what it's for. */
 const itemLine = (slug: string) => {
 	const item = componentOf(slug)
-	return `- ${mdLink(item?.title ?? slug, componentHref(slug))} (${code(slug)})${item === undefined ? "" : `: ${words(item.description)}`}`
+	return `- ${mdLink(item?.title ?? slug, componentHref(slug))} (${code(item?.nativeOnly ? `${slug}-native` : slug)})${item === undefined ? "" : `: ${words(item.description)} — ${hostsOf(slug).map((id) => hostLabels[id]).join(", ")}`}`
 }
 
 const componentsTwin = () => {
 	const page = pageAt("/docs/components")
 	return doc(
 		header("Components", page.description, page.path),
-		`Install any of them with ${code(installCommandFor("npm", "<name>"))}, where the name is the one in brackets.`,
+		`Install any of them with ${code(installCommandFor("npm", "<name>"))}, where the name is the one in brackets. Each page lists the exact commands for its other hosts. ${mdLink("Try Work records", workRecordsHref)}.`,
 		...categories.map(({ title, items }) => [`## ${title}`, items.map((item) => itemLine(item.slug)).join("\n")].join("\n\n")),
 	)
 }
@@ -403,10 +404,12 @@ const editorTwin = () => {
 const homeTwin = () =>
 	doc(
 		[`# ${siteName}`, `> ${siteDescription}`, `Page: ${absolute("/")}`].join("\n\n"),
-		`Every component and block is source you own: the shadcn CLI copies it into your app. Source: ${repository}`,
+		`Every component and block is source you own: the shadcn CLI copies it into your app. Source: ${repository}. Original UiContext: ${upstream}`,
 		install("button"),
 		["## Start here", [
 			`- ${mdLink("Introduction", "/docs")}`,
+			`- ${mdLink("Try Work records", workRecordsHref)}`,
+			`- ${mdLink("Showcase downloads", "/downloads")}`,
 			`- ${mdLink("Installation", "/docs/installation")}`,
 			`- ${mdLink("Components", "/docs/components")}`,
 			`- ${mdLink("Blocks and app templates", "/blocks")}`,

@@ -1,12 +1,24 @@
 import { catalog, itemUrl } from "../../scripts/catalog.ts"
-import { nativeOnly } from "../../scripts/hosts.ts"
-import { itemGuides } from "./pages.ts"
+import { multiHost, nativeOnly } from "../../scripts/hosts.ts"
+import { itemGuides, repository } from "./pages.ts"
 
 export const componentIndex = "/docs/components"
 /** items whose docs are a guide or another page: the sidebar and search list that page, not the item */
 export { itemGuides }
 export const componentHref = (slug: string) => itemGuides[slug] ?? `${componentIndex}/${slug}`
-export const sourceHref = (path: string) => `https://github.com/checkfu/uicontext/blob/main/${path}`
+export const sourceHref = (path: string) => `${repository}/blob/main/${path}`
+export const hostLabels = { web: "Web", native: "Android Native", desktop: "GPUI Desktop", tui: "OpenTUI" } as const
+export type ComponentHost = keyof typeof hostLabels
+export const hostsOf = (slug: string): ComponentHost[] => {
+	if (nativeOnly[slug]?.page !== undefined) return ["native"]
+	const views = multiHost[slug]?.views
+	return ["web", ...(["native", "desktop", "tui"] as const).filter((host) => views?.[host] !== undefined)]
+}
+export const workPieces = ["record-detail", "record-list", "data-grid", "property-pickers", "fields"]
+export const searchTerms = (slug: string) => [
+	...hostsOf(slug).flatMap((host) => [host, hostLabels[host], ...(host === "tui" ? ["terminal"] : [])]),
+	...(workPieces.includes(slug) ? ["work records", "edit draft", "retry"] : []),
+]
 export const installCommand = (...slugs: ReadonlyArray<string>) => `npx shadcn@latest add ${slugs.map(itemUrl).join(" ")}`
 export interface CatalogItem {
 	readonly slug: string

@@ -13,7 +13,7 @@ executable="$work/Showcase.app/Contents/MacOS/Showcase"
 unset RN_GPUI_BUNDLE RN_GPUI_ASSETS_DIR RN_GPUI_TEST_DRIVER RN_GPUI_TEST_BUNDLE
 (
   cd "$work"
-  RN_GPUI_STARTUP_TRACE=1 RN_GPUI_SMOKE=1 RN_GPUI_SMOKE_TIMEOUT_MS=20000 "$executable" > startup.log 2>&1
+  RN_GPUI_STARTUP_TRACE=1 RN_GPUI_SMOKE=1 RN_GPUI_SMOKE_TIMEOUT_MS=20000 "$executable" > startup.log 2>&1 || { tail -40 startup.log; exit 1; }
   grep -Fq 'Resources/index.bundle' startup.log
   grep -F 'RN_GPUI_SMOKE: first frame rendered' startup.log
 )

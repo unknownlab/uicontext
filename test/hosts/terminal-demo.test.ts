@@ -6,6 +6,17 @@ import { App } from "../../examples/terminal/App.ts"
 
 // The terminal demo: the three pieces on one screen, each with the keyboard when it should have it.
 describe("UiContext in the terminal", () => {
+	it("snoozes an issue until a fixture date and restores it with undo", () =>
+		Effect.gen(function* () {
+			const play = yield* OpenTuiPlay.make(App, {})
+			yield* play.pressKey("s")
+			yield* play.pressKey("1")
+			expect(play.root.text()).toContain("Snoozed: ENG-12")
+			expect(play.root.text()).not.toContain("Sign-in fails")
+			yield* play.pressKey("z")
+			expect(play.root.text()).toContain("Sign-in fails")
+		}).pipe(Effect.scoped, Effect.provide(TestHost.layer()), Effect.runPromise))
+
 	it("opens an issue, changes it from the palette, undoes, and asks about it in the chat", () =>
 		Effect.gen(function* () {
 			const play = yield* OpenTuiPlay.make(App, {})

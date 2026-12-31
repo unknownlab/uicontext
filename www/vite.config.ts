@@ -115,7 +115,8 @@ export default defineConfig({
 	// Scan every page and example up front. Otherwise the dev server finds a preview's dependencies
 	// only when it first opens, re-bundles them, and the previews loading at that moment fail. The
 	// native views load only with the live phone (src/phone/live.ts), which reaches them itself.
-	optimizeDeps: { entries: ["index.html", "src/**/*.ts", "../src/**/*.ts", "!../src/native/**", "!../src/templates/*/native/**", "!../src/templates/shared/native/**"] },
+	// Metro, not Vite's dependency scanner, handles React Native's Flow sources.
+	optimizeDeps: { exclude: ["react-native", "react-native-svg"], entries: ["index.html", "src/**/*.ts", "../src/**/*.ts", "!../src/native/**", "!../src/templates/*/native/**", "!../src/templates/shared/native/**"] },
 	build: {
 		rolldownOptions: {
 			output: {

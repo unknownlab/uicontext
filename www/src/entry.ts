@@ -1,4 +1,5 @@
 import { Router } from "effect/ui"
+import { FollowLink } from "../../src/app/FollowLink.ts"
 import { BrowserRouter, HtmlHydrate } from "effect/ui/html"
 import { Effect, Option } from "effect"
 import * as AgentConfirm from "../../src/agent/AgentConfirm.ts"
@@ -96,6 +97,7 @@ const main = Effect.gen(function* () {
 	return yield* Effect.never
 }).pipe(
 	Effect.scoped,
+	Effect.provide(FollowLink.layer),
 	Effect.provide(BrowserRouter.layer({ routes: SiteRoute })),
 	Effect.provide(AgentPage.layer({ allow, tasks })),
 	Effect.provide(AgentConfirm.layer()),

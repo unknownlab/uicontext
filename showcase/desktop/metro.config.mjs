@@ -8,7 +8,7 @@ const modules = resolve(projectRoot, "node_modules")
 const platform = resolve(modules, "@react-native-gpui/core/src-gpui/Libraries/Utilities/Platform.desktop.js")
 export default NativeMetro.withEffectUi({
 	...base,
-	watchFolders: [resolve(projectRoot, "../../src"), resolve(projectRoot, "../shared")],
+	watchFolders: [resolve(projectRoot, "../../src"), resolve(projectRoot, "../shared"), resolve(projectRoot, "../../examples/terminal")],
 	resolver: {
 		...base.resolver,
 		disableHierarchicalLookup: true,

@@ -22,6 +22,7 @@ const IssueSchema = Schema.Struct({
 	assignee: Schema.NullOr(Schema.String),
 	minutesAgo: Schema.Number,
 	read: Schema.Boolean,
+	snoozedUntil: Schema.optional(Schema.String),
 	needsYou: Schema.optional(Schema.Boolean),
 })
 
@@ -132,8 +133,8 @@ export const App = OpenTui.component({
 			}),
 		RequestedDoneIssue: ($, { item }) =>
 			$.evolve(changed($.model, item, `Marked done: ${keyOf($.model, item)}`, (i) => ({ ...i, status: "done" as const }))),
-		// the demo has no snoozing of its own: the list asks, and nothing changes
-		RequestedSnoozeIssue: ($) => $.model,
+		RequestedSnoozeIssue: ($, { item, until }) => $.evolve(changed($.model, item,
+			`${until === null ? "Woke" : "Snoozed"}: ${keyOf($.model, item)}`, (issue) => ({ ...issue, snoozedUntil: until ?? undefined }))),
 		RequestedUndoIssues: ($, { id }) =>
 			$.model.undo?.id === id ? $.evolve({ issues: $.model.undo.before, undo: null }) : $.model,
 		OpenedPalette: ($) => $.evolve({ palette: true }),

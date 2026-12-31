@@ -12,7 +12,9 @@
   <a href="https://uicontext.com/launch.mp4">Watch the 40-second tour</a>
 </p>
 
-<p align="center"><a href="https://uicontext.com/docs">Docs</a> · <a href="https://uicontext.com/docs/components">Components</a> · <a href="https://uicontext.com/blocks">Templates</a></p>
+<p align="center"><a href="https://uicontext.unknownlab.io/docs">Docs</a> · <a href="https://uicontext.unknownlab.io/docs/components">Components</a> · <a href="https://uicontext.unknownlab.io/blocks">Templates</a> · <a href="https://uicontext.unknownlab.io/downloads">Downloads</a></p>
+
+Based on [UiContext](https://github.com/checkfu/uicontext), distributed under the [MIT license](LICENSE). The catalog covers Web, Android Native, GPUI Desktop and OpenTUI. Availability varies by component. Use the host filters at `/docs/components` or search for **Work records** to try `/docs/components/record-detail#example-work-records`. The browser example uses Data Grid, Detail and Property Pickers; the Code tab lists the extra packages and shows the file to copy.
 
 ## Install
 
@@ -29,19 +31,19 @@ Pin `effect`, which includes Effect UI, in your root `package.json`. Bun needs t
 Then add items from your app:
 
 ```sh
-npx shadcn@latest add https://uicontext.com/r/app-setup.json
-npx shadcn@latest add https://uicontext.com/r/data-grid.json
+npx shadcn@latest add https://uicontext.unknownlab.io/r/app-setup.json
+npx shadcn@latest add https://uicontext.unknownlab.io/r/data-grid.json
 ```
 
 Start a whole app from a template:
 
 ```sh
-npx shadcn@latest add https://uicontext.com/r/issue-tracker.json
+npx shadcn@latest add https://uicontext.unknownlab.io/r/issue-tracker.json
 ```
 
-Every template is listed at [uicontext.com/blocks](https://uicontext.com/blocks).
+Every template is listed in [Blocks](https://uicontext.unknownlab.io/blocks).
 
-[Installation](https://uicontext.com/docs/installation) covers new apps, existing apps and monorepos. [Updating](https://uicontext.com/docs/updating) covers pinning and upgrades. [Testing](https://uicontext.com/docs/testing#kit-tests) covers the kit's own tests in your app, which tell what an edit or an update broke.
+[Installation](https://uicontext.unknownlab.io/docs/installation) covers new apps, existing apps and monorepos. [Updating](https://uicontext.unknownlab.io/docs/updating) covers pinning and upgrades. [Testing](https://uicontext.unknownlab.io/docs/testing#kit-tests) covers the kit's own tests in your app, which tell what an edit or an update broke.
 
 ## Develop
 
@@ -62,7 +64,7 @@ bun run verify    # everything CI runs
 
 ## Deploy
 
-CI deploys `www/dist` from `main` to Cloudflare Pages. To deploy by hand:
+`bun run verify` builds and checks `www/dist`. Run `node showcase/check-downloads.ts` after the build to check Downloads, search and Work records with Chromium in both themes at 320 and 1280 pixels. The upstream Cloudflare Pages workflow is not the deployment path for this catalog. For a separate Cloudflare Pages installation:
 
 ```sh
 bun run verify
@@ -73,7 +75,19 @@ MIT licensed.
 
 ## UiContext Showcase · internal builds
 
-`showcase/shared/catalog.ts` lists the offline demos, not every registry item. Controls includes Switch and Checkbox; Actions includes Button. Search by category, name or fixture text. Back returns to the filtered list; Reset restores the initial value. Picker, form, list and record detail demos are not included yet.
+The offline gallery lists runnable scenarios, not every installable package. Search by task or component, or cycle categories. Each entry describes the demo, lists its hosts and shows the install command for this host. Install commands copy the library pieces, not the gallery's fixtures. Run `bun showcase/generate.ts` after changing renderer imports, fixture metadata or the registry. It discovers renderer imports and template entries and checks their files against the catalog and registry. Commit `showcase/shared/index.ts` with the change. The apps do not read the registry at runtime.
+
+- **Navigation:** page through the release queue in Tabs, then use Breadcrumbs to go back. In Split View follow a related task and resize. In Menu change the sort order. Android and GPUI have a searchable Command Menu; OpenTUI has one in Inbox.
+- **Forms:** try free text or a suggestion in Autocomplete. In Repeating Fields assign a priority, add and reorder reviewers, try duplicate names and reduce the budget below ten minutes per person. In Date Picker choose a time and a day outside the release window, then fix the date or change the range. The sample clock starts on June 15, 2026.
+- **Overlays:** cancel a deletion in Dialog, then confirm and undo. On Android and GPUI use Context Menu to change priority and inspect the Popover. The explicit Change priority button works without a secondary click or long press.
+- **Data Grid:** filter by title, sort and select tasks. **Database** opens the Tables template, with linked records and editing. **SaaS dashboard** opens the account workspace. Android also includes Shop, Issue tracker, Team chat and Chat. Templates have their own navigation and may follow system appearance. Reset remounts the workspace.
+- **Messages:** on GPUI use Composer for a text-only Quick Reply about an issue. On OpenTUI open Inbox, press Enter to select an issue, Tab to compose, Enter to send and Ctrl+K to search commands. Scout replies from local data. On Android open Team chat for channels and threads.
+
+Primitives includes Switch, Checkbox, Button, Rating, Radio Group and Segmented Control. Try selecting a score twice to clear it. Reset restores the sample data.
+
+Open **Records → Work records** on Android, GPUI or OpenTUI. Find `keyboard`, open the row and edit its title in Record Detail. The field editor updates a draft, not the list. Open the status picker, cancel it and check that the title survives. Try a one-character title and **Save record**, then correct it and choose a status. The first valid save deliberately fails locally. **Retry** writes the draft and returns to the list. If the record no longer matches, the filter clears to reveal it. Back from the draft discards it. New record starts a separate draft. The text file is generated from the current draft; preview it without opening a system picker. Delete record asks for confirmation. Undo change restores the last list snapshot, including a removed row.
+
+Fields displays values; Detail edits the title and Property Pickers edits the status. OpenTUI offers **Review fields** and returns keyboard focus to the saved row. GPUI shows the selected row rather than moving keyboard focus and uses the picker label for the status summary. Android uses the native list, detail, picker and field rows. Device interaction still needs an authorized build.
 
 Use Node 24.21, Bun 1.4.2 and Python 3.11+. From the checkout root run `bun install --frozen-lockfile`, `bun x tsc -p showcase --noEmit` and `bun x vitest run test/showcase.test.ts`. Android and desktop have separate lockfiles. Refresh both with `bun install --ignore-scripts` in each directory after an Effect version change.
 
@@ -81,7 +95,7 @@ Use Node 24.21, Bun 1.4.2 and Python 3.11+. From the checkout root run `bun inst
 
 `python3 showcase/package.py` builds and checks a ZIP in `showcase/dist/` on macOS arm64, Linux x64 glibc or Windows x64. OpenTUI 0.9.12 includes a native library for each. The script reopens the archive, checks CRCs and runs `python3 showcase/smoke.py /absolute/path/to/unpacked/uicontext-showcase` on Unix. On Windows it checks the embedded DLL, not runtime loading. Run `./uicontext-showcase.exe` in Windows Terminal without Bun. A `--windows-probe` cross-build requires isolated win32-x64 dependencies and is not a release build.
 
-Use arrows and Enter to open each demo. Space activates, `r` resets, Escape returns. Resize to 32 columns and back. `/` starts search, Enter applies, Escape clears. Try `zzz`, then `digest`. `t` changes the background, `q` quits outside search. Check cursor and shell restoration.
+Use Up/Down and Enter to open a demo, Left/Right for categories and `i` for the description and install command. In the scheduling and reviewer forms, use 1–3 outside text entry to change panes. In Inbox, Database and SaaS dashboard use Ctrl+B to return to the gallery and Ctrl+R to reset; those apps own their other shortcuts, including quit. Space activates switches, checkboxes and buttons. Use arrows and Enter for choices. In Work records use `/` to filter, Enter to open and edit, and Escape to cancel the active editor. Outside text entry, `r` resets and Escape returns. Resize to 32 columns and back. `/` starts search, Enter applies, Escape clears. Try `zzz`, then `digest`. `t` changes the background, `q` quits outside search. Check cursor and shell restoration.
 
 ### macOS desktop
 
@@ -99,7 +113,7 @@ React Native 0.87.1, GPUI core 0.87.0-alpha.6 (Fabric, prebuilt dependencies 0.0
 
 ### Android
 
-`bash showcase/android/build.sh` requires JDK 17, `ANDROID_HOME`, SDK 37, build-tools 37.0.0, NDK 27.1.12297006 and CMake. It uses Expo 58.1.5 / React Native 0.88.2 and the locked Expo template in a scratch directory. The release variant embeds Hermes bytecode; no Metro server or Internet permission. Verify ZIP integrity, assets and four ABIs. The internal package `io.unknownlab.uicontext.showcase.internal` targets API 36, minimum 24. Output in `showcase/android/dist/` is unsigned and cannot be installed.
+`bash showcase/android/build.sh` requires JDK 17, `ANDROID_HOME`, SDK 37, build-tools 37.0.0, NDK 27.1.12297006 and CMake. It uses Expo 58.1.5 / React Native 0.88.2 and the locked Expo template in a scratch directory. The release variant embeds Hermes bytecode; no Metro server or Internet permission. The build checks ZIP integrity, four ABIs and the Hermes bundle with `bun showcase/android/check.ts <apk>`. This does not test device interaction. The internal package `io.unknownlab.uicontext.showcase.internal` targets API 36, minimum 24. Output in `showcase/android/dist/` is unsigned and cannot be installed.
 
 For an authorized test-signed APK, run `apksigner verify --verbose --print-certs "$APK"`, compare the expected fingerprint, then `adb install -r "$APK"` on a disposable emulator. Disconnect networking and stop Metro. Run `adb shell am start -W -n io.unknownlab.uicontext.showcase.internal/.MainActivity`. Check search, TalkBack labels, touch, theme, reset, hardware Back and all controls. Force-stop and relaunch offline. Public upgrades require a separate stable application ID, increasing version codes and an owner-controlled release key with an encrypted offline backup and tested recovery.
 

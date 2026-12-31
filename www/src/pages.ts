@@ -9,7 +9,9 @@ import { themeNames, themeValues } from "../../src/themeValues.ts"
 
 export const siteUrl = "https://uicontext.com"
 export const siteName = "UiContext"
-export const repository = "https://github.com/checkfu/uicontext"
+export const upstream = "https://github.com/checkfu/uicontext"
+export const repository = "https://github.com/unknownlab/uicontext"
+export const workRecordsHref = "/docs/components/record-detail#example-work-records"
 export const showcaseReleases = "https://github.com/unknownlab/uicontext/releases"
 export const downloadsMeta = {
 	path: "/downloads", title: "Downloads",
@@ -17,7 +19,7 @@ export const downloadsMeta = {
 }
 export const homeTitle = "UiContext — Effect UI components and app templates"
 export const siteDescription =
-	"Components and app templates for Effect UI and Effect UI Native, for web, iOS and Android, from a button to a whole app. Install the source with the shadcn CLI."
+	"Explore Effect UI components and app templates for Web, Android Native, GPUI Desktop and OpenTUI. Try live examples and install the source with the shadcn CLI."
 export const ogImage = { path: "/og.png", width: 1200, height: 630, alt: "UiContext — Components and app templates for Effect UI and Effect UI Native" }
 
 export type Crumb = { readonly name: string; readonly path: string }
@@ -241,7 +243,7 @@ export const pageAt = (path: string): Page => {
 		case "blocks":
 			return {
 				title: "Effect UI blocks and app templates",
-				description: "Effect UI app templates and screens to install and edit, from an issue tracker to a coding agent workspace, on web, iOS and Android.",
+				description: "Install and edit Effect UI templates and screens. Compare Web and Native apps and explore keyboard workflows for GPUI Desktop and OpenTUI.",
 				path: "/blocks",
 				crumbs: [blocksCrumb],
 				kind: "doc",

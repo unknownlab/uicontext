@@ -1,7 +1,7 @@
 {
 	"name": "UiContext",
 	"short_name": "UiContext",
-	"description": "Components and app templates for Effect UI and Effect UI Native.",
+	"description": "Effect UI components and app templates for Web, Android Native, GPUI Desktop and OpenTUI.",
 	"start_url": "/",
 	"display": "browser",
 	"background_color": "#ffffff",

@@ -2,7 +2,7 @@
 // their Markdown twins print it, so the two can't drift apart.
 import { agents } from "./agentsGuide.ts"
 import { downloads } from "./downloads.ts"
-import { itemGuidePages } from "./pages.ts"
+import { itemGuidePages, repository, workRecordsHref } from "./pages.ts"
 import { testing } from "./testingGuide.ts"
 
 /** One piece of a guide. `words` takes `code` spans. */
@@ -105,17 +105,28 @@ const Shell = Html.component({
 export const intro: Guide = {
 	path: "/docs",
 	title: "Introduction",
-	description: "Components and app templates for Effect UI and Effect UI Native: web, iOS and Android.",
+	description: "Components and app templates for Web, Android Native, GPUI Desktop and OpenTUI. Choose a host in the catalog to find the views you can install.",
 	trail: [],
 	sections: [
 		{ id: "how-it-works", title: "How it works", blocks: [
 			{ words: "Run a piece's install command. The CLI copies its source, and the files it imports, into your app. From then on it's your code. A piece with an Effect UI Native view installs it as `<name>-native`. The CLI skips files you already have, so a piece added later uses your copy of a shared file, even an older one; Updating shows how to bring in a newer one and keep your edits." },
 			{ words: "Change a piece in your app's own code around it, not in its file: a view function or component that passes what it takes. A file left as it was installed can be updated; a file edited inside is yours to merge." },
 			{ install: "button" },
+			{ links: [{ href: workRecordsHref, label: "Try Work records", primary: true }, { href: "/docs/components", label: "Browse by host" }, { href: "/downloads", label: "Showcase downloads" }], pills: true },
 		] },
 		{ id: "fit-together", title: "How the pieces fit", blocks: [
 			{ words: "Every piece uses the same records, people and runs. A record in a table is the same record on a board or in a form. A run's status means the same on a canvas, a timeline and a list." },
 			{ words: "Components never fetch or save data. They show what you pass in and ask for changes with events. Your app decides, then answers with an outcome." },
+		] },
+		{ id: "hosts", title: "Choose a host", blocks: [
+			{ words: "A component page shows its Web example and the commands for the views it ships. A phone preview is not a desktop or terminal emulator. Install a host view in an app with the matching runtime. The package supplies the source, not a standalone executable." },
+			{ terms: [
+				["Web", "Use the base name, such as `record-detail`. In Work records, Data Grid opens a dialog. Record Detail edits the title and Property Pickers changes the status."],
+				["Android Native", "Use `record-detail-native` in an Effect UI Native app. The offline Showcase uses a touch list instead of the grid."],
+				["GPUI Desktop", "Use `record-detail-desktop` with a Fabric desktop host. In Showcase the saved row is highlighted; keyboard focus does not automatically move to it."],
+				["OpenTUI", "Use `record-detail-tui` in a Bun terminal app. In Showcase press / to find a row, Enter to edit, Escape to cancel, and r to reset outside an editor."],
+			] },
+			{ links: [{ href: "/docs/installation#native", label: "Native setup" }, { href: "/docs/installation#desktop", label: "Desktop setup" }, { href: "/docs/installation#terminal", label: "Terminal setup" }, { href: "/blocks/tables", label: "Database template" }] },
 		] },
 		{ id: "customize", title: "Customize a piece", blocks: [
 			{ words: "A view function such as `Button` takes a `style` and applies it last. A stateful component such as `DataGrid` takes data, so it offers three ways in. Use the first one that fits." },
@@ -425,7 +436,7 @@ ThemeProvider(h, { props: { theme: brand }, view: (t) => screens })`
 export const installation: Guide = {
 	path: "/docs/installation",
 	title: "Installation",
-	description: "Set up a web app, add UiContext to one you have, or start an Effect UI Native app.",
+	description: "Start a Web, Android Native, GPUI Desktop or OpenTUI app. Each host has its own setup and install commands.",
 	trail: [{ href: "/docs", label: "Docs" }, { label: "Installation" }],
 	sections: [
 		{ id: "new-app", title: "Start a web app", blocks: [{ steps: [
@@ -569,11 +580,13 @@ export const updating: Guide = {
 	sections: [
 		{ id: "lock", title: "Record what you installed", blocks: [
 			{ words: "Every item installs `scripts/uicontext-lock.ts`. After an install, record the items and the commit you installed them from, and commit `uicontext.lock.json` with the files." },
-			{ words: "An install from uicontext.com comes from the newest commit that passed every check. This prints its full SHA:" },
+			{ words: "The registry records the source commit used for the site build. This prints its full SHA:" },
 			{ command: "curl -s https://uicontext.com/r/commit.txt", label: "Copy the command that prints the installed commit" },
-			{ command: "node scripts/uicontext-lock.ts record <sha> app-setup app-bootstrap app-shell", label: "Copy the record command" },
+			{ words: "The lock tool defaults to the original UiContext repository. For this catalog, keep a local checkout with the installed commit and pass `--source` to record and update. Fetch new commits there before updating." },
+			{ command: `git clone ${repository}.git ../uicontext-source`, label: "Copy the source checkout command" },
+			{ command: "node scripts/uicontext-lock.ts record <sha> app-setup app-bootstrap app-shell --source ../uicontext-source", label: "Copy the record command" },
 			{ code: lockExample, label: "uicontext.lock.json", lang: "json" },
-			{ words: "A release is a tag. `https://uicontext.com/r/version.txt` names the one the site serves, and a lock may record it by its name instead of a commit: `record v0.0.1 app-shell`." },
+			{ words: "Use the full commit for reproducible updates. The package version at `https://uicontext.com/r/version.txt` alone does not identify a source revision." },
 			{ words: "The lock holds a hash of each file as installed, so `status` can tell which files you have edited since:" },
 			{ command: "node scripts/uicontext-lock.ts status", label: "Copy the status command" },
 			{ code: statusExample, label: "the status output", lang: "text" },
@@ -582,18 +595,18 @@ export const updating: Guide = {
 		] },
 		{ id: "update", title: "Update an item", blocks: [
 			{ words: "Start from a clean working tree. `update` brings the item's files, and the files it installs with, to a newer commit. A file you have not edited is replaced. Where you edited and upstream changed other lines, both edits stay. Where both changed the same lines, the file is written with conflict markers, and nothing is recorded until you fix them." },
-			{ command: "node scripts/uicontext-lock.ts update <sha> app-shell", label: "Copy the update command" },
+			{ command: "node scripts/uicontext-lock.ts update <sha> app-shell --source ../uicontext-source", label: "Copy the update command" },
 			{ code: updateExample, label: "the update output", lang: "text" },
 			{ words: "An `untracked` file differs from the one coming in, and the lock has no copy to merge from. The update writes nothing. If you copied the file from the kit, adopt it at the commit you copied it from, then run the update again." },
-			{ words: "It needs git on your path, and reads the files from GitHub. `--dry-run` says what would change and writes nothing. `--source <dir>` reads them from a checkout of the repository instead." },
-			{ command: "node scripts/uicontext-lock.ts record <sha> app-shell", label: "Copy the record command" },
+			{ words: "The command needs git on your path. `--dry-run` says what would change and writes nothing." },
+			{ command: "node scripts/uicontext-lock.ts record <sha> app-shell --source ../uicontext-source", label: "Copy the record command" },
 			{ words: "When every file merged, the lock already names the new commit. After a conflict, record it once the markers are gone. Commit the files with the lock: the lock's diff then shows which items moved, and from which commit." },
 			{ words: "The kit's tests run against the installed copy, so bring in the new commit's and run them first: `node scripts/uicontext-tests.ts add --overwrite app-shell`, then `npx vitest run test/uicontext`." },
 		] },
 		{ id: "reset", title: "Reset an item you have not edited", blocks: [
 			{ words: "`--overwrite` replaces the item's files, and the files it imports, with that commit's, whatever was changed in them. Use it only for an item you have not edited. Use a full SHA, such as the one `commit.txt` prints: the CLI doesn't take a short one." },
-			{ command: "npx shadcn@latest add checkfu/uicontext/app-shell#<sha> --overwrite", label: "Copy the reset command" },
-			{ command: "node scripts/uicontext-lock.ts record <sha> app-shell", label: "Copy the record command" },
+			{ command: "npx shadcn@latest add unknownlab/uicontext/app-shell#<sha> --overwrite", label: "Copy the reset command" },
+			{ command: "node scripts/uicontext-lock.ts record <sha> app-shell --source ../uicontext-source", label: "Copy the record command" },
 		] },
 	],
 }

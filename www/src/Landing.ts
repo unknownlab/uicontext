@@ -3,7 +3,8 @@ import type { View } from "effect/ui"
 import { Html } from "effect/ui/html"
 import { Effect, Queue, Schema, Stream } from "effect"
 import { Popover, PopoverTrigger } from "../../src/Popover.ts"
-import { blockHref } from "./BlockCatalog.ts"
+import { blockHref, hasNativeBlock } from "./BlockCatalog.ts"
+import { hostLabels } from "./components.ts"
 import { CodeLines } from "./Code.ts"
 import { CopyIcon } from "./Copy.ts"
 import { highlight } from "./Highlight.ts"
@@ -16,6 +17,7 @@ import { nestAppHeadings } from "./landing/headings.ts"
 import { AppIcon } from "./landing/icons.ts"
 import { templateRoot } from "./templateRoots.ts"
 import * as stylex from "@stylexjs/stylex"
+import { workRecordsHref } from "./pages.ts"
 import { sx } from "../../src/Sx.ts"
 import { color, elevation, family, leading, motion, tracking, weight } from "../../src/tokens.stylex.ts"
 import { pill } from "./controls.ts"
@@ -38,6 +40,7 @@ const Message = UiSchema.TaggedEnum({
 	PointedAtTab: { slug: Schema.String },
 	ToggledPieces: { open: Schema.Boolean },
 	PickedNative: { native: Schema.Boolean },
+	PickedInstall: { host: Schema.String },
 	PressedEscapeInApp: {},
 })
 type Message = typeof Message.Type
@@ -166,7 +169,7 @@ const hero = stylex.create({
 		backgroundColor: "transparent",
 		color: { default: color.muted, [HOVER]: { default: color.muted, ":hover": color.fg } },
 		fontFamily: family.sans,
-		fontSize: "0.75rem",
+		fontSize: { default: "0.75rem", "@media (pointer: coarse)": "1rem" },
 		fontWeight: weight.medium,
 		cursor: "pointer",
 		touchAction: "manipulation",
@@ -413,7 +416,7 @@ const stage = stylex.create({
 	},
 })
 
-// One core, two hosts: the sentence beside the code that shows it.
+// The code sample pairs the web and native views of one core.
 const core = stylex.create({
 	root: {
 		display: "grid",
@@ -572,7 +575,7 @@ const AppCard = <M>(h: Html.H<M>, app: LandingApp, heading: "h3", wake: Wake) =>
 			h.a.attrs({ href: previewHref(app.slug), ...sx(cards.bar, stylex.defaultMarker()) }).children(
 				AppIcon(h, app.icon, 15, cards.icon),
 				h[heading].attrs({ id: `card-${app.slug}`, ...sx(cards.name) }).children(app.name),
-				hasTemplatePhone(app.slug) && NativeMark(h),
+				hasNativeBlock(app.slug) && NativeMark(h),
 				h.span.attrs(sx(cards.open)).children("Open", Icon(h, "diagonal", 13, cards.arrow)),
 			),
 			h.div.attrs({ "data-fit": "card", ...sx(cards.window) }).children(
@@ -581,13 +584,13 @@ const AppCard = <M>(h: Html.H<M>, app: LandingApp, heading: "h3", wake: Wake) =>
 				),
 			),
 			h.p.attrs(sx(cards.description)).children(app.template.description),
-			h.a.attrs({ href: blockHref(app.slug), "aria-label": `${app.name} docs`, ...sx(cards.docs) }).children("Docs", Icon(h, "arrow", 13, cards.arrow)),
+			h.a.attrs({ href: blockHref(app.slug), "aria-label": `${app.name} docs`, ...sx(cards.docs) }).children(app.template.keyboard ? "Docs · Desktop and OpenTUI" : "Docs", Icon(h, "arrow", 13, cards.arrow)),
 		),
 	)
 
 export const Landing = Html.component({
 	name: "Landing",
-	model: Schema.Struct({ active: Schema.String, visited: Schema.Array(Schema.String), pieces: Schema.Boolean, native: Schema.Boolean }),
+	model: Schema.Struct({ active: Schema.String, visited: Schema.Array(Schema.String), pieces: Schema.Boolean, native: Schema.Boolean, keyboard: Schema.NullOr(Schema.Literals(["desktop", "tui"])) }),
 	message: Message,
 	restore: (model) => ({ ...model, pieces: false }),
 	// every visited flagship stays bound, so switching back finds its app as it was left
@@ -598,7 +601,7 @@ export const Landing = Html.component({
 		}),
 	}),
 }).make({
-	init: () => ({ active: first.slug, visited: [first.slug], pieces: false, native: false }),
+	init: () => ({ active: first.slug, visited: [first.slug], pieces: false, native: false, keyboard: null }),
 	update: {
 		ClickedTab: ($, { slug }) =>
 			$.evolve({ active: slug, pieces: false, visited: (visited) => (visited.includes(slug) ? visited : [...visited, slug]) })
@@ -614,10 +617,12 @@ export const Landing = Html.component({
 		},
 		PointedAtTab: ($, { slug }) => $.run(PreloadApp.make({ slug }).pipe(Command.asNoop)),
 		ToggledPieces: ($, { open }) => $.evolve({ pieces: open }),
-		PickedNative: ($, { native }) => $.evolve({ native }),
+		PickedNative: ($, { native }) => $.evolve({ native, keyboard: null }),
+		PickedInstall: ($, { host }) => host === "desktop" || host === "tui"
+			? $.evolve({ keyboard: host }) : $.evolve({ keyboard: null, native: host === "native" }),
 		PressedEscapeInApp: ($) => $.run(FocusElement.make({ selector: `#${tabId($.model.active)}` }).pipe(Command.asNoop)),
 	},
-	view: (h, { active, pieces, native }): View.Content<Message> => {
+	view: (h, { active, pieces, native, keyboard }): View.Content<Message> => {
 		const app = flagships.find(({ slug }) => slug === active) ?? first
 		// the same app on Effect UI Native, drawn on a phone by the site build
 		const hasNative = hasTemplatePhone(app.slug)
@@ -625,8 +630,12 @@ export const Landing = Html.component({
 		const platform = (value: boolean, label: string) =>
 			h.button.key(label).attrs({ type: "button", "aria-pressed": `${value === onNative}`, ...sx(stage.platformOption, value === onNative && stage.platformOn) })
 				.on("click", Message.PickedNative({ native: value })).children(label)
-		const install = installCommandFor("npm", app.slug)
-		const nativeInstall = installCommandFor("npm", `${app.slug}-native`)
+		// An install target need not have an embedded preview. Only switch the
+		// live stage between the renderers the page can actually show.
+		const targets = (["web", "native", "desktop", "tui"] as const).filter((id) =>
+			id === "web" || (id === "native" ? hasNativeBlock(app.slug) : !!app.template.keyboard?.[id]))
+		const target = keyboard && targets.includes(keyboard) ? keyboard : native && targets.includes("native") ? "native" : "web"
+		const install = (id: typeof target) => installCommandFor("npm", id === "web" ? app.slug : `${app.slug}-${id}`)
 		const host = (value: boolean, label: string) =>
 			h.button.key(label).attrs({ type: "button", "aria-pressed": `${value === onNative}`, ...sx(hero.host, value === onNative && hero.hostOn) })
 				.on("click", Message.PickedNative({ native: value })).children(label)
@@ -637,15 +646,21 @@ export const Landing = Html.component({
 			h.section.attrs({ "aria-labelledby": "hero-title", "data-landing": "hero", ...sx(hero.root) }).children(
 				h.h1.attrs({ id: "hero-title", ...sx(hero.title) }).children("Components and app templates for Effect UI and Effect UI Native"),
 				h.p.attrs(sx(hero.sub)).children(
-					"Responsive on the web. Native on iOS and Android. One shared core.",
+					"Build for Web, Android Native, GPUI Desktop and OpenTUI. Choose a component to see which hosts it supports.",
 				),
 				h.div.attrs({ "data-landing": "actions", ...sx(hero.actions) }).children(
 					h.div.attrs(sx(hero.install)).children(
-						hasNative && h.div.attrs({ role: "group", "aria-label": "Install for", ...sx(hero.hosts) }).children(host(false, "Web"), host(true, "Native")),
-						h.div.attrs(sx(hero.commands)).children(command(install, !onNative), hasNative && command(nativeInstall, onNative)),
-						CopyIcon(h, { key: "hero", props: { value: onNative ? nativeInstall : install, label: onNative ? "Copy the native install command" : "Copy the install command", round: true } }),
+						targets.length > 1 && h.div.attrs({ role: "group", "aria-label": "Install for", ...sx(hero.hosts) }).children(
+							targets.length === 2 && hasNative ? [host(false, "Web"), host(true, "Native")] :
+								h.select.attrs({ "aria-label": "Install target", ...sx(hero.host, hero.hostOn) }).value(target)
+									.on("change", ({ value }) => Message.PickedInstall({ host: value }))
+									.children(targets.map((id) => h.option.key(id).attrs({ value: id }).children(hostLabels[id]))),
+						),
+						h.div.attrs(sx(hero.commands)).children(targets.map((id) => command(install(id), id === target).key(id))),
+						CopyIcon(h, { key: "hero", props: { value: install(target), label: target === "web" ? "Copy the install command" : `Copy the ${target} install command`, round: true } }),
 					),
 					h.a.attrs({ href: "/docs", ...sx(pill.root, pill.primary, hero.start) }).children("Get started", Icon(h, "arrow", 15)),
+					h.a.attrs({ href: workRecordsHref, ...sx(pill.root) }).children("Try Work records", Icon(h, "arrow", 15)),
 				),
 			),
 			h.section.attrs({ "aria-label": "Live apps", ...sx(stage.root) }).children(
@@ -716,10 +731,11 @@ export const Landing = Html.component({
 			),
 			h.section.attrs({ "aria-labelledby": "core-title", ...sx(core.root) }).children(
 				h.div.attrs(sx(core.text)).children(
-					h.h2.attrs({ id: "core-title", ...sx(cards.title) }).children("One core, two hosts"),
+					h.h2.attrs({ id: "core-title", ...sx(cards.title) }).children("Shared logic, four hosts"),
 					h.p.attrs(sx(cards.sub)).children(
-						"The model, messages and update live in one core file. The web view draws it in the DOM, responsive from phone to desktop; the native view draws it with native views in Expo or any React Native app.",
+						"Web and Native can share a model and update function, as in this example. For keyboard and pointer input, explore the GPUI Desktop and OpenTUI views. Each host has its own install command.",
 					),
+					h.a.attrs({ href: "/docs/components", ...sx(pill.root) }).children("Browse by host", Icon(h, "arrow", 15)),
 					h.a.attrs({ href: "/downloads", ...sx(pill.root) }).children("Showcase downloads", Icon(h, "arrow", 15)),
 				),
 				h.div.attrs(sx(core.code)).children(CodeLines(h, { lines: coreLines, lang: "ts", numbers: false, label: "One core with a web and a native view" })),
