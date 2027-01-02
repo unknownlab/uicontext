@@ -28,7 +28,21 @@ export interface Release {
 }
 
 // Only populate after downloading and hashing the published files. Remove revoked entries here.
-export const reviewed: Release | undefined = undefined
+export const reviewed: Release | undefined = {
+	schema: 1,
+	version: "0.1.0",
+	source: "eec289e5416471ea1dceefbba506c89ab8303562",
+	assets: {
+		macos: {
+			url: "https://github.com/unknownlab/uicontext/releases/download/showcase-v0.1.0/uicontext-showcase-0.1.0-desktop-macos-arm64.dmg",
+			bytes: 19251174,
+			sha256: "f59cb2cc8433926977bce66a774f80d893ba6344374557daa52a5e59331c2ab3",
+			requirements: "macOS 15 or newer, Apple Silicon and Metal.",
+			signing: "Ad hoc only. No Developer ID or Apple notarization. macOS may block this preview.",
+			verified: true,
+		},
+	},
+}
 
 /** Use the same exact published asset and tag on the home page and in Downloads. */
 export function verifiedDownload(release: Release | undefined, target: Target) {
