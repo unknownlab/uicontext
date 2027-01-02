@@ -15,6 +15,29 @@ const field = Locator.testId("records-value")
 const button = (name: string | RegExp) => role("button", { name })
 const press = { x: 0, y: 0 }
 
+it("opens on the grid, filters the visible selection and switches from a board to linked contacts", () => run(Effect.gen(function* () {
+	const p = yield* Play.make(Records, {})
+	yield* TestHost.settle
+	expect(p.root.model()?.open).toBe(false)
+	yield* p.fire(button("Filter"), "press", press)
+	yield* p.fire(button("Qualified"), "press", press)
+	yield* p.fire(role("checkbox", { name: "Select all records" }), "press", press)
+	expect(p.root.model()?.selected).toHaveLength(2)
+	yield* p.fire(role("checkbox", { name: "Select Northline" }), "press", press)
+	expect(p.root.model()?.selected).toHaveLength(1)
+	yield* p.fire(button("Fields"), "press", press)
+	yield* p.fire(button("Hide Industry"), "press", press)
+	expect(p.root.model()?.hidden).toContain("industry")
+	yield* p.fire(button("Pipeline"), "press", press)
+	expect(p.root.model()).toMatchObject({ viewId: "pipeline", selected: [], filter: null, hidden: [] })
+	yield* p.fire(button("Northline"), "press", press)
+	yield* p.fire(button("Open Lucas Meyer"), "press", press)
+	yield* TestHost.settle
+	expect(p.root.model()).toMatchObject({ table: "Contacts", open: true })
+	yield* p.fire(button("Close"), "press", press)
+	expect(p.root.model()?.open).toBe(false)
+}).pipe(Effect.provideService(SampleLatency, 0))))
+
 it("validates a cell locally, keeps a refused stage change and retries through the base", () => run(Effect.gen(function* () {
 	const p = yield* Play.make(Records, {})
 	yield* TestHost.settle

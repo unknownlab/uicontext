@@ -9,7 +9,7 @@ import type { Switch } from "../../src/native/Switch.ts"
 import type { TextField } from "../../src/native/TextField.ts"
 import type { DesktopField } from "../../src/native/desktop/TextField.ts"
 import { LayoutProvider } from "../../src/native/Layout.ts"
-import { ThemeProvider } from "../../src/native/Theme.ts"
+import { ThemeProvider, themeSource } from "../../src/native/Theme.ts"
 import { activate, categories, choices, filter, install, options, status, support, type Demo } from "./catalog.ts"
 import { render, scene, Scene, type Scenes } from "./scenes.ts"
 
@@ -41,11 +41,15 @@ export interface Views extends Scenes {
 }
 
 export function register(items: Demo[], views: Views, android = false) {
+	NativeApp.register(NativeApp.mount(gallery(items, views, android), {}))
+}
+
+export function gallery(items: Demo[], views: Views, android = false) {
 	const { button, checkbox, toggle, search, list, form, radio, rating, segments } = views
 	const groups = categories(items)
 	const fresh = () => ({ value: 0, workspace: editor(), score: null, choice: "", scene: scene() })
 	const App = Native.component({
-		name: "Showcase", props: Schema.Struct({}), message: Msg,
+		name: "Showcase", reads: { theme: themeSource }, props: Schema.Struct({ embeddedDark: Schema.optional(Schema.Boolean) }), message: Msg,
 		model: Schema.Struct({ scene: Scene, category: Schema.String, session: Schema.Int, workspace: Editor, score: Schema.NullOr(Schema.Int), choice: Schema.String, query: Schema.String, id: Schema.String, value: Schema.Int, dark: Schema.Boolean }),
 	}).make({
 		init: () => ({ ...fresh(), category: "All", session: 0, query: "", id: "", dark: false }),
@@ -82,7 +86,7 @@ export function register(items: Demo[], views: Views, android = false) {
 			Theme: ($) => $.evolve({ dark: !$.model.dark }),
 		},
 		subscriptions: ({ model }) => [android && !!model.id && !items.some((item) => item.id === model.id && item.category === "Templates") && BackHandler.onPress(Msg.Back())],
-		view: (h, m) => LayoutProvider(h, { view: () => ThemeProvider(h, { props: { scheme: m.dark ? "dark" : "light" }, view: (t) => {
+		view: (h, m) => LayoutProvider(h, { view: () => ThemeProvider(h, { props: { scheme: (h.props.embeddedDark ?? m.dark) ? "dark" : "light" }, view: (t) => {
 			const demo = items.find(({ id }) => id === m.id)
 			const results = filter(items, m.query, m.category, android ? "native" : "desktop")
 			const text = (value: string) => h.text.style({ ...t.type.body, color: t.color.fg }).children(value)
@@ -120,8 +124,8 @@ export function register(items: Demo[], views: Views, android = false) {
 				h.view.key(String(m.session)).style({ flex: 1 }).children(views.app(h, demo.id)), h.scroll.style({ maxHeight: 90 }).children(metadata))
 			return h.scroll.keyboardShouldPersistTaps("handled").style({ flex: 1, backgroundColor: t.color.panel }).children(
 				h.view.style({ padding: t.space.lg, paddingTop: android ? 48 : t.space.lg, gap: t.space.md }).children(
-					text("UiContext Showcase"),
-					button(h, { label: m.dark ? "Light theme" : "Dark theme", onPress: Msg.Theme() }),
+					text(h.props.embeddedDark === undefined ? "UiContext Showcase" : "Components"),
+					h.props.embeddedDark === undefined && button(h, { label: m.dark ? "Light theme" : "Dark theme", onPress: Msg.Theme() }),
 					demo ? [text(demo.title), h.view.key(`${demo.id}-${m.session}`).style({ gap: t.space.md, ...(demo.id === "dialog" ? { minHeight: 300 } : {}) }).children(fixture(demo)), ["button", "checkbox", "switch", "rating", "radio-group", "segmented-control"].includes(demo.id) && text(demo.id === "rating" ? `Score: ${m.score ?? "—"}` : demo.id === "radio-group" || demo.id === "segmented-control" ? `Selected: ${m.choice || choices[demo.id][0]}` : status(demo, m.value)),
 						...controls, ...metadata ?? []] : [
 						search(h, { id: "search", label: "Search", placeholder: "Find a component", value: m.query, onChange: (query) => Msg.Find({ query }) }),
@@ -133,5 +137,5 @@ export function register(items: Demo[], views: Views, android = false) {
 			)
 		} }) }),
 	})
-	NativeApp.register(NativeApp.mount(App, {}))
+	return App
 }

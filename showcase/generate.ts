@@ -21,7 +21,10 @@ function adapters(root: string) {
 		for (const node of ast.program.body) {
 			if (node.type !== "ImportDeclaration" || node.importKind === "type" || !node.source.value.startsWith(".")) continue
 			if (node.specifiers.every((s) => s.type === "ImportSpecifier" && s.importKind === "type")) continue
-			visit(posix.join(posix.dirname(file), node.source.value))
+			const path = posix.join(posix.dirname(file), node.source.value)
+			// Launcher card decorations aren't demos. Follow the actual app adapters instead.
+			if (file === "showcase/shared/desktop-launcher.ts" && path.startsWith("src/")) continue
+			visit(path)
 		}
 	}
 	visit(root)

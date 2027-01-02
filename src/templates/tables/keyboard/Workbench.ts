@@ -18,12 +18,15 @@ import { CreateRecord, EditRecord, RemoveRecords } from "../writes.ts"
 const Editor = Schema.Struct({ id: Schema.NullOr(Schema.String), key: Schema.String, before: Value, text: Schema.String })
 const Model = Schema.Struct({
 	table: TableName, search: Schema.String, sort: Sort, focus: Schema.NullOr(Schema.String),
+	filter: Schema.NullOr(Schema.Struct({ key: Schema.String, value: Schema.String })),
 	viewId: Schema.NullOr(Schema.String), selected: Schema.Array(Schema.String), anchor: Schema.NullOr(Schema.String),
 	editor: Schema.NullOr(Editor), deleting: Schema.NullOr(Schema.Array(Schema.String)), busy: Schema.Boolean, error: Schema.NullOr(Schema.String),
 })
 export type WorkbenchModel = typeof Model.Type
 export const WorkbenchMessage = UiSchema.TaggedEnum({
 	PickedTable: { table: TableName }, Searched: { text: Schema.String }, Sorted: { sort: Sort },
+	PickedView: { id: Schema.String }, Filtered: { key: Schema.String, value: Schema.String },
+	ToggledRow: { id: Schema.String }, ToggledAll: {},
 	NextView: {}, Selected: { extend: Schema.Boolean }, OpenedLink: { id: Schema.String },
 	Focused: { id: Schema.String }, Moved: { by: Schema.Int }, PressedRetry: {},
 	PressedNew: {}, Edited: { key: Schema.String }, Typed: { text: Schema.String }, Submitted: {}, Canceled: {},
@@ -42,9 +45,12 @@ interface Results {
 export const workspace = (queries: Results, m: WorkbenchModel) => {
 	const views = AsyncResult.getOrElse(queries.views, () => [])
 	const saved = views.find((v) => v.id === m.viewId)
-	const grid = gridLayout({ records: AsyncResult.getOrElse(queries.records, () => []), fields: AsyncResult.getOrElse(queries.fields, () => []),
+	const records = AsyncResult.getOrElse(queries.records, () => [])
+	const filter = m.filter
+	const grid = gridLayout({ records: filter ? records.filter((r) => readValue(r, filter.key) === filter.value) : records, fields: AsyncResult.getOrElse(queries.fields, () => []),
 		view: { ...saved?.view, sort: [m.sort, ...(saved?.view.sort.slice(1).filter((s) => s.key !== m.sort.key) ?? [])] }, search: m.search })
-	const fields = grid.columns.map((c) => c.property)
+	// View visibility applies to columns, not to the record inspector or its linked records.
+	const fields = [grid.columns[0]!.property, ...AsyncResult.getOrElse(queries.fields, () => [])]
 	const items = grid.visible
 	const index = grid.row.get(m.focus ?? "") ?? 0
 	// Never show a different record's name above an orphaned draft.
@@ -57,11 +63,11 @@ export const workspace = (queries: Results, m: WorkbenchModel) => {
 		const option = f.options?.find((o) => o.value === id)
 		return option ? [{ id, label: option.label }] : []
 	}) : [])
-	return { grid, views, saved, links, fields, items, index, current, failed, ready, field, removing }
+	return { grid, records, views, saved, links, fields, items, index, current, failed, ready, field, removing }
 }
 
 const initial = (table: TableName): WorkbenchModel => ({
-	table, viewId: null, selected: [], anchor: null, search: "", sort: { key: TITLE, direction: "asc" }, focus: null, editor: null, deleting: null, busy: false, error: null,
+	table, viewId: null, filter: null, selected: [], anchor: null, search: "", sort: { key: TITLE, direction: "asc" }, focus: null, editor: null, deleting: null, busy: false, error: null,
 })
 const definition = Component.define({
 	name: "TablesWorkbench", model: Model, message: Msg, reads: { theme: themeSource },
@@ -76,6 +82,25 @@ export const Workbench = definition.logic({
 	update: {
 		PressedRetry: ($) => $.run(Reload.make()),
 		PickedTable: ($, { table }) => locked($.model) || table === $.model.table ? $.model : initial(table),
+		PickedView: ($, { id }) => {
+			const next = workspace($.queries, $.model).views.find((view) => view.id === id)
+			if (locked($.model) || !next) return $.model
+			return $.evolve({ viewId: id, sort: next.view.sort[0] ?? initial($.model.table).sort, focus: null, selected: [], anchor: null, filter: null, search: "" })
+		},
+		Filtered: ($, { key, value }) => {
+			if (locked($.model)) return $.model
+			const field = workspace($.queries, $.model).fields.find((f) => f.key === key)
+			if (value && !field?.options?.some((o) => o.value === value)) return $.model
+			return $.evolve({ filter: value ? { key, value } : null, selected: [], anchor: null, focus: null })
+		},
+		ToggledRow: ($, { id }) => {
+			const { grid } = workspace($.queries, $.model)
+			return locked($.model) || !grid.row.has(id) ? $.model : $.evolve({ ...selectRow(grid, $.model.selected, $.model.anchor, id, false), focus: id })
+		},
+		ToggledAll: ($) => {
+			const { items } = workspace($.queries, $.model)
+			return locked($.model) ? $.model : $.evolve({ selected: items.every((r) => $.model.selected.includes(r.id)) ? [] : items.map((r) => r.id), anchor: null })
+		},
 		NextView: ($) => {
 			if (locked($.model)) return $.model
 			const { views, current } = workspace($.queries, $.model)
@@ -134,7 +159,7 @@ export const Workbench = definition.logic({
 			}), Command.afterRefetch("3 seconds")))
 		},
 		Saved: ($, { id }) => $.model.editor?.id === null ? { ...initial($.model.table), focus: id } :
-			$.evolve({ focus: id, editor: null, busy: false, search: $.model.editor?.key === TITLE ? "" : $.model.search }),
+			$.evolve({ focus: id, editor: null, busy: false, filter: $.model.editor?.key === $.model.filter?.key ? null : $.model.filter, search: $.model.editor?.key === TITLE ? "" : $.model.search }),
 		Refused: ($, { reason }) => $.evolve({ busy: false, error: reason }),
 		PressedDelete: ($) => {
 			const { current, grid, ready } = workspace($.queries, $.model)

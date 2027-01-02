@@ -11,7 +11,8 @@ import { DesktopSegmentedControl } from "../../src/native/desktop/SegmentedContr
 import { DesktopDetail } from "../../src/native/desktop/Detail.ts"
 import { DesktopRecordList } from "../../src/native/desktop/RecordList.ts"
 import { DesktopPropertyPickers } from "../../src/native/desktop/PropertyPickers.ts"
-import { Msg, register } from "../shared/gallery.ts"
+import { registerDesktop } from "../shared/desktop-launcher.ts"
+import { Msg, gallery } from "../shared/gallery.ts"
 import { detailProps, listProps, pickerProps } from "../shared/work.ts"
 
 import { DraftFiles } from "../shared/draft-files.ts"
@@ -33,16 +34,15 @@ import { DesktopConfirmDialog, DesktopTrigger } from "../../src/native/desktop/D
 import { DesktopPopover } from "../../src/native/desktop/Popover.ts"
 import { DesktopContextMenu } from "../../src/native/desktop/ContextMenu.ts"
 import { DesktopDataGrid } from "../../src/native/desktop/DataGrid.ts"
-import { Tables, Dashboard } from "../shared/desktop-templates.ts"
 
-register(catalog("desktop"), {
+const Components = gallery(catalog("desktop").filter((demo) => demo.category !== "Templates"), {
 	files: (h, props) => DraftFiles(h, { props, onEmit: () => Msg.Preview() }),
 	reply: (h) => Reply(h, {}),
 	split: DesktopSplitView, palette: DesktopMenu, tabs: DesktopTabs, crumbs: DesktopBreadcrumbs, pagination: DesktopPagination, menu: DesktopActionMenu,
 	autocomplete: DesktopAutocomplete, slider: DesktopSlider, repeating: DesktopRepeatingFields, combo: DesktopCombobox,
 	date: DesktopDatePicker, range: DesktopDateRangePicker, time: DesktopTimePicker, confirm: DesktopConfirmDialog,
 	trigger: (h, props, press) => DesktopTrigger(h, { props, onEmit: () => press }), context: DesktopContextMenu, popover: DesktopPopover,
-	grid: DesktopDataGrid, app: (h, id) => id === "tables" ? Tables(h, {}) : Dashboard(h, {}),
+	grid: DesktopDataGrid,
 	radio: DesktopRadioGroup, rating: DesktopRating, segments: DesktopSegmentedControl,
 	list: (h, { work }) => DesktopRecordList(h, listProps(work), {
 		state: { ...recordState(), selected: [work.selected] },
@@ -56,3 +56,5 @@ register(catalog("desktop"), {
 	},
 	button: DesktopButton, checkbox: DesktopCheckbox, toggle: DesktopSwitch, search: DesktopField,
 })
+
+registerDesktop(Components)

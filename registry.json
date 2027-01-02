@@ -162144,6 +162144,11 @@
           "target": "~/scripts/uicontext-lock.ts"
         },
         {
+          "path": "src/DashboardGrid.core.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/DashboardGrid.core.ts"
+        },
+        {
           "path": "src/Members.core.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/Members.core.ts"
@@ -162199,9 +162204,9 @@
           "target": "~/src/ui/uicontext/components/locale/en/count.ts"
         },
         {
-          "path": "src/locale/en/formControls.ts",
+          "path": "src/locale/en/dashboardGrid.ts",
           "type": "registry:file",
-          "target": "~/src/ui/uicontext/components/locale/en/formControls.ts"
+          "target": "~/src/ui/uicontext/components/locale/en/dashboardGrid.ts"
         },
         {
           "path": "src/locale/key.ts",
@@ -162219,6 +162224,11 @@
           "target": "~/src/ui/uicontext/components/native/AccessibilityState.ts"
         },
         {
+          "path": "src/native/Badge.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Badge.ts"
+        },
+        {
           "path": "src/native/BarActions.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/BarActions.ts"
@@ -162229,14 +162239,14 @@
           "target": "~/src/ui/uicontext/components/native/Button.ts"
         },
         {
+          "path": "src/native/DashboardGrid.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/DashboardGrid.ts"
+        },
+        {
           "path": "src/native/Direction.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Direction.ts"
-        },
-        {
-          "path": "src/native/FieldName.ts",
-          "type": "registry:file",
-          "target": "~/src/ui/uicontext/components/native/FieldName.ts"
         },
         {
           "path": "src/native/Layout.ts",
@@ -162244,9 +162254,9 @@
           "target": "~/src/ui/uicontext/components/native/Layout.ts"
         },
         {
-          "path": "src/native/TextField.ts",
+          "path": "src/native/Table.ts",
           "type": "registry:file",
-          "target": "~/src/ui/uicontext/components/native/TextField.ts"
+          "target": "~/src/ui/uicontext/components/native/Table.ts"
         },
         {
           "path": "src/native/Theme.ts",
@@ -162254,9 +162264,9 @@
           "target": "~/src/ui/uicontext/components/native/Theme.ts"
         },
         {
-          "path": "src/native/WorkspaceRows.ts",
+          "path": "src/native/desktop/Badge.ts",
           "type": "registry:file",
-          "target": "~/src/ui/uicontext/components/native/WorkspaceRows.ts"
+          "target": "~/src/ui/uicontext/components/native/desktop/Badge.ts"
         },
         {
           "path": "src/native/desktop/Button.ts",
@@ -162264,14 +162274,19 @@
           "target": "~/src/ui/uicontext/components/native/desktop/Button.ts"
         },
         {
+          "path": "src/native/desktop/DashboardGrid.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/DashboardGrid.ts"
+        },
+        {
+          "path": "src/native/desktop/Table.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/Table.ts"
+        },
+        {
           "path": "src/native/desktop/TextField.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/desktop/TextField.ts"
-        },
-        {
-          "path": "src/native/desktop/WorkspaceRows.ts",
-          "type": "registry:file",
-          "target": "~/src/ui/uicontext/components/native/desktop/WorkspaceRows.ts"
         },
         {
           "path": "src/native/polyfills.ts",
@@ -168715,7 +168730,7 @@
       "name": "tables-desktop",
       "type": "registry:item",
       "title": "Database on desktop",
-      "description": "Cycle saved views, follow related records, edit fields in a resizable inspector and confirm deletion of selected rows.",
+      "description": "Explore linked companies and contacts in a sortable grid or board. Filter rows, choose columns and edit records in a resizable inspector.",
       "dependencies": [
         "@effect/ui-native@4.2.2",
         "@formatjs/intl-getcanonicallocales@4.0.0",
@@ -168907,6 +168922,11 @@
           "target": "~/src/ui/uicontext/components/native/AccessibilityState.ts"
         },
         {
+          "path": "src/native/Badge.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/Badge.ts"
+        },
+        {
           "path": "src/native/BarActions.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/BarActions.ts"
@@ -168975,6 +168995,11 @@
           "path": "src/native/Theme.ts",
           "type": "registry:file",
           "target": "~/src/ui/uicontext/components/native/Theme.ts"
+        },
+        {
+          "path": "src/native/desktop/Badge.ts",
+          "type": "registry:file",
+          "target": "~/src/ui/uicontext/components/native/desktop/Badge.ts"
         },
         {
           "path": "src/native/desktop/Button.ts",

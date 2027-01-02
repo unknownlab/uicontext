@@ -53,13 +53,15 @@ export const SplitHandle = Native.component({
 })
 
 export interface DesktopSplitOptions<M, R = never> extends SplitViewOptions<M, R> {
+	/** Keep the full workspace available until a record is opened. */
+	readonly collapseClosed?: boolean | undefined
 	readonly listWidth: number
 	readonly onResize: (width: number) => M
 	/** Save this event, not each pointer movement. */
 	readonly onCommit?: ((width: number) => M) | undefined
 }
 export const DesktopSplitView = <M, R = never>(h: Native.H<M>, options: DesktopSplitOptions<M, R>) => WithLayout<M, R>(h, {
-	key: options.key, view: (layout) => splitSurface(h, options, layout,
+	key: options.key, view: (layout) => options.collapseClosed && !options.open ? h.view.style({ flex: 1 }).children(options.list) : splitSurface(h, options, layout,
 		(label) => DesktopButton(h, { label, emphasis: "ghost", onPress: options.onBack }).style({ alignSelf: "flex-start" }),
 		(width) => SplitHandle(h, { props: { width, total: layout.width, label: options.listLabel }, onEmit: {
 			Moved: ({ width }) => options.onResize(width), Committed: ({ width }) => options.onCommit?.(width),
