@@ -1,0 +1,91 @@
+name: Publish macOS Showcase 0.1.0 preview
+on:
+  workflow_dispatch:
+    inputs:
+      draft_id:
+        description: Numeric ID of the reviewed draft release
+        required: true
+        type: string
+      dmg_sha256:
+        description: SHA-256 of the locally ad hoc signed and smoke-tested preview DMG
+        required: true
+        type: string
+permissions: {}
+concurrency: showcase-release
+jobs:
+  publish:
+    if: github.repository == 'unknownlab/uicontext' && github.ref_protected && github.ref == 'refs/tags/showcase-v0.1.0'
+    environment: showcase-release
+    runs-on: macos-15
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      DRAFT: ${{ inputs.draft_id }}
+      EXPECTED: ${{ inputs.dmg_sha256 }}
+      SIGNING: Ad hoc only. No Developer ID or Apple notarization. macOS may block this preview.
+    steps:
+      # No checkout, build, Apple credentials or execution of the downloaded app in the publishing job.
+      - name: Require an admin dispatch, the reviewed main commit and exactly three draft assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ $GITHUB_REF_NAME == showcase-v0.1.0 ]]
+          [[ $DRAFT =~ ^[0-9]+$ && $EXPECTED =~ ^[a-f0-9]{64}$ ]]
+          repo="repos/$GITHUB_REPOSITORY"
+          for user in "$GITHUB_ACTOR" "$GITHUB_TRIGGERING_ACTOR"; do
+            test "$(gh api "$repo/collaborators/$user/permission" --jq .permission)" = admin
+          done
+          test "$(gh api "$repo/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          test "$(gh api "$repo/commits/$GITHUB_REF_NAME" --jq .sha)" = "$GITHUB_SHA"
+          version=${GITHUB_REF_NAME#showcase-v}
+          dmg="uicontext-showcase-$version-desktop-macos-arm64.dmg"
+          gh api "$repo/releases/$DRAFT" > draft.json
+          jq -e --arg tag "$GITHUB_REF_NAME" --arg dmg "$dmg" '
+            .draft == true and .prerelease == true and .tag_name == $tag and (.body | contains(env.SIGNING)) and
+            ([.assets[].name] | sort) == ([$dmg, "manifest.json", "SHA256SUMS"] | sort) and
+            all(.assets[]; .state == "uploaded" and .size > 0)' draft.json
+          for file in "$dmg" manifest.json SHA256SUMS; do
+            id=$(jq -er --arg file "$file" '.assets[] | select(.name == $file) | .id' draft.json)
+            gh api -H 'Accept: application/octet-stream' "$repo/releases/assets/$id" > "$file"
+          done
+          printf '%s  %s\n' "$EXPECTED" "$dmg" | shasum -a 256 -c -
+          shasum -a 256 "$dmg" manifest.json | cmp - SHA256SUMS
+          jq -e --arg version "$version" --arg sha "$GITHUB_SHA" --arg hash "$EXPECTED" \
+            --arg url "https://github.com/$GITHUB_REPOSITORY/releases/download/$GITHUB_REF_NAME/$dmg" \
+            --argjson bytes "$(stat -f %z "$dmg")" '
+            .schema == 1 and .source == $sha and .version == $version and (.assets | keys) == ["macos"] and
+            (.assets.macos | .url == $url and .sha256 == $hash and .bytes == $bytes and .verified == true and
+              (.requirements | length > 0) and .signing == env.SIGNING)' manifest.json
+          echo "DMG=$dmg" >> "$GITHUB_ENV"
+      - name: Verify the preview disk image and ad hoc signature without launching the app
+        shell: bash
+        run: |
+          set -euo pipefail
+          hdiutil verify "$DMG"
+          mount=$(mktemp -d)
+          hdiutil attach -readonly -nobrowse -noautoopen -mountpoint "$mount" "$DMG"
+          trap 'hdiutil detach "$mount"' EXIT
+          app="$mount/UiContext Showcase.app"
+          codesign --verify --deep --strict --verbose=2 "$app"
+          codesign -dv --verbose=4 "$app" 2> signature.txt
+          grep -Fxq 'Signature=adhoc' signature.txt
+          grep -Fxq 'Identifier=io.unknownlab.uicontext.showcase' signature.txt
+          test "$(plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist")" = "${GITHUB_REF_NAME#showcase-v}"
+          lipo "$app/Contents/MacOS/Showcase" -verify_arch arm64
+          bin="$app/Contents/MacOS/Showcase"
+          LC_ALL=C grep -aFq 'this app was not built with --features test-driver' "$bin"
+          if LC_ALL=C grep -aEq 'RN_GPUI_TEST_DRIVER_(PORT|TOKEN)' "$bin"; then exit 1; fi
+      - name: Publish only the unchanged reviewed draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          repo="repos/$GITHUB_REPOSITORY"
+          test "$(gh api "$repo/commits/$GITHUB_REF_NAME" --jq .sha)" = "$GITHUB_SHA"
+          select_fields='{tag_name, name, body, draft, prerelease, assets: [.assets[] | {id, name, size, digest, updated_at}]}'
+          gh api "$repo/releases/$DRAFT" | jq -S "$select_fields" | cmp - <(jq -S "$select_fields" draft.json)
+          gh api -X PATCH "$repo/releases/$DRAFT" -F draft=false -F prerelease=true -f make_latest=false --jq .html_url

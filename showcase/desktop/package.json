@@ -1,5 +1,5 @@
 {
-  "name": "uicontext-showcase-desktop",
+  "name": "uicontext-showcase",
   "private": true,
   "type": "module",
   "trustedDependencies": [],
@@ -10,6 +10,7 @@
     "@formatjs/intl-locale": "5.5.3",
     "@formatjs/intl-pluralrules": "7.2.1",
     "@formatjs/intl-relativetimeformat": "13.0.6",
+    "@react-native-gpui/codegen": "0.87.0-alpha.3",
     "@react-native-gpui/core": "0.87.0-alpha.6",
     "@react-native-gpui/hermes": "0.87.0-alpha.2",
     "effect": "4.2.2",
@@ -21,6 +22,7 @@
     "@babel/plugin-transform-class-static-block": "7.29.17",
     "@effect/platform-node": "4.2.2",
     "@react-native-community/cli": "20.2.0",
+    "@react-native-gpui/cli": "0.87.0-alpha.6",
     "@react-native-gpui/testing": "0.87.0-alpha.4",
     "@react-native/babel-preset": "0.87.1",
     "@react-native/metro-config": "0.87.1",
