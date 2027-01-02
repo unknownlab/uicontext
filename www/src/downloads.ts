@@ -30,13 +30,13 @@ export interface Release {
 // Only populate after downloading and hashing the published files. Remove revoked entries here.
 export const reviewed: Release | undefined = {
 	schema: 1,
-	version: "0.1.0",
-	source: "eec289e5416471ea1dceefbba506c89ab8303562",
+	version: "0.2.0",
+	source: "ac63d09c0b685bd1596d075051cb8badb3ba9717",
 	assets: {
 		macos: {
-			url: `${releases}/download/showcase-v0.1.0/uicontext-showcase-0.1.0-desktop-macos-arm64.dmg`,
-			bytes: 19251174,
-			sha256: "f59cb2cc8433926977bce66a774f80d893ba6344374557daa52a5e59331c2ab3",
+			url: `${releases}/download/showcase-v0.2.0/uicontext-showcase-0.2.0-desktop-macos-arm64.dmg`,
+			bytes: 19271986,
+			sha256: "56c104aee81083c8dfce0684f4b4f4c9efe1857b8ff6fc8923df076c3ab2d923",
 			requirements: "macOS 15 or newer, Apple Silicon and Metal.",
 			signing: "Ad hoc only. No Developer ID or Apple notarization. macOS may block this preview.",
 			verified: true,
