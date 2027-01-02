@@ -17,6 +17,7 @@ cp ../../LICENSE "$contents/Resources/LICENSE"
 if [[ $version == 0.1.0 ]]; then
   LC_ALL=C grep -aFq 'this app was not built with --features test-driver' "$GPUI"
   if LC_ALL=C grep -aEq 'RN_GPUI_TEST_DRIVER_(TOKEN|PORT)' "$GPUI"; then exit 1; fi
+  strip -S -x "$contents/MacOS/Showcase"
   cp "${NOTICES:?Third-party license inventory}" "$contents/Resources/ThirdPartyNotices.txt"
 fi
 for module in effect @effect/ui-native @react-native-gpui/core @react-native-gpui/hermes react-native react @formatjs/intl-*; do
