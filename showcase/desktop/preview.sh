@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 [[ $(uname -sm) == 'Darwin arm64' ]]
 : "${JSI:?Matching prebuilt libjsi.dylib}" "${NOTICES:?Reviewed third-party license inventory}"
-work=$(mktemp -d)
+work=$(mktemp -d /tmp/uicontext-preview.XXXXXXXX)
 trap 'rm -rf "$work"' EXIT
 work=$(cd "$work" && pwd -P)
 git archive HEAD src examples/terminal showcase/shared showcase/desktop LICENSE | tar -xf - -C "$work"
@@ -19,6 +19,8 @@ export RN_GPUI_RENDERER=fabric
 unset APPLE_SIGNING_IDENTITY RN_GPUI_TEST_DRIVER RN_GPUI_BUNDLE
 node -e 'const fs=require("node:fs"),pkg=JSON.parse(fs.readFileSync("package.json")); delete pkg.type;pkg.version="0.1.0";fs.writeFileSync("package.json",JSON.stringify(pkg))'
 bun install --ignore-scripts --frozen-lockfile
+# NativeMetro resolves imports from the shared source tree before Metro runs.
+ln -s "$PWD/node_modules" "$work/node_modules"
 mkdir desktop dist
 cp Cargo.lock desktop/
 printf '%s\n' '{"name":"Showcase","displayName":"UiContext Showcase"}' > app.json
