@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build the driver-free 0.1.0 preview in an isolated archive of the release commit.
+# Build the driver-free 0.2.0 preview in an isolated archive of the release commit.
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 [[ $(uname -sm) == 'Darwin arm64' ]]
@@ -34,5 +34,5 @@ cmp Cargo.lock desktop/Cargo.lock
 hermes=$PWD/node_modules/@react-native-gpui/hermes/bin/darwin-arm64
 (cd desktop/build && "$hermes/hermesc" -O -w -emit-binary -out ../../dist/index.hbc index.bundle)
 export GPUI="$CARGO_TARGET_DIR/release/react-native-gpui-uicontext-showcase" HERMES="$hermes/release/libhermesvm.dylib"
-bash mac.sh 0.1.0
+bash mac.sh 0.2.0
 cp dist/*.dmg "$out/"

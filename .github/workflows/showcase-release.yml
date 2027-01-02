@@ -1,4 +1,4 @@
-name: Publish macOS Showcase 0.1.0 preview
+name: Publish macOS Showcase 0.2.0 preview
 on:
   workflow_dispatch:
     inputs:
@@ -14,7 +14,7 @@ permissions: {}
 concurrency: showcase-release
 jobs:
   publish:
-    if: github.repository == 'unknownlab/uicontext' && github.ref_protected && github.ref == 'refs/tags/showcase-v0.1.0'
+    if: github.repository == 'unknownlab/uicontext' && github.ref_protected && github.ref == 'refs/tags/showcase-v0.2.0'
     environment: showcase-release
     runs-on: macos-15
     timeout-minutes: 10
@@ -32,7 +32,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          [[ $GITHUB_REF_NAME == showcase-v0.1.0 ]]
+          [[ $GITHUB_REF_NAME == showcase-v0.2.0 ]]
           [[ $DRAFT =~ ^[0-9]+$ && $EXPECTED =~ ^[a-f0-9]{64}$ ]]
           repo="repos/$GITHUB_REPOSITORY"
           for user in "$GITHUB_ACTOR" "$GITHUB_TRIGGERING_ACTOR"; do

@@ -39,6 +39,7 @@ export const prose = stylex.create({
 	sectionTitle: { fontSize: "1.1875rem", lineHeight: leading.label, fontWeight: weight.semibold, letterSpacing: tracking.title },
 	paragraph: { maxWidth: measure, color: tone.text, lineHeight: leading.prose, textWrap: "pretty" },
 	code: {
+		overflowWrap: "anywhere",
 		paddingBlock: "0.1em",
 		paddingInline: "0.35em",
 		borderWidth: 1,

@@ -50,7 +50,7 @@ export const workspace = (queries: Results, m: WorkbenchModel) => {
 	const grid = gridLayout({ records: filter ? records.filter((r) => readValue(r, filter.key) === filter.value) : records, fields: AsyncResult.getOrElse(queries.fields, () => []),
 		view: { ...saved?.view, sort: [m.sort, ...(saved?.view.sort.slice(1).filter((s) => s.key !== m.sort.key) ?? [])] }, search: m.search })
 	// View visibility applies to columns, not to the record inspector or its linked records.
-	const fields = [grid.columns[0]!.property, ...AsyncResult.getOrElse(queries.fields, () => [])]
+	const fields = [...grid.columns.slice(0, 1).map((c) => c.property), ...AsyncResult.getOrElse(queries.fields, () => [])]
 	const items = grid.visible
 	const index = grid.row.get(m.focus ?? "") ?? 0
 	// Never show a different record's name above an orphaned draft.

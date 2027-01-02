@@ -76,7 +76,7 @@ export function downloadsPage(release?: Release): Guide {
 			const asset = verifiedDownload(release, id)
 			if (asset) {
 				blocks.push({ words: `${asset.requirements} Signing: ${asset.signing} Source: \`${asset.source}\`. SHA-256: \`${asset.sha256}\`.` },
-					{ links: [{ href: asset.url, label: `Download ${title} ${asset.version} (${asset.bytes} bytes)`, primary: true },
+					{ links: [{ href: asset.url, label: `Download ${title} ${asset.version}`, primary: true },
 						{ href: asset.releaseUrl, label: "View release on GitHub" }], pills: true })
 			} else blocks.push({ words: "No verified download available yet." })
 			return { id, title, blocks }
