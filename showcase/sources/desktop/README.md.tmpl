@@ -1,0 +1,30 @@
+# {{title}} · GPUI Desktop
+
+{{description}}
+
+## Build on a Mac
+
+This is the GPUI Fabric app, not the web preview. Edit the entry imported by `index.ts` or the adjacent `App.ts`. Data is local and resets when you quit.
+
+Install Node 24 (including npm), Bun 1.4, Rust stable (1.98 or newer), CMake, Ninja and Xcode or its command line tools. From the extracted folder:
+
+```sh
+bun install --ignore-scripts
+npm run doctor
+npm run setup
+npm start
+```
+
+`setup` generates the app's Rust project under `desktop/` and bundles the TypeScript. `start` compiles the release app and launches it. The first build downloads the GPUI runtime dependencies and compiles Rust and C++; allow several GB of space. Use `npm run build` instead of `npm start` to compile without launching. For a local app bundle, use `npm run package -- --target app` (requires Xcode with the Metal toolchain). Packages go in `desktop/build/dist/`.
+
+## Windows and Linux from a Mac
+
+GPUI packages for the build machine. `--target` selects an installer format, not a different OS. Use an x64 Windows or Linux machine/VM, or dispatch both builds from your Mac:
+
+1. Review `.github/workflows/desktop.yml` and put this extracted folder at the root of your own GitHub repository. Include the hidden `.github` directory. If you already ran `setup`, run `bun install --ignore-scripts` again and commit the updated `bun.lock` with `package.json`: GPUI adds test dependencies during setup. Do not include dependencies or build products.
+2. In Actions, run **Desktop builds** on your default branch, or run `gh workflow run desktop.yml` from the checkout. The workflow is manual and uses hosted Windows and Ubuntu runners. It may incur runner charges.
+3. Download the artifacts from that run, or use `gh run download RUN_ID`. The NSIS installer and Debian package are unsigned test builds, not verified releases. Test them on the target systems before sharing.
+
+For local builds on those systems, use the same install, doctor and setup commands as above. Run Windows builds in Developer PowerShell for VS 2022 with the C++ workload, NASM, Perl and NSIS. Ubuntu packages are listed in the workflow. Use `npm run package -- --target nsis` on Windows or `npm run package -- --target deb` on Linux. A graphical session and a supported GPU are required to run the app.
+
+GPUI is alpha software. See https://streetwriters.github.io/react-native-gpui/docs/getting-started for toolchain details. Review third-party licenses before distributing builds.

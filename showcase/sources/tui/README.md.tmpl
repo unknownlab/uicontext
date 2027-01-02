@@ -1,0 +1,26 @@
+# {{title}} · OpenTUI
+
+{{description}}
+
+## Run in a terminal
+
+Install Bun 1.4 or newer. From the extracted folder:
+
+```sh
+bun install --ignore-scripts
+bun start
+```
+
+Edit the app imported by `index.ts`. Data is local and resets when you quit.
+
+## Build on a Mac
+
+```sh
+bun run build
+bun run build:windows
+bun run build:linux
+```
+
+Find the local executable, x64 Windows `.exe` and x64 Linux (glibc) executable in `dist/`. Cross-builds use Bun's compiler and install the matching OpenTUI native library in a temporary directory, without changing your Mac dependencies. The first build needs internet access. Run each binary in a terminal on its target OS to verify keyboard input and screen resizing. Building alone does not test the app.
+
+These are local development builds. Review Bun, OpenTUI and bundled library licenses, including FFmpeg, before redistributing binaries.

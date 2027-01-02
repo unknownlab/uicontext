@@ -46,7 +46,7 @@ const piecesOf = (dir: string): ReadonlyArray<string> => piecesByFile[`../../src
 // —— Markdown helpers ——
 
 /** The twin's absolute address, for links: the page's twin, or the page itself when it has none. */
-const mdUrl = (path: string) => absolute(twinPath(path) ?? path)
+const mdUrl = (path: string) => path.startsWith("https://") ? path : absolute(twinPath(path) ?? path)
 const mdLink = (label: string, path: string) => `[${label}](${mdUrl(path)})`
 
 /**

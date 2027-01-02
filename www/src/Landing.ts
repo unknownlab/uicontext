@@ -5,6 +5,8 @@ import { Effect, Queue, Schema, Stream } from "effect"
 import { Popover, PopoverTrigger } from "../../src/Popover.ts"
 import { blockHref, hasNativeBlock } from "./BlockCatalog.ts"
 import { hostLabels } from "./components.ts"
+import { sourceExamples, sourceHosts } from "./sourceExamples.ts"
+import { HostScreenshot, SourceLink } from "./SourceLinks.ts"
 import { CodeLines } from "./Code.ts"
 import { CopyIcon } from "./Copy.ts"
 import { highlight } from "./Highlight.ts"
@@ -18,6 +20,7 @@ import { AppIcon } from "./landing/icons.ts"
 import { templateRoot } from "./templateRoots.ts"
 import * as stylex from "@stylexjs/stylex"
 import { workRecordsHref } from "./pages.ts"
+import { macDownload } from "./downloads.ts"
 import { sx } from "../../src/Sx.ts"
 import { color, elevation, family, leading, motion, tracking, weight } from "../../src/tokens.stylex.ts"
 import { pill } from "./controls.ts"
@@ -454,6 +457,13 @@ export const Counter = Native.component(CounterLogic).make({
 const coreLines = highlight(coreSample)
 
 // Every other app: a live card each, the app laid out at 1200×750 and scaled to the card.
+const examples = stylex.create({
+	root: { scrollMarginTop: "6rem" },
+	grid: { display: "grid", gap: "1.5rem", gridTemplateColumns: { default: "repeat(2, minmax(0, 1fr))", [PHONE]: "minmax(0, 1fr)" } },
+	card: { display: "grid", gap: "0.875rem", gridTemplateRows: "auto auto 1fr auto" },
+	title: { fontWeight: weight.semibold, fontSize: "1.125rem", letterSpacing: tracking.title },
+})
+
 const cards = stylex.create({
 	root: { display: "grid", gap: "1.5rem", minWidth: 0, marginTop: "clamp(4rem, 8vw, 6rem)" },
 	head: { display: "flex", alignItems: "end", justifyContent: "space-between", flexWrap: "wrap", gap: "1rem" },
@@ -661,6 +671,7 @@ export const Landing = Html.component({
 					),
 					h.a.attrs({ href: "/docs", ...sx(pill.root, pill.primary, hero.start) }).children("Get started", Icon(h, "arrow", 15)),
 					h.a.attrs({ href: workRecordsHref, ...sx(pill.root) }).children("Try Work records", Icon(h, "arrow", 15)),
+					h.a.attrs({ href: "#desktop-terminal", ...sx(pill.root) }).children("Desktop & terminal", Icon(h, "arrow", 15)),
 				),
 			),
 			h.section.attrs({ "aria-label": "Live apps", ...sx(stage.root) }).children(
@@ -728,6 +739,32 @@ export const Landing = Html.component({
 				h.p.attrs(sx(stage.hint)).children(
 					"Press ", h.kbd.attrs(sx(stage.key)).children("Enter"), " on a tab to use the app with the keyboard, and ", h.kbd.attrs(sx(stage.key)).children("Esc"), " to leave it.",
 				),
+			),
+			h.section.attrs({ id: "desktop-terminal", "aria-labelledby": "desktop-terminal-title", ...sx(cards.root, examples.root) }).children(
+				h.div.attrs(sx(cards.headText)).children(
+					h.h2.attrs({ id: "desktop-terminal-title", ...sx(cards.title) }).children("Desktop and terminal examples"),
+					h.p.attrs(sx(cards.sub)).children("Select a screenshot to enlarge it. Download a source project to run the app locally, or try its web version here."),
+				),
+				macDownload && h.div.attrs(sx(cards.headText)).children(
+					h.h3.attrs(sx(examples.title)).children("Showcase for Mac · Preview"),
+					h.p.attrs(sx(cards.sub)).children(`${macDownload.requirements} ${macDownload.signing}`),
+					h.div.attrs(sx(pill.row)).children(
+						h.a.attrs({ href: macDownload.url, ...sx(pill.root, pill.primary) }).children(Icon(h, "download", 15), "Download DMG"),
+						h.a.attrs({ href: macDownload.releaseUrl, ...sx(pill.root) }).children(`v${macDownload.version} on GitHub`, Icon(h, "diagonal", 13)),
+					),
+				),
+				h.div.attrs(sx(examples.grid)).children(sourceExamples.flatMap(({ slug, title, keyboard }) => sourceHosts.map((host) => keyboard?.[host] &&
+					h.article.key(`${slug}-${host}`).attrs(sx(examples.card)).children(
+						h.h3.attrs(sx(examples.title)).children(`${title} · ${hostLabels[host]}`),
+						HostScreenshot(h, slug, title, host),
+						h.p.attrs(sx(cards.sub)).children(keyboard[host]),
+						h.div.attrs(sx(pill.row)).children(
+							SourceLink(h, slug, title, host),
+							h.a.attrs({ href: `${blockHref(slug)}#template-${host}`, ...sx(pill.root) }).children("How to run"),
+							h.a.attrs({ href: previewHref(slug), ...sx(pill.root) }).children("Web preview", Icon(h, "diagonal", 13)),
+						),
+					),
+				))),
 			),
 			h.section.attrs({ "aria-labelledby": "core-title", ...sx(core.root) }).children(
 				h.div.attrs(sx(core.text)).children(

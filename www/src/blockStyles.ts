@@ -16,10 +16,12 @@ const COARSE = "@media (pointer: coarse)"
 export const catalog = stylex.create({
 	shell: { width: "min(100% - 2 * var(--gutter), var(--shell))", marginInline: "auto" },
 	root: { display: "grid", gap: "clamp(2rem, 4vw, 3rem)", paddingTop: "clamp(2rem, 4vw, 3rem)" },
-	jump: { display: { default: "none", [PHONE]: "inline-flex" } },
-	jumpIcon: { rotate: "90deg" },
+	tools: { display: "flex", flexWrap: "wrap", gap: "0.75rem", alignItems: "center", minWidth: 0 },
+	field: { minWidth: 0, maxWidth: "100%", height: "2.5rem", paddingInline: "0.75rem", fontSize: "1rem", borderWidth: 1, borderStyle: "solid", borderColor: color.line, borderRadius: "0.625rem", backgroundColor: color.panel, color: color.fg },
+	search: { flexGrow: 1, flexBasis: "13rem" },
+	row: { display: "flex", flexWrap: "wrap", alignItems: "center", gap: "0.5rem" },
+	small: { paddingInline: "0.75rem", fontSize: "0.8125rem" },
 	group: { display: "grid", gap: "1rem", minWidth: 0 },
-	screens: { display: "grid", gap: "3rem", minWidth: 0, scrollMarginTop: "5rem" },
 	groupHeading: { display: "grid", gap: "0.25rem" },
 	groupTitle: { fontSize: "1.1875rem", lineHeight: leading.label, fontWeight: 600, letterSpacing: tracking.title },
 	groupIntro: { maxWidth: "44rem", color: color.muted, fontSize: "0.9375rem", lineHeight: leading.body },
@@ -57,6 +59,7 @@ export const catalog = stylex.create({
 		borderBottomColor: color.line,
 		backgroundColor: color.raised,
 	},
+	shot: { objectFit: "contain" },
 	picture: {
 		width: "100%",
 		height: "auto",

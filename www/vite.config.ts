@@ -6,6 +6,7 @@ import { plugin as prerender } from "effect/ui/html/HtmlServerVite"
 import stylex from "@stylexjs/unplugin"
 import { defineConfig, type Plugin } from "vite"
 import { exampleMeta } from "./examples.plugin.ts"
+import { exampleSources } from "./sources.plugin.ts"
 import { nativePreview } from "./native.plugin.ts"
 import { previewPreloads } from "./previewPreloads.plugin.ts"
 import { templatePieces } from "./templates.plugin.ts"
@@ -106,6 +107,7 @@ export default defineConfig({
 		{ name: "editor-early-input", transformIndexHtml: () => [{ tag: "script", children: earlyInputScript, injectTo: "head" }] } satisfies Plugin,
 		prerender({ entry: "/src/entry.server.ts" }),
 		crawlerFiles(),
+		exampleSources(),
 		textFiles(),
 		previewPreloads(),
 		exampleMeta(), templatePieces(), nativePreview(),

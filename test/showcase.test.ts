@@ -8,7 +8,7 @@ import { multiHost, nativeOnly } from "../scripts/hosts.ts"
 import { activate, available, catalog, demos, filter, install, packages } from "../showcase/shared/catalog.ts"
 import { attachment, changeWork, deleteWork, initialWork, listProps, newWork, openWork, saveWork, undoWork } from "../showcase/shared/work.ts"
 import { components, hostsOf, itemGuides } from "../www/src/components.ts"
-import { downloadsPage, type Release, targets } from "../www/src/downloads.ts"
+import { downloadsPage, type Release, targets, verifiedDownload } from "../www/src/downloads.ts"
 import { pageAt, showcaseReleases, twinPath } from "../www/src/pages.ts"
 
 describe("Showcase", () => {
@@ -111,7 +111,7 @@ describe("Showcase", () => {
 	it("serves a direct route and a Markdown twin without a release", () => {
 		expect(pageAt("/downloads")).toMatchObject({ title: "Downloads", index: true })
 		expect(twinPath("/downloads")).toBe("/downloads.md")
-		expect(downloadsPage().sections.map(({ id }) => id)).toEqual(["showcase", ...targets.map(([id]) => id)])
+		expect(downloadsPage().sections.map(({ id }) => id)).toEqual(["showcase", "source-projects", ...targets.map(([id]) => id)])
 		expect(JSON.stringify(downloadsPage())).toContain("/docs/components/record-detail#example-work-records")
 		expect(JSON.stringify(downloadsPage())).not.toContain("https:")
 	})
@@ -122,9 +122,14 @@ describe("Showcase", () => {
 			sha256: "a".repeat(64), signing: "Ad hoc", requirements: "macOS 15", bytes: 42, verified: true,
 		}
 		const release: Release = { schema: 1, source: "b".repeat(40), version: "1.2.3", assets: { macos: asset } }
+		const releaseUrl = `${showcaseReleases}/tag/showcase-v1.2.3`
+		expect(verifiedDownload(release, "macos")).toMatchObject({ url: asset.url, releaseUrl })
+		expect(verifiedDownload(release, "linux")).toBeUndefined()
 		expect(JSON.stringify(downloadsPage(release))).toContain(asset.url)
+		expect(JSON.stringify(downloadsPage(release))).toContain(releaseUrl)
 		for (const stale of [{ version: "1.2.4" }, { assets: { linux: asset } }, { assets: { macos: { ...asset, verified: false } } },
 			{ assets: { macos: { ...asset, sha256: "" } } }, { assets: { macos: { ...asset, url: "https://example.org/" } } }]) {
+			expect(verifiedDownload({ ...release, ...stale }, "macos")).toBeUndefined()
 			expect(JSON.stringify(downloadsPage({ ...release, ...stale }))).not.toContain("https:")
 		}
 	})

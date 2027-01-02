@@ -599,7 +599,7 @@ const SiteNoDeps = Html.component({
 				case "Components": return DocsLayout(h, current, [Catalog(h, { props: {} })])
 				case "Component": if (item !== undefined) return DocsLayout(h, current, [ComponentDocument(h, item)], componentLinks(item.slug))
 					break
-				case "Blocks": return BlocksCatalog(h)
+				case "Blocks": return BlocksCatalog(h, { props: {} })
 				case "Themes": return route.search.theme === undefined ? ThemesGallery(h, { fallback }) : ThemeEditor(h, { fallback })
 				case "ThemeEditor": return ThemeEditor(h, { fallback })
 				case "Theme": {

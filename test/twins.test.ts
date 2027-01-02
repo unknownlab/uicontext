@@ -3,6 +3,7 @@ import { beforeAll, describe, expect, it } from "vitest"
 import { backendSource, displaySource } from "../www/src/exampleText.ts"
 import { allPaths, pageAt, siteUrl, twinPath, twinPaths } from "../www/src/pages.ts"
 import { fullLimit, llmsPaths, twinFiles } from "../www/src/twins.ts"
+import { sourceArchives } from "../www/sources.plugin.ts"
 
 // The Markdown twins agents read: one for every page, plain Markdown, code copied exactly from the
 // files it names, and links that lead somewhere.
@@ -122,8 +123,8 @@ describe("Markdown twins", () => {
 		expect(files.get("/blocks/scheduling.md")).toContain("(https://uicontext.com/blocks/saas-dashboard.md)")
 	})
 
-	it("links only to pages and twins that exist", () => {
-		const pages = new Set(allPaths)
+	it("links only to pages, twins and source archives that exist", () => {
+		const pages = new Set([...allPaths, ...sourceArchives().map(({ href }) => href)])
 		for (const [path, text] of files) {
 			for (const [, url] of text.matchAll(/\]\((https?:\/\/[^)\s]+)\)/gu)) {
 				if (!url!.startsWith(siteUrl)) continue

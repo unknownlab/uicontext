@@ -72,11 +72,11 @@ const Block = <M>(h: Html.H<M>, block: GuideBlock): View.Content<M> => {
 			h.div.key(term).attrs(sx(styles.term)).children(h.dt.attrs(sx(styles.termName)).children(term), h.dd.attrs(sx(styles.termText)).children(spans(h, description, true)))))
 	}
 	if (block.pills === true) {
-		return h.div.attrs(sx(pill.row)).children(block.links.map(({ href, label, primary }) =>
-			h.a.key(href).attrs({ href, ...sx(pill.root, primary === true && pill.primary) })
-				.children(label, primary === true ? Icon(h, "arrow", 14) : null)))
+		return h.div.attrs(sx(pill.row)).children(block.links.map(({ href, label, primary, download }) =>
+			h.a.key(href).attrs({ href, download, ...sx(pill.root, primary === true && pill.primary) })
+				.children(download && Icon(h, "download", 14), label, primary === true ? Icon(h, "arrow", 14) : null)))
 	}
-	return h.p.attrs(sx(prose.paragraph)).children(block.links.map(({ href, label }) => h.a.key(href).attrs({ href, ...sx(prose.link) }).children(label, Icon(h, "arrow", 13))))
+	return h.p.attrs(sx(prose.paragraph)).children(block.links.map(({ href, label, download }) => h.a.key(href).attrs({ href, download, ...sx(prose.link) }).children(label, Icon(h, "arrow", 13))))
 }
 
 const wait = <M>(h: Html.H<M>) => (result: { readonly _tag: string }) =>

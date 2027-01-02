@@ -19,7 +19,7 @@ export type GuideBlock =
 	/** a live demo on the page; the Markdown twin leaves it out */
 	| { readonly demo: "locale" }
 	/** links to read next: pill buttons, or plain links with an arrow */
-	| { readonly links: ReadonlyArray<{ readonly href: string; readonly label: string; readonly primary?: true }>; readonly pills?: true }
+	| { readonly links: ReadonlyArray<{ readonly href: string; readonly label: string; readonly primary?: true; readonly download?: string }>; readonly pills?: true }
 
 export interface GuideSection {
 	readonly id: string

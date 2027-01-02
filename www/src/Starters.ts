@@ -8,6 +8,9 @@ import { BlockBack, BlockMode, BlockTabs, FullBlockPreview, HeaderInstall, Previ
 import { installCommand } from "./components.ts"
 import { CodeBlock } from "./CodeBlock.ts"
 import { CommandBlock } from "./Docs.ts"
+import { pill } from "./controls.ts"
+import { HostScreenshot, SourceLink } from "./SourceLinks.ts"
+import { sourceHosts } from "./sourceExamples.ts"
 import { Icon } from "./icons.ts"
 import { PageActions } from "./PageActions.ts"
 import { PreviewSkeleton } from "./PreviewSkeleton.ts"
@@ -148,6 +151,7 @@ export const StarterDetail = Html.component({
 					),
 					HeaderInstall(h, slug, title, phone),
 				),
+				keyboard && h.div.attrs(sx(pill.row)).children(sourceHosts.map((host) => keyboard[host] && SourceLink(h, slug, title, host, true))),
 			),
 			BlockTabs(h, {
 				mode,
@@ -171,9 +175,16 @@ export const StarterDetail = Html.component({
 				h.h2.attrs({ id: "template-run", ...sx(t.title) }).children("Run it"),
 				h.p.attrs(sx(t.text)).children("Import ", fileLink("main.ts"), " in ", h.code.attrs(sx(t.code)).children("src/entry.ts"), ", in place of your own app: ", h.code.attrs(sx(t.code)).children(`import "./ui/uicontext/components/templates/${dir}/main.ts"`), ". It starts the app with ", h.code.attrs(sx(t.code)).children("createApp"), ". Inside an app that already routes, render ", h.code.attrs(sx(t.code)).children(entry), " instead. It brings its own router."),
 			),
-			(["desktop", "tui"] as const).map((host) => keyboard?.[host] !== undefined && h.section.key(host).attrs({ ...sx(t.section), "aria-labelledby": `template-${host}` }).children(
-				h.h2.attrs({ id: `template-${host}`, ...sx(t.title) }).children(host === "desktop" ? "On desktop" : "In a terminal"),
-				h.p.attrs(sx(t.text)).children(keyboard[host], host === "desktop" ? " Point your Effect UI Native entry at " : " Run with Bun: ", h.code.attrs(sx(t.code)).children(`src/ui/uicontext/components/templates/${dir}/${host}/main.ts`), "."),
+			sourceHosts.map((host) => keyboard?.[host] !== undefined && h.section.key(host).attrs({ ...sx(t.section), "aria-labelledby": `template-${host}` }).children(
+				h.h2.attrs({ id: `template-${host}`, ...sx(t.title) }).children(host === "desktop" ? "GPUI Desktop" : "OpenTUI terminal"),
+				h.p.attrs(sx(t.text)).children(keyboard[host]),
+				HostScreenshot(h, slug, title, host),
+				h.div.attrs(sx(pill.row)).children(SourceLink(h, slug, title, host)),
+				h.p.attrs(sx(t.text)).children(host === "desktop"
+					? "On macOS, install Node 24, Bun, Rust, CMake, Ninja and Xcode tools. Extract the ZIP and run these commands. For Windows and Linux, the included manual workflow builds on each OS, not on your Mac."
+					: "Extract the ZIP and run these commands with Bun. To cross-compile from a Mac, use bun run build:windows or bun run build:linux."),
+				CommandBlock(h, host === "desktop" ? "bun install --ignore-scripts && npm run doctor && npm run setup && npm start" : "bun install --ignore-scripts && bun start", `Copy ${host} start command for ${title}`),
+				h.p.attrs(sx(t.text)).children("For an existing project, install just the entry at ", h.code.attrs(sx(t.code)).children(`src/ui/uicontext/components/templates/${dir}/${host}/main.ts`), ":"),
 				CommandBlock(h, installCommand(`${slug}-${host}`), `Copy ${host} install command for ${title}`),
 			)),
 			h.section.attrs({ ...sx(t.section), "aria-labelledby": "template-screens" }).children(

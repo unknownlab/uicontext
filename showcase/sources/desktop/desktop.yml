@@ -1,0 +1,52 @@
+name: Desktop builds
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  package:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            format: deb
+            file: '*.deb'
+          - os: windows-2022
+            format: nsis
+            file: '*.exe'
+    runs-on: ${{ matrix.os }}
+    env:
+      CARGO_PROFILE_RELEASE_LTO: 'off'
+      CARGO_PROFILE_RELEASE_CODEGEN_UNITS: '16'
+      CARGO_PROFILE_RELEASE_DEBUG: '0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+      - run: rustup update stable && rustup default stable
+      - if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake ninja-build clang pkg-config libxkbcommon-dev libxkbcommon-x11-dev libxcb1-dev libssl-dev libfontconfig1-dev libwayland-dev libvulkan-dev
+      - if: runner.os == 'Windows'
+        uses: ilammy/msvc-dev-cmd@v1
+      - if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          choco install nasm nsis -y
+          'C:\Program Files\NASM' >> $env:GITHUB_PATH
+          'C:\Program Files (x86)\NSIS' >> $env:GITHUB_PATH
+          'C:\Strawberry\perl\bin' >> $env:GITHUB_PATH
+      - run: bun install --ignore-scripts --frozen-lockfile
+      - run: npm run doctor
+      - run: npm run setup
+      - run: npm run package -- --target ${{ matrix.format }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: desktop-${{ matrix.os }}
+          path: desktop/build/dist/**/${{ matrix.file }}
+          if-no-files-found: error

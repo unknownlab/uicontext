@@ -16,6 +16,17 @@
 
 Based on [UiContext](https://github.com/checkfu/uicontext), distributed under the [MIT license](LICENSE). The catalog covers Web, Android Native, GPUI Desktop and OpenTUI. Availability varies by component. Use the host filters at `/docs/components` or search for **Work records** to try `/docs/components/record-detail#example-work-records`. The browser example uses Data Grid, Detail and Property Pickers; the Code tab lists the extra packages and shows the file to copy.
 
+## Try a desktop or terminal app
+
+On the home page, **Desktop & terminal** opens screenshots from the GPUI renderer and OpenTUI frames. In **Blocks**, search by task, select a section and filter by host. **Web preview** opens the live browser app; **Docs & code** shows the source and install commands. A host label on an individual screen means there is an installable view, not a standalone app.
+
+**Database** and **SaaS dashboard** have standalone source ZIPs in **Downloads**. The site build writes them to `www/dist/examples/` from registry files and the build scaffolds in `showcase/sources/`. Extract a ZIP and follow its README:
+
+- **GPUI Desktop:** install Node 24, Bun, Rust, CMake, Ninja and Xcode tools on macOS. Run `bun install --ignore-scripts`, `npm run doctor`, `npm run setup`, then `npm start` (or `npm run build` without launching). GPUI builds for the current OS. The ZIP includes a manual GitHub Actions workflow for Windows x64 and Linux x64 builds on their own runners. It does not publish releases.
+- **OpenTUI:** run `bun install --ignore-scripts` and `bun start`. On a Mac, `bun run build`, `bun run build:windows` and `bun run build:linux` compile local, Windows x64 and Linux x64 (glibc) executables into `dist/`.
+
+These are source projects, separate from the verified Showcase binary release process.
+
 ## Install
 
 Pin `effect`, which includes Effect UI, in your root `package.json`. Bun needs this before `add` works.
@@ -120,6 +131,8 @@ For an authorized test-signed APK, run `apksigner verify --verbose --print-certs
 ### Distribution gates
 
 `.github/workflows/showcase.yml` is manual, read-only and internal only. `python3 showcase/report.py <artifact>` writes `SHA256SUMS`, `manifest.json` and `NOTES.md` beside one internal build. A dirty source, untested target or missing asset URL blocks publication. Before any authorized release require protected `showcase-vX.Y.Z` tags on trusted source, separate signing and protected publishing jobs, verified archives, exact URLs, notices and clean-machine smoke results. Review transitive notices including Bun, GPUI and native third-party dependencies. OpenTUI platform packages include LGPL-2.1-or-later FFmpeg obligations; preserve notices and verify source/relink provisions. Upstream attribution is in LICENSE.
+
+The macOS 0.1.0 preview is an ad hoc Apple Silicon build, not a Developer ID release. Apple has not notarized it and macOS may block it. Keep system protections enabled. `bash showcase/desktop/preview.sh` builds from `HEAD` with the pinned lockfiles, matching Fabric runtime, `JSI` pointing to its dylib and `NOTICES` pointing to the reviewed dependency notices. The manual `showcase-release.yml` workflow publishes only the reviewed draft for `showcase-v0.1.0` as a prerelease after verifying the DMG, manifest, checksum list and ad hoc signature.
 
 `bun run build` then `bun showcase/check-downloads.ts` exercises the pre-release site from built files with external requests blocked. The `/downloads` guide and Markdown twin use only the reviewed snapshot in `www/src/downloads.ts`. Publish first, independently fetch and verify each URL and hash, then review the snapshot. Never link to internal CI archives. To withdraw, remove affected entries, rebuild and redeploy through the existing packaging overlay after approval. For site rollback restore the previous immutable release symlink, validate nginx, reload and restart the MCP service, then recheck home, downloads, registry and MCP. Do not deploy raw `www/dist`.
 
