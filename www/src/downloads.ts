@@ -34,7 +34,7 @@ export const reviewed: Release | undefined = {
 	source: "eec289e5416471ea1dceefbba506c89ab8303562",
 	assets: {
 		macos: {
-			url: "https://github.com/unknownlab/uicontext/releases/download/showcase-v0.1.0/uicontext-showcase-0.1.0-desktop-macos-arm64.dmg",
+			url: `${releases}/download/showcase-v0.1.0/uicontext-showcase-0.1.0-desktop-macos-arm64.dmg`,
 			bytes: 19251174,
 			sha256: "f59cb2cc8433926977bce66a774f80d893ba6344374557daa52a5e59331c2ab3",
 			requirements: "macOS 15 or newer, Apple Silicon and Metal.",
